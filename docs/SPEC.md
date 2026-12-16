@@ -1,6 +1,6 @@
 # Specification: staff register
 
-This document gives the contents and the operation of the register. `docs/DECISIONS.md` gives the cause of each decision. `docs/BACKLOG.md` gives the subsequent work. At this time, the register has its tables, its record formats, and its checks. It has no records and no dashboard.
+This document gives the contents and the operation of the register. `docs/DECISIONS.md` gives the cause of each decision. `docs/BACKLOG.md` gives the subsequent work. At this time, the register has its tables, its world data, its record formats, its checks, and its instruction files. It has no records and no dashboard.
 
 The owner approved this specification on December 15, 2026. The text **(proposal)** shows a first value. The staff use it, and the owner can change it after the first evaluations.
 
@@ -57,7 +57,7 @@ The name of the repository is `wp-tas-global-management`.
 | `world/` | Countries, airports, aircraft types, and world rules | Owner |
 | `schemas/` | One schema for each record type and each table | Owner |
 | `.github/workflows/` | The procedures that GitHub does automatically | Owner |
-| `.claude/skills/` | One instruction file for each procedure in section 7 | Owner |
+| `.claude/skills/` | The instruction files for the procedures in section 7 | Owner |
 | `src/` | The code, in layers | Owner |
 | `tools/` | The software that reads the files and does the checks | Owner |
 | `tests/` | The tests and their sample data | Owner |
@@ -261,6 +261,8 @@ The record has the identifier, the name, the start date, and the player who star
 - The sources do not count the same movements. For example, some sources include private aircraft. The table of sources gives these differences.
 - The register uses only sources that let other persons show their data. The dashboard shows the text in `credit` for each source.
 
+The text of a world rule must be clear without more data. For example, it gives a number of months, not only "a new airline".
+
 The owner can replace the capacity of an airport. If there is no source for a capacity, the dashboard shows "Not given" and does not calculate the congestion.
 
 ## 6. Calculated values
@@ -282,6 +284,7 @@ The register does not keep these values. The model calculates them from the reco
 | Time in the role-play | The time from `startDate` |
 
 - If a necessary value is missing, or if a value is divided by 0, the dashboard shows "Not given".
+- To add months to a date, use the same day in the subsequent month. If that month does not have the day, use its last day. The time is complete at the end of that date. For example, 3 months from 2026-07-01 are complete at the end of 2026-10-01.
 - The shares and the congestion use only the hubs that the players give. The register does not calculate the movements at other airports.
 
 ### 6.1 Condition of a rating
@@ -336,7 +339,11 @@ The staff list shows the airlines and players for which a decision can be necess
 
 ## 7. Procedures for Claude
 
-Each procedure has one instruction file. Section 7 of the project rules applies to all procedures. The staff member must accept each record before Claude writes it.
+Each procedure has one instruction file. Steps 7 to 11 of section 7.1 have their file, `examine-airline`, because 2 procedures use them. The file `send-records` prepares the register and sends the records of all procedures. Each area has one file, and a check makes sure that no file is missing.
+
+This section gives the steps, the conditions, and the results. The instruction files tell Claude how to do the steps.
+
+Section 7 of the project rules applies to all procedures. The staff member must accept each record before Claude writes it.
 
 ### 7.1 Examine a submission
 
@@ -359,6 +366,7 @@ These rules apply:
 - Do not use the dimensions of the airline as a cause. Use the market, the fleet, and the cause of the growth.
 - Do not examine the range of an aircraft or the length of a runway. TAS does this.
 - If you do not find data, write this in `missingData`.
+- If Claude and the staff member do not agree on a letter, Claude does not write the evaluation. The owner makes the decision. **(proposal)**
 
 ### 7.2 New player
 

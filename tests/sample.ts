@@ -1,4 +1,5 @@
 // A sample register. It uses the tables and schemas of the repository, and sample players and airlines.
+// It does not use the world data of the repository. Thus, a new world rule cannot stop the tests.
 
 import { checkPullRequest } from '../src/model/change-checks.ts';
 import type { Files } from '../src/model/types.ts';
@@ -104,6 +105,7 @@ const DATA: Readonly<Record<string, Data>> = {
     }),
   ),
   'world/aircraft.json': [row('B738', { service: 'passenger', sourceId: 'sample' })],
+  'world/world-rules.json': [],
   'tables/staff.json': [
     row('lee', {
       discordName: 'lee',
@@ -161,7 +163,7 @@ const RECORDS: Readonly<Record<string, Data>> = {
 };
 
 export function sampleFiles(): Files {
-  const files = new Map([...readFiles('.')].filter(([path]) => !path.startsWith('records/')));
+  const files = new Map([...readFiles('.')].filter(([path]) => /^(schemas|tables)\//.test(path)));
   for (const [path, rows] of Object.entries(DATA))
     files.set(path, JSON.stringify({ schemaVersion: 1, rows }));
   for (const [path, record] of Object.entries(RECORDS)) files.set(path, JSON.stringify(record));

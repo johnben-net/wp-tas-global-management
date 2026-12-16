@@ -320,3 +320,27 @@ forecasts
 itinerant movements
 training flights
 China
+
+# Terms of the instruction files in .claude/skills:
+pilots
+population
+visitors
+income
+industry
+region
+regions
+trains
+Airbus A320 family
+time zone
+remote
+sentence
+sentences
+word
+words
+simple present
+simple past
+simple future
+semicolon
+medical condition
+polite
+city

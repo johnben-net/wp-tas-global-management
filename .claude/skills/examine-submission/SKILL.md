@@ -1,0 +1,53 @@
+---
+name: examine-submission
+description: Examines the form that a player sent on Discord and adds it to the register with an evaluation. Use this when a staff member gives you a form, an application, or new data about an airline. Use this also if they want an empty form for a player.
+---
+
+# Examine a submission
+
+Section 7.1 of the specification gives the steps and the rules. This file tells you how to do steps 1 to 6 and step 12.
+
+## Empty form
+
+If the staff member wants an empty form, read `tables/form.json`. Write one line for each question that applies on this date, with its label. Add "(not necessary)" to each question that is not necessary. Write the form as text that the staff member can copy to Discord. Then, stop.
+
+## Step 1: Prepare
+
+Do section 1 of `.claude/skills/send-records/SKILL.md`.
+
+## Steps 2 to 4: Read the form
+
+1. Get the full text of the form, and the time when the player sent it. Discord shows the local time of the staff member. If you do not know their time zone, they must give it. Change the time to UTC.
+2. Make one answer for each question in `tables/form.json` that applied at that time. `schemas/answer-types/` gives the format of each answer.
+3. Find the identifier of each country, airport, and aircraft in `world/`. If the player wrote the name of an airport, find its code. If a city has more than one airport in `world/`, the staff member must tell you the correct one.
+4. If an aircraft or an airport is not in `world/`, stop. Tell the staff member that only the owner can add it.
+5. If the text of the player is not clear, the staff member must tell you the correct answer. Do not select one without them.
+6. Make sure that the movements are correct. One flight from a hub and back to it is 2 movements at that hub. If the player possibly counted flights or routes, tell the staff member.
+7. Make sure that the numbers are for one day in the game. One day on the calendar is one week in the game.
+8. Show the staff member a table with each question, the text of the player, and the answer for the register.
+
+If a necessary answer is missing, write a short message that the staff member can send to the player. The message gives the missing answers.
+
+If the player wrote an alliance that is not in the register, use `.claude/skills/add-alliance/SKILL.md` first. If it is not possible to add the alliance, do not include the answer. Write this in `missingData`.
+
+## Step 5: New items
+
+- **New player:** use `.claude/skills/add-player/SKILL.md`.
+- **New airline of a player in the register:** use `.claude/skills/add-airline/SKILL.md`.
+
+## Step 6: Find the changes
+
+1. Find the previous submission of the airline. It is the one with the last `sentAt`.
+2. Compare the answers to each question. For the fleet and the hubs, compare each aircraft type and each airport.
+3. Show the staff member each change that is large for this airline. Give the previous value, the new value, and the number of days between them.
+4. If the staff member knows a cause in the role-play, use it. If they do not know one, continue.
+
+## Steps 7 to 11: Examine the airline
+
+Use `.claude/skills/examine-airline/SKILL.md`.
+
+## Step 12: Write and send
+
+Do sections 2 to 5 of `.claude/skills/send-records/SKILL.md`. Send all the records of this submission in one pull request.
+
+Write a short message for the player with the letter, the most important cause, and the items in `nextSteps`.
