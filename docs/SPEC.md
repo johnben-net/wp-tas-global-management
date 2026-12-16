@@ -255,7 +255,7 @@ The record has the identifier, the name, the start date, and the player who star
 | Aircraft types | Code, name, and passenger or cargo | The manufacturer |
 | World rules | Countries, airports, text, start date, and end date | The staff |
 
-- The airport table has each `large_airport` from OurAirports. It also has each `medium_airport` that has airline flights with a schedule.
+- The airport table has each `large_airport` from OurAirports. It also has each `medium_airport` that has airline flights with a schedule. It also has 44 other airports in China.
 - Each value has the identifier of its source. A value without a source is not permitted.
 - The departures of all countries are from the same year.
 - The sources do not count the same movements. For example, some sources include private aircraft. The table of sources gives these differences.
