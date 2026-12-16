@@ -1,0 +1,205 @@
+/* The canvas is below all other items. The globe is in the free area between the panels. */
+.globe {
+  display: grid;
+  position: relative;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--space-medium);
+  min-height: var(--size-map);
+}
+.map {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.map:active {
+  cursor: grabbing;
+}
+.map[data-on-point] {
+  cursor: pointer;
+}
+.full {
+  height: 100%;
+}
+.full .map {
+  touch-action: none;
+}
+.canvas {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.center {
+  grid-row: 1 / -1;
+  grid-column: 2;
+  pointer-events: none;
+}
+.keys {
+  display: flex;
+  gap: var(--space-small);
+  position: relative;
+  grid-row: 1;
+  grid-column: 2 / -1;
+  justify-self: end;
+}
+.start,
+.end {
+  position: relative;
+  width: var(--size-field);
+  background: var(--color-background);
+}
+.start {
+  grid-row: 1 / -1;
+  grid-column: 1;
+  /* A long list does not make the globe higher. */
+  contain: size;
+}
+.end {
+  grid-row: 2;
+  grid-column: 3;
+  align-self: start;
+}
+.legend {
+  position: relative;
+  grid-row: 3;
+  grid-column: 2 / -1;
+  justify-self: end;
+  padding: var(--space-tiny) var(--space-small);
+  background: var(--color-background);
+  pointer-events: none;
+}
+.larger::before {
+  content: var(--symbol-larger) / "";
+}
+.smaller::before {
+  content: var(--symbol-smaller) / "";
+}
+
+/* On a narrow screen, all items are below each other. */
+:root[data-screen~="tablet"] .globe {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  gap: var(--space-large);
+  height: auto;
+  min-height: 0;
+
+  & > * {
+    grid-row: auto;
+    grid-column: 1;
+  }
+  & .map {
+    position: relative;
+    grid-row: 2;
+    width: 100%;
+    /* On a low screen, a person must have space to move the page with a finger. */
+    max-height: min(var(--size-map), 50dvh);
+    aspect-ratio: 1;
+  }
+  & .center {
+    grid-row: 2;
+  }
+  & .keys {
+    grid-row: 1;
+  }
+  & .legend {
+    justify-self: start;
+    padding: 0;
+  }
+  & .start,
+  & .end {
+    width: auto;
+    margin-top: var(--space-medium);
+    contain: none;
+  }
+}
+
+/* The appearance of the items on the canvas. The module `pens.ts` reads these styles. */
+.pens {
+  position: absolute;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+}
+.sea {
+  fill: var(--map-sea);
+}
+/* The width is one dot. The distance is the space between 2 dots. */
+.land {
+  fill: var(--map-land);
+  stroke-width: var(--size-land-dot);
+  stroke-dasharray: var(--size-land-space);
+}
+.coast {
+  stroke: var(--map-coast);
+  stroke-width: var(--size-line);
+}
+.border {
+  stroke: var(--map-border);
+  stroke-width: var(--size-line);
+  stroke-dasharray: var(--size-line) var(--size-tick);
+}
+.grid {
+  stroke: var(--map-grid);
+  stroke-width: var(--size-line);
+  stroke-dasharray: var(--size-line) var(--space-small);
+}
+.route {
+  stroke: var(--map-route);
+  stroke-width: var(--size-line);
+}
+/* The airport at each end of a route */
+.stop {
+  fill: var(--map-route);
+  stroke-width: var(--size-tick);
+}
+.low,
+.moderate,
+.high,
+.notGiven {
+  fill: var(--color-background);
+  stroke-width: var(--size-line);
+}
+.low {
+  --path: var(--congestion-low-path);
+  stroke: var(--congestion-low);
+}
+.moderate {
+  --path: var(--congestion-moderate-path);
+  stroke: var(--congestion-moderate);
+}
+.high {
+  --path: var(--congestion-high-path);
+  stroke: var(--congestion-high);
+}
+.notGiven {
+  --path: var(--congestion-not-given-path);
+  stroke: var(--congestion-not-given);
+}
+/* The symbols that are not important at this time */
+.weak {
+  stroke: var(--color-line);
+}
+/* The smallest symbol and the largest symbol */
+.symbol {
+  stroke-dasharray: var(--size-symbol) var(--size-largest-symbol);
+}
+/* The color of the line is the area behind the text. The distance is the space around it. */
+.name {
+  fill: var(--color-text);
+  stroke: var(--color-background);
+  stroke-dasharray: var(--space-tiny);
+  font: var(--type-label);
+}
+.selectedName {
+  fill: var(--color-background);
+  stroke: var(--color-selected-item);
+  stroke-dasharray: var(--space-tiny);
+  font: var(--type-label);
+}
+/* The area around a symbol that a person can touch */
+.touch {
+  stroke-width: var(--size-key);
+}

@@ -3,6 +3,7 @@ import { type Mark, markOf, type Named, nameOf } from './names.ts';
 import type { RatingCondition } from './ratings.ts';
 import { find, rowsOn } from './register.ts';
 import type { AirlineResult, OpenRegister } from './results.ts';
+import { hasWords } from './search.ts';
 import { applicableStatus, startOfStatus } from './status.ts';
 import { codesIn } from './submissions.ts';
 
@@ -21,6 +22,7 @@ export interface AirlineItem {
   readonly player: string;
   readonly tier: Named | null;
   readonly fleetSize: number | null;
+  readonly routes: number | null;
   readonly hubs: readonly Named[];
   readonly sentAt: string | null;
   readonly status: (Mark & { readonly startDate: string }) | null;
@@ -43,6 +45,8 @@ export interface AirlineFilter {
   /** The identifier that a person selected in each list. It is empty or missing for all items. */
   readonly selected: Readonly<Record<string, string>>;
 }
+
+export const NO_AIRLINE_FILTER: AirlineFilter = { text: '', isOnAllPages: true, selected: {} };
 
 /** The last evaluated form applies. If there is no evaluation, the page shows the new form. */
 export function profileOf({ profile, newProfile }: AirlineResult) {
@@ -68,6 +72,7 @@ export function describeAirline(
     player: player?.discordName ?? playerId,
     tier: player?.tierId ? nameOf(register, 'tiers', player.tierId) : null,
     fleetSize: profile?.fleetSize ?? null,
+    routes: profile?.routes ?? null,
     hubs: (profile?.hubs ?? []).map(({ airportId }) => nameOf(register, 'airports', airportId)),
     sentAt: profile?.sentAt ?? null,
     status:
@@ -98,28 +103,16 @@ export function listAirlines(open: OpenRegister): AirlineItem[] {
     .sort((a, b) => positionOf(a) - positionOf(b) || a.name.localeCompare(b.name));
 }
 
-/** "São Paulo" becomes "sao paulo". Thus, a person can find it without the marks on the letters. */
-function forSearch(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/\p{Mark}/gu, '')
-    .toLowerCase();
-}
-
-export function filterAirlines(
-  airlines: readonly AirlineItem[],
+export function filterAirlines<Airline extends AirlineItem>(
+  airlines: readonly Airline[],
   { text, isOnAllPages, selected }: AirlineFilter,
-): AirlineItem[] {
-  const words = forSearch(text).split(/\s+/);
+): Airline[] {
   return airlines.filter((airline) => {
     if (airline.isOnAllPages !== isOnAllPages) return false;
     for (const { id, itemOf } of FILTERS)
       if (selected[id] && itemOf(airline)?.id !== selected[id]) return false;
     const { name, codes, player, hubs } = airline;
-    const content = forSearch(
-      [name, codes, player, ...hubs.flatMap(({ id, label }) => [id, label])].join(' '),
-    );
-    return words.every((word) => content.includes(word));
+    return hasWords([name, codes, player, ...hubs.flatMap(({ id, label }) => [id, label])], text);
   });
 }
 

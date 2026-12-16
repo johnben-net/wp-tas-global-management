@@ -1,6 +1,6 @@
 # Specification: staff register
 
-This document gives the contents and the operation of the register. `docs/DECISIONS.md` gives the cause of each decision. `docs/BACKLOG.md` gives the subsequent work. At this time, the register has its tables, its world data, its record formats, its checks, its instruction files, and its calculated values. The dashboard has 2 pages: Airlines and Airline. The register has no records, and the dashboard is not on the internet.
+This document gives the contents and the operation of the register. `docs/DECISIONS.md` gives the cause of each decision. `docs/BACKLOG.md` gives the subsequent work. At this time, the register has its tables, its world data, its record formats, its checks, its instruction files, and its calculated values. The dashboard has 5 pages: World map, Airlines, Airline, Airports, and Countries. The register has no records, and the dashboard is not on the internet.
 
 The owner approved this specification on December 15, 2026. The text **(proposal)** shows a first value. The staff use it, and the owner can change it after the first evaluations.
 
@@ -58,7 +58,8 @@ The name of the repository is `wp-tas-global-management`.
 | `records/` | Players, airlines, submissions, evaluations, audits, and alliances | Staff members |
 | `tables/` | The mechanics: form, areas, letters, statuses, tiers, privileges, limits, levels, pages, labels, and staff | Owner |
 | `world/` | Countries, airports, aircraft types, and world rules | Owner |
-| `schemas/` | One schema for each record type, for each table, and for the themes | Owner |
+| `maps/` | The land areas and the borders that a globe shows | Owner |
+| `schemas/` | One schema for each record type, for each table, for the themes, and for the maps | Owner |
 | `themes/` | One folder for each theme, and the file that selects one of them | Owner |
 | `.github/workflows/` | The procedures that GitHub does automatically | Owner |
 | `.claude/skills/` | The instruction files for the procedures in section 7 | Owner |
@@ -294,6 +295,8 @@ The record has the identifier, the name, the start date, and the player who star
 - The sources do not count the same movements. For example, some sources include private aircraft. The table of sources gives these differences.
 - The register uses only sources that let other persons show their data. The dashboard shows the text in `credit` for each source.
 
+The file `maps/land.json` contains the land areas and the borders of the globe. It comes from Natural Earth, which is in the public domain. It is not a table of the register, because no record uses it. To make the file again, use `tools/make-land.ts`.
+
 The text of a world rule must be clear without more data. For example, it gives a number of months, not only "a new airline".
 
 The owner can replace the capacity of an airport. If there is no source for a capacity, the dashboard shows "Not given" and does not calculate the congestion.
@@ -469,15 +472,18 @@ All persons can open the dashboard. It does not contain private data. Each page 
 
 | Page | Contents |
 |---|---|
-| World map | All hubs on a globe. The dimension of a symbol shows the movements. Its shape and its color show the congestion. A person can select an airline, a country, or an airport. The button "Map settings" opens the filters for the country, the congestion, and the rating. If an airline gave a route list, the globe shows its routes. |
+| World map | All hubs on a globe, and the list of the airlines that have these hubs. The area of a symbol shows the movements. Its shape and its color show the congestion. A person can select an airline or an airport. The key "Map settings" opens the filters and the items that the globe shows. If an airline gave a route list, the globe shows its routes. |
 | Airlines | All airlines in the sequence of their places, with the letter, the country, the player, the tier, the fleet size, the hubs, and the date. A person can find airlines, and can select ACTIVE or INACTIVE. INACTIVE also shows the REMOVED airlines. |
-| Airline | The rating, the letter and the notes of each area, and all previous evaluations. The profile and its changes, the hubs, the fleet, and the other answers. A globe with the hubs. |
-| Airports | All airports with a hub, the congestion, and the share of each airline |
-| Countries | The airlines of each country and their shares |
+| Airline | The rating, the letter and the notes of each area, and all previous evaluations. The profile and its changes, the hubs, the fleet, and the other answers. A globe with the hubs and the routes. |
+| Airports | All airports with a hub, the movements, the capacity, the congestion, and the share of each airline. Also the sources of the data. |
+| Countries | The airlines of each country, their movements, and their share of the real world. Also the source of the data. |
 | Players | Each player, the tier, the airlines, the time in the role-play, and the status |
 | Staff list | The items in section 6.4 and the data report |
 
 - The first page is the world map. **(proposal)**
+- The map settings contain filters for the country, the congestion, the rating, and the hubs with 2 or more airlines. They can also show or remove the borders, the airport codes, and the routes.
+- A person turns the globe with a finger, a mouse, or the arrow keys. A wheel makes it larger or smaller if the page is not higher than the screen.
+- The address of the map can contain an airline, an airport, or a country. Thus, the lists of airports and countries open the map at the applicable item.
 - The sequence of airlines does not use their dimensions. The page does not let a person put the airlines in the sequence of fleet size.
 - Each color has a label or a symbol with the same function.
 - A table that is too wide for a telephone shows each row as some short lines.
@@ -498,8 +504,9 @@ A theme gives a value to each of these names:
 | Congestion | The color and the symbol for low, moderate, high, and not given |
 | Type | The font, the dimension, and the type of letters for the text, the labels, the titles, the values, and the rating |
 | Space and dimensions | The space between the parts, the lines, the corners, the keys, the meters, and the columns of the tables |
-| Symbols | The symbols to go back, to open an item, and to select from a list |
-| Map | The land areas, the sea, the coasts, the borders, the grid, and the routes. The map adds these names. |
+| Dimensions of a globe | The smallest height, the largest symbol, and the dots of the land areas |
+| Symbols | The symbols to go back, to open an item, to select from a list, to make the globe larger or smaller, and for an option |
+| Map | The land areas, the sea, the coasts, the borders, the grid, and the routes. Each one is a color, or a name of the group "Functions". |
 
 A theme also gives the widths of the screens. It can give different values for a telephone and for a person who selects more contrast.
 
@@ -507,7 +514,7 @@ These rules apply:
 
 - A name tells the function of the value, not its appearance. For example, the name is "caution", not "yellow".
 - A page and a component contain no color, font, dimension, or symbol. They contain only the names.
-- The map reads the same names.
+- The globe reads the same names. A canvas cannot use a style. Thus, one module reads the names from the style file of the globe and gives them to the canvas.
 - Each row of the letter and status tables selects one of the names in the group "Functions". Each row of the level table selects one of the names in the group "Congestion". Thus, a new letter does not change a theme.
 - A check finds a color, a font, or a dimension that is not in a theme file.
 - A check makes sure that each theme gives all values and that a person can read the text.
@@ -523,7 +530,7 @@ The theme has 8 colors. Each color has the functions in this table and no other 
 |---|---|
 | Black | The background |
 | Green | Text, values, and a correct condition |
-| White | Titles, the data that a person writes, and a usual condition |
+| White | Titles, the data that a person writes, a usual condition, and the routes on a globe |
 | Cyan | Items that a person can select, and selected items |
 | Yellow | A condition that can become a problem, and data that is OUT OF DATE |
 | Red | A problem |
@@ -558,10 +565,11 @@ These values use the names:
 | Biome | Examines the format of the files and finds errors in the code |
 | React | The views |
 | Vite | Makes the dashboard from the code and the data files |
-| MapLibre | The world map. Only the pages with a map use it. |
 | Recharts **(proposal)** | The charts |
 | GitHub Actions | Does the checks and publishes the dashboard |
 | GitHub Pages | Shows the dashboard |
+
+The globe uses no map library. Its code is in `src/view/parts/globe/`, and it draws on a canvas. Decision D15 includes MapLibre. The map test shows that it is not necessary, and question 7 in `docs/BACKLOG.md` is about this.
 
 There is no server and no database. The data files have one standard format. Thus, the project can move the data to a PostgreSQL database if this becomes necessary.
 
@@ -637,4 +645,4 @@ The rules give the procedure for a defective record, page, and change. The dashb
 | A record is defective | The record is not on the page. The data report shows its location and the error. |
 | A page has an error | This page has an error. The other pages operate correctly. |
 | There is no page at an address, or no airline with that identifier | There is no page at this address. |
-| The map cannot start | The table with the same data |
+| The globe cannot get the land areas or cannot start | The lists and the tables on the page continue to show the same data |

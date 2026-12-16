@@ -1,7 +1,12 @@
 .stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-huge);
 }
 .small {
   gap: var(--space-large);
+}
+.full {
+  grid-template-rows: auto minmax(0, 1fr);
+  align-self: stretch;
 }

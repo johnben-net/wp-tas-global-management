@@ -15,7 +15,7 @@
   -webkit-text-size-adjust: 100%;
 }
 
-:where(body, h1, h2, p, dl, dd, button, input, select, fieldset) {
+:where(body, h1, h2, p, dl, dd, ul, button, input, select, fieldset) {
   margin: 0;
   padding: 0;
   border: 0;

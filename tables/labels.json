@@ -312,6 +312,168 @@
       "label": "Other answers",
       "startDate": "2026-12-15",
       "endDate": null
+    },
+    {
+      "id": "airlines",
+      "label": "Airlines",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "globe",
+      "label": "A globe with the hubs of the airlines",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "larger",
+      "label": "Make the globe larger",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "smaller",
+      "label": "Make the globe smaller",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "mapSettings",
+      "label": "Map settings",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "show",
+      "label": "Show",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "moreAirlines",
+      "label": "Hubs with 2 or more airlines",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "borders",
+      "label": "Country borders",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "airportCodes",
+      "label": "Airport codes",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "removeFilters",
+      "label": "Remove all filters",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "hubsAndRoutes",
+      "label": "Hubs and routes",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "noRouteList",
+      "label": "The player did not give a route list.",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "openAirline",
+      "label": "Open the airline page",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "dailyCapacity",
+      "label": "Daily capacity",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "capacity",
+      "label": "Capacity",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "realMovements",
+      "label": "Real world",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "sequence",
+      "label": "Sequence",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "name",
+      "label": "Name",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "findAirport",
+      "label": "Airport or airline",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "oneAirport",
+      "label": "{number} airport",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "numberOfAirports",
+      "label": "{number} airports",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "noAirports",
+      "label": "No airport agrees with these filters.",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "findCountry",
+      "label": "Country or airline",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "oneCountry",
+      "label": "{number} country",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "numberOfCountries",
+      "label": "{number} countries",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "noCountries",
+      "label": "No country agrees with these filters.",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "sources",
+      "label": "Sources",
+      "startDate": "2026-12-16",
+      "endDate": null
     }
   ]
 }

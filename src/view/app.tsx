@@ -14,16 +14,21 @@ type PageModule = { readonly Page: ComponentType<PageProps> };
 const MODULES = import.meta.glob<PageModule>('./pages/*.tsx', { eager: true });
 
 interface GuardProps {
+  readonly address: string;
   readonly message: ReactNode;
   readonly children: ReactNode;
 }
 
-/** React can find an error in a page only with a class. */
+/** React can find an error in a page only with a class. The error applies only to one address. */
 class Guard extends Component<GuardProps, { readonly hasError: boolean }> {
   override state = { hasError: false };
 
   static getDerivedStateFromError() {
     return { hasError: true };
+  }
+
+  override componentDidUpdate({ address }: GuardProps) {
+    if (this.state.hasError && address !== this.props.address) this.setState({ hasError: false });
   }
 
   override render() {
@@ -64,7 +69,7 @@ export function App({ dashboard, address }: AppProps) {
         <div className={css.app}>
           {isSample && <p className={css.sample}>{label('sampleData')}</p>}
           <main className={css.page} ref={main} tabIndex={-1}>
-            <Guard key={address} message={messageOf('pageError')}>
+            <Guard key={row?.id} address={address} message={messageOf('pageError')}>
               {Page ? <Page title={title} itemId={itemId} back={back} /> : messageOf('notFound')}
             </Guard>
           </main>

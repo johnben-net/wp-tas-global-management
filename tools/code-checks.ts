@@ -33,7 +33,7 @@ const UNITS: readonly Unit[] = [
     canRead: [PARTS, TOOLS_OF_PAGES, /^src\/view\/(pages\/\*\.tsx|app\.module\.css|base\.css)$/],
   },
   { location: TOOLS_OF_PAGES, canRead: [MODEL, TOOLS_OF_PAGES] },
-  { location: /^src\/main\.tsx$/, canRead: [/^src\//, /^themes\//] },
+  { location: /^src\/main\.tsx$/, canRead: [/^src\//, /^themes\//, /^maps\//] },
 ];
 
 /** Each external library, and the only modules that can use it. */
@@ -95,7 +95,7 @@ const WITH_FONT = /^(font|text-transform|letter-spacing|line-height)/;
 /** These properties contain a number that is not a dimension. */
 const WITH_NUMBER = /^(order|z-index|flex|flex-grow|flex-shrink|grid-.*|aspect-ratio)$/;
 /** These dimensions are a part of the structure, not of the appearance. */
-const STRUCTURE = /^(0|1|-1|-?(1|50|100)%|100d?v[hw]|\d+fr)$/;
+const STRUCTURE = /^(0|1|-1|-?(1|50|100)%|(50|100)d?v[hw]|\d+fr)$/;
 const NUMBER = /(?<![\w-])-?\d*\.?\d+[a-z%]*/gi;
 
 /** Gives the cause if the value of a style must come from the theme. */
@@ -205,7 +205,7 @@ const FUNCTIONS_WITH_ID: readonly (readonly [name: RegExp, table: string])[] = [
   [/\b(?:label|messageOf)\(([^{}()]*)/g, 'labels'],
   [/\blimit\(([^{}()]*)/g, 'limits'],
   [/\bfind\(register, 'limits',([^{}()]*)/g, 'limits'],
-  [/\baddressOf\(([^{},()]*)/g, 'pages'],
+  [/\b(?:addressOf|openPage)\(([^{},()]*)/g, 'pages'],
 ];
 
 const checkRows: Check = (files) => {

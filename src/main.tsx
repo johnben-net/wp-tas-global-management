@@ -1,8 +1,10 @@
 // The start of the dashboard. Only this module knows the data, the model, the views, and the theme.
 import { StrictMode, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
+import landAddress from '../maps/land.json?url';
 import selected from '../themes/selected.json';
 import { openRegister } from './model/results.ts';
+import type { LandFile } from './model/types.ts';
 import { showTheme } from './theme/show-theme.ts';
 import type { Theme } from './theme/theme.ts';
 import { App } from './view/app.tsx';
@@ -36,10 +38,15 @@ showTheme(theme, (file) => {
   return address;
 });
 
+async function readLand(): Promise<LandFile> {
+  const answer = await fetch(landAddress);
+  return answer.json();
+}
+
 const { files, date } = await readRegisterFile();
 const today = new Date().toISOString().slice(0, 10);
 const register = openRegister(new Map(Object.entries(files)), date ?? today);
-const dashboard = makeDashboard(register, date !== null);
+const dashboard = makeDashboard(register, { isSample: date !== null, readLand });
 
 function onAddressChange(task: () => void) {
   window.addEventListener('hashchange', task);

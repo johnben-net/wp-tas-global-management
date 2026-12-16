@@ -1,11 +1,11 @@
 // All airlines in the sequence of their ratings.
 import { useState } from 'react';
 import {
-  type AirlineFilter,
   type AirlineItem,
   choicesOf,
   filterAirlines,
   listAirlines,
+  NO_AIRLINE_FILTER,
   partsOfList,
 } from '../../model/airline-list.ts';
 import { type PageProps, useDashboard } from '../dashboard.ts';
@@ -19,18 +19,16 @@ import { type Column, Table } from '../parts/table.tsx';
 import { Title } from '../parts/title.tsx';
 import { useTexts } from '../texts.ts';
 
-const FIRST_FILTER: AirlineFilter = { text: '', isOnAllPages: true, selected: {} };
-
 export function Page({ title }: PageProps) {
   const { open, label, limit, addressOf } = useDashboard();
   const texts = useTexts();
-  const [filter, setFilter] = useState(FIRST_FILTER);
+  const [filter, setFilter] = useState(NO_AIRLINE_FILTER);
   const all = listAirlines(open);
   const shown = filterAirlines(all, filter);
   const { isOnAllPages } = filter;
   const parts = partsOfList(open);
   const numberIn = (part: boolean) =>
-    texts.number(filterAirlines(all, { ...FIRST_FILTER, isOnAllPages: part }).length);
+    texts.number(filterAirlines(all, { ...NO_AIRLINE_FILTER, isOnAllPages: part }).length);
 
   const columns: readonly Column<AirlineItem>[] = [
     {

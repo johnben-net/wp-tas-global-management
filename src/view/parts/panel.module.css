@@ -18,3 +18,8 @@
   white-space: nowrap;
   transform: translateY(-50%);
 }
+.scroll {
+  height: 100%;
+  overflow: auto;
+  scrollbar-color: var(--color-line) var(--color-background);
+}

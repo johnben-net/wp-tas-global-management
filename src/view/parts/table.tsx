@@ -27,12 +27,14 @@ interface TableProps<Item> {
   readonly items: readonly Item[];
   /** The text if there are no items. */
   readonly empty: string;
-  /** The largest screen that shows each row as some short lines. */
-  readonly narrow: 'tablet' | 'telephone';
+  /** The largest screen that shows each row as some short lines, or "always" in a narrow panel. */
+  readonly narrow: 'always' | 'tablet' | 'telephone';
   readonly addressOf?: (item: Item) => string | undefined;
   /** Shows only some rows first. A key adds more rows. */
   readonly steps?: { readonly rows: number; readonly label: (added: number) => string };
 }
+
+const NARROW = { always: css.always, tablet: css.fromTablet, telephone: css.fromTelephone };
 
 const namesOf = (...names: readonly (string | false | undefined)[]) =>
   names.filter(Boolean).join(' ');
@@ -80,7 +82,7 @@ export function Table<Item extends { readonly id: string }>(props: TableProps<It
       <table
         className={namesOf(
           css.table,
-          narrow === 'tablet' ? css.fromTablet : css.fromTelephone,
+          NARROW[narrow],
           columns.some(({ onNarrow }) => onNarrow === 'start') && css.withStart,
         )}
       >

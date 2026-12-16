@@ -4,6 +4,8 @@ import css from './key.module.css';
 
 interface KeyProps {
   readonly children: ReactNode;
+  /** The name for a screen reader, if the key shows only a symbol. */
+  readonly label?: string;
   readonly address?: string | undefined;
   readonly onSelect?: () => void;
   readonly isSelected?: boolean;
@@ -13,7 +15,8 @@ interface KeyProps {
   readonly isOpen?: boolean;
 }
 
-export function Key({ children, address, onSelect, isSelected, isBack, isOpen }: KeyProps) {
+export function Key(props: KeyProps) {
+  const { children, label, address, onSelect, isSelected, isBack, isOpen } = props;
   const names = [css.key, (isSelected || isOpen) && css.selected, isBack && css.back];
   const className = names.filter(Boolean).join(' ');
   if (address !== undefined)
@@ -27,6 +30,7 @@ export function Key({ children, address, onSelect, isSelected, isBack, isOpen }:
       type="button"
       className={className}
       onClick={onSelect}
+      aria-label={label}
       aria-pressed={isSelected}
       aria-expanded={isOpen}
     >

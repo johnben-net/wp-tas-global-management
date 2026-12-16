@@ -1,0 +1,9 @@
+.measured {
+  display: flex;
+  flex: 1;
+  gap: var(--space-small);
+}
+/* Thus, all lines of ticks in a column start at the same position. */
+.text {
+  min-width: var(--column-symbol);
+}

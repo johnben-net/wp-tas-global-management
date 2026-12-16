@@ -6,7 +6,8 @@ import css from './level.module.css';
 
 interface LevelProps {
   readonly as: CongestionName | 'notGiven';
-  readonly label: string;
+  /** Only for a screen reader. It is not necessary if the text has the name of the level. */
+  readonly label?: string | undefined;
   readonly children?: ReactNode;
 }
 
@@ -14,7 +15,7 @@ export function Level({ as, label, children }: LevelProps) {
   return (
     <span className={`${css.level} ${css[as]}`}>
       <span className={css.symbol} />
-      <Hidden>{label}</Hidden>
+      {label && <Hidden>{label}</Hidden>}
       {children}
     </span>
   );

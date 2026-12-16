@@ -7,7 +7,7 @@ interface MeterProps {
   /** The value at the end of the meter. Use the same one for all meters in a list. */
   readonly end: number;
   /** If true, the meter has a mark at 100%. */
-  readonly showsFull?: boolean;
+  readonly showsFull?: boolean | undefined;
 }
 
 /** The end of the meters in a list. A value can be more than 100%. */

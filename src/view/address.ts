@@ -13,6 +13,11 @@ export function readAddress(text: string): Address {
   return { pageId, itemId };
 }
 
+/** A link also does this. Use it only if a person selects something that cannot be a link. */
+export function openAddress(address: string): void {
+  window.location.hash = address;
+}
+
 export function writeAddress(pageId: string, itemId?: string): string {
   return `#/${itemId === undefined ? pageId : `${pageId}/${itemId}`}`;
 }

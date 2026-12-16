@@ -85,6 +85,10 @@ Each mechanic of the role-play is a table, and the code reads the table. The cod
 | A panel of the airline page                 | One panel module and one line in the page module   |
 | A column of a list                          | One item in the page module                        |
 | A filter of the airline list                | One line in `src/model/airline-list.ts`            |
+| An airline property in the map settings     | One item in `src/model/world-map.ts`               |
+| An airport property in the map settings     | One item in `src/model/airport-list.ts`            |
+| A sequence of a different list              | One line in the model module of that list          |
+| The land areas of the globe                 | `maps/land.json`                                   |
 | The appearance of one part on all pages     | The part module and its style file                 |
 | The evaluation procedure of Claude          | The instruction file                               |
 

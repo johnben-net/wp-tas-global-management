@@ -4,7 +4,10 @@
   min-height: 100dvh;
 }
 .page {
+  display: grid;
   flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   padding: var(--space-large);
 }
 .page:focus {

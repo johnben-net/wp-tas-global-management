@@ -51,3 +51,7 @@
     var(--corner) 100% 100% / var(--high);
   content: "";
 }
+
+:root[data-screen~="telephone"] .key {
+  padding-inline: var(--space-small);
+}

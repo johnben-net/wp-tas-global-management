@@ -6,6 +6,7 @@ interface Values {
   readonly unit: number;
   readonly color: Names<string>;
   readonly congestion: Names<{ readonly color: string; readonly symbol: string }>;
+  readonly map: Names<string>;
   readonly type: Names<{
     readonly fonts: readonly string[];
     readonly size: number;
@@ -61,6 +62,9 @@ function valuesFor(theme: Theme, screen: Screen): Values {
 
 const wordsOf = (name: string) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 const inUnits = (value: number) => `calc(var(--unit) * ${value})`;
+/** A color, or the name of a color in the group "color". */
+const colorOf = (value: string) =>
+  value.startsWith('#') ? value : `var(--color-${wordsOf(value)})`;
 const fontList = (fonts: readonly string[]) =>
   fonts.map((name) => (name.includes(' ') ? `"${name}"` : name)).join(', ');
 
@@ -72,7 +76,8 @@ function maskOf(path: string, line: number): string {
 
 /** All the names that the styles can use, with their values for this screen. */
 export function namesOf(theme: Theme, screen: Screen): Map<string, string> {
-  const { unit, color, congestion, type, space, size, column, symbol } = valuesFor(theme, screen);
+  const values = valuesFor(theme, screen);
+  const { unit, color, congestion, map, type, space, size, column, symbol } = values;
   const { pixels } = screen;
   const unitOnScreen = theme.usesFullPixels
     ? Math.max(1, Math.round(unit * pixels)) / pixels
@@ -83,6 +88,7 @@ export function namesOf(theme: Theme, screen: Screen): Map<string, string> {
       names.set(`${group}-${wordsOf(name)}`, textOf(value));
   };
   add('color', color, (value) => value);
+  add('map', map, colorOf);
   add('space', space, inUnits);
   add('size', size, inUnits);
   add('column', column, (value) => `${value}ch`);
@@ -95,7 +101,9 @@ export function namesOf(theme: Theme, screen: Screen): Map<string, string> {
   for (const [name, part] of Object.entries(type))
     names.set(`type-${wordsOf(name)}-letters`, part.letters);
   for (const [name, part] of Object.entries(congestion)) {
-    names.set(`congestion-${wordsOf(name)}`, `var(--color-${wordsOf(part.color)})`);
+    names.set(`congestion-${wordsOf(name)}`, colorOf(part.color));
+    // A style uses the mask. A globe draws the path, because a canvas cannot use a mask.
+    names.set(`congestion-${wordsOf(name)}-path`, `"${part.symbol}"`);
     names.set(`congestion-${wordsOf(name)}-symbol`, maskOf(part.symbol, size.line ?? 1));
   }
   return new Map([...names].map(([name, value]) => [`--${name}`, value]));

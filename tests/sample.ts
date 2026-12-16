@@ -172,6 +172,10 @@ export function sampleFiles(): Files {
 }
 
 /** Gives a copy of the files with one file changed. */
+/** Finds a row in the data of a table. */
+export const rowIn = (table: Data, id: string): Data =>
+  table.rows.find((item: Data) => item.id === id);
+
 export function edit(files: Files, path: string, task: (data: Data) => void): Files {
   const data: Data = JSON.parse(files.get(path) ?? '{}');
   task(data);

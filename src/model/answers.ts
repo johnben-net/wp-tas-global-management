@@ -1,14 +1,9 @@
 // Changes the answer to a question into lines of text. Each type of answer has one function here.
 import { nameOf } from './names.ts';
 import { find, type Register } from './register.ts';
-import type { AircraftNumber, Hub } from './submissions.ts';
+import type { AircraftNumber, Hub, Route } from './submissions.ts';
 
 type Reader = (register: Register, answer: never) => readonly string[];
-
-interface Route {
-  readonly fromAirportId: string;
-  readonly toAirportId: string;
-}
 
 const READERS: Readonly<Record<string, Reader>> = {
   text: (_, text: string) => [text],

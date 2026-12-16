@@ -143,9 +143,10 @@ test('the airline page gives the last evaluation, and all evaluations with the n
     letter: { id: 'letterC', label: 'C', function: 'caution' },
     notes: ['21 more aircraft in 83 days', 'No cause found'],
   });
-  assert.deepEqual(page?.answers, [
-    { id: 'parentCompany', label: 'Parent company', lines: ['Grupo Lusovia'] },
-  ]);
+  const [parentCompany, routeList, ...others] = page?.answers ?? [];
+  assert.deepEqual(parentCompany?.lines, ['Grupo Lusovia']);
+  assert.match(routeList?.lines[2] ?? '', /^PDL: FNC OPO/);
+  assert.deepEqual(others, []);
   assert.equal(describeAirlinePage(open, 'no-air'), undefined);
 });
 

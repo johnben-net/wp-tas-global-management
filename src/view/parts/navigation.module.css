@@ -26,6 +26,9 @@
   border-radius: var(--size-corner);
   background: var(--color-background);
 }
+:root[data-screen~="telephone"] .bar > * {
+  flex-basis: auto;
+}
 :root[data-screen~="telephone"] .wide {
   display: none;
 }

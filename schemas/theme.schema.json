@@ -54,7 +54,17 @@
     },
     "values": {
       "$ref": "#/$defs/values",
-      "required": ["unit", "color", "congestion", "type", "space", "size", "column", "symbol"],
+      "required": [
+        "unit",
+        "color",
+        "congestion",
+        "map",
+        "type",
+        "space",
+        "size",
+        "column",
+        "symbol"
+      ],
       "properties": {
         "color": {
           "required": [
@@ -76,6 +86,9 @@
         "congestion": {
           "required": ["low", "moderate", "high", "notGiven"]
         },
+        "map": {
+          "required": ["sea", "land", "coast", "border", "grid", "route"]
+        },
         "type": {
           "required": ["text", "label", "title", "value", "rating"]
         },
@@ -83,13 +96,35 @@
           "required": ["tiny", "row", "small", "medium", "large", "huge"]
         },
         "size": {
-          "required": ["line", "corner", "key", "symbol", "meter", "tick", "focus", "field"]
+          "required": [
+            "line",
+            "corner",
+            "key",
+            "symbol",
+            "meter",
+            "tick",
+            "focus",
+            "field",
+            "map",
+            "largestSymbol",
+            "landDot",
+            "landSpace"
+          ]
         },
         "column": {
           "required": ["symbol", "code", "number", "date", "text", "name"]
         },
         "symbol": {
-          "required": ["back", "open", "select", "separator"]
+          "required": [
+            "back",
+            "open",
+            "select",
+            "separator",
+            "larger",
+            "smaller",
+            "selected",
+            "notSelected"
+          ]
         }
       }
     },
@@ -188,6 +223,31 @@
           },
           "additionalProperties": false
         },
+        "map": {
+          "description": "The parts of a globe. Each one is a color, or a name of the group \"color\".",
+          "type": "object",
+          "properties": {
+            "sea": {
+              "$ref": "#/$defs/colorOrName"
+            },
+            "land": {
+              "$ref": "#/$defs/colorOrName"
+            },
+            "coast": {
+              "$ref": "#/$defs/colorOrName"
+            },
+            "border": {
+              "$ref": "#/$defs/colorOrName"
+            },
+            "grid": {
+              "$ref": "#/$defs/colorOrName"
+            },
+            "route": {
+              "$ref": "#/$defs/colorOrName"
+            }
+          },
+          "additionalProperties": false
+        },
         "type": {
           "description": "The fonts and the dimensions of the text",
           "type": "object",
@@ -262,6 +322,24 @@
             },
             "field": {
               "$ref": "#/$defs/number"
+            },
+            "map": {
+              "description": "The smallest height of a globe",
+              "$ref": "#/$defs/number"
+            },
+            "largestSymbol": {
+              "description": "The symbol of the airport with the most movements",
+              "$ref": "#/$defs/number"
+            },
+            "landDot": {
+              "description": "The land areas have a pattern of dots. This is the dimension of one dot.",
+              "$ref": "#/$defs/number",
+              "exclusiveMinimum": 0
+            },
+            "landSpace": {
+              "description": "The distance between 2 dots. If it is equal to one dot, the land areas are full.",
+              "$ref": "#/$defs/number",
+              "exclusiveMinimum": 0
             }
           },
           "additionalProperties": false
@@ -306,6 +384,18 @@
             },
             "separator": {
               "$ref": "#/$defs/text"
+            },
+            "larger": {
+              "$ref": "#/$defs/text"
+            },
+            "smaller": {
+              "$ref": "#/$defs/text"
+            },
+            "selected": {
+              "$ref": "#/$defs/text"
+            },
+            "notSelected": {
+              "$ref": "#/$defs/text"
             }
           },
           "additionalProperties": false
@@ -324,6 +414,10 @@
     "color": {
       "type": "string",
       "pattern": "^#[0-9a-f]{6}$"
+    },
+    "colorOrName": {
+      "type": "string",
+      "pattern": "^(#[0-9a-f]{6}|[a-z][a-zA-Z]*)$"
     },
     "level": {
       "type": "object",

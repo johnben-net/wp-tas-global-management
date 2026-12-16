@@ -1,0 +1,97 @@
+// The airports that are a hub of an airline, with their congestion and the shares of the airlines.
+import { type GlobePoint, pointsOf } from './globe-data.ts';
+import {
+  congestionOf,
+  type GroupedProperty,
+  groupItems,
+  isRemoved,
+  type Property,
+  type Removed,
+} from './groups.ts';
+import { type LevelMark, levelOf, type Named, nameOf } from './names.ts';
+import { find } from './register.ts';
+import type { OpenRegister } from './results.ts';
+import { hasWords } from './search.ts';
+import { largestFirst, putInSequence, type Sequence } from './sequences.ts';
+import { describeShares, type ShareItem } from './shares.ts';
+
+export interface AirportItem extends Named {
+  readonly country: Named | null;
+  readonly movements: number;
+  readonly dailyCapacity: number | null;
+  readonly congestion: number | null;
+  readonly level: LevelMark | null;
+  readonly airlines: readonly ShareItem[];
+  /** Empty if the airport is not in the airport table. */
+  readonly point: GlobePoint | null;
+  readonly sourceIds: readonly (string | null)[];
+}
+
+/** To add a sequence, add one line here. The page finds it. */
+const byCongestion = largestFirst<AirportItem>(({ congestion }) => congestion);
+const byMovements = largestFirst<AirportItem>(({ movements }) => movements);
+export const AIRPORT_SEQUENCES: readonly Sequence<AirportItem>[] = [
+  { id: 'congestion', compare: (a, b) => byCongestion(a, b) || byMovements(a, b) },
+  { id: 'movements', compare: byMovements },
+  { id: 'name', compare: (a, b) => a.label.localeCompare(b.label) },
+];
+
+export function listAirports(open: OpenRegister): AirportItem[] {
+  const { register, results } = open;
+  const airports = [...results.airports.values()].map((airport) => {
+    const { id, movements, dailyCapacity, congestion, airlines } = airport;
+    const row = find(register, 'airports', id);
+    return {
+      ...nameOf(register, 'airports', id),
+      country: row ? nameOf(register, 'countries', row.countryId) : null,
+      movements,
+      dailyCapacity,
+      congestion,
+      level: levelOf(register, congestion, results.date),
+      airlines: describeShares(open, airlines),
+      sourceIds: row ? [row.sourceId, row.capacitySourceId] : [],
+    };
+  });
+  const points = new Map(pointsOf(register, airports).map((point) => [point.id, point]));
+  return airports.map((airport) => ({ ...airport, point: points.get(airport.id) ?? null }));
+}
+
+export interface AirportFilter {
+  readonly text: string;
+  /** Empty for all countries. */
+  readonly countryId: string;
+  readonly removed: Removed;
+  readonly sequenceId: string;
+}
+
+/** To add a property, add one item here. The pages find it. */
+export const PROPERTIES_OF_AIRPORTS: readonly Property<AirportItem>[] = [congestionOf()];
+
+export function groupAirports(
+  open: OpenRegister,
+  airports: readonly AirportItem[],
+  removed: Removed,
+): GroupedProperty[] {
+  return PROPERTIES_OF_AIRPORTS.map((property) => groupItems(open, property, airports, removed));
+}
+
+/** The countries of the airports, in the sequence of their names. */
+export function countriesOf(airports: readonly AirportItem[]): Named[] {
+  const countries = new Map(
+    airports.flatMap(({ country }) => country ?? []).map((country) => [country.id, country]),
+  );
+  return [...countries.values()].sort((a, b) => a.label.localeCompare(b.label));
+}
+
+export function filterAirports(
+  airports: readonly AirportItem[],
+  { text, countryId, removed, sequenceId }: AirportFilter,
+): AirportItem[] {
+  const found = airports.filter(
+    (airport) =>
+      (countryId === '' || airport.country?.id === countryId) &&
+      !isRemoved(PROPERTIES_OF_AIRPORTS, removed, airport) &&
+      hasWords([airport.id, airport.label, ...airport.airlines.map(({ label }) => label)], text),
+  );
+  return putInSequence(found, AIRPORT_SEQUENCES, sequenceId);
+}

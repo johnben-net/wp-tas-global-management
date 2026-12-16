@@ -8,6 +8,7 @@ import { Title } from '../parts/title.tsx';
 import { Answers } from './airline/answers.tsx';
 import { Areas } from './airline/areas.tsx';
 import { Fleet } from './airline/fleet.tsx';
+import { Globe } from './airline/globe.tsx';
 import { Hubs } from './airline/hubs.tsx';
 import { Profile } from './airline/profile.tsx';
 import { Rating } from './airline/rating.tsx';
@@ -18,7 +19,8 @@ const PANELS: readonly {
   readonly Panel: ComponentType<{ readonly page: AirlinePage }>;
 }[] = [
   { id: 'rating', width: 'third', Panel: Rating },
-  { id: 'areas', width: 'twoThirds', Panel: Areas },
+  { id: 'globe', width: 'twoThirds', Panel: Globe },
+  { id: 'areas', width: 'half', Panel: Areas },
   { id: 'profile', width: 'half', Panel: Profile },
   { id: 'hubs', width: 'half', Panel: Hubs },
   { id: 'fleet', width: 'half', Panel: Fleet },

@@ -7,7 +7,7 @@ import { createServer } from 'vite';
 import { openRegister } from '../src/model/results.ts';
 import type { Files } from '../src/model/types.ts';
 import { readFiles } from '../tools/read-files.ts';
-import { add, addRow, type Data, edit } from './sample.ts';
+import { add, addRow, type Data, edit, rowIn } from './sample.ts';
 import { SAMPLE_DATE, sampleWorld } from './sample-world.ts';
 
 // Node.js cannot read a view or a style. Thus, Vite changes them first.
@@ -18,11 +18,12 @@ const { makeDashboard } = await vite.ssrLoadModule('/src/view/dashboard.ts');
 
 const SAMPLE = sampleWorld();
 const rowsOf = (files: Files, path: string): Data[] => JSON.parse(files.get(path) ?? '').rows;
-const row = (files: Data, id: string) => files.rows.find((item: Data) => item.id === id);
+
+const START = { isSample: true, readLand: () => Promise.reject(new Error('There is no land.')) };
 
 const htmlOf = (files: Files, address: string, date = SAMPLE_DATE): string =>
   renderToString(
-    createElement(App, { dashboard: makeDashboard(openRegister(files, date), true), address }),
+    createElement(App, { dashboard: makeDashboard(openRegister(files, date), START), address }),
   ).replace(/<!-- -->/g, '');
 const textOf = (html: string) => html.replace(/<[^>]*>/g, '\n');
 
@@ -100,7 +101,7 @@ const CHANGES: readonly [string, (files: Files) => Files, RegExp][] = [
     'a question that stopped',
     (files) =>
       edit(files, FORM, (form) => {
-        row(form, 'parentCompany').endDate = '2027-03-15';
+        rowIn(form, 'parentCompany').endDate = '2027-03-15';
       }),
     /Grupo Lusovia/,
   ],
@@ -111,7 +112,7 @@ const CHANGES: readonly [string, (files: Files) => Files, RegExp][] = [
         addRow(files, 'tables/areas.json', 'brand', { ...AREA, startDate: '2027-03-19' }),
         'tables/areas.json',
         (areas) => {
-          row(areas, 'scale').label = 'Dimensions';
+          rowIn(areas, 'scale').label = 'Dimensions';
         },
       ),
     /Dimensions/,
@@ -123,8 +124,8 @@ const CHANGES: readonly [string, (files: Files) => Files, RegExp][] = [
         // The previous evaluations do not know this letter. Thus, it starts after them.
         const fields = { label: 'A+', sequence: 5, startDate: '2027-03-19' };
         letters.rows.push({ ...letters.rows[0], ...fields, id: 'letterAPlus' });
-        row(letters, 'letterB').label = 'BB';
-        row(letters, 'letterB').function = 'new';
+        rowIn(letters, 'letterB').label = 'BB';
+        rowIn(letters, 'letterB').function = 'new';
       }),
     /BB4/,
   ],
@@ -132,7 +133,7 @@ const CHANGES: readonly [string, (files: Files) => Files, RegExp][] = [
     'a new tier name',
     (files) =>
       edit(files, 'tables/tiers.json', (tiers) => {
-        row(tiers, 'noClipper').label = 'Member';
+        rowIn(tiers, 'noClipper').label = 'Member';
       }),
     /Member/,
   ],
@@ -161,7 +162,7 @@ const CHANGES: readonly [string, (files: Files) => Files, RegExp][] = [
     'a different text',
     (files) =>
       edit(files, 'tables/labels.json', (labels) => {
-        row(labels, 'fleetSize').label = 'Total aircraft';
+        rowIn(labels, 'fleetSize').label = 'Total aircraft';
       }),
     /Total aircraft/,
   ],
@@ -182,10 +183,33 @@ for (const [name, change, expected] of CHANGES)
     assert.match(showAll(files), expected);
   });
 
+test('the map opens with an airline, an airport, or a country', () => {
+  const show = (id: string) => textOf(htmlOf(SAMPLE, `#/map/${id}`));
+  assert.match(show('lusovia'), /tiago/);
+  assert.match(show('LIS'), /Humberto/);
+  const portugal = show('PT');
+  assert.match(portugal, /Lusovia/);
+  assert.doesNotMatch(portugal, /Thistle/);
+  // An airport can have no airline after some time. Then, its address shows the list.
+  assert.match(show('no-item'), /Thistle/);
+});
+
+test('if the map stops, the lists of airports and countries continue without links', () => {
+  const files = edit(SAMPLE, 'tables/pages.json', (pages) => {
+    rowIn(pages, 'map').endDate = '2027-01-01';
+  });
+  for (const page of ['airports', 'countries']) {
+    assert.match(htmlOf(SAMPLE, `#/${page}`), /href="#\/map\//);
+    const html = htmlOf(files, `#/${page}`);
+    assert.doesNotMatch(html, /href="#\/map/);
+    assert.match(html, /Lusovia/);
+  }
+});
+
 test('if a page stops, its links become usual text, and the other pages stay', () => {
   const stop = (id: string) =>
     edit(SAMPLE, 'tables/pages.json', (pages) => {
-      row(pages, id).endDate = '2027-01-01';
+      rowIn(pages, id).endDate = '2027-01-01';
     });
   assert.match(htmlOf(SAMPLE, '#/airlines'), /href="#\/airline\/lusovia"/);
   const withoutAirline = htmlOf(stop('airline'), '#/airlines');
@@ -207,7 +231,7 @@ test('a defective record does not stop the pages', () => {
 
 test('a page that gets a new name has this name in its title and its links', () => {
   const files = edit(SAMPLE, 'tables/pages.json', (pages) => {
-    row(pages, 'airlines').label = 'Carriers';
+    rowIn(pages, 'airlines').label = 'Carriers';
   });
   assert.match(htmlOf(files, '#/airlines'), /<h1[^>]*>Carriers</);
   assert.match(htmlOf(files, '#/airline/lusovia'), /<a [^>]*href="#\/airlines">Carriers</);
@@ -215,9 +239,12 @@ test('a page that gets a new name has this name in its title and its links', () 
 
 test('a register without airlines shows its message, not the one for the filters', () => {
   const files = new Map([...SAMPLE].filter(([path]) => !path.startsWith('records/')));
-  const text = textOf(htmlOf(files, '#/airlines'));
-  assert.ok(text.includes(labelIn(files, 'emptyRegister')));
-  assert.ok(!text.includes(labelIn(files, 'noAirlines')));
+  for (const page of ['map', 'airlines', 'airports', 'countries']) {
+    const text = textOf(htmlOf(files, `#/${page}`));
+    assert.ok(text.includes(labelIn(files, 'emptyRegister')), page);
+    for (const id of ['noAirlines', 'noAirports', 'noCountries'])
+      assert.ok(!text.includes(labelIn(files, id)), page);
+  }
 });
 
 test('a long list shows only some airlines first', () => {

@@ -30,11 +30,12 @@ function contrast(first: string, second: string): number {
 
 for (const path of [...globSync('themes/*/theme.json'), ...globSync('tests/themes/*/theme.json')]) {
   const theme: Theme = read(path);
-  const { color, congestion } = theme.values;
+  const { color, congestion, map } = theme.values;
 
   test(`${path} gives all values in the correct format`, () => {
     assert.deepEqual(checker.check('theme', theme), []);
-    for (const level of Object.values(congestion)) assert.ok(level.color in color, level.color);
+    const names = [...Object.values(congestion).map((level) => level.color), ...Object.values(map)];
+    for (const name of names) assert.ok(name.startsWith('#') || name in color, name);
   });
 
   test(`${path} has all its fonts and no other fonts`, () => {

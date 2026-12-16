@@ -24,8 +24,8 @@ export function TextField({ label, value, onChange }: FieldProps) {
 }
 
 interface ListFieldProps extends FieldProps {
-  /** The name of the empty value, for example "All". */
-  readonly all: string;
+  /** The name of the empty value, for example "All". If it is missing, there is no empty value. */
+  readonly all?: string;
   readonly items: readonly { readonly id: string; readonly label: string }[];
 }
 
@@ -38,7 +38,7 @@ export function ListField({ label, value, onChange, all, items }: ListFieldProps
         value={value}
         onChange={(event) => onChange(event.target.value)}
       >
-        <option value="">{all}</option>
+        {all !== undefined && <option value="">{all}</option>}
         {items.map((item) => (
           <option key={item.id} value={item.id}>
             {item.label}

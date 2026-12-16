@@ -5,8 +5,11 @@ import css from './stack.module.css';
 interface StackProps {
   readonly children: ReactNode;
   readonly isSmall?: boolean;
+  /** If true, the last item uses all the height that stays on the screen. */
+  readonly isFull?: boolean;
 }
 
-export function Stack({ children, isSmall }: StackProps) {
-  return <div className={isSmall ? `${css.stack} ${css.small}` : css.stack}>{children}</div>;
+export function Stack({ children, isSmall, isFull }: StackProps) {
+  const names = [css.stack, isSmall && css.small, isFull && css.full];
+  return <div className={names.filter(Boolean).join(' ')}>{children}</div>;
 }

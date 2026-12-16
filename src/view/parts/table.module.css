@@ -86,7 +86,8 @@
   display: none;
 }
 
-/* On a narrow screen, each row is some short lines. */
+/* On a narrow screen or in a narrow panel, each row is some short lines. */
+:root .always,
 :root[data-screen~="tablet"] .fromTablet,
 :root[data-screen~="telephone"] .fromTelephone {
   display: block;
@@ -145,6 +146,7 @@
   }
   & .forReader {
     position: absolute;
+    inset-inline-start: 0;
     clip-path: inset(50%);
   }
   &.withStart tbody tr {

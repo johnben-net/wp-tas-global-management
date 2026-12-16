@@ -31,7 +31,7 @@ interface SampleAirline {
   readonly country: string;
   readonly player: string;
   readonly statuses?: Changes;
-  readonly other?: Readonly<Record<string, string>>;
+  readonly other?: Readonly<Record<string, unknown>>;
   readonly forms: readonly SampleForm[];
 }
 
@@ -56,6 +56,25 @@ const TIERS: Readonly<Record<string, Changes>> = {
   ],
   wanjiku: [['clipperSilver', '2027-02-02']],
 };
+
+/** Each departure airport has a text with its arrival airports. This makes a route list. */
+const routesFrom = (airports: Readonly<Record<string, string>>) =>
+  Object.entries(airports).flatMap(([fromAirportId, destinations]) =>
+    destinations.split(' ').map((toAirportId) => ({
+      fromAirportId,
+      toAirportId,
+      service: 'passenger',
+    })),
+  );
+
+const ROUTES_OF_LUSOVIA = routesFrom({
+  LIS: [
+    'OPO FNC PDL MAD BCN CDG LHR AMS FRA ZRH MXP FCO DUB CPH GVA LUX RAK DSS RAI SID LAD MPM',
+    'GRU GIG REC FOR SSA BSB CNF JFK EWR BOS YYZ MIA',
+  ].join(' '),
+  OPO: 'FNC CDG LHR GVA LUX ZRH MAD BCN GRU GIG EWR BRU NTE LYS TLS BSL',
+  PDL: 'FNC OPO BOS YYZ TER HOR',
+});
 
 const AIRLINES: Readonly<Record<string, SampleAirline>> = {
   fjordlys: {
@@ -117,7 +136,7 @@ const AIRLINES: Readonly<Record<string, SampleAirline>> = {
     codes: 'LV / LSV',
     country: 'PT',
     player: 'tiago',
-    other: { parentCompany: 'Grupo Lusovia' },
+    other: { parentCompany: 'Grupo Lusovia', routeList: ROUTES_OF_LUSOVIA },
     forms: [
       {
         sentOn: '2026-12-17',

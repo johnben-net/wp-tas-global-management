@@ -53,6 +53,14 @@
         "symbol": "M-3 -3H3V3H-3Z"
       }
     },
+    "map": {
+      "sea": "background",
+      "land": "line",
+      "coast": "line",
+      "border": "line",
+      "grid": "line",
+      "route": "title"
+    },
     "type": {
       "text": {
         "fonts": ["Cell 7x9", "ui-monospace", "monospace"],
@@ -101,7 +109,11 @@
       "meter": 13,
       "tick": 3,
       "focus": 4,
-      "field": 342
+      "field": 342,
+      "map": 420,
+      "largestSymbol": 33,
+      "landDot": 1,
+      "landSpace": 4
     },
     "column": {
       "symbol": 4,
@@ -115,13 +127,19 @@
       "back": "◀",
       "open": "▶",
       "select": "▼",
-      "separator": ","
+      "separator": ",",
+      "larger": "+",
+      "smaller": "-",
+      "selected": "[✓]",
+      "notSelected": "[ ]"
     }
   },
   "onTelephone": {
     "unit": 1.3333,
     "size": {
-      "key": 33
+      "key": 33,
+      "map": 255,
+      "largestSymbol": 24
     }
   },
   "withHighContrast": {

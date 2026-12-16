@@ -1,6 +1,6 @@
 // The names that a page shows for the items of the register.
 import { find, type Register, rowsOn } from './register.ts';
-import type { FunctionName, Kinds, LevelRow, Row } from './types.ts';
+import type { CongestionName, FunctionName, Kinds, LevelRow, Row } from './types.ts';
 
 /** An item with the name that a person reads. */
 export interface Named {
@@ -11,6 +11,11 @@ export interface Named {
 /** A letter or a status. The theme gives an appearance to its function. */
 export interface Mark extends Named {
   readonly function: FunctionName;
+}
+
+/** A level of the congestion. The theme gives an appearance and a symbol to its function. */
+export interface LevelMark extends Named {
+  readonly function: CongestionName;
 }
 
 type TableWithLabel = {
@@ -26,14 +31,32 @@ export function markOf({ id, label, function: name }: Row & Mark): Mark {
   return { id, label, function: name };
 }
 
-/** The level of a congestion. The level with no maximum is the last one. */
+/** The level with no maximum is the last one. */
+function inSequence(levels: readonly LevelRow[]): LevelRow[] {
+  const maximumOf = ({ maximum }: LevelRow) => maximum ?? Number.POSITIVE_INFINITY;
+  return levels.toSorted((a, b) => maximumOf(a) - maximumOf(b));
+}
+
+const levelMarkOf = ({ id, label, function: name }: LevelRow): LevelMark => ({
+  id,
+  label,
+  function: name,
+});
+
+/** The levels that apply on a date, in their sequence. */
+export function levelsOn(register: Register, date: string): LevelMark[] {
+  return inSequence(rowsOn(register, 'levels', date)).map(levelMarkOf);
+}
+
+/** The level of a congestion. */
 export function levelOf(
   register: Register,
   congestion: number | null,
   date: string,
-): LevelRow | null {
+): LevelMark | null {
   if (congestion === null) return null;
-  const maximumOf = ({ maximum }: LevelRow) => maximum ?? Number.POSITIVE_INFINITY;
-  const levels = rowsOn(register, 'levels', date).sort((a, b) => maximumOf(a) - maximumOf(b));
-  return levels.find((level) => congestion <= maximumOf(level)) ?? null;
+  const level = inSequence(rowsOn(register, 'levels', date)).find(
+    ({ maximum }) => maximum === null || congestion <= maximum,
+  );
+  return level ? levelMarkOf(level) : null;
 }

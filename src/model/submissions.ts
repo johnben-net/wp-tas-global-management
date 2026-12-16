@@ -13,6 +13,11 @@ export interface Hub {
   readonly dailyMovements: number;
 }
 
+export interface Route {
+  readonly fromAirportId: string;
+  readonly toAirportId: string;
+}
+
 /** The model can read an answer only if its question has the applicable type. */
 export const TYPES_OF_USES: Readonly<Record<string, string>> = {
   playerName: 'text',
@@ -22,6 +27,7 @@ export const TYPES_OF_USES: Readonly<Record<string, string>> = {
   fleet: 'aircraftList',
   hubs: 'hubList',
   routes: 'number',
+  routeList: 'routeList',
 };
 
 /** The answer to the question with this use. A previous question and its replacement can have the same use. */
@@ -52,6 +58,11 @@ export function routesIn(register: Register, submission: Submission): number | n
 
 export function hubsIn(register: Register, submission: Submission): readonly Hub[] | null {
   return (answerWith(register, submission, 'hubs') as Hub[] | undefined) ?? null;
+}
+
+/** Most players do not give this list. */
+export function routeListIn(register: Register, submission: Submission): readonly Route[] | null {
+  return (answerWith(register, submission, 'routeList') as Route[] | undefined) ?? null;
 }
 
 export function fleetIn(

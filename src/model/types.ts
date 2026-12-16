@@ -69,11 +69,22 @@ export interface PageRow extends Row {
 
 export interface CountryRow extends Row {
   readonly departuresInYear: number | null;
+  readonly sourceId: string | null;
 }
 
 export interface AirportRow extends Row {
   readonly countryId: string;
+  readonly latitude: number;
+  readonly longitude: number;
   readonly dailyCapacity: number | null;
+  readonly sourceId: string;
+  readonly capacitySourceId: string | null;
+}
+
+export interface SourceRow extends Row {
+  readonly url: string;
+  /** The text that the dashboard must show with the data. */
+  readonly credit: string;
 }
 
 export interface StaffRow extends Row {
@@ -172,6 +183,7 @@ export interface WorldKinds {
   readonly countries: CountryRow;
   readonly airports: AirportRow;
   readonly aircraft: Row;
+  readonly sources: SourceRow;
 }
 
 export type Kinds = RecordKinds & TableKinds & WorldKinds;
@@ -182,4 +194,12 @@ export type Files = ReadonlyMap<string, string>;
 export interface Problem {
   readonly path: string;
   readonly message: string;
+}
+
+/** The file `maps/land.json`. Its schema gives the function of each field. */
+export interface LandFile {
+  readonly scale: number;
+  readonly arcs: readonly string[];
+  readonly land: readonly (readonly (readonly number[])[])[];
+  readonly borders: readonly number[];
 }

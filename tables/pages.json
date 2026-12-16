@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "rows": [
     {
+      "id": "map",
+      "label": "World map",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 10,
+      "parentId": null,
+      "isKeyOnTelephone": true
+    },
+    {
       "id": "airlines",
       "label": "Airlines",
       "startDate": "2026-12-15",
@@ -17,6 +26,24 @@
       "endDate": null,
       "sequence": 21,
       "parentId": "airlines",
+      "isKeyOnTelephone": false
+    },
+    {
+      "id": "airports",
+      "label": "Airports",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 30,
+      "parentId": null,
+      "isKeyOnTelephone": false
+    },
+    {
+      "id": "countries",
+      "label": "Countries",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 40,
+      "parentId": null,
       "isKeyOnTelephone": false
     }
   ]

@@ -5,16 +5,18 @@ import css from './panel.module.css';
 interface PanelProps {
   readonly title: string;
   readonly children: ReactNode;
+  /** If true, the frame keeps its height, and a person can move its contents. */
+  readonly hasScroll?: boolean;
 }
 
-export function Panel({ title, children }: PanelProps) {
+export function Panel({ title, children, hasScroll }: PanelProps) {
   const id = useId();
   return (
     <section className={css.panel} aria-labelledby={id}>
       <h2 className={css.title} id={id}>
         {title}
       </h2>
-      {children}
+      {hasScroll ? <div className={css.scroll}>{children}</div> : children}
     </section>
   );
 }

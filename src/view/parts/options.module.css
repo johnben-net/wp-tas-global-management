@@ -1,0 +1,35 @@
+.options {
+  min-width: 0;
+}
+.label {
+  margin-bottom: var(--space-tiny);
+  font: var(--type-label);
+  text-transform: var(--type-label-letters);
+}
+.option {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: var(--space-medium);
+  min-height: var(--size-key);
+  cursor: pointer;
+}
+.input {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.box {
+  color: var(--color-item);
+  white-space: pre;
+}
+.box::before {
+  content: var(--symbol-not-selected) / "";
+}
+.input:checked + .box::before {
+  content: var(--symbol-selected) / "";
+}
+.name {
+  flex: 1;
+  min-width: 0;
+}

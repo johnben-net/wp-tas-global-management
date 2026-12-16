@@ -52,6 +52,9 @@ export interface CountryResult {
   readonly id: string;
   /** The daily movements of the country in the real world. */
   readonly dailyMovements: number | null;
+  /** The daily movements of all airlines of the register from this country. */
+  readonly movements: number;
+  readonly share: number | null;
   readonly airlines: readonly ShareResult[];
 }
 
@@ -112,7 +115,9 @@ export function examineCountries(
       const share = divide(movements, dailyMovements);
       return { airlineId: submission.airlineId, movements, share };
     });
-    return [[id, { id, dailyMovements, airlines }]];
+    const movements = total(airlines.map((airline) => airline.movements ?? 0));
+    const share = divide(movements, dailyMovements);
+    return [[id, { id, dailyMovements, movements, share, airlines }]];
   });
   return new Map(results);
 }

@@ -2,13 +2,14 @@
 import { type AirlineItem, describeAirline, profileOf } from './airline-list.ts';
 import { linesOf } from './answers.ts';
 import type { TotalChange } from './changes.ts';
-import { levelOf, type Mark, markOf, type Named, nameOf } from './names.ts';
+import { type GlobeData, pointsOf, routeLinesOf, targetOf } from './globe-data.ts';
+import { type LevelMark, levelOf, type Mark, markOf, type Named, nameOf } from './names.ts';
 import { divide } from './numbers.ts';
 import { entries, find, type Register } from './register.ts';
 import type { OpenRegister } from './results.ts';
 import { fleetIn, fleetSizeIn, routesIn } from './submissions.ts';
 import { dateOf } from './time.ts';
-import type { CongestionName, Evaluation, Submission } from './types.ts';
+import type { Evaluation, Submission } from './types.ts';
 
 export interface EvaluationItem {
   readonly id: string;
@@ -27,7 +28,7 @@ export interface HubItem extends Named {
   readonly movements: number;
   readonly share: number | null;
   readonly congestion: number | null;
-  readonly level: (Named & { readonly function: CongestionName }) | null;
+  readonly level: LevelMark | null;
 }
 
 export interface AircraftItem extends Named {
@@ -59,6 +60,7 @@ export interface AirlinePage {
   readonly evaluations: readonly EvaluationItem[];
   readonly areas: readonly AreaItem[];
   readonly hubs: readonly HubItem[];
+  readonly globe: GlobeData;
   readonly fleet: readonly AircraftItem[];
   readonly answers: readonly AnswerItem[];
 }
@@ -136,6 +138,15 @@ export function describeAirlinePage(open: OpenRegister, id: string): AirlinePage
   const evaluation = rating.evaluationId
     ? find(register, 'evaluations', rating.evaluationId)
     : undefined;
+  const hubs = (profile?.hubs ?? []).map(({ airportId, movements, airportShare, congestion }) => ({
+    ...nameOf(register, 'airports', airportId),
+    movements,
+    share: airportShare,
+    congestion,
+    level: levelOf(register, congestion, results.date),
+  }));
+  const points = pointsOf(register, hubs);
+  const lines = routeLinesOf(register, submission);
   const first = (after: number | null = null): TotalChange => ({
     before: null,
     after,
@@ -165,16 +176,14 @@ export function describeAirlinePage(open: OpenRegister, id: string): AirlinePage
       .filter(({ date }) => date <= results.date)
       .reverse(),
     areas: describeAreas(register, evaluation),
-    hubs: (profile?.hubs ?? []).map(({ airportId, movements, airportShare, congestion }) => {
-      const level = levelOf(register, congestion, results.date);
-      return {
-        ...nameOf(register, 'airports', airportId),
-        movements,
-        share: airportShare,
-        congestion,
-        level: level && { id: level.id, label: level.label, function: level.function },
-      };
-    }),
+    hubs,
+    globe: {
+      points,
+      lines,
+      target: targetOf(id, points, lines),
+      importantIds: null,
+      selectedId: null,
+    },
     fleet: describeFleet(register, submission, previous),
     answers: describeAnswers(register, submission),
   };
