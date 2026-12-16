@@ -1,4 +1,5 @@
 // Geometry on a sphere with the radius 1.
+import { DEGREES_IN_HALF_CIRCLE } from '../../../constants.ts';
 import type { Position } from '../../../model/globe-data.ts';
 
 /** The z axis goes to the north pole. */
@@ -8,9 +9,7 @@ export interface Vector {
   readonly z: number;
 }
 
-const RADIANS = Math.PI / 180;
-/** A route has this number of parts for each radian. Then, a person cannot see the parts. */
-const PARTS = 30;
+const RADIANS = Math.PI / DEGREES_IN_HALF_CIRCLE;
 
 export function vectorOf({ latitude, longitude }: Position): Vector {
   const [up, right] = [latitude * RADIANS, longitude * RADIANS];
@@ -26,11 +25,11 @@ function angleBetween(a: Vector, b: Vector): number {
   return 2 * Math.asin(Math.min(1, distance(a, b) / 2));
 }
 
-/** The shortest line between 2 points. */
-export function greatCircle(from: Vector, to: Vector): readonly Vector[] {
+/** The shortest line between 2 points. Each of its straight parts has a maximum length in degrees. */
+export function greatCircle(from: Vector, to: Vector, step: number): readonly Vector[] {
   const angle = angleBetween(from, to);
   if (angle === 0) return [from];
-  const parts = Math.max(2, Math.ceil(angle * PARTS));
+  const parts = Math.max(2, Math.ceil(angle / (step * RADIANS)));
   return Array.from({ length: parts + 1 }, (_, index) => {
     const first = Math.sin((1 - index / parts) * angle) / Math.sin(angle);
     const second = Math.sin((index / parts) * angle) / Math.sin(angle);

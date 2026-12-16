@@ -11,6 +11,7 @@
   },
   "values": {
     "unit": 1.1,
+    "symbolSquare": 12,
     "color": {
       "background": "#ffffff",
       "text": "#222222",
@@ -20,6 +21,8 @@
       "selectedItem": "#0b57a4",
       "frame": "#b8bec6",
       "line": "#d6dae0",
+      "focus": "#111111",
+      "limit": "#111111",
       "correct": "#1b6e37",
       "usual": "#444444",
       "caution": "#8a5300",
@@ -52,33 +55,56 @@
       "grid": "#cfdae3",
       "route": "item"
     },
+    "globe": {
+      "smallestZoom": 0.7,
+      "largestZoom": 16,
+      "largestZoomForPoints": 4,
+      "partOfFrame": 0.85,
+      "partOfScreen": 0.5,
+      "largestLatitude": 85,
+      "movementTime": 650,
+      "keyZoom": 1.6,
+      "keyDrag": 40,
+      "wheelSpeed": 0.0016,
+      "smallestDrag": 5,
+      "gridSpace": 30,
+      "gridLatitude": 80,
+      "lineStep": 2,
+      "landDetail": 4,
+      "smallestIsland": 8
+    },
     "type": {
       "text": {
         "fonts": ["system-ui", "sans-serif"],
+        "weight": 400,
         "size": 14,
         "line": 20,
         "letters": "none"
       },
       "label": {
         "fonts": ["system-ui", "sans-serif"],
+        "weight": 400,
         "size": 12,
         "line": 16,
         "letters": "none"
       },
       "title": {
         "fonts": ["Georgia", "serif"],
+        "weight": 400,
         "size": 30,
         "line": 36,
         "letters": "none"
       },
       "value": {
         "fonts": ["system-ui", "sans-serif"],
+        "weight": 400,
         "size": 26,
         "line": 32,
         "letters": "none"
       },
       "rating": {
         "fonts": ["Georgia", "serif"],
+        "weight": 400,
         "size": 40,
         "line": 48,
         "letters": "none"
@@ -92,6 +118,12 @@
       "large": 18,
       "huge": 34
     },
+    "grid": {
+      "columns": 12,
+      "third": 4,
+      "half": 6,
+      "twoThirds": 8
+    },
     "size": {
       "line": 1,
       "corner": 10,
@@ -99,12 +131,21 @@
       "symbol": 14,
       "meter": 8,
       "tick": 1,
+      "dash": 1,
+      "stop": 1,
       "focus": 2,
       "field": 320,
+      "menu": 320,
+      "side": 320,
       "map": 400,
       "largestSymbol": 32,
       "landDot": 2,
       "landSpace": 2
+    },
+    "line": {
+      "frame": "solid",
+      "row": "solid",
+      "join": "round"
     },
     "column": {
       "symbol": 5,

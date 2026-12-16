@@ -1,9 +1,10 @@
 // The players as a list shows them: their tiers, their airlines, and the filters of the list.
-import { type AirlineItem, listAirlines } from './airline-list.ts';
+import type { AirlineItem } from './airline-item.ts';
+import { listAirlines } from './airline-list.ts';
 import { type Choice, choicesOf, isSelected, type Selected } from './choices.ts';
 import type { Property } from './groups.ts';
-import { type Mark, markOf, type Named, nameOf } from './names.ts';
-import { entries, find } from './register.ts';
+import { type Mark, markOf, type Named, nameComparison, nameOf } from './names.ts';
+import { allInSequence, find } from './register.ts';
 import type { OpenRegister } from './results.ts';
 import { hasWords } from './search.ts';
 import { changesUntil } from './status.ts';
@@ -27,18 +28,12 @@ const PROPERTIES: readonly Property<PlayerItem>[] = [
   {
     id: 'tier',
     valueIn: ({ tier }) => tier,
-    valuesFrom: ({ register }) =>
-      entries(register, 'tiers')
-        .map(({ value }) => value)
-        .sort((a, b) => b.sequence - a.sequence),
+    valuesFrom: ({ register }) => allInSequence(register, 'tiers').reverse(),
   },
   {
     id: 'status',
     valueIn: ({ status }) => status,
-    valuesFrom: ({ register }) =>
-      entries(register, 'statuses')
-        .map(({ value }) => value)
-        .sort((a, b) => a.sequence - b.sequence),
+    valuesFrom: ({ register }) => allInSequence(register, 'statuses'),
   },
 ];
 
@@ -52,6 +47,7 @@ export function listPlayers(open: OpenRegister): PlayerItem[] {
   const startOf = (id: string) =>
     changesUntil(find(register, 'players', id)?.statusChanges ?? [], results.date).at(-1)?.at ??
     null;
+  const compareNames = nameComparison(register);
   return [...results.players.values()]
     .map((player) => ({
       player,
@@ -62,7 +58,7 @@ export function listPlayers(open: OpenRegister): PlayerItem[] {
       (a, b) =>
         (a.status?.sequence ?? LAST) - (b.status?.sequence ?? LAST) ||
         (b.tier?.sequence ?? 0) - (a.tier?.sequence ?? 0) ||
-        a.player.discordName.localeCompare(b.player.discordName),
+        compareNames(a.player.discordName, b.player.discordName),
     )
     .map(({ player, status }) => ({
       id: player.id,

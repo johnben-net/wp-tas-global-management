@@ -1,24 +1,19 @@
 // The answers that have no special panel. Thus, a new question makes no code change necessary.
-import type { AirlinePage } from '../../../model/airline-page.ts';
-import { useLabel } from '../../labels.ts';
+import { linesOf } from '../../../model/answers.ts';
+import { useDashboard } from '../../dashboard.ts';
 import { Facts } from '../../parts/facts.tsx';
 import { Lines } from '../../parts/lines.tsx';
-import { Panel } from '../../parts/panel.tsx';
+import type { ContentProps } from './content.ts';
 
-export function Answers({ page }: { readonly page: AirlinePage }) {
-  const label = useLabel();
+export function Content({ page }: ContentProps) {
+  const { open, label, texts } = useDashboard();
+  if (page.answers.length === 0) return <p>{label('notGiven')}</p>;
   return (
-    <Panel title={label('answers')}>
-      {page.answers.length === 0 ? (
-        <p>{label('notGiven')}</p>
-      ) : (
-        <Facts
-          items={page.answers.map((answer) => ({
-            label: answer.label,
-            value: <Lines lines={answer.lines} />,
-          }))}
-        />
-      )}
-    </Panel>
+    <Facts
+      items={page.answers.map(({ label: question, type, answer }) => ({
+        label: question,
+        value: <Lines lines={linesOf(open.register, type, answer, texts.number)} />,
+      }))}
+    />
   );
 }

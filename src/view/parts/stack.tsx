@@ -1,5 +1,6 @@
 // Puts items below each other, with the same space between them.
 import type { ReactNode } from 'react';
+import { join } from '../styles/join.ts';
 import css from './stack.module.css';
 
 interface StackProps {
@@ -10,6 +11,7 @@ interface StackProps {
 }
 
 export function Stack({ children, isSmall, isFull }: StackProps) {
-  const names = [css.stack, isSmall && css.small, isFull && css.full];
-  return <div className={names.filter(Boolean).join(' ')}>{children}</div>;
+  return (
+    <div className={join(css.stack, isSmall && css.small, isFull && css.full)}>{children}</div>
+  );
 }

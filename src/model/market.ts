@@ -1,4 +1,5 @@
 // The fleet, the movements, the shares, and the congestion.
+import { DAYS_IN_YEAR, DIRECTIONS_OF_ROUTE, MOVEMENTS_IN_FLIGHT } from '../constants.ts';
 import { type Capacity, capacityOf, fairShareOf } from './airport-capacity.ts';
 import { examineChanges, type SubmissionChanges } from './changes.ts';
 import { divide, total } from './numbers.ts';
@@ -76,20 +77,20 @@ function submissionsInShares(register: Register, ratings: Ratings, date: string)
   });
 }
 
-/** One flight has one take-off and one landing. Thus, one departure in a year is 2 movements. */
 function dailyMovementsOf(register: Register, countryId: string): number | null {
   const departures = find(register, 'countries', countryId)?.departuresInYear ?? null;
-  return departures === null ? null : (departures * 2) / 365;
+  return departures === null ? null : (departures * MOVEMENTS_IN_FLIGHT) / DAYS_IN_YEAR;
 }
 
 function examineAirport(
   register: Register,
   id: string,
   airlines: readonly { readonly airlineId: string; readonly movements: number }[],
+  date: string,
 ): AirportResult {
   const numbers = airlines.map((airline) => airline.movements);
   const movements = total(numbers);
-  const capacity = capacityOf(register, id);
+  const capacity = capacityOf(register, id, date);
   const fairShare = fairShareOf(capacity.dailyCapacity, numbers);
   return {
     id,
@@ -121,7 +122,7 @@ export function examineAirports(
   return new Map(
     [...Map.groupBy(hubs, ({ airportId }) => airportId)].map(([id, airlines]) => [
       id,
-      examineAirport(register, id, airlines),
+      examineAirport(register, id, airlines, date),
     ]),
   );
 }
@@ -153,7 +154,7 @@ export function makeProfile(
   register: Register,
   airports: ReadonlyMap<string, AirportResult>,
   submission: Submission,
-  isInShares: boolean,
+  { isInShares, date }: { readonly isInShares: boolean; readonly date: string },
 ): Profile {
   const { id: submissionId, airlineId, sentAt } = submission;
   const hubs = (hubsIn(register, submission) ?? []).map(
@@ -161,10 +162,8 @@ export function makeProfile(
       const others = (airports.get(airportId)?.airlines ?? []).filter(
         (airline) => airline.airlineId !== airlineId,
       );
-      const airport = examineAirport(register, airportId, [
-        ...others,
-        ...(isInShares ? [{ airlineId, movements }] : []),
-      ]);
+      const all = [...others, ...(isInShares ? [{ airlineId, movements }] : [])];
+      const airport = examineAirport(register, airportId, all, date);
       return {
         airportId,
         movements,
@@ -192,7 +191,7 @@ export function makeProfile(
     movements,
     routes,
     flightsForEachAircraft: divide(movements, fleetSize),
-    flightsForEachRoute: divide(movements, routes && routes * 2),
+    flightsForEachRoute: divide(movements, routes && routes * DIRECTIONS_OF_ROUTE),
     countryShare: divide(movements, ofCountry),
     countryShareOfHubsInCountry: divide(
       movements && total(inCountry.map((hub) => hub.movements)),

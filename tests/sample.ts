@@ -2,12 +2,15 @@
 // Thus, the owner can change a mechanic in `tables/` or the world data, and the tests stay correct.
 
 import { checkPullRequest } from '../src/model/change-checks.ts';
+import { isIn } from '../src/model/register.ts';
 import type { Files } from '../src/model/types.ts';
 import { readFiles } from '../tools/read-files.ts';
 
 // The tests change the data before they know its type.
 // biome-ignore lint/suspicious/noExplicitAny: a test can make data that does not agree with a type.
 export type Data = any;
+
+export const LABELS = 'tables/labels.json';
 
 const START = '2026-12-15';
 
@@ -164,23 +167,48 @@ const RECORDS: Readonly<Record<string, Data>> = {
   },
 };
 
+/** These rows give a format, not a text. */
+const FORMATS: Readonly<Record<string, string>> = {
+  language: 'en-US',
+  dateFormat: '{day} {month} {year}',
+  list: '{first}, {next}',
+  codePair: '{first} / {next}',
+  itemMessage: '{item}: {message}',
+};
+
+/**
+ * In the tests, each text is its identifier with the values, for example "rowStopped id=kim date=2026-12-16".
+ * Thus, the owner can change all the texts and formats of the label table, and the tests stay correct.
+ */
+function withTestTexts(text: string): string {
+  const table: Data = JSON.parse(text);
+  for (const item of table.rows) {
+    const values = [...item.label.matchAll(/\{(\w+)\}/g)].map(
+      ([value, name]) => `${name}=${value}`,
+    );
+    item.label = FORMATS[item.id] ?? [item.id, ...new Set(values.sort())].join(' ');
+  }
+  return JSON.stringify(table);
+}
+
 export function sampleFiles(): Files {
   const files = new Map([
-    // The code contains the identifiers of the labels and the pages. Thus, these 2 tables are the same.
-    ...[...readFiles('.')].filter(([path]) => /^(schemas\/|tables\/(labels|pages)\.)/.test(path)),
+    // The code contains the identifiers of the labels. Thus, the tests use the same rows.
+    ...[...readFiles('.')].filter(([path]) => isIn('schemas', path) || path === LABELS),
     ...readFiles('tests'),
   ]);
+  files.set(LABELS, withTestTexts(files.get(LABELS) ?? ''));
   for (const [path, rows] of Object.entries(DATA))
     files.set(path, JSON.stringify({ schemaVersion: 1, rows }));
   for (const [path, record] of Object.entries(RECORDS)) files.set(path, JSON.stringify(record));
   return files;
 }
 
-/** Gives a copy of the files with one file changed. */
 /** Finds a row in the data of a table. */
 export const rowIn = (table: Data, id: string): Data =>
   table.rows.find((item: Data) => item.id === id);
 
+/** Gives a copy of the files with one file changed. */
 export function edit(files: Files, path: string, task: (data: Data) => void): Files {
   const data: Data = JSON.parse(files.get(path) ?? '{}');
   task(data);

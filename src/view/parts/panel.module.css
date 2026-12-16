@@ -3,8 +3,7 @@
   min-width: 0;
   height: 100%;
   padding: var(--space-large) var(--space-medium) var(--space-medium);
-  border: var(--size-line) solid var(--color-frame);
-  border-radius: var(--size-corner);
+  border-color: var(--color-frame);
 }
 .title {
   position: absolute;
@@ -13,8 +12,6 @@
   padding: 0 var(--space-medium);
   background: var(--color-background);
   color: var(--color-title);
-  font: var(--type-label);
-  text-transform: var(--type-label-letters);
   white-space: nowrap;
   transform: translateY(-50%);
 }

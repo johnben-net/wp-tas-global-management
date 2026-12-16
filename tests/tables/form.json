@@ -106,7 +106,7 @@
       "startDate": "2026-12-15",
       "endDate": null,
       "type": "alliance",
-      "use": "alliance",
+      "use": "showOnly",
       "necessary": false,
       "help": null,
       "example": ["Blue Sky"]

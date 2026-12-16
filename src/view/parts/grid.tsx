@@ -1,13 +1,14 @@
 // Puts panels in rows. Each panel gives the part of the row that it uses.
 import type { ReactNode } from 'react';
+import type { PanelWidth } from '../../model/types.ts';
 import css from './grid.module.css';
-
-export type Width = 'third' | 'half' | 'twoThirds';
+import { Panel } from './panel.tsx';
 
 interface GridProps {
   readonly items: readonly {
     readonly id: string;
-    readonly width: Width;
+    readonly label: string;
+    readonly width: PanelWidth;
     readonly content: ReactNode;
   }[];
 }
@@ -15,9 +16,9 @@ interface GridProps {
 export function Grid({ items }: GridProps) {
   return (
     <div className={css.grid}>
-      {items.map(({ id, width, content }) => (
+      {items.map(({ id, label, width, content }) => (
         <div key={id} className={css[width]}>
-          {content}
+          <Panel title={label}>{content}</Panel>
         </div>
       ))}
     </div>

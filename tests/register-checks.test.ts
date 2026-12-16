@@ -33,7 +33,7 @@ test('an area with the highest letter can have no notes', () => {
 const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, message: RegExp][] =
   [
     ['a missing field', PLAYER, (p) => delete p.discordName, /discordName/],
-    ['an unknown field', PLAYER, (p) => (p.realName = 'X'), /"realName" is not in the schema/],
+    ['an unknown field', PLAYER, (p) => (p.realName = 'X'), /fieldIsNotInSchema field=realName/],
     [
       'a date that is not on the calendar',
       AIRLINE,
@@ -41,12 +41,17 @@ const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, 
       /format "date"/,
     ],
     ['a time without UTC', SUBMISSION, (s) => (s.sentAt = '2026-12-16T09:00'), /format "utc-time"/],
-    ['an unknown player', AIRLINE, (a) => (a.playerId = 'nobody'), /no item "nobody" in players/],
+    [
+      'an unknown player',
+      AIRLINE,
+      (a) => (a.playerId = 'nobody'),
+      /itemIsMissing id=nobody kind=players/,
+    ],
     [
       'an unknown airport in an answer',
       SUBMISSION,
       (s) => (s.answers.hubs[0].airportId = 'XXX'),
-      /hubs: .*no item "XXX" in airports/,
+      /hubs: .*itemIsMissing id=XXX kind=airports/,
     ],
     [
       'an answer with the incorrect type',
@@ -58,44 +63,39 @@ const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, 
       'a necessary answer that is missing',
       SUBMISSION,
       (s) => delete s.answers.hubs,
-      /The answer to "Hubs.*" is missing/,
+      /answerIsMissing question=Hubs/,
     ],
     [
       'the name of the player in a submission',
       SUBMISSION,
       (s) => (s.answers.discordName = 'bo'),
-      /"discordName" did not apply/,
+      /questionDidNotApply id=discordName/,
     ],
-    ['an area that is missing', EVALUATION, (e) => e.areas.pop(), /"world" is missing/],
+    ['an area that is missing', EVALUATION, (e) => e.areas.pop(), /areaIsMissing id=world/],
     [
       'growth in the first evaluation',
       EVALUATION,
       (e) => e.areas.push({ ...e.areas[0], areaId: 'growth' }),
-      /"growth" does not apply/,
+      /areaDoesNotApply id=growth/,
     ],
-    [
-      'an area 2 times',
-      EVALUATION,
-      (e) => e.areas.push(e.areas[0]),
-      /"scale" is in the .* 2 times/,
-    ],
+    ['an area 2 times', EVALUATION, (e) => e.areas.push(e.areas[0]), /areaIsNotUnique id=scale/],
     [
       'an unknown letter of an area',
       EVALUATION,
       (e) => (e.areas[0].letterId = 'letterZ'),
-      /letterId: .*no item "letterZ" in letters/,
+      /letterId: itemIsMissing id=letterZ kind=letters/,
     ],
     [
       'an unknown airline in the position',
       EVALUATION,
       (e) => (e.afterAirlineId = 'nobody'),
-      /afterAirlineId: .*no item "nobody" in airlines/,
+      /afterAirlineId: itemIsMissing id=nobody kind=airlines/,
     ],
     [
       'a low letter without a note',
       EVALUATION,
       (e) => Object.assign(e.areas[0], { letterId: 'letterC', notes: [] }),
-      /The area "scale" must have a note/,
+      /noteIsMissing id=scale/,
     ],
     [
       'too many notes for one area',
@@ -119,98 +119,146 @@ const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, 
       'an airline after the same airline',
       EVALUATION,
       (e) => (e.afterAirlineId = 'steppe-air'),
-      /after the same airline/,
+      /positionIsNotCorrect/,
     ],
     [
       'an incorrect identifier',
       SUBMISSION,
       (s) => (s.id = 'other'),
-      /identifier must be "steppe-air-/,
+      /identifierIsNotCorrect id=steppe-air-/,
     ],
     [
       'an incorrect location',
       AIRLINE,
       (a) => (a.id = 'new-air'),
-      /location must be .*new-air.json/,
+      /locationIsNotCorrect location=.*new-air\.json/,
     ],
     [
       'changes in an incorrect sequence',
       PLAYER,
       (p) => p.statusChanges.push({ ...p.statusChanges[0], at: '2026-12-01T10:00Z' }),
-      /not in the sequence/,
+      /changesAreNotInSequence/,
     ],
     ['no status', PLAYER, (p) => (p.statusChanges = []), /fewer than 1/],
     [
       'the same sequence number 2 times',
       'tables/letters.json',
       (t) => (t.rows[1].sequence = 10),
-      /sequence number 10 is in the table 2 times/,
+      /sequenceIsNotUnique sequence=10/,
     ],
     [
       'the same identifier 2 times',
       'tables/tiers.json',
       (t) => t.rows.push(t.rows[0]),
-      /"noClipper" is in the data 2 times/,
+      /identifierIsNotUnique id=noClipper/,
     ],
     [
       'an unknown function',
       'tables/letters.json',
       (t) => (t.rows[0].function = 'green'),
-      /function: Use one of these: correct, usual/,
+      /function: possibleValues values=correct, usual/,
     ],
     [
       'an unknown type of question',
       'tables/form.json',
       (t) => (rowIn(t, 'parentCompany').type = 'picture'),
-      /no schema for the type "picture"/,
+      /typeHasNoSchema type=picture/,
     ],
     [
       'no question for the fleet',
       'tables/form.json',
       (t) => (rowIn(t, 'fleet').endDate = '2027-01-01'),
-      /No question has the use "fleet"/,
+      /useIsMissing use=fleet/,
     ],
     [
       'a question that the model cannot read',
       'tables/form.json',
       (t) => (rowIn(t, 'hubs').type = 'text'),
-      /hubs: The type must be "hubList"/,
+      /hubs: typeIsNotCorrect type=hubList/,
     ],
     [
       'no level for a high congestion',
       'tables/levels.json',
       (t) => (t.rows[2].maximum = 2),
-      /Only the last level must have no maximum/,
+      /lastLevelHasMaximum/,
     ],
     [
       '2 levels with the same maximum',
       'tables/levels.json',
       (t) => (t.rows[1].measure = t.rows[0].measure),
-      /2 levels have the maximum 1 of dailyMovements/,
+      /maximumIsNotUnique maximum=1 measure=dailyMovements/,
+    ],
+    [
+      'a language that a browser does not know',
+      'tables/labels.json',
+      (t) => (rowIn(t, 'language').label = 'English (US)'),
+      /languageIsNotCorrect/,
+    ],
+    [
+      'a cause with an unknown decision',
+      'tables/causes.json',
+      (t) => (rowIn(t, 'airportIsFull').decisionId = 'other'),
+      /itemIsMissing id=other kind=labels/,
     ],
     [
       'an unknown parent of a page',
       'tables/pages.json',
       (t) => (t.rows[1].parentId = 'other'),
-      /There is no item "other" in pages/,
+      /itemIsMissing id=other kind=pages/,
+    ],
+    [
+      '2 pages that open the same items',
+      'tables/pages.json',
+      (t) => (rowIn(t, 'players').opens = ['airports']),
+      /pageIsNotUnique kind=airports/,
     ],
     [
       'a limit that is missing',
       'tables/limits.json',
-      (t) => t.rows.pop(),
-      /limit "listRows" is necessary/,
+      (t) => (t.rows = t.rows.filter(({ id }: { id: string }) => id !== 'listRows')),
+      /limitIsNecessary id=listRows/,
     ],
     [
       'a question with an end date that the model cannot read',
       'tables/form.json',
       (t) => Object.assign(rowIn(t, 'hubs'), { type: 'text', endDate: '2027-06-01' }),
-      /hubs: The type must be "hubList"/,
+      /hubs: typeIsNotCorrect type=hubList/,
     ],
     [
       'a limit that is too large',
       'tables/limits.json',
       (t) => (t.rows[0].value = 99999),
-      /value: must be <= 1200/,
+      /value: must be <= 60/,
+    ],
+    [
+      'a limit that is too large for a different unit',
+      'tables/limits.json',
+      (t) => (rowIn(t, 'decimals').value = 20),
+      /value: must be <= 10/,
+    ],
+    [
+      'a limit of 0 rows',
+      'tables/limits.json',
+      (t) => (rowIn(t, 'listRows').value = 0),
+      /value: must be >= 1/,
+    ],
+    [
+      'an unknown part of a date',
+      'tables/labels.json',
+      (t) => (rowIn(t, 'dateFormat').label = '{day}. {monat}'),
+      /datePartIsNotCorrect part=monat parts=day, dayWithZero/,
+    ],
+    [
+      'a panel with an unknown width',
+      'tables/panels.json',
+      (t) => (rowIn(t, 'fleet').width = 'quarter'),
+      /width: possibleValues values=third, half, twoThirds/,
+    ],
+    [
+      'a layer of the map without a sequence',
+      'tables/layers.json',
+      (t) => delete rowIn(t, 'borders').sequence,
+      /sequence/,
     ],
     [
       'a year that is too large',
@@ -222,62 +270,62 @@ const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, 
       'a limit that stopped',
       'tables/limits.json',
       (t) => (t.rows[0].endDate = '2027-01-01'),
-      /limit "ratingMonths" is necessary/,
+      /limitIsNecessary id=ratingMonths/,
     ],
     ['no version number', 'tables/areas.json', (t) => delete t.schemaVersion, /schemaVersion/],
     [
       'a letter after its end date',
       'tables/letters.json',
       (t) => (t.rows[0].endDate = '2026-12-16'),
-      /"letterA" in letters stopped/,
+      /rowStopped date=2026-12-16 id=letterA kind=letters/,
     ],
     [
       'an airport after its end date',
       'world/airports.json',
       (t) => (t.rows[0].endDate = '2026-12-16'),
-      /hubs: .*"UBN" in airports stopped/,
+      /hubs: .*rowStopped date=2026-12-16 id=UBN kind=airports/,
     ],
     [
       'a capacity of an unknown airport',
       'world/capacities.json',
       (t) => (t.rows[0].id = 'XXX'),
-      /There is no item "XXX" in airports/,
+      /itemIsMissing id=XXX kind=airports/,
     ],
     [
       'real movements without a source',
       'world/airports.json',
       (t) => (t.rows[0].movementsSourceId = null),
-      /all of these fields, or to none: dailyMovements/,
+      /fieldsAreNotComplete fields=dailyMovements/,
     ],
     [
       'real movements without a date',
       'world/airports.json',
       (t) => (t.rows[0].movementsDate = null),
-      /all of these fields, or to none: dailyMovements/,
+      /fieldsAreNotComplete fields=dailyMovements/,
     ],
     [
       'a staff member after their end date',
       'tables/staff.json',
       (t) => (t.rows[2].endDate = '2026-12-16'),
-      /"kim" in staff stopped/,
+      /rowStopped date=2026-12-16 id=kim kind=staff/,
     ],
     [
       'an evaluation before its submission',
       EVALUATION,
       (e) => (e.acceptedAt = '2026-12-16T08:00Z'),
-      /before its submission/,
+      /evaluationIsBeforeSubmission/,
     ],
     [
       'a submission before the first questions',
       SUBMISSION,
       (s) => (s.sentAt = '2025-12-16T09:00Z'),
-      /No question applied/,
+      /noQuestionApplied/,
     ],
     [
       'a hub 2 times',
       SUBMISSION,
       (s) => s.answers.hubs.push({ airportId: 'UBN', dailyMovements: 5 }),
-      /hubs: .*"UBN" is in the list 2 times/,
+      /hubs: valueIsNotUnique value=UBN/,
     ],
     [
       'an IATA code with 3 letters',
@@ -295,13 +343,13 @@ const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, 
       'an airline type that is not in the table',
       SUBMISSION,
       (s) => (s.answers.airlineType = 'charter'),
-      /airlineType: .*"charter"/,
+      /airlineType: itemIsMissing id=charter kind=airline-types/,
     ],
     [
       'an aircraft 2 times',
       SUBMISSION,
       (s) => s.answers.fleet.push({ aircraftId: 'B738', number: 3 }),
-      /fleet: .*"B738" is in the list 2 times/,
+      /fleet: valueIsNotUnique value=B738/,
     ],
     [
       'an audit result before the start of the audit',
@@ -313,19 +361,19 @@ const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, 
           at: '2026-12-16T08:00Z',
           staffId: 'kim',
         }),
-      /before the start of the audit/,
+      /resultIsBeforeAudit/,
     ],
     [
       'a period that stops before it starts',
       PLAYER,
       (p) => p.timeAway.push({ startDate: '2026-12-20', endDate: '2026-01-01' }),
-      /end date is before its start date/,
+      /endIsBeforeStart/,
     ],
     [
       'a table with a different version',
       'tables/form.json',
       (t) => (t.schemaVersion = 2),
-      /version of the table must be 1/,
+      /versionIsNotCorrect version=1/,
     ],
   ];
 
@@ -341,14 +389,12 @@ for (const [name, path, task, message] of ERRORS) {
 
 test('finds a file that is not JSON and continues with the other files', () => {
   const problems = checkRegister(new Map(sampleFiles()).set('records/audits/bad.json', '{ "id": '));
-  assert.deepEqual(problems, [
-    { path: 'records/audits/bad.json', message: 'The file is not correct JSON.' },
-  ]);
+  assert.deepEqual(problems, [{ path: 'records/audits/bad.json', message: 'fileIsNotJson' }]);
 });
 
 test('finds a record type that has no schema', () => {
   const problems = checkRegister(add(sampleFiles(), 'records/events/one.json', { id: 'one' }));
-  assert.match(problems[0]?.message ?? '', /no schema "records\/events"/);
+  assert.match(problems[0]?.message ?? '', /schemaIsMissing id=records\/events/);
 });
 
 test('lets an airline have 2 submissions on the same day', () => {
@@ -361,7 +407,7 @@ test('finds a record in a folder with a "#" at the end of its name', () => {
   const record = JSON.parse(sampleFiles().get(PLAYER) ?? '');
   const problems = checkRegister(add(sampleFiles(), 'records/players#/bo.json', record));
   assert.ok(
-    problems.some(({ message }) => message.endsWith('There is no schema "records/players#".')),
+    problems.some(({ message }) => message.endsWith('schemaIsMissing id=records/players#')),
   );
 });
 
@@ -393,16 +439,25 @@ test('growth is necessary after a previous evaluation', () => {
   );
   assert.deepEqual(
     checkRegister(files).map(({ message }) => message),
-    ['The area "growth" is missing.'],
+    ['areaIsMissing id=growth'],
   );
 });
 
 test('finds a table that is missing', () => {
   const files = new Map(sampleFiles());
   files.delete('tables/labels.json');
-  assert.deepEqual(checkRegister(files), [
-    { path: 'tables/labels.json', message: 'This file is missing.' },
-  ]);
+  // The texts come from this table. Without it, a message is the identifier of its text.
+  assert.ok(
+    checkRegister(files).some(
+      ({ path, message }) => path === 'tables/labels.json' && message === 'fileIsMissing',
+    ),
+  );
+  const withoutAreas = new Map(sampleFiles());
+  withoutAreas.delete('tables/areas.json');
+  assert.deepEqual(
+    checkRegister(withoutAreas).filter(({ path }) => path.startsWith('tables/')),
+    [{ path: 'tables/areas.json', message: 'fileIsMissing' }],
+  );
 });
 
 test('an evaluation without a correct submission gives no message about its name', () => {

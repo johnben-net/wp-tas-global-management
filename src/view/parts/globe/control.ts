@@ -3,10 +3,11 @@ import type { GlobeData } from '../../../model/globe-data.ts';
 import type { LandFile } from '../../../model/types.ts';
 import { makeCamera } from './camera.ts';
 import { drawPoints, type PointOnGlobe, pointAt, type VisiblePoint } from './draw-points.ts';
-import { drawWorld, makeLandPattern } from './draw-world.ts';
+import { drawWorld, gridOf, makeLandPattern } from './draw-world.ts';
 import { startGestures } from './gestures.ts';
-import { type Land, readLand } from './land.ts';
+import { readLand } from './land.ts';
 import { readPens, type Surface } from './pens.ts';
+import { readSettings } from './settings.ts';
 import { greatCircle, type Vector, vectorOf } from './sphere.ts';
 
 interface Layers {
@@ -26,7 +27,8 @@ export interface GlobeElements {
 export interface GlobeControl {
   readonly show: (data: GlobeData, layers: Layers) => void;
   readonly setLand: (file: LandFile) => void;
-  readonly zoom: (factor: number) => void;
+  readonly makeLarger: () => void;
+  readonly makeSmaller: () => void;
   readonly close: () => void;
 }
 
@@ -36,9 +38,11 @@ export function makeGlobe(
 ): GlobeControl {
   /** Empty if the browser cannot draw. Then, the other items of the page continue to operate. */
   const context = canvas.getContext('2d');
+  let settings = readSettings(penElement);
+  let grid = gridOf(settings);
   let surface: Surface | null = null;
   let landPattern: CanvasPattern | null = null;
-  let landFor: ((radius: number) => Land) | null = null;
+  let landFor: ReturnType<typeof readLand> | null = null;
   let scene: (GlobeData & Layers) | null = null;
   let points: readonly PointOnGlobe[] = [];
   let routes: readonly (readonly Vector[])[] = [];
@@ -55,28 +59,30 @@ export function makeGlobe(
     const view = camera.view();
     context.setTransform(pixels, 0, 0, pixels, 0, 0);
     context.clearRect(0, 0, width, height);
-    const land = landFor?.(view.radius) ?? null;
+    const land = landFor?.(view.radius, settings) ?? null;
     const { showsBorders } = scene;
-    drawWorld(surface, view, { land, landPattern, showsBorders, routes, stops });
+    drawWorld(surface, view, { grid, land, landPattern, showsBorders, routes, stops });
     visible = drawPoints(surface, view, points, scene);
   };
   /** Many changes before the subsequent frame of the screen make only one drawing. */
   const drawLater = () => {
     if (next === 0 && !isClosed) next = requestAnimationFrame(draw);
   };
-  const camera = makeCamera(drawLater);
+  const camera = makeCamera(() => settings, drawLater);
 
   const measure = () => {
     if (context === null) return;
     const pixels = window.devicePixelRatio;
     const pens = readPens(penElement);
+    settings = readSettings(penElement);
+    grid = gridOf(settings);
     const { left, top, width, height } = map.getBoundingClientRect();
     const box = center.getBoundingClientRect();
     const size = { width: Math.round(width * pixels), height: Math.round(height * pixels) };
     const hasNewSize = canvas.width !== size.width || canvas.height !== size.height;
     // A new dimension also removes the picture. Thus, do not set the same one again.
     if (hasNewSize) Object.assign(canvas, size);
-    surface = { context, width, height, pixels, pens };
+    surface = { context, width, height, pixels, pens, settings };
     landPattern = makeLandPattern(surface);
     const [symbol = 0] = pens.symbol.distances;
     const frame = {
@@ -101,7 +107,7 @@ export function makeGlobe(
 
   const idAt = (location: { readonly x: number; readonly y: number }) =>
     surface && pointAt(visible, surface.pens, location);
-  const stopGestures = startGestures(map, {
+  const stopGestures = startGestures(map, () => settings, {
     drag: camera.drag,
     zoom: camera.zoom,
     select(location) {
@@ -116,7 +122,9 @@ export function makeGlobe(
   return {
     show(data, layers) {
       points = data.points.map((point) => ({ ...point, vector: vectorOf(point.position) }));
-      routes = data.lines.map(({ from, to }) => greatCircle(vectorOf(from), vectorOf(to)));
+      routes = data.lines.map(({ from, to }) =>
+        greatCircle(vectorOf(from), vectorOf(to), settings.lineStep),
+      );
       const ends = data.lines.flatMap(({ from, to }) => [from, to]);
       stops = [...new Map(ends.map((end) => [JSON.stringify(end), end])).values()].map(vectorOf);
       const isNewTarget = data.target.id !== scene?.target.id;
@@ -128,7 +136,8 @@ export function makeGlobe(
       landFor = readLand(file);
       drawLater();
     },
-    zoom: camera.zoomSlowly,
+    makeLarger: () => camera.zoomSlowly(settings.keyZoom),
+    makeSmaller: () => camera.zoomSlowly(1 / settings.keyZoom),
     close() {
       isClosed = true;
       camera.stop();

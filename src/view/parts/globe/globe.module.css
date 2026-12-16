@@ -48,7 +48,7 @@
 .start,
 .end {
   position: relative;
-  width: var(--size-field);
+  width: var(--size-side);
   background: var(--color-background);
 }
 .start {
@@ -59,12 +59,12 @@
 }
 .end {
   grid-row: 2;
-  grid-column: 3;
+  grid-column: -2 / -1;
   align-self: start;
 }
 .legend {
   position: relative;
-  grid-row: 3;
+  grid-row: -2 / -1;
   grid-column: 2 / -1;
   justify-self: end;
   padding: var(--space-tiny) var(--space-small);
@@ -95,7 +95,7 @@
     grid-row: 2;
     width: 100%;
     /* On a low screen, a person must have space to move the page with a finger. */
-    max-height: min(var(--size-map), 50dvh);
+    max-height: min(var(--size-map), calc(100dvh * var(--globe-part-of-screen)));
     aspect-ratio: 1;
   }
   & .center {
@@ -122,6 +122,7 @@
   width: 0;
   height: 0;
   visibility: hidden;
+  stroke-linejoin: var(--line-join);
 }
 .sea {
   fill: var(--map-sea);
@@ -139,7 +140,7 @@
 .border {
   stroke: var(--map-border);
   stroke-width: var(--size-line);
-  stroke-dasharray: var(--size-line) var(--size-tick);
+  stroke-dasharray: var(--size-line) var(--size-dash);
 }
 .grid {
   stroke: var(--map-grid);
@@ -153,30 +154,13 @@
 /* The airport at each end of a route */
 .stop {
   fill: var(--map-route);
-  stroke-width: var(--size-tick);
+  stroke-width: var(--size-stop);
 }
-.low,
-.moderate,
-.high,
-.notGiven {
+.level {
+  --path: var(--level-path);
   fill: var(--color-background);
+  stroke: var(--level);
   stroke-width: var(--size-line);
-}
-.low {
-  --path: var(--congestion-low-path);
-  stroke: var(--congestion-low);
-}
-.moderate {
-  --path: var(--congestion-moderate-path);
-  stroke: var(--congestion-moderate);
-}
-.high {
-  --path: var(--congestion-high-path);
-  stroke: var(--congestion-high);
-}
-.notGiven {
-  --path: var(--congestion-not-given-path);
-  stroke: var(--congestion-not-given);
 }
 /* The symbols that are not important at this time */
 .weak {

@@ -28,9 +28,6 @@ interface Box {
   readonly bottom: number;
 }
 
-/** A symbol in the theme is in a square from -6 to 6. */
-const SYMBOL_SIZE = 12;
-
 const isInside = (box: Box, area: Box) =>
   box.left >= area.left &&
   box.right <= area.right &&
@@ -57,7 +54,7 @@ const boxOf = ({ x, y, radius }: VisiblePoint): Box => ({
 const toPixel = (value: number, pixels: number) => Math.round(value * pixels) / pixels;
 
 export function drawPoints(
-  { context, width, height, pixels, pens }: Surface,
+  { context, width, height, pixels, pens, settings }: Surface,
   view: View,
   points: readonly PointOnGlobe[],
   { importantIds, selectedId, showsNames }: PointStyle,
@@ -77,7 +74,7 @@ export function drawPoints(
   for (const { point, x, y, radius } of visible) {
     const pen = pens[point.level ?? 'notGiven'];
     if (pen.path === null) continue;
-    const scale = (2 * radius) / SYMBOL_SIZE;
+    const scale = (2 * radius) / settings.symbolSquare;
     context.save();
     context.translate(x, y);
     context.scale(scale, scale);

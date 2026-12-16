@@ -3,12 +3,12 @@
 import { type ReactNode, useEffect, useRef } from 'react';
 import type { GlobeData } from '../../../model/globe-data.ts';
 import type { LandFile } from '../../../model/types.ts';
+import congestion from '../../styles/congestion.module.css';
+import { join } from '../../styles/join.ts';
 import { Key } from '../key.tsx';
 import { type GlobeControl, makeGlobe } from './control.ts';
 import css from './globe.module.css';
 import { PENS } from './pens.ts';
-
-const ZOOM = 1.6;
 
 interface GlobeProps {
   /** The contents of the globe, for a screen reader. */
@@ -17,8 +17,8 @@ interface GlobeProps {
   readonly smaller: string;
   readonly readLand: () => Promise<LandFile>;
   readonly data: GlobeData;
-  readonly showsBorders?: boolean;
-  readonly showsNames?: boolean;
+  readonly showsBorders: boolean;
+  readonly showsNames: boolean;
   readonly onSelect?: (id: string) => void;
   /** If true, the globe uses all the height of the page. */
   readonly isFull?: boolean;
@@ -31,16 +31,8 @@ interface GlobeProps {
 }
 
 export function Globe(props: GlobeProps) {
-  const { label, larger, smaller, readLand, data, onSelect } = props;
-  const {
-    showsBorders = true,
-    showsNames = true,
-    isFull = false,
-    keys,
-    legend,
-    start,
-    end,
-  } = props;
+  const { label, larger, smaller, readLand, data, showsBorders, showsNames, onSelect } = props;
+  const { isFull = false, keys, legend, start, end } = props;
   const map = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const center = useRef<HTMLDivElement>(null);
@@ -68,23 +60,23 @@ export function Globe(props: GlobeProps) {
   useEffect(() => globe.current?.show(data, { showsBorders, showsNames }));
 
   return (
-    <div className={`${css.globe} ${isFull ? css.full : ''}`}>
+    <div className={join(css.globe, isFull && css.full)}>
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: The arrow keys turn the globe. */}
       <div className={css.map} ref={map} role="application" aria-label={label} tabIndex={0}>
         <canvas className={css.canvas} ref={canvas} />
         <svg className={css.pens} ref={pens} aria-hidden="true">
           {PENS.map((name) => (
-            <path key={name} className={css[name]} />
+            <path key={name} className={join(css[name] ?? css.level, congestion[name])} />
           ))}
         </svg>
       </div>
       <div className={css.center} ref={center} />
       <div className={css.keys}>
         {keys}
-        <Key label={larger} onSelect={() => globe.current?.zoom(ZOOM)}>
+        <Key label={larger} onSelect={() => globe.current?.makeLarger()}>
           <span className={css.larger} />
         </Key>
-        <Key label={smaller} onSelect={() => globe.current?.zoom(1 / ZOOM)}>
+        <Key label={smaller} onSelect={() => globe.current?.makeSmaller()}>
           <span className={css.smaller} />
         </Key>
       </div>

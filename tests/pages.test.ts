@@ -9,7 +9,7 @@ import {
   listAirlines,
   partsOfList,
 } from '../src/model/airline-list.ts';
-import { describeAirlinePage } from '../src/model/airline-page.ts';
+import { type AnswerItem, describeAirlinePage } from '../src/model/airline-page.ts';
 import { linesOf, TYPES_OF_ANSWERS } from '../src/model/answers.ts';
 import { levelOf } from '../src/model/names.ts';
 import { find } from '../src/model/register.ts';
@@ -151,9 +151,11 @@ test('the airline page gives the last evaluation, and all evaluations with the n
     notes: ['21 more aircraft in 83 days', 'No cause found'],
   });
   const [airlineType, parentCompany, routeList, ...others] = page?.answers ?? [];
-  assert.deepEqual(airlineType?.lines, ['FSC']);
-  assert.deepEqual(parentCompany?.lines, ['Grupo Lusovia']);
-  assert.match(routeList?.lines[2] ?? '', /^PDL-FNC\/OPO/);
+  const textsOf = (item: AnswerItem | undefined) =>
+    linesOf(open.register, item?.type ?? '', item?.answer, String);
+  assert.deepEqual(textsOf(airlineType), ['FSC']);
+  assert.deepEqual(textsOf(parentCompany), ['Grupo Lusovia']);
+  assert.match(textsOf(routeList)[2] ?? '', /^PDL-FNC\/OPO/);
   assert.deepEqual(others, []);
   assert.equal(describeAirlinePage(open, 'no-air'), undefined);
 });
@@ -216,19 +218,22 @@ test('the model can show each type of answer', () => {
     basename(path, '.schema.json'),
   );
   assert.deepEqual([...TYPES_OF_ANSWERS].sort(), types.sort());
-  const lines = (type: string, answer: unknown) => linesOf(open.register, type, answer);
+  const lines = (type: string, answer: unknown) =>
+    linesOf(open.register, type, answer, (number) => `${number} in total`);
   assert.deepEqual(lines('country', 'PT'), ['Portugal']);
   assert.deepEqual(lines('iataCode', 'LV'), ['LV']);
   assert.deepEqual(lines('airlineType', 'lcc'), ['LCC']);
   assert.deepEqual(lines('alliance', 'blue-sky'), ['blue-sky']);
   assert.deepEqual(lines('aircraftList', [{ aircraftId: 'A20N', number: 4 }]), [
-    '4 Airbus A320neo',
+    '4 in total Airbus A320neo',
   ]);
-  assert.deepEqual(lines('hubList', [{ airportId: 'LIS', dailyMovements: 40 }]), ['LIS 40']);
+  assert.deepEqual(lines('hubList', [{ airportId: 'LIS', dailyMovements: 40 }]), [
+    'LIS 40 in total',
+  ]);
   const routes = ['OPO', 'FAO'].map((id) => ({ fromAirportId: 'LIS', toAirportId: id }));
   assert.deepEqual(lines('routeList', [...routes, { fromAirportId: 'OPO', toAirportId: 'FAO' }]), [
     'LIS-OPO/FAO',
     'OPO-FAO',
   ]);
-  assert.deepEqual(lines('number', 4), ['4']);
+  assert.deepEqual(lines('number', 4), ['4 in total']);
 });

@@ -1,76 +1,97 @@
 // The checks that a schema cannot do, because they compare different items.
-import { entries, find, type Register, readRegister } from './register.ts';
-import { TYPES_OF_USES } from './submissions.ts';
-import { appliesAt, timeId } from './time.ts';
-import type { Evaluation, Files, FormRow, Item, Problem, Row, Submission } from './types.ts';
+
+import { PARTS_OF_DATE, unknownPartsIn } from './date-format.ts';
+import { listOf, messageFor } from './labels.ts';
+import { LIMITS, limitOf } from './limits.ts';
+import {
+  allInSequence,
+  entries,
+  find,
+  isIn,
+  pathOf,
+  type Register,
+  readRegister,
+  rowsInSequence,
+  rowsOn,
+} from './register.ts';
+import { isOfPlayer, typeOfUse, USES } from './submissions.ts';
+import { timeId } from './time.ts';
+import type {
+  Evaluation,
+  Files,
+  FormRow,
+  Item,
+  LevelRow,
+  Problem,
+  Row,
+  Submission,
+} from './types.ts';
 
 type Check = (register: Register) => Problem[];
-
-/** The uses that the model reads. One question must have each of these uses. */
-const USES_OF_THE_MODEL = ['playerName', 'airlineName', 'country', 'fleet', 'hubs'];
-
-/** The limits that the model and the views read. */
-const NECESSARY_LIMITS = [
-  'ratingMonths',
-  'correctionMonths',
-  'removalMonths',
-  'awayMonths',
-  'listRows',
-  'runwayMovements',
-];
 
 function notUnique<T>(values: readonly T[]): T[] {
   return [...new Set(values.filter((value, index) => values.indexOf(value) !== index))];
 }
 
 const checkSequences: Check = (register) =>
-  (['letters', 'levels', 'statuses', 'tiers', 'pages'] as const).flatMap((kind) => {
-    const rows = entries(register, kind);
-    return notUnique(rows.map(({ value }) => value.sequence)).map((sequence) => ({
-      path: rows[0]?.path ?? kind,
-      message: `The sequence number ${sequence} is in the table 2 times.`,
-    }));
-  });
+  (['letters', 'levels', 'statuses', 'tiers', 'pages', 'layers', 'panels'] as const).flatMap(
+    (kind) =>
+      notUnique(entries(register, kind).map(({ value }) => value.sequence)).map((sequence) => ({
+        path: pathOf(kind),
+        message: register.label('sequenceIsNotUnique', { sequence }),
+      })),
+  );
 
 const checkForm: Check = (register) => {
+  const { label } = register;
   const form = entries(register, 'form').filter(({ value }) => value.endDate === null);
-  const path = form[0]?.path ?? 'tables/form.json';
-  const uses = form.map(({ value }) => value.use).filter((use) => use !== 'showOnly');
+  // More than one question can have a use that the model does not read.
+  const uses = form.map(({ value }) => value.use).filter((use) => use in USES);
   return [
-    ...notUnique(uses).map((use) => `More than one question has the use "${use}".`),
-    ...USES_OF_THE_MODEL.filter((use) => !uses.includes(use)).map(
-      (use) => `No question has the use "${use}".`,
-    ),
+    ...notUnique(uses).map((use) => label('useIsNotUnique', { use })),
+    ...Object.entries(USES)
+      .filter(([use, { isNecessary }]) => isNecessary && !uses.includes(use))
+      .map(([use]) => label('useIsMissing', { use })),
     ...form
       .filter(({ value }) => !register.checker.has(`answer-types/${value.type}`))
-      .map(({ value }) => `There is no schema for the type "${value.type}".`),
+      .map(({ value }) => label('typeHasNoSchema', { type: value.type })),
     // A question that stops continues to be in previous submissions. Thus, examine it also.
     ...entries(register, 'form')
-      .filter(({ value }) => (TYPES_OF_USES[value.use] ?? value.type) !== value.type)
-      .map(({ value }) => `${value.id}: The type must be "${TYPES_OF_USES[value.use]}".`),
-  ].map((message) => ({ path, message }));
+      .filter(({ value }) => (typeOfUse(value.use) ?? value.type) !== value.type)
+      .map(({ value: { id, use } }) =>
+        messageFor(label, id, label('typeIsNotCorrect', { type: typeOfUse(use) ?? '' })),
+      ),
+  ].map((message) => ({ path: pathOf('form'), message }));
+};
+
+/** All links to one item must open the same page. */
+const checkPages: Check = (register) => {
+  const pages = entries(register, 'pages').filter(({ value }) => value.endDate === null);
+  return notUnique(pages.flatMap(({ value }) => value.opens)).map((kind) => ({
+    path: pathOf('pages'),
+    message: register.label('pageIsNotUnique', { kind }),
+  }));
 };
 
 /** Each airport must have one level. Thus, only the last level has no maximum. */
 const checkLevels: Check = (register) => {
-  const rows = entries(register, 'levels')
-    .map(({ value }) => value)
-    .filter(({ endDate }) => endDate === null)
-    .sort((a, b) => a.sequence - b.sequence);
+  const rows = allInSequence(register, 'levels').filter(({ endDate }) => endDate === null);
   const last = rows.findIndex(({ maximum }) => maximum === null);
-  const limits = rows.map(({ measure, maximum }) => `${maximum} of ${measure}`);
+  const isSame = (a: LevelRow, b: LevelRow) => a.measure === b.measure && a.maximum === b.maximum;
   return [
-    ...(last !== -1 && last === rows.length - 1
-      ? []
-      : ['Only the last level must have no maximum.']),
-    ...notUnique(limits).map((maximum) => `2 levels have the maximum ${maximum}.`),
-  ].map((message) => ({ path: 'tables/levels.json', message }));
+    ...(last !== -1 && last === rows.length - 1 ? [] : [register.label('lastLevelHasMaximum')]),
+    ...rows
+      .filter((row, index) => rows.findIndex((other) => isSame(row, other)) !== index)
+      .map(({ measure, maximum }) =>
+        register.label('maximumIsNotUnique', { maximum: String(maximum), measure }),
+      ),
+  ].map((message) => ({ path: pathOf('levels'), message }));
 };
 
 const checkLimits: Check = (register) =>
-  NECESSARY_LIMITS.filter((id) => find(register, 'limits', id)?.endDate !== null).map((id) => ({
-    path: 'tables/limits.json',
-    message: `The limit "${id}" is necessary.`,
+  LIMITS.filter((id) => limitOf(register, id)?.endDate !== null).map((id) => ({
+    path: pathOf('limits'),
+    message: register.label('limitIsNecessary', { id }),
   }));
 
 /** The identifier and the location that a record must have. Most records use only their identifier. */
@@ -98,7 +119,7 @@ function expectedName(
 const checkLocations: Check = (register) =>
   [...register.items].flatMap(([kind, items]) =>
     [...items.values()]
-      .filter(({ path }) => path.startsWith('records/'))
+      .filter(({ path }) => isIn('records', path))
       .flatMap(({ path, value }) => {
         const item = value as Item;
         const expected = expectedName(register, kind, item);
@@ -107,40 +128,41 @@ const checkLocations: Check = (register) =>
         const { id, name } = expected;
         const location = `records/${kind}/${name}.json`;
         return [
-          ...(item.id === id ? [] : [`The identifier must be "${id}".`]),
-          ...(path === location ? [] : [`The location must be ${location}.`]),
+          ...(item.id === id ? [] : [register.label('identifierIsNotCorrect', { id })]),
+          ...(path === location ? [] : [register.label('locationIsNotCorrect', { location })]),
         ].map((message) => ({ path, message }));
       }),
   );
 
-/** The questions that a submission must answer. The player record keeps the name of the player. */
+/** The questions that a submission must answer. */
 function questionsFor(register: Register, submission: Submission): FormRow[] {
-  return entries(register, 'form')
-    .map(({ value }) => value)
-    .filter((row) => row.use !== 'playerName' && appliesAt(row, submission.sentAt));
+  return rowsOn(register, 'form', submission.sentAt).filter(({ use }) => !isOfPlayer(use));
 }
 
-const checkAnswers: Check = (register) =>
-  entries(register, 'submissions').flatMap(({ path, value }) => {
+const checkAnswers: Check = (register) => {
+  const { label } = register;
+  return entries(register, 'submissions').flatMap(({ path, value }) => {
     const questions = new Map(questionsFor(register, value).map((row) => [row.id, row]));
     const messages = [
-      ...(questions.size === 0 ? ['No question applied on this date.'] : []),
+      ...(questions.size === 0 ? [label('noQuestionApplied')] : []),
       ...[...questions.values()]
         .filter((row) => row.necessary && !(row.id in value.answers))
-        .map((row) => `The answer to "${row.label}" is missing.`),
+        .map((row) => label('answerIsMissing', { question: row.label })),
       ...Object.entries(value.answers).flatMap(([id, answer]) => {
         const row = questions.get(id);
-        if (row === undefined) return [`The question "${id}" did not apply on this date.`];
+        if (row === undefined) return [label('questionDidNotApply', { id })];
         return register.checker
           .check(`answer-types/${row.type}`, answer, value.sentAt)
-          .map((text) => `${id}: ${text}`);
+          .map((text) => messageFor(label, id, text));
       }),
     ];
     return messages.map((message) => ({ path, message }));
   });
+};
 
 /** The areas that an evaluation must have, and the areas that it can have. */
 const checkAreas: Check = (register) => {
+  const { label } = register;
   const submissions = entries(register, 'submissions').map(({ value }) => value);
   const ofAirlines = Map.groupBy(submissions, ({ airlineId }) => airlineId);
   const firstTimes = new Map<string, string>();
@@ -150,9 +172,7 @@ const checkAreas: Check = (register) => {
       firstTimes.set(value.submissionId, value.acceptedAt);
   }
   return entries(register, 'evaluations').flatMap(({ path, value }) => {
-    const rows = entries(register, 'areas')
-      .map((entry) => entry.value)
-      .filter((row) => appliesAt(row, value.acceptedAt));
+    const rows = rowsOn(register, 'areas', value.acceptedAt);
     const submission = find(register, 'submissions', value.submissionId);
     const previous = (ofAirlines.get(submission?.airlineId ?? '') ?? []).filter(
       (other) => other.sentAt < (submission?.sentAt ?? ''),
@@ -168,11 +188,11 @@ const checkAreas: Check = (register) => {
     return [
       ...ids(isKnown)
         .filter((id) => !given.includes(id))
-        .map((id) => `The area "${id}" is missing.`),
+        .map((id) => label('areaIsMissing', { id })),
       ...given
         .filter((id) => !possible.includes(id))
-        .map((id) => `The area "${id}" does not apply.`),
-      ...notUnique(given).map((id) => `The area "${id}" is in the evaluation 2 times.`),
+        .map((id) => label('areaDoesNotApply', { id })),
+      ...notUnique(given).map((id) => label('areaIsNotUnique', { id })),
     ].map((message) => ({ path, message }));
   });
 };
@@ -180,15 +200,12 @@ const checkAreas: Check = (register) => {
 /** The notes are the only cause that an evaluation keeps. Thus, a low letter without a note has no cause. */
 const checkNotes: Check = (register) =>
   entries(register, 'evaluations').flatMap(({ path, value }) => {
-    const letters = entries(register, 'letters')
-      .map((entry) => entry.value)
-      .filter((row) => appliesAt(row, value.acceptedAt))
-      .sort((a, b) => a.sequence - b.sequence);
+    const [highest] = rowsInSequence(register, 'letters', value.acceptedAt);
     return value.areas
-      .filter(({ letterId, notes }) => letterId !== letters[0]?.id && notes.length === 0)
+      .filter(({ letterId, notes }) => letterId !== highest?.id && notes.length === 0)
       .map(({ areaId }) => ({
         path,
-        message: `The area "${areaId}" must have a note, because its letter is not the highest one.`,
+        message: register.label('noteIsMissing', { id: areaId }),
       }));
   });
 
@@ -201,13 +218,13 @@ const checkPositions: Check = (register) =>
     )
     .map(({ path }) => ({
       path,
-      message: 'An airline cannot have a position after the same airline.',
+      message: register.label('positionIsNotCorrect'),
     }));
 
 const checkPeriods: Check = (register) => {
   const rows = [...register.items.values()]
     .flatMap((items) => [...items.values()])
-    .filter(({ path }) => !path.startsWith('records/'))
+    .filter(({ path }) => !isIn('records', path))
     .map(({ path, value }) => ({ path, periods: [value as Row] }));
   const players = entries(register, 'players').map(({ path, value }) => ({
     path,
@@ -217,7 +234,7 @@ const checkPeriods: Check = (register) => {
     .filter(({ periods }) =>
       periods.some(({ startDate, endDate }) => endDate !== null && endDate < startDate),
     )
-    .map(({ path }) => ({ path, message: 'An end date is before its start date.' }));
+    .map(({ path }) => ({ path, message: register.label('endIsBeforeStart') }));
 };
 
 const checkAcceptedTimes: Check = (register) =>
@@ -226,18 +243,18 @@ const checkAcceptedTimes: Check = (register) =>
       const submission = find(register, 'submissions', value.submissionId);
       return submission !== undefined && value.acceptedAt < submission.sentAt;
     })
-    .map(({ path }) => ({ path, message: 'The evaluation is before its submission.' }));
+    .map(({ path }) => ({ path, message: register.label('evaluationIsBeforeSubmission') }));
 
 const checkAuditTimes: Check = (register) =>
   entries(register, 'audits')
     .filter(({ value }) => value.result !== null && value.result.at < value.startedAt)
-    .map(({ path }) => ({ path, message: 'The result is before the start of the audit.' }));
+    .map(({ path }) => ({ path, message: register.label('resultIsBeforeAudit') }));
 
 /** The last change is the applicable one. Thus, the changes must be in the sequence of their times. */
 const checkChangeTimes: Check = (register) => {
   const isInSequence = (changes: readonly { readonly at: string }[]) =>
     changes.every((change, index) => index === 0 || (changes[index - 1]?.at ?? '') <= change.at);
-  const message = 'The changes are not in the sequence of their times.';
+  const message = register.label('changesAreNotInSequence');
   return [
     ...entries(register, 'players').filter(
       ({ value }) => !isInSequence(value.statusChanges) || !isInSequence(value.tierChanges),
@@ -246,9 +263,28 @@ const checkChangeTimes: Check = (register) => {
   ].map(({ path }) => ({ path, message }));
 };
 
+/** The browser cannot show a number or a date if the code of the language is not correct. */
+const checkLanguage: Check = (register) => {
+  try {
+    Intl.getCanonicalLocales(register.label('language'));
+    return [];
+  } catch {
+    return [{ path: pathOf('labels'), message: register.label('languageIsNotCorrect') }];
+  }
+};
+
+const checkDateFormat: Check = ({ label }) =>
+  unknownPartsIn(label('dateFormat')).map((part) => ({
+    path: pathOf('labels'),
+    message: label('datePartIsNotCorrect', { part, parts: listOf(label, PARTS_OF_DATE) }),
+  }));
+
 const CHECKS: readonly Check[] = [
+  checkLanguage,
+  checkDateFormat,
   checkSequences,
   checkForm,
+  checkPages,
   checkLevels,
   checkLimits,
   checkLocations,
@@ -267,8 +303,7 @@ export function readCorrectRegister(files: Files): { register: Register; problem
   const { register, problems: readProblems } = readRegister(files);
   const problems = [...readProblems, ...CHECKS.flatMap((check) => check(register))];
   const defective = new Set(problems.map(({ path }) => path));
-  const isCorrect = ({ path }: { path: string }) =>
-    !path.startsWith('records/') || !defective.has(path);
+  const isCorrect = ({ path }: { path: string }) => !isIn('records', path) || !defective.has(path);
   const items = [...register.items].map(
     ([kind, ofKind]) =>
       [kind, new Map([...ofKind].filter(([, entry]) => isCorrect(entry)))] as const,

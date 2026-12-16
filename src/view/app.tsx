@@ -1,17 +1,25 @@
 // The frame of the dashboard. It finds the page for an address, and an error in a page stays in that page.
 import './base.css';
 import { Component, type ComponentType, type ReactNode, useEffect, useRef } from 'react';
-import { readAddress } from './address.ts';
+import { openAddress, readAddress, writeAddress } from './address.ts';
 import css from './app.module.css';
-import { type Dashboard, DashboardProvider, type PageProps } from './dashboard.ts';
+import { type Dashboard, DashboardProvider, type NameOfItem, type PageProps } from './dashboard.ts';
 import { LabelContext } from './labels.ts';
+import type { BackTarget } from './parts/back.tsx';
 import { Navigation } from './parts/navigation.tsx';
 import { Title } from './parts/title.tsx';
+import { join } from './styles/join.ts';
+import text from './styles/text.module.css';
+import type { Trail } from './trail.ts';
 
-type PageModule = { readonly Page: ComponentType<PageProps> };
+interface PageModule {
+  readonly Page: ComponentType<PageProps>;
+  readonly nameOfItem?: NameOfItem;
+}
 
 /** Each file in this folder is one page. The row in the page table has the same name. */
 const MODULES = import.meta.glob<PageModule>('./pages/*.tsx', { eager: true });
+const moduleOf = (pageId: string) => MODULES[`./pages/${pageId}.tsx`];
 
 interface GuardProps {
   readonly address: string;
@@ -36,20 +44,48 @@ class Guard extends Component<GuardProps, { readonly hasError: boolean }> {
   }
 }
 
-interface AppProps {
-  readonly dashboard: Dashboard;
-  /** The last part of the address in the browser, for example "#/airline/lusovia". */
-  readonly address: string;
+/** The pages that have a key at the bottom of the screen. */
+const pagesWithKey = ({ pages }: Dashboard) => pages.filter(({ parentId }) => parentId === null);
+
+function readPage(dashboard: Dashboard, address: string) {
+  const { pageId, itemId } = readAddress(address);
+  const row =
+    pageId === '' ? pagesWithKey(dashboard)[0] : dashboard.pages.find(({ id }) => id === pageId);
+  return { row, itemId };
 }
 
-export function App({ dashboard, address }: AppProps) {
-  const { pages, label, addressOf, isSample } = dashboard;
-  const keys = pages.filter(({ parentId }) => parentId === null);
-  const { pageId, itemId } = readAddress(address);
-  const row = pageId === '' ? keys[0] : pages.find(({ id }) => id === pageId);
-  const parent = pages.find(({ id }) => id === row?.parentId);
-  const back = parent && { label: parent.label, address: addressOf(parent.id) };
-  const Page = row && MODULES[`./pages/${row.id}.tsx`]?.Page;
+/** The page with the list of an item. If the page table stopped that page, the first page replaces it. */
+function listFor(
+  dashboard: Dashboard,
+  row: Dashboard['pages'][number] | undefined,
+  itemId: string,
+) {
+  if (row?.parentId === null) return itemId === '' ? undefined : row;
+  return dashboard.pages.find(({ id }) => id === row?.parentId) ?? pagesWithKey(dashboard)[0];
+}
+
+/** If a person opened the dashboard at this item, there is no previous address. Then, the key opens the list. */
+function backFrom(dashboard: Dashboard, trail: Trail): BackTarget | undefined {
+  const { row, itemId } = readPage(dashboard, trail.at(-1) ?? '');
+  const previous = trail.length > 1 ? readPage(dashboard, trail.at(-2) ?? '') : undefined;
+  const page = previous?.row ?? listFor(dashboard, row, itemId);
+  const id = previous?.row ? previous.itemId : '';
+  if (page === undefined) return undefined;
+  // 2 pages can show the same item. Then, the name of the item does not tell which page opens.
+  const name = id === itemId ? undefined : moduleOf(page.id)?.nameOfItem?.(dashboard.open, id);
+  return { label: name ?? page.label, address: writeAddress(page.id, id || undefined) };
+}
+
+interface AppProps {
+  readonly dashboard: Dashboard;
+  readonly trail: Trail;
+}
+
+export function App({ dashboard, trail }: AppProps) {
+  const { label, isSample } = dashboard;
+  const address = trail.at(-1) ?? '';
+  const { row, itemId } = readPage(dashboard, address);
+  const Page = row && moduleOf(row.id)?.Page;
 
   const main = useRef<HTMLElement>(null);
   const lastAddress = useRef(address);
@@ -67,20 +103,30 @@ export function App({ dashboard, address }: AppProps) {
     <DashboardProvider value={dashboard}>
       <LabelContext value={label}>
         <div className={css.app}>
-          {isSample && <p className={css.sample}>{label('sampleData')}</p>}
+          {isSample && <p className={join(text.label, css.sample)}>{label('sampleData')}</p>}
           <main className={css.page} ref={main} tabIndex={-1}>
             <Guard key={row?.id} address={address} message={messageOf('pageError')}>
-              {Page ? <Page title={title} itemId={itemId} back={back} /> : messageOf('notFound')}
+              {Page ? (
+                <Page
+                  title={title}
+                  itemId={itemId}
+                  back={backFrom(dashboard, trail)}
+                  thisPage={{
+                    addressOf: (id) => writeAddress(row.id, id),
+                    open: (id) => openAddress(writeAddress(row.id, id)),
+                  }}
+                />
+              ) : (
+                messageOf('notFound')
+              )}
             </Guard>
           </main>
           <Navigation
             key={address}
-            label={label('pages')}
-            more={label('more')}
-            pages={keys.map(({ id, label: name, isKeyOnTelephone }) => ({
+            pages={pagesWithKey(dashboard).map(({ id, label: name, isKeyOnTelephone }) => ({
               id,
               label: name,
-              address: addressOf(id),
+              address: writeAddress(id),
               isSelected: id === row?.id || id === row?.parentId,
               isKeyOnTelephone,
             }))}

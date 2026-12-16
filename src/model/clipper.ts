@@ -1,8 +1,8 @@
 // The Clipper conditions of each player.
 import { conditionOn, type RatingCondition, type Ratings, ratingOn } from './ratings.ts';
-import { entries, find, type Register } from './register.ts';
+import { find, type Register, rowsInSequence } from './register.ts';
 import { changesUntil, countedAirlines, statusOf, tierOf, timeAwayOf } from './status.ts';
-import { appliesAt, completeMonths, dateOf, isComplete, lastDateOf, lastOf } from './time.ts';
+import { completeMonths, dateOf, isComplete, lastDateOf, lastOf } from './time.ts';
 import type { Player, TierRow } from './types.ts';
 
 export interface CountedAirline {
@@ -91,10 +91,7 @@ function examineTiers(
 
 /** The tiers that apply on a date, from the lowest to the highest. */
 export function tiersOn(register: Register, date: string): TierRow[] {
-  return entries(register, 'tiers')
-    .map(({ value }) => value)
-    .filter((tier) => appliesAt(tier, date))
-    .sort((a, b) => a.sequence - b.sequence);
+  return rowsInSequence(register, 'tiers', date);
 }
 
 export function examinePlayer(

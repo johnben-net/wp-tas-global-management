@@ -1,0 +1,23 @@
+/* The types of text that the theme gives. Each part uses them, and no part writes a font. */
+.label {
+  font: var(--type-label);
+  text-transform: var(--type-label-letters);
+}
+.title {
+  font: var(--type-title);
+  text-transform: var(--type-title-letters);
+}
+.value {
+  font: var(--type-value);
+  text-transform: var(--type-value-letters);
+}
+.rating {
+  font: var(--type-rating);
+  text-transform: var(--type-rating-letters);
+}
+/* Text that opens an item */
+.opens:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--size-line);
+  text-underline-offset: var(--space-tiny);
+}

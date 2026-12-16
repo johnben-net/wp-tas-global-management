@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/tables/lists",
+  "description": "One list of the dashboard. The label tells the owner which list it is. The dashboard does not show it.",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "shortLines": {
+      "description": "The largest screen that shows each item as some short lines, or \"always\" in a narrow panel",
+      "enum": ["always", "tablet", "telephone"]
+    },
+    "hasSteps": {
+      "description": "If true, the list first shows only the number of items in the limit \"listRows\". A key adds more items.",
+      "type": "boolean"
+    },
+    "function": {
+      "description": "The function of all text in the list. It can be empty.",
+      "anyOf": [
+        {
+          "$ref": "/common#/$defs/function"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "emptyId": {
+      "description": "The label of the text if the list has no items. If it is empty, the page does not show the list.",
+      "anyOf": [
+        {
+          "$ref": "/common#/$defs/tableId",
+          "refersTo": "labels"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "notFoundId": {
+      "description": "The label of the text if the filters find no items. It is empty if the list has no filters.",
+      "anyOf": [
+        {
+          "$ref": "/common#/$defs/tableId",
+          "refersTo": "labels"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "columns": {
+      "description": "The columns in their sequence. Each one shows one value.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueField": "id",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The name of the value in the code of the page",
+            "$ref": "/common#/$defs/tableId"
+          },
+          "labelId": {
+            "description": "The label of the title",
+            "$ref": "/common#/$defs/tableId",
+            "refersTo": "labels"
+          },
+          "width": {
+            "description": "The theme gives the dimension. The columns \"rest\" get the width that stays.",
+            "enum": ["symbol", "code", "percent", "number", "date", "text", "name", "rest"]
+          },
+          "position": {
+            "description": "The position in the short lines. The columns \"start\", \"main\", and \"end\" make the first line, and \"main\" opens the item. All columns \"part\" make the next line. Each column \"line\" has its line.",
+            "enum": ["start", "main", "end", "part", "line", "hidden"]
+          },
+          "labelOn": {
+            "description": "Shows the title on all screens, or only on a wide screen. If \"none\", only a screen reader gets it.",
+            "enum": ["all", "wide", "none"]
+          },
+          "isLessImportant": {
+            "description": "If true, a laptop does not show the column.",
+            "type": "boolean"
+          }
+        },
+        "required": ["id", "labelId", "width", "position", "labelOn", "isLessImportant"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["shortLines", "hasSteps", "function", "emptyId", "notFoundId", "columns"],
+  "unevaluatedProperties": false
+}

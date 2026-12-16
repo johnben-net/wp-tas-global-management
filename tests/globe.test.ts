@@ -17,6 +17,9 @@ import {
 
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const FILE: LandFile = read('maps/land.json');
+/** The smallest distance between 2 points of a coast, and the length of each part of a route. */
+const DETAIL = { landDetail: 4, smallestIsland: 8 };
+const STEP = 2;
 const at = (latitude: number, longitude: number) => vectorOf({ latitude, longitude });
 const VIEW = { center: { latitude: 0, longitude: 0 }, x: 100, y: 100, radius: 50 };
 const isNear = (value: number, expected: number) =>
@@ -24,22 +27,36 @@ const isNear = (value: number, expected: number) =>
 
 test('the land file agrees with its schema, and each arc is in the file', () => {
   const schemas = [read('schemas/map.schema.json'), read('schemas/common.schema.json')];
-  assert.deepEqual(makeSchemaChecker(schemas, () => undefined).check('map', FILE), []);
+  assert.deepEqual(
+    makeSchemaChecker(
+      schemas,
+      (id) => id,
+      () => undefined,
+    ).check('map', FILE),
+    [],
+  );
   const ids = [...FILE.land.flat(2), ...FILE.borders].map((id) => (id < 0 ? ~id : id));
   assert.ok(ids.every((id) => id < FILE.arcs.length));
   assert.equal(new Set(ids).size, FILE.arcs.length, 'all arcs are in use');
 });
 
 test('a small globe does not use all points of a large globe', () => {
-  const landFor = readLand(FILE);
+  const landFor = (radius: number) => readLand(FILE)(radius, DETAIL);
   const numberOf = (radius: number) => landFor(radius).outlines.flat().length;
   assert.ok(numberOf(200) < numberOf(1000));
   assert.ok(numberOf(1000) < numberOf(5000));
   assert.ok(landFor(200).borders.length > 300);
 });
 
+test('the theme gives the smallest land area that shows', () => {
+  const numberOf = (smallestIsland: number) =>
+    readLand(FILE)(200, { ...DETAIL, smallestIsland }).outlines.length;
+  assert.ok(numberOf(40) < numberOf(8));
+  assert.ok(numberOf(8) < numberOf(1));
+});
+
 test('a coast does not contain the edge of a flat map', () => {
-  const { coasts } = readLand(FILE)(200);
+  const { coasts } = readLand(FILE)(200, DETAIL);
   // The south pole is in the land file only for a flat map.
   assert.ok(coasts.flat().every(({ z }) => z > -0.9999));
 });
@@ -59,11 +76,11 @@ test('the point at the center of the view is in the center of the globe', () => 
 });
 
 test('a route is the shortest line, also across the longitude 180', () => {
-  const route = greatCircle(at(35, 140), at(34, -118));
+  const route = greatCircle(at(35, 140), at(34, -118), STEP);
   assert.equal(route.length > 10, true);
   for (const { x, y, z } of route) isNear(Math.hypot(x, y, z), 1);
   assert.ok(Math.max(...route.map(({ z }) => z)) > Math.sin((45 * Math.PI) / 180));
-  assert.equal(greatCircle(at(1, 1), at(1, 1)).length, 1);
+  assert.equal(greatCircle(at(1, 1), at(1, 1), STEP).length, 1);
 });
 
 test('the area of some points contains all of them', () => {
@@ -143,7 +160,7 @@ test('a small outline that is not correct does not change the areas far from it'
 });
 
 test('the land is land and the sea is sea from all directions', () => {
-  const { outlines } = readLand(FILE)(300);
+  const { outlines } = readLand(FILE)(300, DETAIL);
   const land = [at(25, 10), at(56, 38), at(39, -98), at(-10, -55), at(-25, 135), at(-85, 0)];
   const sea = [at(0, -150), at(30, -45), at(-30, 80), at(-55, -130), at(45, 180), at(86, 0)];
   for (const latitude of [-85, -60, -33, -5, 0, 20, 45, 85])

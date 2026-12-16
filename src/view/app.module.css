@@ -16,6 +16,4 @@
 .sample {
   padding: var(--space-small) var(--space-large);
   color: var(--color-new);
-  font: var(--type-label);
-  text-transform: var(--type-label-letters);
 }

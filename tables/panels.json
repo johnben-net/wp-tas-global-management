@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "rating",
+      "label": "Rating",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 10,
+      "width": "third",
+      "uses": []
+    },
+    {
+      "id": "globe",
+      "label": "Hubs and routes",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 20,
+      "width": "twoThirds",
+      "uses": []
+    },
+    {
+      "id": "areas",
+      "label": "Rating of each area",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 30,
+      "width": "half",
+      "uses": []
+    },
+    {
+      "id": "profile",
+      "label": "Profile",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 40,
+      "width": "half",
+      "uses": ["routes"]
+    },
+    {
+      "id": "hubs",
+      "label": "Hubs",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 50,
+      "width": "half",
+      "uses": ["hubs"]
+    },
+    {
+      "id": "fleet",
+      "label": "Fleet",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 60,
+      "width": "half",
+      "uses": ["fleet"]
+    },
+    {
+      "id": "answers",
+      "label": "Other answers",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 70,
+      "width": "half",
+      "uses": []
+    }
+  ]
+}

@@ -6,19 +6,11 @@
   min-width: var(--size-key);
   min-height: var(--size-key);
   padding: 0 var(--space-medium);
-  border: var(--size-line) solid var(--color-item);
-  border-radius: var(--size-corner);
+  border-color: var(--color-item);
   background: var(--color-background);
   color: var(--color-item);
-  font: var(--type-label);
-  text-transform: var(--type-label-letters);
   white-space: nowrap;
   cursor: pointer;
-}
-.key:hover {
-  text-decoration: underline;
-  text-decoration-thickness: var(--size-line);
-  text-underline-offset: var(--space-tiny);
 }
 .selected,
 .key:active {
@@ -35,7 +27,7 @@
   outline: none;
 }
 .key:focus-visible::after {
-  --corner: conic-gradient(var(--color-title) 0 0);
+  --corner: conic-gradient(var(--color-focus) 0 0);
   --long: var(--size-focus) var(--size-line) no-repeat;
   --high: var(--size-line) var(--size-focus) no-repeat;
   position: absolute;

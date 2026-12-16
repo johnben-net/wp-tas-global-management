@@ -4,13 +4,20 @@
 //   node tools/make-runways.ts FOLDER
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import {
+  DEGREES_IN_HALF_CIRCLE,
+  DEGREES_IN_RUNWAY_NUMBER,
+  METERS_IN_DEGREE,
+  METERS_IN_FOOT,
+} from '../src/constants.ts';
+import { valueOfLimit } from '../src/model/limits.ts';
+import { readRegister } from '../src/model/register.ts';
+import { readFiles } from './read-files.ts';
 import { countRunways, type Runway } from './runways.ts';
 
 type Line = Readonly<Record<string, string>>;
 
 const TABLE = 'world/airports.json';
-const METERS_IN_FOOT = 0.3048;
-const METERS_IN_DEGREE = 111_320;
 
 const [folder] = process.argv.slice(2);
 if (folder === undefined) throw new Error('Give the folder with the files from OurAirports.');
@@ -36,10 +43,13 @@ function readLines(name: string): Line[] {
 const numberIn = (line: Line, name: string) =>
   line[name] === undefined || line[name] === '' ? null : Number(line[name]);
 
-/** The name of a runway gives its direction, for example 09L is approximately 90 degrees. */
+/** The name of a runway gives its approximate direction, for example 09L. */
 function directionOf(line: Line): number | null {
-  const name = Number.parseInt(line.le_ident ?? '', 10);
-  return numberIn(line, 'le_heading_degT') ?? (Number.isNaN(name) ? null : name * 10);
+  const name = Number(/^\d+/.exec(line.le_ident ?? '')?.[0]);
+  return (
+    numberIn(line, 'le_heading_degT') ??
+    (Number.isNaN(name) ? null : name * DEGREES_IN_RUNWAY_NUMBER)
+  );
 }
 
 function middleOf(line: Line): Runway['middle'] {
@@ -51,7 +61,8 @@ function middleOf(line: Line): Runway['middle'] {
   ].map((name) => numberIn(line, name));
   if (a == null || b == null || c == null || d == null) return null;
   const [latitude, longitude] = [(a + b) / 2, (c + d) / 2];
-  const east = longitude * METERS_IN_DEGREE * Math.cos((latitude * Math.PI) / 180);
+  const east =
+    longitude * METERS_IN_DEGREE * Math.cos((latitude * Math.PI) / DEGREES_IN_HALF_CIRCLE);
   return { east, north: latitude * METERS_IN_DEGREE };
 }
 
@@ -67,8 +78,14 @@ const runways = Map.groupBy(readLines('runways.csv'), (line) => codes.get(line.a
 const table: { schemaVersion: number; rows: { id: string; runways: number | null }[] } = JSON.parse(
   readFileSync(TABLE, 'utf8'),
 );
+const { register } = readRegister(readFiles('.'));
+const limits = {
+  length: valueOfLimit(register, 'runwayLength'),
+  angle: valueOfLimit(register, 'runwayAngle'),
+  distance: valueOfLimit(register, 'runwayDistance'),
+};
 for (const row of table.rows)
-  row.runways = countRunways((runways.get(row.id) ?? []).flatMap(runwayOf));
+  row.runways = countRunways((runways.get(row.id) ?? []).flatMap(runwayOf), limits);
 
 // One line for each airport. Thus, a person can see which airports a change touches.
 const { rows, ...other } = table;

@@ -1,0 +1,21 @@
+/* The color and the symbol of each level of the congestion */
+.low {
+  --level: var(--congestion-low);
+  --level-symbol: var(--congestion-low-symbol);
+  --level-path: var(--congestion-low-path);
+}
+.moderate {
+  --level: var(--congestion-moderate);
+  --level-symbol: var(--congestion-moderate-symbol);
+  --level-path: var(--congestion-moderate-path);
+}
+.high {
+  --level: var(--congestion-high);
+  --level-symbol: var(--congestion-high-symbol);
+  --level-path: var(--congestion-high-path);
+}
+.notGiven {
+  --level: var(--congestion-not-given);
+  --level-symbol: var(--congestion-not-given-symbol);
+  --level-path: var(--congestion-not-given-path);
+}

@@ -7,16 +7,13 @@
 .label {
   display: block;
   margin-bottom: var(--space-tiny);
-  font: var(--type-label);
-  text-transform: var(--type-label-letters);
 }
 .control {
   display: block;
   width: 100%;
   height: var(--size-key);
   padding: 0 var(--space-medium);
-  border: var(--size-line) solid var(--color-item);
-  border-radius: var(--size-corner);
+  border-color: var(--color-item);
   color: var(--color-input);
 }
 .list::after {

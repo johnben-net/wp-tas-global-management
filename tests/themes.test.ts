@@ -1,15 +1,19 @@
 // Each theme is complete, and a person can read its text.
 import assert from 'node:assert/strict';
-import { globSync, readdirSync, readFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { existsSync, globSync, readdirSync, readFileSync } from 'node:fs';
+import { basename, dirname, matchesGlob } from 'node:path';
 import { test } from 'node:test';
 import { makeSchemaChecker } from '../src/model/schema.ts';
-import { namesOf, type Theme, typesOfScreen } from '../src/theme/theme.ts';
+import { namesOf, type Theme, type ThemeFile, themeOf, typesOfScreen } from '../src/theme/theme.ts';
 
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const SCHEMA = read('schemas/theme.schema.json');
 const COMMON = read('schemas/common.schema.json').$defs;
-const checker = makeSchemaChecker([SCHEMA], () => undefined);
+const checker = makeSchemaChecker(
+  [SCHEMA],
+  (_, values = {}) => Object.values(values).join(' '),
+  () => undefined,
+);
 const DESKTOP = { width: 1280, pixels: 1, highContrast: false };
 const TELEPHONE = { width: 390, pixels: 3, highContrast: false };
 
@@ -29,7 +33,9 @@ function contrast(first: string, second: string): number {
 }
 
 for (const path of [...globSync('themes/*/theme.json'), ...globSync('tests/themes/*/theme.json')]) {
-  const theme: Theme = read(path);
+  const folder = basename(dirname(path));
+  const theme = themeOf(folder, (id) => read(path.replace(folder, id)));
+  assert.ok(theme);
   const { color, congestion, map } = theme.values;
 
   test(`${path} gives all values in the correct format`, () => {
@@ -40,7 +46,12 @@ for (const path of [...globSync('themes/*/theme.json'), ...globSync('tests/theme
 
   test(`${path} has all its fonts and no other fonts`, () => {
     const files = readdirSync(dirname(path)).filter((name) => /\.woff2?$/.test(name));
-    assert.deepEqual(files.sort(), theme.fonts.map(({ file }) => file).sort());
+    const fonts = theme.fonts.map(({ file }) => file);
+    for (const file of fonts) assert.ok(existsSync(`themes/${file}`), file);
+    assert.deepEqual(
+      files.filter((name) => !fonts.includes(`${folder}/${name}`)),
+      [],
+    );
   });
 
   test(`a person can read the text of ${path}`, () => {
@@ -63,8 +74,8 @@ test('the check finds a theme with a value that is missing or not correct', () =
   delete theme.values.color.caution;
   theme.values.size.key = '24px';
   assert.deepEqual(checker.check('theme', theme).sort(), [
-    "values/color: must have required property 'caution'",
-    'values/size/key: must be number',
+    "values/color must have required property 'caution'",
+    'values/size/key must be number',
   ]);
 });
 
@@ -107,9 +118,40 @@ test('the unit of a font with dots is a full number of pixels', () => {
 });
 
 test('the start module finds each type of font file that a theme can have', () => {
-  const [, types = ''] =
-    /themes\/\*\/\*\.\{([^}]+)\}/.exec(readFileSync('src/main.tsx', 'utf8')) ?? [];
+  const [, fonts = ''] =
+    /glob<string>\('\.\.\/([^']+)'/.exec(readFileSync('src/main.tsx', 'utf8')) ?? [];
   const pattern = new RegExp(SCHEMA.properties.fonts.items.properties.file.pattern);
   for (const type of ['woff', 'woff2', 'ttf', 'otf'])
-    assert.equal(types.split(',').includes(type), pattern.test(`a.${type}`), type);
+    assert.equal(matchesGlob(`themes/a/a.${type}`, fonts), pattern.test(`a/a.${type}`), type);
+});
+
+test('a theme with a basis gives only the values that are different', () => {
+  const basis: Theme = { ...read(SAMPLE), fonts: [{ name: 'A', file: 'plain/a.woff' }] };
+  const files: Readonly<Record<string, ThemeFile>> = {
+    plain: basis,
+    blue: {
+      basis: 'plain',
+      label: 'Blue',
+      fonts: [{ name: 'B', file: 'blue/b.woff' }],
+      values: { color: { title: '#0000aa' }, type: { title: { size: 40 } } },
+    },
+    lost: { basis: 'missing', label: 'Lost' },
+  };
+  const theme = themeOf('blue', (id) => files[id]);
+  assert.ok(theme);
+  assert.deepEqual(checker.check('theme', theme), []);
+  assert.deepEqual(theme, {
+    ...basis,
+    label: 'Blue',
+    fonts: [...basis.fonts, { name: 'B', file: 'blue/b.woff' }],
+    values: {
+      ...basis.values,
+      color: { ...basis.values.color, title: '#0000aa' },
+      type: { ...basis.values.type, title: { ...basis.values.type.title, size: 40 } },
+    },
+  });
+  assert.equal(
+    themeOf('lost', (id) => files[id]),
+    undefined,
+  );
 });

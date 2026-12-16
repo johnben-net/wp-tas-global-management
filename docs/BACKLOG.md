@@ -34,6 +34,6 @@ The sequence is:
 3. Instruction files, and the evaluation of 3 airlines from the role-play. The instructions must tell staff members to use the private email address from GitHub in their commits.
 4. Model and its tests
 5. Initial data: all players and airlines
-6. Dashboard: theme, airlines, and airline. The pages operate with sample data. GitHub Pages is on, and `publish.yml` operated correctly when it started manually. Make sure that it also operates after a change from the owner and after a pull request with records.
+6. Dashboard: theme, airlines, and airline. The pages operate with sample data. GitHub Pages is on, and `publish.yml` operated correctly after a change from the owner. Make sure that it also operates after a pull request with records.
 7. Dashboard: world map, airports, and countries. The globe is also on the airline page. The pages operate with sample data.
 8. Dashboard: players and staff list. The pages operate with sample data.

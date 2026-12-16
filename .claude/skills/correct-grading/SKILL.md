@@ -22,7 +22,7 @@ The grading has these units. Change only the applicable one:
 
 1. The owner must tell you which letter is correct, and the cause. One airline is sufficient.
 2. Add this airline to `.claude/skills/correct-grading/test-airlines.json` before you change a rule. Do not use the name or the data of a player. Change the country, the fleet, or the hubs, and keep the problem.
-3. `areas` gives only the letters that are not an A. If an area is not important for this test, use `null`. `cause` gives the cause of the letters.
+3. `areas` gives only the letters that are not an A. Use the identifier of the letter from `tables/letters.json`, for example `letterC`. If an area is not important for this test, use `null`. `cause` gives the cause of the letters.
 4. Do not change the correct letters of an airline because the graders do not find them. Only the owner can tell you that a letter was not correct.
 
 A test of the code also examines these airlines. Use `npm run check`.

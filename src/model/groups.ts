@@ -1,6 +1,6 @@
 // Puts the items of a list in groups, for example one group for each letter. A person can remove each group.
-import { levelsOn, type Named } from './names.ts';
-import { entries } from './register.ts';
+import { levelsOn, type Named, nameComparison } from './names.ts';
+import { allInSequence, entries } from './register.ts';
 import type { OpenRegister } from './results.ts';
 import type { CongestionName } from './types.ts';
 
@@ -49,10 +49,12 @@ export const congestionOf = <Item extends { readonly level: Named | null }>(): P
 export const countryOf = <Item extends { readonly country: Named | null }>(): Property<Item> => ({
   id: 'country',
   valueIn: ({ country }) => country,
-  valuesFrom: ({ register }) =>
-    entries(register, 'countries')
+  valuesFrom: ({ register }) => {
+    const compareNames = nameComparison(register);
+    return entries(register, 'countries')
       .map(({ value }) => value)
-      .sort((a, b) => a.label.localeCompare(b.label)),
+      .sort((a, b) => compareNames(a.label, b.label));
+  },
 });
 
 export const ratingOf = <
@@ -61,10 +63,7 @@ export const ratingOf = <
   id: 'rating',
   valueIn: ({ sign }) => sign.letter,
   // An airline can have a letter that stopped.
-  valuesFrom: ({ register }) =>
-    entries(register, 'letters')
-      .map(({ value }) => value)
-      .sort((a, b) => a.sequence - b.sequence),
+  valuesFrom: ({ register }) => allInSequence(register, 'letters'),
 });
 
 /** Gives only the groups that have items. */

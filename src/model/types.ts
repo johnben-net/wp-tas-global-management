@@ -67,11 +67,92 @@ export interface LevelRow extends Row {
   readonly function: CongestionName;
 }
 
+/** The cause of an item in the staff list. The code finds it, and the table gives its texts. */
+export interface CauseRow extends Row {
+  /** The label of the decision */
+  readonly decisionId: string;
+}
+
+/** The items that the world map can show. The code draws them, and the table gives their texts. */
+export type LayerId = 'borders' | 'airportCodes' | 'routes';
+
+export interface LayerRow extends Row {
+  readonly id: LayerId;
+  readonly sequence: number;
+  readonly isShownFirst: boolean;
+}
+
+/** The name of a value in a theme */
+export type PanelWidth = 'third' | 'half' | 'twoThirds';
+
+/** The identifier is also the name of the module of the panel. */
+export interface PanelRow extends Row {
+  /** The uses of the answers that the panel shows */
+  readonly uses: readonly string[];
+  readonly sequence: number;
+  readonly width: PanelWidth;
+}
+
+/** The name of a value in a theme */
+export type ColumnWidth =
+  'symbol' | 'code' | 'percent' | 'number' | 'date' | 'text' | 'name' | 'rest';
+
+/** One column of a list. The schema gives the function of each property. */
+export interface ColumnRow {
+  readonly id: string;
+  readonly labelId: string;
+  readonly width: ColumnWidth;
+  readonly position: 'start' | 'main' | 'end' | 'part' | 'line' | 'hidden';
+  readonly labelOn: 'all' | 'wide' | 'none';
+  readonly isLessImportant: boolean;
+}
+
+/** The lists of the dashboard. The code finds their items, and the table gives their columns. */
+export type ListId =
+  | 'airlines'
+  | 'otherAirlines'
+  | 'airports'
+  | 'countries'
+  | 'players'
+  | 'decisions'
+  | 'corrections'
+  | 'dataReport'
+  | 'areas'
+  | 'hubs'
+  | 'fleet'
+  | 'evaluations'
+  | 'mapAirlines'
+  | 'hubsOnMap'
+  | 'airlinesAtAirport';
+
+export interface ListRow extends Row {
+  readonly id: ListId;
+  readonly shortLines: 'always' | 'tablet' | 'telephone';
+  readonly hasSteps: boolean;
+  readonly function: FunctionName | null;
+  readonly emptyId: string | null;
+  readonly notFoundId: string | null;
+  readonly columns: readonly ColumnRow[];
+}
+
+/** The groups of values that have no list. */
+export type FactsId = 'rating' | 'totals' | 'profile' | 'airlineOnMap' | 'airportOnMap';
+
+export interface FactsRow extends Row {
+  readonly id: FactsId;
+  readonly values: readonly { readonly id: string; readonly labelId: string }[];
+}
+
+/** The items that a link can open. The names are the ones of their folders and tables. */
+export type LinkedKind = 'airlines' | 'airports' | 'countries' | 'players';
+
 export interface PageRow extends Row {
   readonly sequence: number;
   /** The page with the list of these items. It is empty if the page has a key at the bottom of the screen. */
   readonly parentId: string | null;
   readonly isKeyOnTelephone: boolean;
+  /** The items that open on this page. */
+  readonly opens: readonly LinkedKind[];
 }
 
 export interface CountryRow extends Row {
@@ -194,6 +275,11 @@ export interface TableKinds {
   readonly levels: LevelRow;
   readonly pages: PageRow;
   readonly labels: Row;
+  readonly causes: CauseRow;
+  readonly layers: LayerRow;
+  readonly panels: PanelRow;
+  readonly lists: ListRow;
+  readonly facts: FactsRow;
   readonly staff: StaffRow;
 }
 

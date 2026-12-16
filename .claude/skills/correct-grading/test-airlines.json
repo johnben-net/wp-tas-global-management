@@ -20,7 +20,7 @@
         "Airlines in the European Union cannot get parts or maintenance for the Superjet 100 from the manufacturer."
       ],
       "areas": {
-        "fleet": "B"
+        "fleet": "letterB"
       }
     },
     {
@@ -63,7 +63,7 @@
       },
       "totalRoutes": 45,
       "areas": {
-        "network": "B"
+        "network": "letterB"
       }
     },
     {
@@ -83,7 +83,7 @@
         "Real airlines with low fares and only Airbus A320 aircraft do a maximum of approximately 7 flights with each aircraft in one day."
       ],
       "areas": {
-        "scale": "C"
+        "scale": "letterC"
       }
     },
     {
@@ -102,7 +102,7 @@
         "Real airlines with low fares and this fleet size do a minimum of approximately 3.2 flights with each aircraft in one day."
       ],
       "areas": {
-        "scale": "C"
+        "scale": "letterC"
       }
     },
     {
@@ -190,9 +190,9 @@
       "totalRoutes": 320,
       "areas": {
         "scale": null,
-        "network": "D",
-        "fleet": "D",
-        "airports": "D"
+        "network": "letterD",
+        "fleet": "letterD",
+        "airports": "letterD"
       }
     },
     {
@@ -266,7 +266,7 @@
         "Turkish Airlines has more than 450 aircraft and flies to more than 340 airports."
       ],
       "areas": {
-        "airports": "D"
+        "airports": "letterD"
       }
     },
     {
@@ -297,7 +297,7 @@
         "The staff member does not know a cause in the role-play. No other airline stopped its flights in Budapest."
       ],
       "areas": {
-        "growth": "D"
+        "growth": "letterD"
       }
     },
     {
@@ -320,7 +320,7 @@
         "The player told the staff that the hub in Johannesburg is for flights to 6 other countries."
       ],
       "areas": {
-        "world": "B"
+        "world": "letterB"
       }
     },
     {
@@ -340,8 +340,8 @@
         "Real airlines with low fares and only Airbus A320 aircraft do a maximum of approximately 7 flights with each aircraft in one day."
       ],
       "areas": {
-        "scale": "C",
-        "network": "C"
+        "scale": "letterC",
+        "network": "letterC"
       }
     },
     {
@@ -361,7 +361,7 @@
         "Real airlines with low fares and only Airbus A320 aircraft do a maximum of approximately 7 flights with each aircraft in one day."
       ],
       "areas": {
-        "scale": "D"
+        "scale": "letterD"
       }
     },
     {
@@ -415,7 +415,7 @@
         "Fuzhou and its area have more than 8 million persons. Fuzhou Airport opened its second runway and a new terminal for many more passengers."
       ],
       "areas": {
-        "airports": "D"
+        "airports": "letterD"
       }
     },
     {
@@ -442,7 +442,7 @@
       },
       "totalRoutes": 36,
       "areas": {
-        "fleet": "D"
+        "fleet": "letterD"
       },
       "facts": [
         "Real airlines with approximately 26 aircraft have a maximum of 4 groups of pilots."
@@ -463,7 +463,7 @@
       },
       "totalRoutes": 25,
       "areas": {
-        "network": "C"
+        "network": "letterC"
       }
     },
     {
@@ -483,7 +483,7 @@
       },
       "totalRoutes": 62,
       "areas": {
-        "fleet": "B"
+        "fleet": "letterB"
       }
     }
   ]

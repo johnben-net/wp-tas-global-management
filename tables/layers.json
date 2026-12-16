@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "borders",
+      "label": "Country borders",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 10,
+      "isShownFirst": true
+    },
+    {
+      "id": "airportCodes",
+      "label": "Airport codes",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 20,
+      "isShownFirst": true
+    },
+    {
+      "id": "routes",
+      "label": "Routes",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 30,
+      "isShownFirst": false
+    }
+  ]
+}

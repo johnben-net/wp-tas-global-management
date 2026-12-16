@@ -3,8 +3,6 @@
 }
 .label {
   margin-bottom: var(--space-tiny);
-  font: var(--type-label);
-  text-transform: var(--type-label-letters);
 }
 .option {
   display: flex;

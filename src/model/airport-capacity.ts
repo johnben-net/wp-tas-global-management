@@ -1,6 +1,8 @@
 // The capacity of an airport, and the fair share of each airline that uses it.
+import { limitOf } from './limits.ts';
 import { total } from './numbers.ts';
 import { find, type Register } from './register.ts';
+import { appliesAt } from './time.ts';
 
 /** The data that gives the capacity. The identifier is also the one of its label. */
 export type CapacityBasis = 'publishedCapacity' | 'runwayCapacity' | 'averageMovements';
@@ -13,14 +15,14 @@ export interface Capacity {
 }
 
 /** An airport has its real movements each day. Thus, its capacity is not less than these movements. */
-export function capacityOf(register: Register, airportId: string): Capacity {
+export function capacityOf(register: Register, airportId: string, date: string): Capacity {
   const airport = find(register, 'airports', airportId);
   const published = find(register, 'capacities', airportId);
-  const ofRunway = find(register, 'limits', 'runwayMovements')?.value;
+  const ofRunway = limitOf(register, 'runwayMovements')?.value;
   const dailyMovements = airport?.dailyMovements ?? null;
   const runways = airport?.runways ?? null;
   const values: readonly (readonly [CapacityBasis, number | null])[] = [
-    ['publishedCapacity', published?.endDate === null ? published.dailyCapacity : null],
+    ['publishedCapacity', published && appliesAt(published, date) ? published.dailyCapacity : null],
     ['runwayCapacity', runways === null || ofRunway === undefined ? null : runways * ofRunway],
   ];
   const [basis, dailyCapacity] = values.find(([, value]) => value !== null) ?? [null, null];

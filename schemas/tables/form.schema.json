@@ -10,19 +10,7 @@
       "$ref": "/common#/$defs/tableId"
     },
     "use": {
-      "enum": [
-        "playerName",
-        "airlineName",
-        "iataCode",
-        "icaoCode",
-        "country",
-        "fleet",
-        "hubs",
-        "routes",
-        "alliance",
-        "routeList",
-        "showOnly"
-      ]
+      "$ref": "/common#/$defs/use"
     },
     "necessary": {
       "type": "boolean"

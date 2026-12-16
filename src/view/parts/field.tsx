@@ -1,5 +1,8 @@
 // A field where a person writes text, or a list where a person selects one item.
 import type { ReactNode } from 'react';
+import frame from '../styles/frame.module.css';
+import { join } from '../styles/join.ts';
+import text from '../styles/text.module.css';
 import css from './field.module.css';
 
 interface FieldProps {
@@ -11,9 +14,9 @@ interface FieldProps {
 export function TextField({ label, value, onChange }: FieldProps) {
   return (
     <label className={css.field}>
-      <span className={css.label}>{label}</span>
+      <span className={join(text.label, css.label)}>{label}</span>
       <input
-        className={css.control}
+        className={join(frame.frame, css.control)}
         type="text"
         autoComplete="off"
         value={value}
@@ -31,10 +34,10 @@ interface ListFieldProps extends FieldProps {
 
 export function ListField({ label, value, onChange, all, items }: ListFieldProps): ReactNode {
   return (
-    <label className={`${css.field} ${css.list}`}>
-      <span className={css.label}>{label}</span>
+    <label className={join(css.field, css.list)}>
+      <span className={join(text.label, css.label)}>{label}</span>
       <select
-        className={css.control}
+        className={join(frame.frame, css.control)}
         value={value}
         onChange={(event) => onChange(event.target.value)}
       >

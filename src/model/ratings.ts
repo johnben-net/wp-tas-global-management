@@ -1,6 +1,8 @@
 // The rating of each airline: its letter, its condition, and its place.
+
 import { letterOfAirline } from './airline-letter.ts';
-import { entries, find, type Register } from './register.ts';
+import { limitOf } from './limits.ts';
+import { allInSequence, entries, find, type Register } from './register.ts';
 import { applicableStatus, timeAwayOf } from './status.ts';
 import { dateOf, lastDateOf } from './time.ts';
 import type { Evaluation, LetterRow, Problem, Submission } from './types.ts';
@@ -25,7 +27,7 @@ export type RatingCondition = 'unrated' | 'outOfDate' | 'correct';
 
 /** Reads the ratings in the sequence of their times. If the times are the same, the identifier applies. */
 export function readRatings(register: Register): Ratings {
-  const months = find(register, 'limits', 'ratingMonths')?.value;
+  const months = limitOf(register, 'ratingMonths')?.value;
   const key = ({ acceptedAt, id }: Evaluation) => `${acceptedAt} ${id}`;
   const inSequence = entries(register, 'evaluations')
     .sort((a, b) => (key(a.value) < key(b.value) ? -1 : 1))
@@ -85,7 +87,7 @@ export interface LetterSequence {
 }
 
 /** Puts each airline in its position. Gives a problem if the airline before it is not there. */
-function findPositions(ratings: Ratings, date: string) {
+function findPositions(register: Register, ratings: Ratings, date: string) {
   const problems: Problem[] = [];
   const positions = new Map<string, readonly string[]>();
   for (const { path, evaluation, submission, letter } of ratings.inSequence) {
@@ -99,8 +101,14 @@ function findPositions(ratings: Ratings, date: string) {
       );
     const airlines = positions.get(letter.id) ?? [];
     const isMissing = afterAirlineId !== null && !airlines.includes(afterAirlineId);
-    const message = `At that time, "${afterAirlineId}" did not have the letter ${letter.label}. Thus, this airline is the last one with the letter.`;
-    if (isMissing) problems.push({ path, message });
+    if (isMissing)
+      problems.push({
+        path,
+        message: register.label('positionIsNotPossible', {
+          airline: afterAirlineId,
+          letter: letter.label,
+        }),
+      });
     // If there is no airline before this one, `indexOf` gives -1. Thus, this airline is the first one.
     const index = isMissing ? airlines.length : airlines.indexOf(afterAirlineId ?? '') + 1;
     positions.set(letter.id, airlines.toSpliced(index, 0, airlineId));
@@ -110,7 +118,7 @@ function findPositions(ratings: Ratings, date: string) {
 
 /** Gives a place to each airline that can have one. Also gives the problems for the data report. */
 export function findPlaces(register: Register, ratings: Ratings, date: string) {
-  const { positions, problems } = findPositions(ratings, date);
+  const { positions, problems } = findPositions(register, ratings, date);
   const getsPlace = (airlineId: string) => {
     const airline = find(register, 'airlines', airlineId);
     const status = airline && applicableStatus(register, airline, date);
@@ -120,16 +128,13 @@ export function findPlaces(register: Register, ratings: Ratings, date: string) {
     );
   };
   let last = 0;
-  const letters: LetterSequence[] = entries(register, 'letters')
-    .map(({ value }) => value)
-    .sort((a, b) => a.sequence - b.sequence)
-    .map(({ id }) => ({
-      letterId: id,
-      airlines: (positions.get(id) ?? []).map((airlineId) => {
-        if (!getsPlace(airlineId)) return { airlineId, place: null };
-        last += 1;
-        return { airlineId, place: last };
-      }),
-    }));
+  const letters: LetterSequence[] = allInSequence(register, 'letters').map(({ id }) => ({
+    letterId: id,
+    airlines: (positions.get(id) ?? []).map((airlineId) => {
+      if (!getsPlace(airlineId)) return { airlineId, place: null };
+      last += 1;
+      return { airlineId, place: last };
+    }),
+  }));
   return { letters, problems };
 }

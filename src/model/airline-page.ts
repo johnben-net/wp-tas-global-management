@@ -1,13 +1,12 @@
 // All values of one airline, for its page.
-import { type AirlineItem, describeAirline, profileOf } from './airline-list.ts';
-import { linesOf } from './answers.ts';
+import { type AirlineItem, describeAirline, profileOf } from './airline-item.ts';
 import type { TotalChange } from './changes.ts';
 import { type GlobeData, pointsOf, routeLinesOf, targetOf } from './globe-data.ts';
 import { type LevelMark, levelOf, type Mark, markOf, type Named, nameOf } from './names.ts';
 import { divide } from './numbers.ts';
-import { entries, find, type Register } from './register.ts';
+import { entries, find, type Register, rowsOn } from './register.ts';
 import type { OpenRegister } from './results.ts';
-import { fleetIn, fleetSizeIn, routesIn } from './submissions.ts';
+import { fleetIn, fleetSizeIn, isInTitle, routesIn } from './submissions.ts';
 import { dateOf } from './time.ts';
 import type { Evaluation, Submission } from './types.ts';
 
@@ -39,8 +38,10 @@ export interface AircraftItem extends Named {
   readonly quotient: number | null;
 }
 
+/** The page shows this answer as lines of text. The module `answers.ts` makes them. */
 export interface AnswerItem extends Named {
-  readonly lines: readonly string[];
+  readonly type: string;
+  readonly answer: unknown;
 }
 
 export interface AirlinePage {
@@ -64,17 +65,6 @@ export interface AirlinePage {
   readonly fleet: readonly AircraftItem[];
   readonly answers: readonly AnswerItem[];
 }
-
-/** The page shows these answers in its title and its panels. It shows all others as text. */
-const USES_IN_PANELS: readonly string[] = [
-  'airlineName',
-  'iataCode',
-  'icaoCode',
-  'country',
-  'fleet',
-  'hubs',
-  'routes',
-];
 
 function letterIn(register: Register, letterId: string): Mark | null {
   const letter = find(register, 'letters', letterId);
@@ -116,11 +106,17 @@ function describeAreas(register: Register, evaluation: Evaluation | undefined): 
   }));
 }
 
-function describeAnswers(register: Register, submission: Submission | undefined): AnswerItem[] {
+/** The answers that no panel shows on this date. Thus, if a panel stops, its answers stay on the page. */
+function describeAnswers(
+  register: Register,
+  submission: Submission | undefined,
+  date: string,
+): AnswerItem[] {
+  const ofPanels = rowsOn(register, 'panels', date).flatMap(({ uses }) => uses);
   return entries(register, 'form').flatMap(({ value: { id, label, type, use } }) => {
     const answer = submission?.answers[id];
-    if (answer === undefined || USES_IN_PANELS.includes(use)) return [];
-    return [{ id, label, lines: linesOf(register, type, answer) }];
+    if (answer === undefined || isInTitle(use) || ofPanels.includes(use)) return [];
+    return [{ id, label, type, answer }];
   });
 }
 
@@ -186,6 +182,6 @@ export function describeAirlinePage(open: OpenRegister, id: string): AirlinePage
       selectedId: null,
     },
     fleet: describeFleet(register, submission, previous),
-    answers: describeAnswers(register, submission),
+    answers: describeAnswers(register, submission, results.date),
   };
 }

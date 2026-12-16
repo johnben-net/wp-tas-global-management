@@ -140,12 +140,6 @@
       "endDate": null
     },
     {
-      "id": "areas",
-      "label": "Rating of each area",
-      "startDate": "2026-12-15",
-      "endDate": null
-    },
-    {
       "id": "area",
       "label": "Area",
       "startDate": "2026-12-15",
@@ -196,12 +190,6 @@
     {
       "id": "newForm",
       "label": "New form",
-      "startDate": "2026-12-15",
-      "endDate": null
-    },
-    {
-      "id": "profile",
-      "label": "Profile",
       "startDate": "2026-12-15",
       "endDate": null
     },
@@ -308,12 +296,6 @@
       "endDate": null
     },
     {
-      "id": "answers",
-      "label": "Other answers",
-      "startDate": "2026-12-15",
-      "endDate": null
-    },
-    {
       "id": "airlines",
       "label": "Airlines",
       "startDate": "2026-12-16",
@@ -344,6 +326,12 @@
       "endDate": null
     },
     {
+      "id": "mapSettingsWithNumber",
+      "label": "Map settings {number}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
       "id": "show",
       "label": "Show",
       "startDate": "2026-12-16",
@@ -351,31 +339,13 @@
     },
     {
       "id": "moreAirlines",
-      "label": "Hubs with 2 or more airlines",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
-      "id": "borders",
-      "label": "Country borders",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
-      "id": "airportCodes",
-      "label": "Airport codes",
+      "label": "Hubs with {number} or more airlines",
       "startDate": "2026-12-16",
       "endDate": null
     },
     {
       "id": "removeFilters",
       "label": "Remove all filters",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
-      "id": "hubsAndRoutes",
-      "label": "Hubs and routes",
       "startDate": "2026-12-16",
       "endDate": null
     },
@@ -650,66 +620,6 @@
       "endDate": null
     },
     {
-      "id": "ratingIsOutOfDate",
-      "label": "Rating {outOfDate}",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
-      "id": "ratingIsNotSufficient",
-      "label": "Rating not sufficient",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
-      "id": "airportIsFull",
-      "label": "{airport} too full",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
-      "id": "tooManyAirlines",
-      "label": "Too many airlines",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
-      "id": "evaluationIsMissing",
-      "label": "No evaluation",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
-      "id": "noActiveAirline",
-      "label": "No {activeStatus} airline",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
-      "id": "playerIsInactive",
-      "label": "Player not {activeStatus}",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
-      "id": "airlineIsInactive",
-      "label": "Airline not {activeStatus}",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
-      "id": "higherTierIsPossible",
-      "label": "Higher tier possible",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
-      "id": "auditHasNoResult",
-      "label": "Audit with no result",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
       "id": "changeAirline",
       "label": "Change the airline to {status}",
       "startDate": "2026-12-16",
@@ -749,6 +659,438 @@
       "id": "completeAudit",
       "label": "Complete the audit: {from} to {to}",
       "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "language",
+      "label": "en-US",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "dateFormat",
+      "label": "{day} {month} {year}",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "list",
+      "label": "{first}, {next}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "codePair",
+      "label": "{first} / {next}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "itemMessage",
+      "label": "{item}: {message}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "dashboardStarts",
+      "label": "The dashboard starts. If this text stays, open the page again.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "languageIsNotCorrect",
+      "label": "The label \"language\" must be the code of a language, for example \"en-US\".",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "datePartIsNotCorrect",
+      "label": "The label \"dateFormat\" contains \"{part}\". Use only these parts: {parts}.",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "fileIsNotJson",
+      "label": "The file is not correct JSON.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "fileIsMissing",
+      "label": "This file is missing.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "itemIsMissing",
+      "label": "There is no item \"{id}\" in {kind}.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "rowStopped",
+      "label": "The row \"{id}\" in {kind} stopped on {date}.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "versionIsNotCorrect",
+      "label": "The version of the table must be {version}.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "identifierIsNotUnique",
+      "label": "The identifier \"{id}\" is in the data 2 times.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "fieldIsNotInSchema",
+      "label": "The field \"{field}\" is not in the schema.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "possibleValues",
+      "label": "Use one of these: {values}.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "valueIsNotUnique",
+      "label": "\"{value}\" is in the list 2 times.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "fieldsAreNotComplete",
+      "label": "Give a value to all of these fields, or to none: {fields}.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "schemaIsMissing",
+      "label": "There is no schema \"{id}\".",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "sequenceIsNotUnique",
+      "label": "The sequence number {sequence} is in the table 2 times.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "useIsNotUnique",
+      "label": "More than one question has the use \"{use}\".",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "useIsMissing",
+      "label": "No question has the use \"{use}\".",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "typeHasNoSchema",
+      "label": "There is no schema for the type \"{type}\".",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "typeIsNotCorrect",
+      "label": "The type must be \"{type}\".",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "pageIsNotUnique",
+      "label": "More than one page opens the {kind}.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "lastLevelHasMaximum",
+      "label": "Only the last level must have no maximum.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "maximumIsNotUnique",
+      "label": "2 levels have the maximum {maximum} of {measure}.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "limitIsNecessary",
+      "label": "The limit \"{id}\" is necessary.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "identifierIsNotCorrect",
+      "label": "The identifier must be \"{id}\".",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "locationIsNotCorrect",
+      "label": "The location must be {location}.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "noQuestionApplied",
+      "label": "No question applied on this date.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "answerIsMissing",
+      "label": "The answer to \"{question}\" is missing.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "questionDidNotApply",
+      "label": "The question \"{id}\" did not apply on this date.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "areaIsMissing",
+      "label": "The area \"{id}\" is missing.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "areaDoesNotApply",
+      "label": "The area \"{id}\" does not apply.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "areaIsNotUnique",
+      "label": "The area \"{id}\" is in the evaluation 2 times.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "noteIsMissing",
+      "label": "The area \"{id}\" must have a note, because its letter is not the highest one.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "positionIsNotCorrect",
+      "label": "An airline cannot have a position after the same airline.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "positionIsNotPossible",
+      "label": "At that time, \"{airline}\" did not have the letter {letter}. Thus, this airline is the last one with the letter.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "endIsBeforeStart",
+      "label": "An end date is before its start date.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "evaluationIsBeforeSubmission",
+      "label": "The evaluation is before its submission.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "resultIsBeforeAudit",
+      "label": "The result is before the start of the audit.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "changesAreNotInSequence",
+      "label": "The changes are not in the sequence of their times.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "previousItemIsDifferent",
+      "label": "You cannot change or remove a previous item.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "fieldCannotChange",
+      "label": "You cannot change this field.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "startIsNotCorrect",
+      "label": "A new record must have only one change, \"{id}\".",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "recordIsRemoved",
+      "label": "You cannot remove a record.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "recordIsNotCorrect",
+      "label": "The file is not a correct record.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "staffMemberIsDifferent",
+      "label": "The staff member in the record does not agree with the GitHub account.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "timeIsAfterCheck",
+      "label": "A time is after the time of the check.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "dateIsAfterCheck",
+      "label": "A date is after the date of the check.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "playerIsNotKnown",
+      "label": "The record does not show which player it is about.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "recordIsAboutStaffMember",
+      "label": "You cannot add or change a record about your status, your tier, or your airlines.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "airlinesAreMoreThanMaximum",
+      "label": "The player has {number} airlines, and the maximum is {maximum}.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "previousPositionIsDifferent",
+      "label": "A new evaluation changes the position of this previous evaluation. Use the time at this moment for the new evaluation.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "submissionIsNotNewest",
+      "label": "The airline has a newer submission. Examine that submission.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "accountIsNotStaffMember",
+      "label": "This GitHub account is not a staff member.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "onlyOwnerCanChange",
+      "label": "Only the owner can change this file.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "pullRequestIsNotNew",
+      "label": "The pull request does not agree with a new change in `main`. Make it again.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "fileIsLink",
+      "label": "This must be a file, not a link.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "ownerMustAdd",
+      "label": "This pull request does not change only records. The owner must add it.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "recordsAreAdded",
+      "label": "The records are in the register: {commit}",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "addRecords",
+      "label": "Add the records of pull request #{number}",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "dataTotal",
+      "label": "{files} files, {problems} problems",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "formTitle",
+      "label": "## Airline form",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "formExample",
+      "label": "## Example",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "formQuestion",
+      "label": "- **{question}:**",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "formNote",
+      "label": "*({note})*",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "formAnswer",
+      "label": "  - {line}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "voluntary",
+      "label": "voluntary",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "draftsAreMissing",
+      "label": "There are no drafts in {folder}.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "valuesAreMissing",
+      "label": "There are no values for \"{item}\". You can use: {views}.",
+      "startDate": "2026-12-15",
       "endDate": null
     }
   ]

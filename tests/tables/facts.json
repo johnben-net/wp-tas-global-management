@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "rating",
+      "label": "Below the rating on the airline page",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "values": [
+        {
+          "id": "playerLink",
+          "labelId": "player"
+        },
+        {
+          "id": "tier",
+          "labelId": "tier"
+        },
+        {
+          "id": "status",
+          "labelId": "status"
+        },
+        {
+          "id": "formDate",
+          "labelId": "formDate"
+        },
+        {
+          "id": "lastDate",
+          "labelId": "lastDate"
+        },
+        {
+          "id": "newForm",
+          "labelId": "newForm"
+        }
+      ]
+    },
+    {
+      "id": "totals",
+      "label": "The large numbers on the airline page",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "values": [
+        {
+          "id": "fleetSize",
+          "labelId": "fleetSize"
+        },
+        {
+          "id": "movements",
+          "labelId": "movements"
+        },
+        {
+          "id": "routes",
+          "labelId": "routes"
+        }
+      ]
+    },
+    {
+      "id": "profile",
+      "label": "Below the large numbers on the airline page",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "values": [
+        {
+          "id": "flightsForEachAircraft",
+          "labelId": "flightsForEachAircraft"
+        },
+        {
+          "id": "flightsForEachRoute",
+          "labelId": "flightsForEachRoute"
+        },
+        {
+          "id": "shareOfCountry",
+          "labelId": "shareOfCountry"
+        }
+      ]
+    },
+    {
+      "id": "airlineOnMap",
+      "label": "The selected airline on the world map",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "values": [
+        {
+          "id": "country",
+          "labelId": "country"
+        },
+        {
+          "id": "playerLink",
+          "labelId": "player"
+        },
+        {
+          "id": "tier",
+          "labelId": "tier"
+        },
+        {
+          "id": "fleetSize",
+          "labelId": "fleetSize"
+        },
+        {
+          "id": "routes",
+          "labelId": "routes"
+        }
+      ]
+    },
+    {
+      "id": "airportOnMap",
+      "label": "The selected airport on the world map",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "values": [
+        {
+          "id": "movements",
+          "labelId": "movements"
+        },
+        {
+          "id": "realMovements",
+          "labelId": "realMovements"
+        },
+        {
+          "id": "capacity",
+          "labelId": "dailyCapacity"
+        },
+        {
+          "id": "basis",
+          "labelId": "basis"
+        },
+        {
+          "id": "fairShare",
+          "labelId": "fairShare"
+        }
+      ]
+    }
+  ]
+}

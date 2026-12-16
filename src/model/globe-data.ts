@@ -1,9 +1,10 @@
 // The points and the lines that a globe shows.
 import type { LevelMark, Named } from './names.ts';
 import { divide } from './numbers.ts';
-import { find, type Register } from './register.ts';
+import { find, type Register, rowsOn } from './register.ts';
+import type { OpenRegister } from './results.ts';
 import { routeListIn } from './submissions.ts';
-import type { CongestionName, Submission } from './types.ts';
+import type { CongestionName, LayerId, Submission } from './types.ts';
 
 /** These 2 values are in degrees. */
 export interface Position {
@@ -74,3 +75,9 @@ export function targetOf(
   const ends = lines.flatMap(({ from, to }) => [from, to]);
   return { id, positions: [...points.map(({ position }) => position), ...ends] };
 }
+
+/** The items that a globe shows when a person opens the page. The layer table selects them. */
+export const firstLayers = ({ register, results }: OpenRegister): readonly LayerId[] =>
+  rowsOn(register, 'layers', results.date)
+    .filter(({ isShownFirst }) => isShownFirst)
+    .map(({ id }) => id);

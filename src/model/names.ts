@@ -1,6 +1,6 @@
 // The names that a page shows for the items of the register.
 import { divide } from './numbers.ts';
-import { find, type Register, rowsOn } from './register.ts';
+import { find, type Register, rowsInSequence } from './register.ts';
 import type { CongestionName, FunctionName, Kinds, LevelRow, Row } from './types.ts';
 
 /** An item with the name that a person reads. */
@@ -18,6 +18,10 @@ export interface Mark extends Named {
 export interface LevelMark extends Named {
   readonly function: CongestionName;
 }
+
+/** Compares 2 names in the language of the label table, not in the one of the browser. */
+export const nameComparison = (register: Register): ((a: string, b: string) => number) =>
+  new Intl.Collator(register.label('language')).compare;
 
 type TableWithLabel = {
   [Kind in keyof Kinds]: Kinds[Kind] extends Row ? Kind : never;
@@ -40,11 +44,7 @@ const levelMarkOf = ({ id, label, function: name }: LevelRow): LevelMark => ({
 
 /** The levels that apply on a date, in their sequence. */
 export function levelsOn(register: Register, date: string): LevelMark[] {
-  return rowsInSequence(register, date).map(levelMarkOf);
-}
-
-function rowsInSequence(register: Register, date: string): LevelRow[] {
-  return rowsOn(register, 'levels', date).sort((a, b) => a.sequence - b.sequence);
+  return rowsInSequence(register, 'levels', date).map(levelMarkOf);
 }
 
 /** The values of an airport that give its level. */
@@ -53,7 +53,7 @@ type Measures = Readonly<Record<'movements', number> & Record<LevelRow['measure'
 /** The level of an airport. If a value is missing, the airport can only have a level without it. */
 export function levelOf(register: Register, airport: Measures, date: string): LevelMark | null {
   let isKnown = true;
-  for (const level of rowsInSequence(register, date)) {
+  for (const level of rowsInSequence(register, 'levels', date)) {
     const quotient = divide(airport.movements, airport[level.measure]);
     if (quotient === null) isKnown = false;
     else if (level.maximum === null) return levelMarkOf(level);

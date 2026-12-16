@@ -1,6 +1,8 @@
 // The symbol of a congestion level, with its color. The color also applies to the text after it.
 import type { ReactNode } from 'react';
 import type { CongestionName } from '../../model/types.ts';
+import congestion from '../styles/congestion.module.css';
+import { join } from '../styles/join.ts';
 import { Hidden } from './hidden.tsx';
 import css from './level.module.css';
 
@@ -13,7 +15,7 @@ interface LevelProps {
 
 export function Level({ as, label, children }: LevelProps) {
   return (
-    <span className={`${css.level} ${css[as]}`}>
+    <span className={join(congestion[as], css.level)}>
       <span className={css.symbol} />
       {label && <Hidden>{label}</Hidden>}
       {children}

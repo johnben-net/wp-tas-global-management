@@ -1,5 +1,6 @@
 // Some values with their names.
 import type { ReactNode } from 'react';
+import text from '../styles/text.module.css';
 import css from './facts.module.css';
 
 interface FactsProps {
@@ -11,7 +12,7 @@ export function Facts({ items }: FactsProps) {
     <dl className={css.facts}>
       {items.map(({ label, value }) => (
         <div key={label} className={css.fact}>
-          <dt>{label}</dt>
+          <dt className={text.label}>{label}</dt>
           <dd>{value}</dd>
         </div>
       ))}

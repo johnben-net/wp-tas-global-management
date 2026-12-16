@@ -8,7 +8,8 @@
       "endDate": null,
       "sequence": 10,
       "parentId": null,
-      "isKeyOnTelephone": true
+      "isKeyOnTelephone": true,
+      "opens": ["airports", "countries"]
     },
     {
       "id": "airlines",
@@ -17,7 +18,8 @@
       "endDate": null,
       "sequence": 20,
       "parentId": null,
-      "isKeyOnTelephone": true
+      "isKeyOnTelephone": true,
+      "opens": []
     },
     {
       "id": "airline",
@@ -26,7 +28,8 @@
       "endDate": null,
       "sequence": 21,
       "parentId": "airlines",
-      "isKeyOnTelephone": false
+      "isKeyOnTelephone": false,
+      "opens": ["airlines"]
     },
     {
       "id": "airports",
@@ -35,7 +38,8 @@
       "endDate": null,
       "sequence": 30,
       "parentId": null,
-      "isKeyOnTelephone": false
+      "isKeyOnTelephone": false,
+      "opens": []
     },
     {
       "id": "countries",
@@ -44,7 +48,8 @@
       "endDate": null,
       "sequence": 40,
       "parentId": null,
-      "isKeyOnTelephone": false
+      "isKeyOnTelephone": false,
+      "opens": []
     },
     {
       "id": "players",
@@ -53,7 +58,8 @@
       "endDate": null,
       "sequence": 50,
       "parentId": null,
-      "isKeyOnTelephone": false
+      "isKeyOnTelephone": false,
+      "opens": ["players"]
     },
     {
       "id": "staff",
@@ -62,7 +68,8 @@
       "endDate": null,
       "sequence": 60,
       "parentId": null,
-      "isKeyOnTelephone": false
+      "isKeyOnTelephone": false,
+      "opens": []
     }
   ]
 }

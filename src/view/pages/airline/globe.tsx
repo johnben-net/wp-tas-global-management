@@ -1,27 +1,14 @@
-import type { AirlinePage } from '../../../model/airline-page.ts';
-import { levelsOn } from '../../../model/names.ts';
+import { RegisterGlobe } from '../../assemblies/register-globe.tsx';
 import { useDashboard } from '../../dashboard.ts';
-import { Globe as GlobePart } from '../../parts/globe/globe.tsx';
-import { Legend } from '../../parts/legend.tsx';
-import { Panel } from '../../parts/panel.tsx';
 import { Stack } from '../../parts/stack.tsx';
+import type { ContentProps } from './content.ts';
 
-export function Globe({ page }: { readonly page: AirlinePage }) {
-  const { open, label, readLand, openPage } = useDashboard();
+export function Content({ page: { globe } }: ContentProps) {
+  const { label, openItem } = useDashboard();
   return (
-    <Panel title={label('hubsAndRoutes')}>
-      <Stack isSmall>
-        <GlobePart
-          label={label('globe')}
-          larger={label('larger')}
-          smaller={label('smaller')}
-          readLand={readLand}
-          data={page.globe}
-          onSelect={(id) => openPage('map', id)}
-          legend={<Legend items={levelsOn(open.register, open.results.date)} />}
-        />
-        {page.globe.lines.length === 0 && <p>{label('noRouteList')}</p>}
-      </Stack>
-    </Panel>
+    <Stack isSmall>
+      <RegisterGlobe data={globe} onSelect={(id) => openItem('airports', id)} />
+      {globe.lines.length === 0 && <p>{label('noRouteList')}</p>}
+    </Stack>
   );
 }

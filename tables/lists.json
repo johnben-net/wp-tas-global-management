@@ -1,0 +1,808 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "airlines",
+      "label": "The airlines that are on all pages",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "tablet",
+      "hasSteps": true,
+      "function": null,
+      "emptyId": "emptyRegister",
+      "notFoundId": "noAirlines",
+      "columns": [
+        {
+          "id": "sign",
+          "labelId": "rating",
+          "width": "symbol",
+          "position": "start",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "condition",
+          "labelId": "condition",
+          "width": "code",
+          "position": "line",
+          "labelOn": "none",
+          "isLessImportant": false
+        },
+        {
+          "id": "name",
+          "labelId": "airline",
+          "width": "name",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "codes",
+          "labelId": "codes",
+          "width": "code",
+          "position": "hidden",
+          "labelOn": "wide",
+          "isLessImportant": true
+        },
+        {
+          "id": "country",
+          "labelId": "country",
+          "width": "text",
+          "position": "part",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "player",
+          "labelId": "player",
+          "width": "code",
+          "position": "part",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "tier",
+          "labelId": "tier",
+          "width": "text",
+          "position": "hidden",
+          "labelOn": "wide",
+          "isLessImportant": true
+        },
+        {
+          "id": "fleetSize",
+          "labelId": "fleet",
+          "width": "number",
+          "position": "hidden",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "hubs",
+          "labelId": "hubs",
+          "width": "rest",
+          "position": "line",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "formDate",
+          "labelId": "formDate",
+          "width": "date",
+          "position": "hidden",
+          "labelOn": "wide",
+          "isLessImportant": false
+        }
+      ]
+    },
+    {
+      "id": "otherAirlines",
+      "label": "The airlines that are not on all pages",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "tablet",
+      "hasSteps": true,
+      "function": null,
+      "emptyId": "emptyRegister",
+      "notFoundId": "noAirlines",
+      "columns": [
+        {
+          "id": "sign",
+          "labelId": "rating",
+          "width": "symbol",
+          "position": "start",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "name",
+          "labelId": "airline",
+          "width": "name",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "codes",
+          "labelId": "codes",
+          "width": "code",
+          "position": "hidden",
+          "labelOn": "wide",
+          "isLessImportant": true
+        },
+        {
+          "id": "country",
+          "labelId": "country",
+          "width": "text",
+          "position": "part",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "player",
+          "labelId": "player",
+          "width": "code",
+          "position": "part",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "tier",
+          "labelId": "tier",
+          "width": "text",
+          "position": "hidden",
+          "labelOn": "wide",
+          "isLessImportant": true
+        },
+        {
+          "id": "fleetSize",
+          "labelId": "fleet",
+          "width": "number",
+          "position": "hidden",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "hubs",
+          "labelId": "hubs",
+          "width": "rest",
+          "position": "line",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "statusFrom",
+          "labelId": "status",
+          "width": "date",
+          "position": "line",
+          "labelOn": "wide",
+          "isLessImportant": false
+        }
+      ]
+    },
+    {
+      "id": "airports",
+      "label": "The airports with a hub",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "tablet",
+      "hasSteps": true,
+      "function": null,
+      "emptyId": "emptyRegister",
+      "notFoundId": "noAirports",
+      "columns": [
+        {
+          "id": "airport",
+          "labelId": "airport",
+          "width": "rest",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "country",
+          "labelId": "country",
+          "width": "text",
+          "position": "line",
+          "labelOn": "wide",
+          "isLessImportant": true
+        },
+        {
+          "id": "movements",
+          "labelId": "movements",
+          "width": "number",
+          "position": "part",
+          "labelOn": "all",
+          "isLessImportant": false
+        },
+        {
+          "id": "realMovements",
+          "labelId": "realMovements",
+          "width": "number",
+          "position": "hidden",
+          "labelOn": "wide",
+          "isLessImportant": true
+        },
+        {
+          "id": "capacity",
+          "labelId": "capacity",
+          "width": "number",
+          "position": "part",
+          "labelOn": "all",
+          "isLessImportant": false
+        },
+        {
+          "id": "congestion",
+          "labelId": "congestion",
+          "width": "text",
+          "position": "line",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "airlines",
+          "labelId": "airlines",
+          "width": "rest",
+          "position": "line",
+          "labelOn": "wide",
+          "isLessImportant": false
+        }
+      ]
+    },
+    {
+      "id": "countries",
+      "label": "The countries of the airlines",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "tablet",
+      "hasSteps": true,
+      "function": null,
+      "emptyId": "emptyRegister",
+      "notFoundId": "noCountries",
+      "columns": [
+        {
+          "id": "name",
+          "labelId": "country",
+          "width": "name",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "movements",
+          "labelId": "movements",
+          "width": "number",
+          "position": "part",
+          "labelOn": "all",
+          "isLessImportant": false
+        },
+        {
+          "id": "realMovements",
+          "labelId": "realMovements",
+          "width": "number",
+          "position": "part",
+          "labelOn": "all",
+          "isLessImportant": false
+        },
+        {
+          "id": "share",
+          "labelId": "share",
+          "width": "text",
+          "position": "line",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "airlines",
+          "labelId": "airlines",
+          "width": "rest",
+          "position": "line",
+          "labelOn": "wide",
+          "isLessImportant": false
+        }
+      ]
+    },
+    {
+      "id": "players",
+      "label": "The players",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "tablet",
+      "hasSteps": true,
+      "function": null,
+      "emptyId": "noPlayersInRegister",
+      "notFoundId": "noPlayers",
+      "columns": [
+        {
+          "id": "name",
+          "labelId": "player",
+          "width": "name",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "tier",
+          "labelId": "tier",
+          "width": "name",
+          "position": "end",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "status",
+          "labelId": "status",
+          "width": "code",
+          "position": "part",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "statusDate",
+          "labelId": "from",
+          "width": "date",
+          "position": "hidden",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "numberOfAirlines",
+          "labelId": "airlines",
+          "width": "code",
+          "position": "line",
+          "labelOn": "all",
+          "isLessImportant": false
+        },
+        {
+          "id": "airlines",
+          "labelId": "airlineNames",
+          "width": "rest",
+          "position": "line",
+          "labelOn": "none",
+          "isLessImportant": false
+        },
+        {
+          "id": "months",
+          "labelId": "months",
+          "width": "number",
+          "position": "part",
+          "labelOn": "all",
+          "isLessImportant": false
+        }
+      ]
+    },
+    {
+      "id": "decisions",
+      "label": "The decisions that the staff can make",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "tablet",
+      "hasSteps": true,
+      "function": null,
+      "emptyId": "noDecisions",
+      "notFoundId": null,
+      "columns": [
+        {
+          "id": "cause",
+          "labelId": "cause",
+          "width": "name",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "player",
+          "labelId": "player",
+          "width": "code",
+          "position": "part",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "airline",
+          "labelId": "airline",
+          "width": "name",
+          "position": "line",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "startDate",
+          "labelId": "from",
+          "width": "date",
+          "position": "hidden",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "decision",
+          "labelId": "decision",
+          "width": "rest",
+          "position": "line",
+          "labelOn": "wide",
+          "isLessImportant": false
+        }
+      ]
+    },
+    {
+      "id": "corrections",
+      "label": "The problems that a player has time to correct",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "tablet",
+      "hasSteps": true,
+      "function": "caution",
+      "emptyId": "noCorrections",
+      "notFoundId": null,
+      "columns": [
+        {
+          "id": "cause",
+          "labelId": "cause",
+          "width": "name",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "player",
+          "labelId": "player",
+          "width": "code",
+          "position": "part",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "airline",
+          "labelId": "airline",
+          "width": "name",
+          "position": "line",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "lastDate",
+          "labelId": "lastDateToCorrect",
+          "width": "date",
+          "position": "line",
+          "labelOn": "all",
+          "isLessImportant": false
+        },
+        {
+          "id": "remainingDays",
+          "labelId": "remainingDays",
+          "width": "text",
+          "position": "hidden",
+          "labelOn": "wide",
+          "isLessImportant": true
+        },
+        {
+          "id": "decision",
+          "labelId": "decisionAfterDate",
+          "width": "rest",
+          "position": "line",
+          "labelOn": "all",
+          "isLessImportant": false
+        }
+      ]
+    },
+    {
+      "id": "dataReport",
+      "label": "The problems in the data",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "tablet",
+      "hasSteps": true,
+      "function": "problem",
+      "emptyId": "noProblems",
+      "notFoundId": null,
+      "columns": [
+        {
+          "id": "record",
+          "labelId": "record",
+          "width": "rest",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "problem",
+          "labelId": "problem",
+          "width": "rest",
+          "position": "line",
+          "labelOn": "wide",
+          "isLessImportant": false
+        }
+      ]
+    },
+    {
+      "id": "areas",
+      "label": "The areas of the last evaluation",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "telephone",
+      "hasSteps": false,
+      "function": null,
+      "emptyId": "unrated",
+      "notFoundId": null,
+      "columns": [
+        {
+          "id": "name",
+          "labelId": "area",
+          "width": "code",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "letter",
+          "labelId": "letter",
+          "width": "code",
+          "position": "end",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "notes",
+          "labelId": "notes",
+          "width": "rest",
+          "position": "line",
+          "labelOn": "wide",
+          "isLessImportant": false
+        }
+      ]
+    },
+    {
+      "id": "hubs",
+      "label": "The hubs of one airline",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "telephone",
+      "hasSteps": false,
+      "function": null,
+      "emptyId": "notGiven",
+      "notFoundId": null,
+      "columns": [
+        {
+          "id": "airport",
+          "labelId": "airport",
+          "width": "rest",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "movements",
+          "labelId": "movements",
+          "width": "number",
+          "position": "part",
+          "labelOn": "all",
+          "isLessImportant": false
+        },
+        {
+          "id": "share",
+          "labelId": "share",
+          "width": "percent",
+          "position": "part",
+          "labelOn": "all",
+          "isLessImportant": false
+        },
+        {
+          "id": "congestion",
+          "labelId": "congestion",
+          "width": "text",
+          "position": "line",
+          "labelOn": "wide",
+          "isLessImportant": false
+        }
+      ]
+    },
+    {
+      "id": "fleet",
+      "label": "The fleet of one airline",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "telephone",
+      "hasSteps": false,
+      "function": null,
+      "emptyId": "notGiven",
+      "notFoundId": null,
+      "columns": [
+        {
+          "id": "name",
+          "labelId": "aircraft",
+          "width": "name",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "number",
+          "labelId": "number",
+          "width": "number",
+          "position": "end",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "change",
+          "labelId": "change",
+          "width": "number",
+          "position": "part",
+          "labelOn": "all",
+          "isLessImportant": false
+        },
+        {
+          "id": "meter",
+          "labelId": "meter",
+          "width": "rest",
+          "position": "line",
+          "labelOn": "none",
+          "isLessImportant": false
+        }
+      ]
+    },
+    {
+      "id": "evaluations",
+      "label": "All evaluations of one airline",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "telephone",
+      "hasSteps": false,
+      "function": null,
+      "emptyId": null,
+      "notFoundId": null,
+      "columns": [
+        {
+          "id": "date",
+          "labelId": "evaluation",
+          "width": "date",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "letter",
+          "labelId": "letter",
+          "width": "rest",
+          "position": "end",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "fleetSize",
+          "labelId": "fleet",
+          "width": "number",
+          "position": "part",
+          "labelOn": "all",
+          "isLessImportant": false
+        }
+      ]
+    },
+    {
+      "id": "mapAirlines",
+      "label": "The airlines on the world map",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "always",
+      "hasSteps": false,
+      "function": null,
+      "emptyId": "emptyRegister",
+      "notFoundId": "noAirlines",
+      "columns": [
+        {
+          "id": "sign",
+          "labelId": "rating",
+          "width": "symbol",
+          "position": "start",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "name",
+          "labelId": "airline",
+          "width": "name",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "condition",
+          "labelId": "condition",
+          "width": "code",
+          "position": "line",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "hubs",
+          "labelId": "hubs",
+          "width": "rest",
+          "position": "line",
+          "labelOn": "wide",
+          "isLessImportant": false
+        }
+      ]
+    },
+    {
+      "id": "hubsOnMap",
+      "label": "The hubs of the selected airline on the world map",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "always",
+      "hasSteps": false,
+      "function": null,
+      "emptyId": "notGiven",
+      "notFoundId": null,
+      "columns": [
+        {
+          "id": "level",
+          "labelId": "congestion",
+          "width": "symbol",
+          "position": "start",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "airport",
+          "labelId": "airport",
+          "width": "name",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "movements",
+          "labelId": "movements",
+          "width": "number",
+          "position": "line",
+          "labelOn": "all",
+          "isLessImportant": false
+        }
+      ]
+    },
+    {
+      "id": "airlinesAtAirport",
+      "label": "The airlines at the selected airport on the world map",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "always",
+      "hasSteps": false,
+      "function": null,
+      "emptyId": "notGiven",
+      "notFoundId": null,
+      "columns": [
+        {
+          "id": "sign",
+          "labelId": "rating",
+          "width": "symbol",
+          "position": "start",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "name",
+          "labelId": "airline",
+          "width": "name",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "share",
+          "labelId": "share",
+          "width": "percent",
+          "position": "part",
+          "labelOn": "all",
+          "isLessImportant": false
+        },
+        {
+          "id": "movements",
+          "labelId": "movements",
+          "width": "number",
+          "position": "part",
+          "labelOn": "all",
+          "isLessImportant": false
+        }
+      ]
+    }
+  ]
+}

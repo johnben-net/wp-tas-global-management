@@ -1,4 +1,5 @@
 // Changes the movements of fingers, a mouse, a wheel, and keys into movements of the globe.
+import type { GlobeSettings } from './settings.ts';
 
 interface Point {
   readonly x: number;
@@ -12,15 +13,12 @@ export interface GestureTasks {
   readonly point: (point: Point) => void;
 }
 
-/** With a smaller movement, a person selects a point and does not turn the globe. */
-const SMALLEST_DRAG = 5;
-const WHEEL = 0.0016;
 /** Each key shows more of the area in its direction. Thus, the globe moves in the other direction. */
 const KEYS: Readonly<Record<string, readonly [right: number, down: number]>> = {
-  ArrowLeft: [40, 0],
-  ArrowRight: [-40, 0],
-  ArrowUp: [0, 40],
-  ArrowDown: [0, -40],
+  ArrowLeft: [1, 0],
+  ArrowRight: [-1, 0],
+  ArrowUp: [0, 1],
+  ArrowDown: [0, -1],
 };
 
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -28,6 +26,7 @@ const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 /** Gives a function that stops the gestures. */
 export function startGestures(
   element: HTMLElement,
+  settings: () => GlobeSettings,
   { drag, zoom, select, point }: GestureTasks,
 ): () => void {
   const stop = new AbortController();
@@ -62,7 +61,7 @@ export function startGestures(
         point(now);
         return;
       }
-      if (start !== null && distance(start, now) < SMALLEST_DRAG) return;
+      if (start !== null && distance(start, now) < settings().smallestDrag) return;
       start = null;
       fingers.set(event.pointerId, now);
       const other = [...fingers].find(([id]) => id !== event.pointerId)?.[1];
@@ -94,7 +93,7 @@ export function startGestures(
       // If the page is higher than the screen, the wheel moves the page.
       if (document.documentElement.scrollHeight > window.innerHeight) return;
       event.preventDefault();
-      zoom(Math.exp(-event.deltaY * WHEEL));
+      zoom(Math.exp(-event.deltaY * settings().wheelSpeed));
     },
     { signal, passive: false },
   );
@@ -104,7 +103,8 @@ export function startGestures(
       const movement = KEYS[event.key];
       if (movement === undefined) return;
       event.preventDefault();
-      drag(...movement);
+      const [right, down] = movement.map((direction) => direction * settings().keyDrag);
+      drag(right ?? 0, down ?? 0);
     },
     { signal },
   );

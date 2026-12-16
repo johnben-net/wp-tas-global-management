@@ -2,27 +2,12 @@
   display: flex;
   align-items: center;
   gap: var(--space-small);
+  color: var(--level);
 }
 .symbol {
   flex: none;
   width: var(--size-symbol);
   height: var(--size-symbol);
   background: currentcolor;
-  mask: var(--symbol) center / contain no-repeat;
-}
-.low {
-  --symbol: var(--congestion-low-symbol);
-  color: var(--congestion-low);
-}
-.moderate {
-  --symbol: var(--congestion-moderate-symbol);
-  color: var(--congestion-moderate);
-}
-.high {
-  --symbol: var(--congestion-high-symbol);
-  color: var(--congestion-high);
-}
-.notGiven {
-  --symbol: var(--congestion-not-given-symbol);
-  color: var(--congestion-not-given);
+  mask: var(--level-symbol) center / contain no-repeat;
 }

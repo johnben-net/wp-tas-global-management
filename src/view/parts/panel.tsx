@@ -1,5 +1,8 @@
 // A frame with a title.
 import { type ReactNode, useId } from 'react';
+import frame from '../styles/frame.module.css';
+import { join } from '../styles/join.ts';
+import text from '../styles/text.module.css';
 import css from './panel.module.css';
 
 interface PanelProps {
@@ -12,8 +15,8 @@ interface PanelProps {
 export function Panel({ title, children, hasScroll }: PanelProps) {
   const id = useId();
   return (
-    <section className={css.panel} aria-labelledby={id}>
-      <h2 className={css.title} id={id}>
+    <section className={join(frame.frame, css.panel)} aria-labelledby={id}>
+      <h2 className={join(text.label, css.title)} id={id}>
         {title}
       </h2>
       {hasScroll ? <div className={css.scroll}>{children}</div> : children}

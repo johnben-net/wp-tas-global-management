@@ -4,19 +4,19 @@
   flex: 1;
   align-self: center;
   height: var(--size-meter);
-  background: repeating-linear-gradient(
-    to right,
-    var(--color-line) 0 var(--size-line),
-    var(--color-background) 0 var(--size-tick)
-  );
+  --tick: var(--color-line);
 }
 .value {
   display: block;
   width: round(calc(var(--value) * 100%), var(--size-tick));
   height: 100%;
+  --tick: currentcolor;
+}
+.meter,
+.value {
   background: repeating-linear-gradient(
     to right,
-    currentcolor 0 var(--size-line),
+    var(--tick) 0 var(--size-line),
     var(--color-background) 0 var(--size-tick)
   );
 }
@@ -24,5 +24,5 @@
   position: absolute;
   inset-block: calc(-1 * var(--space-tiny)) 0;
   inset-inline-start: calc(var(--full) * 100%);
-  border-inline-end: var(--size-line) solid var(--color-title);
+  border-inline-end: var(--size-line) var(--line-frame) var(--color-limit);
 }

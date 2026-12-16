@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/tables/panels",
+  "description": "One panel of the airline page. The label is its title.",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "width": {
+      "description": "The part of the row that the panel uses. The theme gives the dimension.",
+      "enum": ["third", "half", "twoThirds"]
+    },
+    "uses": {
+      "description": "The answers that the panel shows. The panel \"answers\" shows each answer that has no other panel.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "/common#/$defs/use"
+      }
+    }
+  },
+  "required": ["sequence", "width", "uses"],
+  "unevaluatedProperties": false
+}

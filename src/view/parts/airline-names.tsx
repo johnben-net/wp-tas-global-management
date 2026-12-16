@@ -1,6 +1,6 @@
 // Some airlines in one line, each with its rating. A text can come after the name, for example its share.
-import type { Sign as SignData } from '../../model/airline-list.ts';
-import css from './airline-names.module.css';
+import type { Sign as SignData } from '../../model/airline-item.ts';
+import styles from '../styles/items.module.css';
 import { Link } from './link.tsx';
 import { Sign } from './sign.tsx';
 
@@ -15,7 +15,7 @@ export function AirlineNames<
   Item extends { readonly id: string; readonly label: string; readonly sign: SignData },
 >({ items, textOf, addressOf }: AirlineNamesProps<Item>) {
   return (
-    <span className={css.names}>
+    <span className={styles.items}>
       {items.map((item) => (
         <span key={item.id}>
           <Sign sign={item.sign} /> <Link address={addressOf?.(item)}>{item.label}</Link>{' '}

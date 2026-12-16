@@ -22,7 +22,7 @@ test('the capacity comes from a source, then from the runways, then from the rea
     });
     const { register, problems } = readCorrectRegister(files);
     assert.deepEqual(problems, []);
-    const { dailyCapacity, basis } = capacityOf(register, 'UBN');
+    const { dailyCapacity, basis } = capacityOf(register, 'UBN', '2027-01-01');
     return [dailyCapacity, basis];
   };
   const all = { dailyMovements: 300, runways: 2, published: 900 };
@@ -34,6 +34,16 @@ test('the capacity comes from a source, then from the runways, then from the rea
   assert.deepEqual(capacity({ dailyMovements: 1548, runways: 1 }), [1548, 'averageMovements']);
   assert.deepEqual(capacity({ ...all, dailyMovements: 950 }), [950, 'averageMovements']);
   assert.deepEqual(capacity({}), [null, null]);
+});
+
+test('a published capacity applies until its end date', () => {
+  const files = edit(sampleFiles(), 'world/capacities.json', ({ rows }) =>
+    Object.assign(rows[0], { dailyCapacity: 900, endDate: '2028-01-01' }),
+  );
+  const { register } = readCorrectRegister(files);
+  const basisOn = (date: string) => capacityOf(register, 'UBN', date).basis;
+  assert.equal(basisOn('2027-12-31'), 'publishedCapacity');
+  assert.notEqual(basisOn('2028-01-01'), 'publishedCapacity');
 });
 
 test('each airline gets the same share, and the others get the part that is not in use', () => {
@@ -119,13 +129,17 @@ test('only runways that can operate at the same time count', () => {
     direction,
     middle: { east, north: 0 },
   });
-  assert.equal(countRunways([]), null);
-  assert.equal(countRunways([runway(0, 0)]), 1);
-  assert.equal(countRunways([runway(0, 0), runway(0, 2000)]), 2);
+  const limits = { length: 1500, angle: 15, distance: 760 };
+  const count = (runways: readonly Runway[]) => countRunways(runways, limits);
+  assert.equal(count([]), null);
+  assert.equal(count([runway(0, 0)]), 1);
+  assert.equal(count([runway(0, 0), runway(0, 2000)]), 2);
   // The directions 0 and 180 are the same runway direction.
-  assert.equal(countRunways([runway(0, 0), runway(180, 2000)]), 2);
-  assert.equal(countRunways([runway(0, 0), runway(0, 400)]), 1);
-  assert.equal(countRunways([runway(0, 0), runway(90, 2000)]), 1);
-  assert.equal(countRunways([runway(0, 0), runway(0, 2000, 900)]), 1);
-  assert.equal(countRunways([runway(0, 0, 900)]), 1);
+  assert.equal(count([runway(0, 0), runway(180, 2000)]), 2);
+  assert.equal(count([runway(0, 0), runway(0, 400)]), 1);
+  assert.equal(count([runway(0, 0), runway(90, 2000)]), 1);
+  assert.equal(count([runway(0, 0), runway(0, 2000, 900)]), 1);
+  assert.equal(count([runway(0, 0, 900)]), 1);
+  // The limits select the runways.
+  assert.equal(countRunways([runway(0, 0), runway(0, 400)], { ...limits, distance: 300 }), 2);
 });

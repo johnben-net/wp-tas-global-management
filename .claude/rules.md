@@ -59,8 +59,9 @@ Correct the cause of a problem, not its effect.
 ## 3. One location, one name
 
 - **One name for one item.** The data field, the code, and the dashboard use the same name. The glossary in the specification gives the names.
-- **No values in the code.** Each limit, label, and text is in a table. Each color, font, dimension, and symbol is in a theme.
-- **No identifiers of rows in the code.** The code reads the properties of a row. Only the identifiers of limits, labels, and pages can be in the code.
+- **No values in the code.** The code contains no number, no text, no name of a page, and no format that a person can select. Each limit, label, and text is in a table. Each color, font, dimension, symbol, and movement of the globe is in a theme. This rule applies to the dashboard, the model, and the tools.
+- **Only facts are in `src/constants.ts`.** A fact is a value that no person can change, for example the number of degrees in a circle. Other modules can contain only the numbers 0, 1, and 2 of usual mathematics.
+- **No identifiers of rows in the code.** The code reads the properties of a row. Only the identifiers of limits, labels, causes, lists, facts, and layers can be in the code.
 - **Only one function calculates a value.** If 2 pages show the same value, they read the same result.
 - **A record refers to a different record with an identifier.** Do not copy the data of one record to a different record.
 - **Each value is in one record.** If you must change the same value in 2 records, one of them contains a copy. Remove the copy.
@@ -81,12 +82,23 @@ Each mechanic of the role-play is a table, and the code reads the table. The cod
 | A tier or a privilege                       | One row in the tier table or the privilege table   |
 | A status                                    | One row in the status table                        |
 | A limit of the congestion                   | One row in the level table                         |
-| A text on the dashboard                     | One row in the label table                         |
+| A text on the dashboard or in a report      | One row in the label table                         |
+| The language, or the format of a date       | One row in the label table                         |
+| A cause in the staff list, or its decision  | One row in the cause table                         |
+| A limit or a number of decimals             | One row in the limit table                         |
+| The movement and the dimensions of a globe  | One theme folder                                   |
+| The page that opens an item, as an airport  | `opens` in the page table                          |
 | The colors, type, or space of the dashboard | One theme folder                                   |
+| Only some values of a theme                 | One new theme folder with a `basis`                |
 | The theme that the dashboard uses           | `themes/selected.json`                             |
 | A page of the dashboard                     | One row in the page table and one page module      |
-| A panel of the airline page                 | One panel module and one line in the page module   |
-| A column of a list                          | One item in the page module                        |
+| The title, position, or width of a panel    | One row in the panel table                         |
+| A new panel of the airline page             | One row in the panel table and one panel module    |
+| An item that the world map can show         | One row in the layer table                         |
+| The columns of a list, and their sequence   | One row in the list table                          |
+| The values in a panel that is not a list    | One row in the facts table                         |
+| The appearance of one value on all pages    | One item in `src/view/assemblies/values.tsx`       |
+| A style that many parts use                 | One file in `src/view/styles/`                     |
 | A filter of a list                          | One item in the model module of that list          |
 | An airline property in the map settings     | One item in `src/model/world-map.ts`               |
 | An airport property in the map settings     | One item in `src/model/airport-list.ts`            |
@@ -100,9 +112,10 @@ The submission form, the checks, the airline page, and the instructions for Clau
 
 These changes also touch one more unit:
 
-- **A new text:** A page, a panel, a column, and a filter can have a name that is not in the label table. Then, add one row to the label table.
-- **A new value:** A view does not calculate. If a page must show a new value, add it to the model module of that page.
-- **A new cause in the staff list:** Add the cause to `src/model/staff-list.ts` and its decision to `src/model/staff-page.ts`. Add the 2 texts to the label table. The type check finds a decision that is missing.
+- **A new text:** A column and a filter can have a name that is not in the label table. Then, add one row to the label table.
+- **A new list, a new group of facts, or a new layer:** Also add its identifier to `src/model/types.ts`. Add the list or the facts to their page, or the new drawing to the globe. The checks find a location that you did not change.
+- **A new value:** A view does not calculate. If a page must show a new value, add it to the model module of that page. Then, add its appearance to the page. If more than one page shows this value, add its appearance to `values.tsx`.
+- **A new cause in the staff list:** Add one row to the cause table. Then, add the function that finds this cause to `src/model/staff-list.ts`. A check finds a row or a function that is missing.
 - **A new function of a color:** This is also applicable to a new symbol of a level. Add its name to the 2 schemas `common` and `theme`, and to each theme. Also add it to `src/model/types.ts` and to the part that shows it. The checks find a location that you did not change.
 
 If a change makes it necessary to touch a unit that is not in this table, the units are not correctly isolated. Correct that problem first. Then, make the change.
@@ -139,24 +152,37 @@ The code has these layers. A layer can read only the layers that this table give
 | --------- | -------------- | ----------------------------------------------------- | --------------- |
 | **Data**  | Data folders   | Tables, schemas, and records. This layer has no code. | -               |
 | **Model** | `src/model/`   | Functions that examine data and calculate values      | Data            |
-| **View**  | `src/view/`    | Pages and parts that show the results of the model    | Model           |
+| **View**  | `src/view/`    | The units that show the results of the model          | Model           |
 | **Theme** | `src/theme/`   | The change from a theme file to the names of a style  | The theme files |
 | **Start** | `src/main.tsx` | The connection of the other layers                    | All layers      |
+
+All layers with code can also read the facts in `src/constants.ts`.
 
 - The model does not read files, the time, the network, or the screen. It gets them as parameters.
 - A view does not calculate. It gets all values, their sequence, and the result of a filter from the model.
 - A view does not read a theme file. It uses only the names that the theme gives.
 - Only the start module knows all layers. Thus, you can replace one layer, and the others stay as they are.
 
+The view has these groups of modules. Each group can use only the groups above it in this table. A change to one unit applies on all the pages that use it.
+
+| Group          | Location               | Contents                                                                           |
+| -------------- | ---------------------- | ---------------------------------------------------------------------------------- |
+| **Styles**     | `src/view/styles/`     | The styles that many parts use: the types of text, the frame, and the congestion   |
+| **Parts**      | `src/view/parts/`      | Units that do not know the register, for example a key, a panel, or a table        |
+| **Assemblies** | `src/view/assemblies/` | Some parts together with data from the register, for example a list or the sources |
+| **Pages**      | `src/view/pages/`      | One module for each page, and one folder for the panels of a page                  |
+
 ### 6.2 Modules
 
 - **One function for each module.** If you must use the word "and" to give the function of a module, make 2 modules.
-- **A page does not know the other pages.** It uses only their identifiers, to make a link. If you remove a page, its links become usual text.
+- **A page does not know the other pages.** It makes a link to an item, for example an airport. The page table gives the page that opens this item. If you remove that page, its links become usual text.
+- **The key to go back reads the last page.** A page does not contain the name or the address of a different page.
 - **A part does not know the pages or the register.** It shows only the data that a page gives it. For example, a table part does not know if it shows airlines or players.
 - **A module uses only the exported items of a different module.** Export only the items that other modules use.
-- **The code finds its units.** The dashboard finds the pages in their folder. Do not write a list of the pages in a different location.
+- **An assembly does not know the pages.** If 2 pages contain the same group of parts, make one assembly. Use it on the 2 pages.
+- **The code finds its units.** The dashboard finds the pages in their folder, and the airline page finds its panels. Do not write a list of these units in a different location.
 - **Each external library is behind one module or one layer.** Only the views use React. Get the approval of the owner before you add a library.
-- **Each part has its style file.** A style applies only to its part. Thus, a change to one part does not change a different part.
+- **Each part has its style file.** A style applies only to its part. Thus, a change to one part does not change a different part. If many parts must have the same style, put it in `src/view/styles/`.
 
 ### 6.3 Themes
 
@@ -167,15 +193,43 @@ The code has these layers. A layer can read only the layers that this table give
 
 ### 6.4 Checks of the structure
 
-`tools/code-checks.ts` does these checks. They are part of `npm run check`.
+`tools/code-checks.ts` does these checks. They are part of `npm run check`. It uses these modules:
+
+- `code-text.ts` reads the code with the parser of Vite.
+- `code-values.ts` finds the numbers, the addresses, and the styles.
+- `code-words.ts` finds the texts and the names.
+- `code-styles.ts` examines the style files.
+- `code-tables.ts` compares the code with the rows of the tables.
+
+The checks do not accept a text or a number that they do not know. If the browser or a library gives a new name, add this name to `code-words.ts`.
+
+The checks find these errors:
 
 - A module reads a layer, a page, or a library that it must not read.
 - The model reads the time, the network, or the screen.
-- A color, a font, a dimension, or a symbol is not in a theme file.
-- A text on the dashboard is not in a table.
+- A color, a font, a dimension, a type of line, or a symbol is not in a theme file.
+- A number is not in a table, a theme, or `src/constants.ts`.
+- A text of the dashboard, a report, or a tool is not in a table.
 - The identifier of a row is in the code.
-- A module, an exported item, a label, a style, or a name of the theme is not in use.
-- A name of the theme, a label, a limit, or a page is missing.
+- A page gives the key to go back, or it makes an address. Also, a page opens items, but does not give their names.
+- Punctuation or a unit between 2 values is not in the label table.
+- A type in `src/model/types.ts` and its schema do not contain the same words. `tests/structure.test.ts` finds this error.
+- A module, an exported item, a style, or a name of the theme is not in use.
+- A label, a limit, a cause, a list, a group of facts, or a layer is not in use.
+- A name of the theme, a label, a limit, a cause, a list, a group of facts, or a layer is missing.
+- A page or a panel has a row, but no module. Also, it has a module, but no row.
+- The list table or the facts table selects a value that the page does not know.
+
+A check cannot find these errors. Thus, the inspection of each change must examine them:
+
+- A value in `src/constants.ts` is not a fact.
+- The code calculates a value that a person can select, and uses only 0, 1, and 2 to do it.
+- 2 units contain the same group of parts or the same styles.
+
+These texts can stay in the code, because only the owner of the code sees them:
+
+- The message of an error that stops the software
+- The messages of `code-checks.ts`, and of the tools with a name that starts with `make-` or `grading-`
 
 If you make a new rule for the structure, also add its check here. If a check cannot find the error, the rule is only a recommendation.
 
@@ -211,7 +265,8 @@ All text is in ASD-STE100 Simplified Technical English (STE), Issue 9. This incl
 - **Dashboard checks:** The tests open each page and each link, with the sample world and with the data of the repository.
 - **Screen checks:** A test cannot see the screen. After a change to a page, a part, or a theme, use `npm run sample`. Examine each changed page on a computer and at the width of a telephone.
 - **Tables of the tests:** The tests have their mechanics in `tests/tables/`. Thus, the owner can change a row in `tables/`, and the tests stay correct. If you add a property to a table, also add it there.
-- **Change checks:** The tests add, change, and remove units in a copy of the data. These units are questions, areas, letters, tiers, statuses, levels, labels, pages, and themes. All pages must continue to operate.
+- **Texts of the tests:** In the tests, each text of the label table is its identifier with its values. Thus, the owner can change all texts. Do not write the text of a label in a test.
+- **Change checks:** The tests add, change, and remove units in a copy of the data. These units are questions, areas, letters, tiers, statuses, levels, labels, limits, causes, panels, lists, facts, pages, and themes. All pages must continue to operate.
 - **Each corrected error gets a test.** Make sure that the test finds the error before you correct it.
 - Do not change a check only to get a satisfactory result.
 

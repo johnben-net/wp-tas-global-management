@@ -2,32 +2,29 @@
 import { useState } from 'react';
 import {
   AIRPORT_SEQUENCES,
-  type AirportItem,
   choicesOfAirports,
   filterAirports,
   groupAirports,
   listAirports,
 } from '../../model/airport-list.ts';
-import { creditsOf } from '../../model/credits.ts';
-import { changeGroup } from '../../model/groups.ts';
+import { Groups } from '../assemblies/groups.tsx';
+import { List } from '../assemblies/list.tsx';
+import { Sources } from '../assemblies/sources.tsx';
+import { useValues } from '../assemblies/values.tsx';
 import { type PageProps, useDashboard } from '../dashboard.ts';
-import { AirlineNames } from '../parts/airline-names.tsx';
 import { Choices } from '../parts/choices.tsx';
 import { Congestion } from '../parts/congestion.tsx';
-import { Credits } from '../parts/credits.tsx';
-import { ListField, TextField } from '../parts/field.tsx';
+import { TextField } from '../parts/field.tsx';
 import { Filters } from '../parts/filters.tsx';
-import { Groups } from '../parts/groups.tsx';
 import { endOf } from '../parts/meter.tsx';
 import { Panel } from '../parts/panel.tsx';
+import { Sequence } from '../parts/sequence.tsx';
 import { Stack } from '../parts/stack.tsx';
-import { type Column, Table } from '../parts/table.tsx';
 import { Title } from '../parts/title.tsx';
-import { useTexts } from '../texts.ts';
 
 export function Page({ title }: PageProps) {
-  const { open, label, limit, addressOf } = useDashboard();
-  const texts = useTexts();
+  const { open, label, addressOf, texts } = useDashboard();
+  const { airport, country, movements, realMovements, capacity, airlines } = useValues();
   const [filter, setFilter] = useState({
     text: '',
     selected: {},
@@ -35,78 +32,13 @@ export function Page({ title }: PageProps) {
     sequenceId: AIRPORT_SEQUENCES[0]?.id ?? '',
   });
   const all = listAirports(open);
-  const shown = filterAirports(all, filter);
+  const shown = filterAirports(open, all, filter);
   const end = endOf(all.map(({ congestion }) => congestion));
-
-  const columns: readonly Column<AirportItem>[] = [
-    {
-      id: 'airport',
-      label: label('airport'),
-      type: 'rest',
-      onNarrow: 'main',
-      show: ({ id, label: name }) => `${id} ${name}`,
-    },
-    {
-      id: 'country',
-      label: label('country'),
-      type: 'text',
-      onNarrow: 'line',
-      isLessImportant: true,
-      show: ({ country }) => country?.label ?? label('notGiven'),
-    },
-    {
-      id: 'movements',
-      label: label('movements'),
-      type: 'number',
-      onNarrow: 'part',
-      needsLabel: true,
-      show: ({ movements }) => texts.number(movements),
-    },
-    {
-      id: 'realMovements',
-      label: label('realMovements'),
-      type: 'number',
-      onNarrow: 'hidden',
-      isLessImportant: true,
-      show: ({ dailyMovements }) => texts.number(dailyMovements),
-    },
-    {
-      id: 'capacity',
-      label: label('capacity'),
-      type: 'number',
-      onNarrow: 'part',
-      needsLabel: true,
-      show: ({ dailyCapacity }) => texts.number(dailyCapacity),
-    },
-    {
-      id: 'congestion',
-      label: label('congestion'),
-      type: 'text',
-      onNarrow: 'line',
-      show: (airport) => <Congestion item={airport} end={end} percent={texts.percent} />,
-    },
-    {
-      id: 'airlines',
-      label: label('airlines'),
-      type: 'rest',
-      onNarrow: 'line',
-      show: ({ airlines }) => (
-        <AirlineNames items={airlines} textOf={({ share }) => texts.share(share)} />
-      ),
-    },
-  ];
 
   return (
     <Stack>
-      <Title
-        text={label(shown.length === 1 ? 'oneAirport' : 'numberOfAirports', {
-          number: texts.number(shown.length),
-        })}
-      >
-        {title}
-      </Title>
+      <Title text={texts.numberOf(shown.length, 'oneAirport', 'numberOfAirports')}>{title}</Title>
       <Filters
-        label={label('filters')}
         first={
           <TextField
             label={label('findAirport')}
@@ -120,45 +52,35 @@ export function Page({ title }: PageProps) {
           selected={filter.selected}
           onChange={(selected) => setFilter({ ...filter, selected })}
         />
-        <ListField
-          label={label('sequence')}
-          items={AIRPORT_SEQUENCES.map(({ id }) => ({ id, label: label(id) }))}
+        <Sequence
+          items={AIRPORT_SEQUENCES}
           value={filter.sequenceId}
           onChange={(sequenceId) => setFilter({ ...filter, sequenceId })}
         />
-        {groupAirports(open, all, filter.removed).map((property) => (
-          <Groups
-            key={property.id}
-            property={property}
-            onChange={(...change) =>
-              setFilter({ ...filter, removed: changeGroup(filter.removed, ...change) })
-            }
-          />
-        ))}
+        <Groups
+          properties={groupAirports(open, all, filter.removed)}
+          removed={filter.removed}
+          onChange={(removed) => setFilter({ ...filter, removed })}
+        />
       </Filters>
       <Panel title={label('hubs')}>
-        <Table
-          columns={columns}
+        <List
+          id="airports"
           items={shown}
-          empty={label(all.length === 0 ? 'emptyRegister' : 'noAirports')}
-          narrow="tablet"
-          addressOf={({ id }) => addressOf('map', id)}
-          steps={{
-            rows: limit('listRows'),
-            label: (added) => label('showMore', { added, number: texts.number(shown.length) }),
+          total={all.length}
+          values={{
+            airport,
+            country,
+            movements,
+            realMovements,
+            capacity,
+            congestion: (item) => <Congestion item={item} end={end} percent={texts.percent} />,
+            airlines,
           }}
+          addressOf={({ id }) => addressOf('airports', id)}
         />
       </Panel>
-      {all.length > 0 && (
-        <Panel title={label('sources')}>
-          <Credits
-            items={creditsOf(
-              open.register,
-              all.flatMap(({ sourceIds }) => sourceIds),
-            )}
-          />
-        </Panel>
-      )}
+      <Sources items={all} />
     </Stack>
   );
 }

@@ -1,0 +1,6 @@
+/* Some items after each other. They use more lines if the space is not sufficient. */
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-tiny) var(--space-large);
+}

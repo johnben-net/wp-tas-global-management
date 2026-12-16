@@ -60,6 +60,21 @@
         }
       },
       "required": ["id", "label", "startDate", "endDate"]
+    },
+    "use": {
+      "description": "The function of an answer. The model reads each use, but not \"showOnly\".",
+      "enum": [
+        "playerName",
+        "airlineName",
+        "iataCode",
+        "icaoCode",
+        "country",
+        "fleet",
+        "hubs",
+        "routes",
+        "routeList",
+        "showOnly"
+      ]
     }
   }
 }

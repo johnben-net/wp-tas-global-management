@@ -11,6 +11,7 @@ import {
 } from '../src/model/airport-list.ts';
 import { COUNTRY_SEQUENCES, filterCountries, listCountries } from '../src/model/country-list.ts';
 import { creditsOf } from '../src/model/credits.ts';
+import { firstLayers } from '../src/model/globe-data.ts';
 import { changeGroup } from '../src/model/groups.ts';
 import { find } from '../src/model/register.ts';
 import { openRegister } from '../src/model/results.ts';
@@ -96,11 +97,23 @@ test('the selected item stays on the map if the filters do not find it', () => {
 
 test('an address with a country selects the country, and a different address keeps the filter', () => {
   const filter = { ...NO_MAP_FILTER, needsMoreAirlines: true };
-  const selected = { country: 'PT' };
-  const airlines = { ...NO_MAP_FILTER.airlines, selected };
-  assert.deepEqual(filterOf(map, 'PT', filter), { ...NO_MAP_FILTER, airlines });
+  const airlinesOf = (country: string) => ({
+    ...NO_MAP_FILTER.airlines,
+    selected: { country },
+  });
+  const portugal = filterOf(map, 'PT', filter);
+  const expected = { airlines: airlinesOf('PT'), countryInAddress: 'PT' };
+  assert.deepEqual(portugal, { ...NO_MAP_FILTER, ...expected });
   for (const id of ['', 'LIS', 'lusovia', 'no-item'])
     assert.equal(filterOf(map, id, filter), filter);
+  // The address of one item keeps the country. The address of the full map shows all countries again.
+  assert.equal(filterOf(map, 'LIS', portugal), portugal);
+  assert.equal(filterOf(map, '', portugal), NO_MAP_FILTER);
+  // A country that the person selected stays.
+  const selected = { ...portugal, airlines: airlinesOf('GB') };
+  assert.equal(filterOf(map, '', selected), selected);
+  const manual = { ...NO_MAP_FILTER, airlines: airlinesOf('PT') };
+  assert.equal(filterOf(map, '', manual), manual);
 });
 
 test('the map settings give the number of filters and only the values on the map', () => {
@@ -134,9 +147,17 @@ test('the map settings give the number of filters and only the values on the map
   for (const { id } of properties) assert.ok(find(open.register, 'labels', id), id);
 });
 
+test('a globe shows only the layers that the table selects on that date', () => {
+  assert.deepEqual(firstLayers(open), ['borders', 'airportCodes']);
+  const stopped = edit(sampleWorld(), 'tables/layers.json', (table) => {
+    rowIn(table, 'borders').endDate = SAMPLE_DATE;
+  });
+  assert.deepEqual(firstLayers(mapOf(stopped).open), ['airportCodes']);
+});
+
 test('the list of airports has the correct sequence and filters', () => {
   const filter = { text: '', selected: {}, removed: {}, sequenceId: 'congestion' };
-  const list = (changes: object) => filterAirports(airports, { ...filter, ...changes });
+  const list = (changes: object) => filterAirports(open, airports, { ...filter, ...changes });
   const values = list({}).map(({ congestion }) => congestion ?? -1);
   assert.deepEqual(
     values,
@@ -168,9 +189,9 @@ test('the list of countries adds the movements of all its airlines', () => {
   const shares = portugal?.airlines.map(({ share }) => share ?? 0) ?? [];
   assert.ok(Math.abs((portugal?.share ?? 0) - shares.reduce((a, b) => a + b)) < 1e-9);
   // Norway has no data from the real world. Thus, it is last.
-  const sorted = filterCountries(countries, { text: '', sequenceId: 'share' });
+  const sorted = filterCountries(open, countries, { text: '', sequenceId: 'share' });
   assert.deepEqual([sorted.at(-1)?.id, sorted.at(-1)?.share], ['NO', null]);
-  const found = filterCountries(countries, { text: 'thistle', sequenceId: 'name' });
+  const found = filterCountries(open, countries, { text: 'thistle', sequenceId: 'name' });
   assert.deepEqual(idsOf(found), ['GB']);
 });
 

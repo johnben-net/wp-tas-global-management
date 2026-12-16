@@ -34,13 +34,11 @@ staff
 staff member
 staff members
 world
-#
 # From network-board/docs (SPEC.md and DECISIONS.md), counted on 2026-12-15:
 # airline 129, owner 117, airport 110, role 47, hub 22, player 18, database 10
 airport
 owner
 role
-#
 # From airline-simulator.com (home page and FAQ), read on 2026-12-15
 day
 finance
@@ -48,7 +46,6 @@ range
 departure
 take-off
 landing
-#
 # New terms of this project. The document tells you what each one is.
 activity
 area
@@ -80,14 +77,12 @@ Route list
 row
 table
 week
-#
 # Air transport: usual technical nouns
 cargo
 passenger
 traffic right
 traffic rights
 Traffic rights
-#
 # Documents and software: usual technical nouns
 chart
 map
@@ -197,7 +192,6 @@ link
 links
 sea
 year
-#
 # From the specification: names of values, pages, and sources
 airport share
 country share
@@ -219,7 +213,6 @@ Coordinated Universal Time
 OurAirports
 World Bank
 registered carrier departures
-#
 # From the owner's message of 2026-12-15 on changes to the form, ratings, and appearance
 mechanic
 question
@@ -234,7 +227,6 @@ picture
 Personal data
 real name
 real world
-#
 # From the owner's message of 2026-12-15 on tiers and reputation
 alliance
 badge
@@ -253,7 +245,6 @@ behavior
 operational
 reputation
 reward
-#
 # Names
 Clipper
 Clipper status
@@ -344,10 +335,8 @@ semicolon
 medical condition
 polite
 city
-draft
 drafts
 quotient
-parameter
 parameters
 
 # Terms of the dashboard and its themes:
@@ -389,7 +378,6 @@ styles
 export
 exports
 exported
-#
 # Parts of the dashboard: technical nouns
 key
 keys
@@ -414,11 +402,9 @@ axis
 camera
 canvas
 coast
-coasts
 degree
 degrees
 dot
-dots
 draw
 draws
 drawing
@@ -430,7 +416,6 @@ fingers
 geometry
 gesture
 gestures
-globe
 horizon
 lake
 lakes
@@ -469,7 +454,6 @@ TopoJSON
 wheel
 zoom
 border
-borders
 center
 narrow
 Norway
@@ -478,7 +462,6 @@ Real world
 arrival
 class
 menu
-#
 # From the form of the owner, 2026-12-16
 Discord username
 Aircraft inventory
@@ -511,7 +494,6 @@ ICAO code
 ICAO codes
 ISO code
 ISO 3166
-United Kingdom
 # Grading of airlines
 grading
 grader
@@ -533,7 +515,6 @@ China Northern Airlines
 Fair share
 published capacities
 published data
-real movements
 plan
 plans
 summer
@@ -543,3 +524,19 @@ meridian
 quotation mark
 quotation marks
 comma
+decimal
+decimals
+digit
+digits
+percentage
+mathematics
+trail
+punctuation
+parser
+assembly
+assemblies
+laptop
+laptops
+basis
+focus
+folders

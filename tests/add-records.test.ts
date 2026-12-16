@@ -118,36 +118,36 @@ test('stops changes that are not correct, and does not change `main`', () => {
   });
   const badLine = { id: 'x', '\n::set-output name=add::true': 1 };
   const errors: readonly [head: string, account: string, message: RegExp][] = [
-    [openFiles(1, withEvaluation()), 'x', /not a staff member/],
+    [openFiles(1, withEvaluation()), 'x', /accountIsNotStaffMember/],
     [
       openFiles(
         2,
         edit(BEFORE, 'tables/limits.json', (table) => table.rows.pop()),
       ),
       'pat-account',
-      /tables\/limits.json: Only the owner/,
+      /tables\/limits\.json: onlyOwnerCanChange/,
     ],
     [
       openFiles(3, new Map([['tools/add-records.ts', 'console.log("bad code")']])),
       'pat-account',
-      /tools\/add-records.ts: Only the owner/,
+      /tools\/add-records\.ts: onlyOwnerCanChange/,
     ],
     [
       openFiles(4, new Map([['.github/workflows/records.yml', 'on: push']])),
       'pat-account',
-      /records.yml: Only the owner/,
+      /records\.yml: onlyOwnerCanChange/,
     ],
     [
       open(5, () => symlinkSync(record, join(work, 'records/audits/link.json'))),
       'pat-account',
-      /link.json: This must be a file, not a link/,
+      /link\.json: fileIsLink/,
     ],
     [
       openFiles(6, add(new Map(), 'records/audits/x.json', badLine)),
       'pat-account',
       /x.json: .*::set-output/,
     ],
-    [open(7, () => rmSync(join(work, BO))), 'pat-account', /cannot remove a record/],
+    [open(7, () => rmSync(join(work, BO))), 'pat-account', /recordIsRemoved/],
   ];
   errors.forEach(([head, account, message], index) => {
     const { status, output } = addRecords(index + 1, head, account);
@@ -166,7 +166,7 @@ test('does not add the code of the owner automatically', () => {
     'owner-account',
   );
   assert.equal(status, 0, output);
-  assert.match(output, /The owner must add it/);
+  assert.match(output, /ownerMustAdd/);
   assert.equal(main(), start);
 });
 
@@ -184,7 +184,7 @@ test('only one of 2 pull requests can use the last position for an airline', () 
   assert.equal(addRecords(1, first).status, 0);
   const { status, output } = addRecords(2, second);
   assert.equal(status, 1);
-  assert.match(output, /3 airlines, and the maximum is 2/);
+  assert.match(output, /airlinesAreMoreThanMaximum maximum=2 number=3/);
   assert.ok(isInMain(first));
   assert.ok(!isInMain(second));
 });
@@ -198,7 +198,7 @@ test('stops a pull request that changes the same field as a different pull reque
   assert.equal(addRecords(1, first).status, 0);
   const { status, output } = addRecords(2, second);
   assert.equal(status, 1);
-  assert.match(output, /does not agree with a new change in `main`/);
+  assert.match(output, /pullRequestIsNotNew/);
 });
 
 test('does the checks again if `main` changes at the same time', () => {

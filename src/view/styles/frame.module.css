@@ -1,0 +1,5 @@
+/* The line around a part. The part gives its color. If not, the line has the color of the text. */
+.frame {
+  border: var(--size-line) var(--line-frame);
+  border-radius: var(--size-corner);
+}

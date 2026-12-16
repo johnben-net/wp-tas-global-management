@@ -89,7 +89,12 @@ function calculateFrom(
     const rating = ratingOn(ratings, id, date);
     const sequence = places.letters.flatMap((letter) => letter.airlines);
     const profileOf = (submission: Submission | undefined) =>
-      submission ? makeProfile(register, airports, submission, status?.isInShares === true) : null;
+      submission
+        ? makeProfile(register, airports, submission, {
+            isInShares: status?.isInShares === true,
+            date,
+          })
+        : null;
     const result = {
       id,
       playerId,

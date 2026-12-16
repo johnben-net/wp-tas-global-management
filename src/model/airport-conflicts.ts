@@ -1,4 +1,5 @@
 // The airports where the airlines together have more movements than the capacity.
+import { limitOf } from './limits.ts';
 import { type AirportResult, examineAirports } from './market.ts';
 import type { Ratings } from './ratings.ts';
 import { entries, find, type Register } from './register.ts';
@@ -21,7 +22,7 @@ export interface AirportConflict {
 /** This does not include an airport with only one airline. The evaluation of that airline shows the problem. */
 function airlinesInConflict(airport: AirportResult | undefined) {
   const airlines = (airport?.airlines ?? []).filter(({ movements }) => movements > 0);
-  return airport?.fairShare == null || airlines.length < 2 ? [] : airlines;
+  return airport?.fairShare == null || airlines.length <= 1 ? [] : airlines;
 }
 
 export function findConflicts(
@@ -29,7 +30,7 @@ export function findConflicts(
   ratings: Ratings,
   date: string,
 ): AirportConflict[] {
-  const limit = find(register, 'limits', 'correctionMonths');
+  const limit = limitOf(register, 'correctionMonths');
   if (limit === undefined) return [];
   const known = new Map<string, ReadonlyMap<string, AirportResult>>();
   const airportsOn = (on: string) => {

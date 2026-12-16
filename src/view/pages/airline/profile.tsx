@@ -1,42 +1,37 @@
-import type { AirlinePage } from '../../../model/airline-page.ts';
-import { useLabel } from '../../labels.ts';
+import type { TotalChange } from '../../../model/changes.ts';
+import { useFacts } from '../../assemblies/facts.ts';
+import { useDashboard } from '../../dashboard.ts';
 import { Facts } from '../../parts/facts.tsx';
 import { Figures } from '../../parts/figures.tsx';
-import { Panel } from '../../parts/panel.tsx';
 import { Stack } from '../../parts/stack.tsx';
-import { useTexts } from '../../texts.ts';
+import type { ContentProps } from './content.ts';
 
-export function Profile({ page }: { readonly page: AirlinePage }) {
-  const label = useLabel();
-  const texts = useTexts();
-  const { totals, airline } = page;
-  const figures = [
-    { label: label('fleetSize'), total: totals.fleetSize },
-    { label: label('movements'), total: totals.movements },
-    { label: label('routes'), total: totals.routes },
-  ].map((item) => ({
-    label: item.label,
-    value: texts.number(item.total.after),
-    text: texts.totalChange(item.total),
-  }));
-  const facts = [
-    { label: label('flightsForEachAircraft'), value: texts.decimal(page.flightsForEachAircraft) },
-    { label: label('flightsForEachRoute'), value: texts.decimal(page.flightsForEachRoute) },
-    ...(airline.country === null
-      ? []
-      : [
-          {
-            label: label('shareOfCountry', { country: airline.country.label }),
-            value: texts.percent(page.countryShare),
-          },
-        ]),
-  ];
+export function Content({ page }: ContentProps) {
+  const { label, texts } = useDashboard();
+  const country = page.airline.country?.label;
+  const figureOf = (total: TotalChange) => ({
+    value: texts.number(total.after),
+    text: texts.totalChange(total),
+  });
+  const totals = useFacts('totals', page.totals, {
+    fleetSize: ({ fleetSize }) => figureOf(fleetSize),
+    movements: ({ movements }) => figureOf(movements),
+    routes: ({ routes }) => figureOf(routes),
+  });
+  const facts = useFacts(
+    'profile',
+    page,
+    {
+      flightsForEachAircraft: (item) => texts.decimal(item.flightsForEachAircraft),
+      flightsForEachRoute: (item) => texts.decimal(item.flightsForEachRoute),
+      shareOfCountry: (item) => (country ? texts.percent(item.countryShare) : null),
+    },
+    { country: country ?? label('notGiven') },
+  );
   return (
-    <Panel title={label('profile')}>
-      <Stack>
-        <Figures items={figures} />
-        <Facts items={facts} />
-      </Stack>
-    </Panel>
+    <Stack>
+      <Figures items={totals.map(({ label: name, value }) => ({ label: name, ...value }))} />
+      <Facts items={facts} />
+    </Stack>
   );
 }

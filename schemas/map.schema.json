@@ -28,6 +28,27 @@
       "type": "integer",
       "minimum": 1
     },
+    "details": {
+      "description": "The numbers that `tools/make-land.ts` used. All distances are on a sphere with the radius 1.",
+      "type": "object",
+      "properties": {
+        "difference": {
+          "description": "A person cannot see a smaller difference from the original line",
+          "type": "number",
+          "minimum": 0
+        },
+        "smallestLand": {
+          "type": "number",
+          "minimum": 0
+        },
+        "smallestLake": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": ["difference", "smallestLand", "smallestLake"],
+      "additionalProperties": false
+    },
     "arcs": {
       "description": "Each arc is a line. It has the longitude and the latitude of its first point, and then the steps to each subsequent point.",
       "type": "array",
@@ -60,6 +81,6 @@
       }
     }
   },
-  "required": ["schemaVersion", "source", "scale", "arcs", "land", "borders"],
+  "required": ["schemaVersion", "source", "scale", "details", "arcs", "land", "borders"],
   "additionalProperties": false
 }

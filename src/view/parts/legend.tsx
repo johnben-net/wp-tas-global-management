@@ -1,7 +1,7 @@
 // The symbols of the congestion levels, with their names.
 import type { LevelMark } from '../../model/names.ts';
 import { useLabel } from '../labels.ts';
-import css from './legend.module.css';
+import styles from '../styles/items.module.css';
 import { Level } from './level.tsx';
 
 interface LegendProps {
@@ -11,7 +11,7 @@ interface LegendProps {
 export function Legend({ items }: LegendProps) {
   const label = useLabel();
   return (
-    <div className={css.legend}>
+    <div className={styles.items}>
       <span>{label('congestion')}</span>
       {items.map((item) => (
         <Level key={item.id} as={item.function}>

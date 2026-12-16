@@ -58,7 +58,7 @@ The name of the repository is `wp-tas-global-management`.
 | Folder | Contents | Changed by |
 |---|---|---|
 | `records/` | Players, airlines, submissions, evaluations, audits, and alliances | Staff members |
-| `tables/` | The mechanics: form, airline types, areas, letters, statuses, tiers, privileges, limits, levels, pages, labels, and staff | Owner |
+| `tables/` | The mechanics: form, airline types, areas, letters, statuses, tiers, privileges, limits, levels, pages, panels, lists, facts, layers, labels, causes, and staff | Owner |
 | `world/` | Countries, airports, published capacities, aircraft types, and world rules | Owner |
 | `maps/` | The land areas and the borders that a globe shows | Owner |
 | `schemas/` | One schema for each record type, for each table, for the themes, and for the maps | Owner |
@@ -76,7 +76,7 @@ All records and tables are JSON files. Each file has a version number, `schemaVe
 
 Each row in a table has an identifier, a label, a start date, and an end date. The end date is empty while the row is in use. The row does not apply on its end date. The identifier of a row contains only letters and numbers, for example `clipperSilver`. The code uses the properties of a row and does not contain its identifier.
 
-Only the limits, the labels, and the pages are different. The code contains their identifiers, because it must know the function of each one.
+Only the limits, the labels, the causes, the lists, the facts, and the layers are different. The code contains their identifiers, because it must know the function of each one. It does not contain their values or their texts.
 
 If a row has a color on the dashboard, the row gives the name of a function from section 8.1. It does not give the color. For example, the row of the letter C gives the name "caution".
 
@@ -194,14 +194,26 @@ All limits are a **(proposal)**.
 | `removalMonths` | 3 | The time from INACTIVE until the staff can remove an airline |
 | `awayMonths` | 6 | The maximum time in `timeAway` that does not count |
 | `runwayMovements` | 720 | The movements that one runway can have in one day. The register uses it only if no source gives the capacity of the airport. |
+| `runwayLength` | 1,500 m | A shorter runway does not increase the capacity of an airport |
+| `runwayAngle` | 15 degrees | The largest angle between 2 parallel runways |
+| `runwayDistance` | 760 m | The smallest distance between 2 parallel runways that can operate at the same time |
 | `listRows` | 50 | The number of rows that a list shows first |
+| `decimals` | 1 | The decimals of a number that is not a full number |
+| `decimalPercent` | 1% | The distance from 0% and 100% in which a percentage has decimals |
+| `toolDigits` | 4 | The digits of a number that `tools/show.ts` gives |
+| `sendCycles` | 5 | The number of times that GitHub tries to add the records of one pull request |
+| `sharedAirlines` | 2 | The smallest number of airlines at a hub that the filter of the world map shows |
+
+Each limit has a unit, and the schema gives the smallest and the largest value for each unit. For example, a limit in months can be from 1 to 60.
 
 If you change a limit or a tier, also write the date of the change in the `startDate` of `correctionMonths`. Then, each player gets the full correction time.
 
-### 4.8 Staff and labels
+### 4.8 Staff, labels, and causes
 
 - **Staff:** one row for each staff member, with the GitHub account and the Discord name. If the staff member is also a player, the row has the identifier of the player.
-- **Labels:** all the text that the dashboard shows and that is not in a different table.
+- **Labels:** all the text of the dashboard, the data report, the form, and the tools that is not in a different table. The label `language` gives the format of numbers and the names of the months. The labels `list`, `codePair`, and `itemMessage` give the punctuation between 2 texts.
+- **Format of a date:** the label `dateFormat` can contain `{day}`, `{dayWithZero}`, `{month}`, `{fullMonth}`, `{monthNumber}`, `{monthNumberWithZero}`, `{year}`, and `{shortYear}`. For example, `{day} {month} {year}` gives "10 Mar 2027".
+- **Causes:** one row for each cause in the staff list. The property `decisionId` selects the label of the decision. If a row gets an end date, the staff list does not show this cause after that date.
 
 ### 4.9 Levels of the congestion
 
@@ -224,8 +236,51 @@ Each page has one row. The identifier of the row is also the name of its module 
 | `sequence` | The position of the page. The page with the smallest number opens first. |
 | `parentId` | The page that opens this page. If it is empty, the page has a key at the bottom of the screen. |
 | `isKeyOnTelephone` | If No, the key is behind the key "More" on a telephone |
+| `opens` | The types of items that this page opens, for example airports. All links to these items go to this page. Only one page can open each type. |
 
 If a page gets an end date, the dashboard does not show its key and its links. The other pages do not change.
+
+A page that opens items must also export the function `nameOfItem`. The key to go back uses it. A check finds a page without this function.
+
+### 4.11 Panels and layers
+
+The airline page has one row for each panel in the table `panels`. The identifier of the row is also the name of its module in `src/view/pages/airline/`. The label is the title of the panel, and `sequence` gives its position. `width` gives the part of the line that the panel uses. The theme gives the number of columns for each width.
+
+The property `uses` gives the answers that the panel shows, for example the fleet. The panel "Other answers" shows each answer that no other panel shows. Thus, if a panel gets an end date, its answers stay on the page.
+
+The world map has one row for each item in the table `layers`. A person can show these items or remove them. These items are the borders, the airport codes, and the routes. `isShownFirst` tells if the map shows the item when a person opens the page.
+
+If a row gets an end date, the page does not show that panel or that item.
+
+### 4.12 Lists and facts
+
+The table `lists` has one row for each list of the dashboard, for example the airlines or the hubs of one airline. The table `facts` has one row for each group of values that is not a list. An example is the values below the rating of an airline. The labels of these rows only help the owner. The dashboard does not show them.
+
+Each row of `lists` has these properties:
+
+| Property | Function |
+|---|---|
+| `columns` | The columns in their sequence. The owner can add, move, or remove a column. |
+| `shortLines` | The screens that show each item as some short lines, not as a line with columns |
+| `hasSteps` | If Yes, the list first shows only the number of items in the limit `listRows` |
+| `function` | The name of a function from section 8.1 for all text in the list. It can be empty. |
+| `emptyId` | The label of the text if the list has no items |
+| `notFoundId` | The label of the text if the filters find no items |
+
+Each column has these properties:
+
+| Property | Function |
+|---|---|
+| `id` | The name of the value in the code |
+| `labelId` | The label of the title |
+| `width` | The name of a column width. The theme gives its dimension. |
+| `position` | The position of the value in the short lines |
+| `labelOn` | The screens that show the title |
+| `isLessImportant` | If Yes, a laptop does not show the column |
+
+Each row of `facts` has only `values`. Each value has an `id` and a `labelId`, as a column does.
+
+A check finds a value that the code of the page does not know. `src/view/assemblies/values.tsx` gives the values that more than one page uses.
 
 ## 5. Records
 
@@ -328,13 +383,13 @@ The record has the identifier, the name, the start date, and the player who star
 - The sources do not count the same movements. For example, some sources include private aircraft. The table of sources gives these differences.
 - The register uses only sources that let other persons show their data. The dashboard shows the text in `credit` for each source.
 
-The file `maps/land.json` contains the land areas and the borders of the globe. It comes from Natural Earth, which is in the public domain. It is not a table of the register, because no record uses it. To make the file again, use `tools/make-land.ts`.
+The file `maps/land.json` contains the land areas and the borders of the globe. It comes from Natural Earth, which is in the public domain. It is not a table of the register, because no record uses it. To make the file again, use `tools/make-land.ts`. The file also contains its source and the numbers that select the points of each coast.
 
 The text of a world rule must be clear without more data. For example, it gives a number of months, not only "a new airline".
 
 To add a published capacity, the owner adds one row to `world/capacities.json`. If the source gives the movements in one year, divide them by 365. If it gives the movements in one hour, multiply them by 16. The label of the row gives the number in the source.
 
-The number of runways includes only runways that are open and have a length of 1,500 m or more. Runways with different directions count as one runway, because the aircraft can get near each other. Parallel runways count as one runway if the distance between them is less than 760 m. To calculate the numbers again, use `tools/make-runways.ts`.
+The number of runways includes only runways that are open and not shorter than `runwayLength`. Section 4.7 gives the limits. Runways with different directions count as one runway, because the aircraft can get near each other. Parallel runways count as one runway if the distance between them is less than `runwayDistance`. To calculate the numbers again, use `tools/make-runways.ts`.
 
 ## 6. Calculated values
 
@@ -525,7 +580,7 @@ All persons can open the dashboard. It does not contain private data. Each page 
 | Staff list | The items in section 6.4: first the decisions to make, then the problems that a player has time to correct. Each item has its cause, its dates, and the decision. A large screen also shows the days until the last date. Also the data report, which shows each problem in the data. |
 
 - The first page is the world map. **(proposal)**
-- The map settings contain filters for the country, the congestion, the rating, and the hubs with 2 or more airlines. They can also show or remove the borders, the airport codes, and the routes.
+- The map settings contain filters for the country, the congestion, the rating, and the hubs with a minimum of `sharedAirlines` airlines. They can also show or remove the borders, the airport codes, and the routes.
 - A person turns the globe with a finger, a mouse, or the arrow keys. A wheel makes it larger or smaller if the page is not higher than the screen.
 - The address of the map can contain an airline, an airport, or a country. Thus, the lists of airports and countries open the map at the applicable item.
 - The address of the page "Players" can contain a player. Thus, the name of a player on the airline page and on the map opens the page "Players" with only this player.
@@ -533,6 +588,7 @@ All persons can open the dashboard. It does not contain private data. Each page 
 - Each color has a label or a symbol with the same function.
 - A table that is too wide for a telephone shows each row as some short lines.
 - Use short text. Do not add text that tells how a page or a rating operates.
+- The key to go back shows the name of the last page or item, and opens it. If a person opened an address directly, the page table gives this key. The browser keeps the last pages of each address. Thus, the key stays correct if a person uses the keys of the browser or opens the page again.
 - Each item has an address. Thus, a person can send a link to an airline on Discord.
 
 ### 8.1 Themes
@@ -541,15 +597,19 @@ The owner can change the appearance of the dashboard when this is necessary. The
 
 A theme is one folder in `themes/`. It contains `theme.json` and the font files. `themes/selected.json` selects the theme that the dashboard uses. To get a new appearance, add one theme folder and change that selection.
 
+A theme can use the values of a different theme as its basis. The property `basis` gives the name of that theme folder. Then, the new theme gives only the values that are different, and it can use the fonts of its basis. For example, a theme with a different color for the titles contains only its label, its basis, and that color.
+
 A theme gives a value to each of these names:
 
 | Group | Names |
 |---|---|
-| Functions | Background, text, title, text that a person writes, item that a person can select, selected item, frame, line, correct, usual, caution, problem, and new |
+| Functions | Background, text, title, text that a person writes, item that a person can select, selected item, frame, line, focus, limit of a meter, correct, usual, caution, problem, and new |
 | Congestion | The color and the symbol for low, moderate, high, and not given |
-| Type | The font, the dimension, and the type of letters for the text, the labels, the titles, the values, and the rating |
-| Space and dimensions | The space between the parts, the lines, the corners, the keys, the meters, and the columns of the tables |
+| Type | The font, the dimension, the weight, and the type of letters for the text, the labels, the titles, the values, and the rating |
+| Space and dimensions | The space between the parts, the columns of each panel width, the lines, the corners, the keys, the meters, the fields, the panels near the globe, and the columns of the tables |
+| Lines | The type of line for a frame and for the rows of a table, and the corners of the lines on a globe |
 | Dimensions of a globe | The smallest height, the largest symbol, and the dots of the land areas |
+| Operation of a globe | The limits of its zoom, its movement, and the effect of a key or a wheel. Also the grid, the points of the coasts, and the smallest land area. |
 | Symbols | The symbols to go back, to open an item, to select from a list, to make the globe larger or smaller, and for an option |
 | Map | The land areas, the sea, the coasts, the borders, the grid, and the routes. Each one is a color, or a name of the group "Functions". |
 
@@ -575,7 +635,7 @@ The theme has 8 colors. Each color has the functions in this table and no other 
 |---|---|
 | Black | The background |
 | Green | Text, values, and a correct condition |
-| White | Titles, the data that a person writes, a usual condition, and the routes on a globe |
+| White | Titles, the data that a person writes, the focus, the limit of a meter, a usual condition, and the routes on a globe |
 | Cyan | Items that a person can select, and selected items |
 | Yellow | A condition that can become a problem, and data that is OUT OF DATE |
 | Red | A problem |

@@ -1,16 +1,7 @@
 // The part of the world that a person sees. A person or the page can move it.
+import { DEGREES_IN_CIRCLE, DEGREES_IN_HALF_CIRCLE } from '../../../constants.ts';
+import type { GlobeSettings } from './settings.ts';
 import { areaOf, degreesFor, type Vector, type View } from './sphere.ts';
-
-const SMALLEST_ZOOM = 0.7;
-const LARGEST_ZOOM = 16;
-/** The largest zoom that the page uses. Thus, a person can see where the points are. */
-const LARGEST_ZOOM_FOR_POINTS = 4;
-/** The farthest point is then near the edge of the frame. */
-const PART_OF_FRAME = 0.85;
-/** At the poles, a person cannot find a direction. */
-const LARGEST_LATITUDE = 85;
-/** In milliseconds */
-const TIME = 650;
 
 /** The circle that contains the full globe if the zoom is 1. */
 export interface Frame {
@@ -27,19 +18,23 @@ interface State extends Frame {
 
 const between = (smallest: number, value: number, largest: number) =>
   Math.min(largest, Math.max(smallest, value));
-const withLimits = (state: State): State => ({
+const withLimits = (
+  state: State,
+  { largestLatitude, smallestZoom, largestZoom }: GlobeSettings,
+): State => ({
   ...state,
-  latitude: between(-LARGEST_LATITUDE, state.latitude, LARGEST_LATITUDE),
-  zoom: between(SMALLEST_ZOOM, state.zoom, LARGEST_ZOOM),
+  latitude: between(-largestLatitude, state.latitude, largestLatitude),
+  zoom: between(smallestZoom, state.zoom, largestZoom),
 });
 
 /** Gives a state between 2 states. The part is from 0 to 1. */
 function stateBetween(start: State, end: State, part: number): State {
   // Slow at the start and at the end
-  const eased = part < 0.5 ? 4 * part ** 3 : 1 - (2 - 2 * part) ** 3 / 2;
+  const eased = (1 - Math.cos(part * Math.PI)) / 2;
   const at = (first: number, last: number) => first + (last - first) * eased;
   // The globe turns in the shorter direction.
-  const right = ((((end.longitude - start.longitude) % 360) + 540) % 360) - 180;
+  const angle = (end.longitude - start.longitude + DEGREES_IN_HALF_CIRCLE) % DEGREES_IN_CIRCLE;
+  const right = ((angle + DEGREES_IN_CIRCLE) % DEGREES_IN_CIRCLE) - DEGREES_IN_HALF_CIRCLE;
   return {
     latitude: at(start.latitude, end.latitude),
     longitude: start.longitude + right * eased,
@@ -62,7 +57,8 @@ export interface Camera {
   readonly stop: () => void;
 }
 
-export function makeCamera(onChange: () => void): Camera {
+/** The theme can change the settings at any time. Thus, the camera reads them again. */
+export function makeCamera(settings: () => GlobeSettings, onChange: () => void): Camera {
   let state: State = { latitude: 0, longitude: 0, zoom: 1, x: 0, y: 0, radius: 0 };
   /** The state at the end of the movement. */
   let end = state;
@@ -72,7 +68,7 @@ export function makeCamera(onChange: () => void): Camera {
   const stop = () => cancelAnimationFrame(next);
   const setNow = (changes: Partial<State>) => {
     stop();
-    end = withLimits({ ...end, ...changes });
+    end = withLimits({ ...end, ...changes }, settings());
     state = end;
     onChange();
   };
@@ -83,10 +79,10 @@ export function makeCamera(onChange: () => void): Camera {
     }
     stop();
     const start = state;
-    end = withLimits({ ...end, ...changes });
+    end = withLimits({ ...end, ...changes }, settings());
     const startTime = performance.now();
     const step = (time: number) => {
-      const part = between(0, (time - startTime) / TIME, 1);
+      const part = between(0, (time - startTime) / settings().movementTime, 1);
       state = stateBetween(start, end, part);
       if (part < 1) next = requestAnimationFrame(step);
       onChange();
@@ -120,9 +116,10 @@ export function makeCamera(onChange: () => void): Camera {
     moveTo(points) {
       const area = areaOf(points);
       if (area === null) return;
-      // If the angle is more than 1 radian, the full globe is necessary.
-      const zoom = area.angle > 1 ? 1 : PART_OF_FRAME / Math.sin(area.angle);
-      const changes = { ...area.center, zoom: between(1, zoom, LARGEST_ZOOM_FOR_POINTS) };
+      const { partOfFrame, largestZoomForPoints } = settings();
+      // A person can see only one half of the globe. Thus, a larger area also needs the full globe.
+      const zoom = partOfFrame / Math.sin(Math.min(area.angle, Math.PI / 2));
+      const changes = { ...area.center, zoom: between(1, zoom, largestZoomForPoints) };
       if (isFirst) setNow(changes);
       else setSlowly(changes);
       isFirst = false;

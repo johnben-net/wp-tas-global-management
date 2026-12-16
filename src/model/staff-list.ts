@@ -1,8 +1,9 @@
 // The airlines and players for which a decision can be necessary.
 import type { AirportConflict } from './airport-conflicts.ts';
 import { examineAirlines, examinePlayer, tiersOn } from './clipper.ts';
+import { limitOf } from './limits.ts';
 import { conditionOn, type Ratings, ratingOn, submissionWithoutEvaluation } from './ratings.ts';
-import { entries, find, type Register } from './register.ts';
+import { entries, find, type Register, rowsOn } from './register.ts';
 import {
   airlinesOf,
   applicableStatus,
@@ -15,6 +16,7 @@ import {
 import { addDays, dateOf, isComplete, lastDateOf, lastOf, startOf } from './time.ts';
 import type { Airline, Player, StatusRow } from './types.ts';
 
+/** Each cause has its texts in the cause table. */
 export type StaffCause =
   | 'ratingIsOutOfDate'
   | 'ratingIsNotSufficient'
@@ -95,7 +97,7 @@ const isStopped = (status: StatusRow) => !status.isUsedForTier && !isRemoved(sta
 function findProblems(context: Context, player: Player, changeDates: readonly string[]) {
   const { register, ratings, date } = context;
   const tierChange = changesUntil(player.tierChanges, date).at(-1);
-  const limit = find(register, 'limits', 'correctionMonths');
+  const limit = limitOf(register, 'correctionMonths');
   const timeAway = timeAwayOf(register, player);
   const examine = (
     cause: StaffCause,
@@ -148,7 +150,7 @@ function findProblems(context: Context, player: Player, changeDates: readonly st
 /** The staff can make these decisions immediately. */
 function findDecisions(context: Context, player: Player, changeDates: readonly string[]) {
   const { register, ratings, date } = context;
-  const months = find(register, 'limits', 'removalMonths')?.value;
+  const months = limitOf(register, 'removalMonths')?.value;
   const timeAway = timeAwayOf(register, player);
   const examine = (
     cause: StaffCause,
@@ -264,8 +266,13 @@ export function makeStaffList(
       ...findDecisions(context, player, changeDates),
     ];
   });
-  const key = ({ lastDate, startDate }: StaffItem) => `${lastDate ?? '9999'} ${startDate}`;
-  return [...items, ...findFullAirports(context), ...findAudits(context)].sort((a, b) =>
-    key(a) < key(b) ? -1 : 1,
-  );
+  const key = ({ lastDate, startDate }: StaffItem) => `${lastDate ?? ''} ${startDate}`;
+  // The cause table can stop a cause.
+  const causes = new Set<string>(rowsOn(register, 'causes', date).map(({ id }) => id));
+  return [...items, ...findFullAirports(context), ...findAudits(context)]
+    .filter(({ cause }) => causes.has(cause))
+    .sort(
+      (a, b) =>
+        Number(a.lastDate === null) - Number(b.lastDate === null) || (key(a) < key(b) ? -1 : 1),
+    );
 }

@@ -7,14 +7,195 @@
   "type": "object",
   "properties": {
     "value": {
-      "type": "integer",
-      "minimum": 0,
-      "maximum": 1200
+      "type": "integer"
     },
     "unit": {
-      "enum": ["months", "rows", "movements"]
+      "enum": [
+        "months",
+        "rows",
+        "movements",
+        "meters",
+        "degrees",
+        "decimals",
+        "digits",
+        "percent",
+        "cycles",
+        "airlines"
+      ]
     }
   },
   "required": ["value", "unit"],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "months"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "minimum": 1,
+            "maximum": 60
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "rows"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "minimum": 1,
+            "maximum": 500
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "movements"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "minimum": 1,
+            "maximum": 5000
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "meters"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "minimum": 1,
+            "maximum": 5000
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "degrees"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "minimum": 0,
+            "maximum": 90
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "decimals"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "minimum": 0,
+            "maximum": 10
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "digits"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "minimum": 1,
+            "maximum": 20
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "percent"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "minimum": 0,
+            "maximum": 50
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "cycles"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "minimum": 1,
+            "maximum": 20
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "airlines"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "minimum": 1,
+            "maximum": 20
+          }
+        }
+      }
+    }
+  ],
   "unevaluatedProperties": false
 }

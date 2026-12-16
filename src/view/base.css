@@ -32,6 +32,6 @@
 }
 
 :focus-visible {
-  outline: var(--size-line) solid var(--color-title);
+  outline: var(--size-line) var(--line-frame) var(--color-focus);
   outline-offset: var(--space-tiny);
 }

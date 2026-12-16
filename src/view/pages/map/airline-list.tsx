@@ -1,63 +1,37 @@
-import type { AirlineItem } from '../../../model/airline-list.ts';
+import type { AirlineItem } from '../../../model/airline-item.ts';
+import { List } from '../../assemblies/list.tsx';
+import { useValues } from '../../assemblies/values.tsx';
 import { useDashboard } from '../../dashboard.ts';
+import type { BackTarget } from '../../parts/back.tsx';
 import { TextField } from '../../parts/field.tsx';
-import { Panel } from '../../parts/panel.tsx';
-import { Condition, Sign } from '../../parts/sign.tsx';
-import { Stack } from '../../parts/stack.tsx';
-import { type Column, Table } from '../../parts/table.tsx';
+import { ItemPanel } from './item-panel.tsx';
 
 interface AirlineListProps {
+  readonly title: string;
+  readonly back: BackTarget | undefined;
+  /** The address of a different item on the map */
+  readonly addressOf: (itemId: string) => string;
   readonly airlines: readonly AirlineItem[];
-  /** True if the register has no airlines. */
-  readonly isEmpty: boolean;
+  /** The number of airlines before the filters */
+  readonly total: number;
   readonly text: string;
   readonly onText: (text: string) => void;
 }
 
-export function AirlineList({ airlines, isEmpty, text, onText }: AirlineListProps) {
-  const { label, addressOf } = useDashboard();
-  const columns: readonly Column<AirlineItem>[] = [
-    {
-      id: 'sign',
-      label: label('rating'),
-      type: 'symbol',
-      onNarrow: 'start',
-      show: ({ sign }) => <Sign sign={sign} />,
-    },
-    {
-      id: 'name',
-      label: label('airline'),
-      type: 'name',
-      onNarrow: 'main',
-      show: ({ name }) => name,
-    },
-    {
-      id: 'condition',
-      label: label('condition'),
-      type: 'code',
-      onNarrow: 'line',
-      show: ({ sign }) => (sign.condition === 'correct' ? null : <Condition sign={sign} />),
-    },
-    {
-      id: 'hubs',
-      label: label('hubs'),
-      type: 'rest',
-      onNarrow: 'line',
-      show: ({ hubs }) => hubs.map(({ id }) => id).join(' '),
-    },
-  ];
+export function AirlineList(props: AirlineListProps) {
+  const { title, back, addressOf, airlines, total, text, onText } = props;
+  const { label } = useDashboard();
+  const { sign, airlineName, condition, hubs } = useValues();
   return (
-    <Panel title={label('airlines')} hasScroll>
-      <Stack isSmall>
-        <TextField label={label('findAirline')} value={text} onChange={onText} />
-        <Table
-          columns={columns}
-          items={airlines}
-          empty={label(isEmpty ? 'emptyRegister' : 'noAirlines')}
-          narrow="always"
-          addressOf={({ id }) => addressOf('map', id)}
-        />
-      </Stack>
-    </Panel>
+    <ItemPanel title={title} back={back}>
+      <TextField label={label('findAirline')} value={text} onChange={onText} />
+      <List
+        id="mapAirlines"
+        items={airlines}
+        total={total}
+        values={{ sign, name: airlineName, condition, hubs }}
+        addressOf={({ id }) => addressOf(id)}
+      />
+    </ItemPanel>
   );
 }

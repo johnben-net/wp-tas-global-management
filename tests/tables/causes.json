@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "ratingIsOutOfDate",
+      "label": "Rating {outOfDate}",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "decisionId": "changeAirline"
+    },
+    {
+      "id": "ratingIsNotSufficient",
+      "label": "Rating not sufficient",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "decisionId": "changeTier"
+    },
+    {
+      "id": "tooManyAirlines",
+      "label": "Too many airlines",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "decisionId": "selectAirlines"
+    },
+    {
+      "id": "airportIsFull",
+      "label": "{airport} too full",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "decisionId": "examineAirline"
+    },
+    {
+      "id": "evaluationIsMissing",
+      "label": "No evaluation",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "decisionId": "examineAirline"
+    },
+    {
+      "id": "noActiveAirline",
+      "label": "No {activeStatus} airline",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "decisionId": "changePlayer"
+    },
+    {
+      "id": "playerIsInactive",
+      "label": "Player not {activeStatus}",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "decisionId": "changeTier"
+    },
+    {
+      "id": "airlineIsInactive",
+      "label": "Airline not {activeStatus}",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "decisionId": "changeAirline"
+    },
+    {
+      "id": "higherTierIsPossible",
+      "label": "Higher tier possible",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "decisionId": "examineTier"
+    },
+    {
+      "id": "auditHasNoResult",
+      "label": "Audit with no result",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "decisionId": "completeAudit"
+    }
+  ]
+}

@@ -25,8 +25,16 @@
     "isKeyOnTelephone": {
       "description": "If not, the page is behind the key \"More\" on a telephone",
       "type": "boolean"
+    },
+    "opens": {
+      "description": "The items that open on this page. All links to these items use it.",
+      "type": "array",
+      "items": {
+        "enum": ["airlines", "airports", "countries", "players"]
+      },
+      "uniqueItems": true
     }
   },
-  "required": ["sequence", "parentId", "isKeyOnTelephone"],
+  "required": ["sequence", "parentId", "isKeyOnTelephone", "opens"],
   "unevaluatedProperties": false
 }

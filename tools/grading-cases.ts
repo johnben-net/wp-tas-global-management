@@ -1,9 +1,10 @@
 // The test airlines for the grading, as a register that contains only one of them.
 import { readFileSync } from 'node:fs';
 import { letterOfAirline } from '../src/model/airline-letter.ts';
-import { find, type Register, readRegister, rowsOn } from '../src/model/register.ts';
+import { find, isIn, type Register, readRegister, rowsOn } from '../src/model/register.ts';
 import { type OpenRegister, openRegister } from '../src/model/results.ts';
-import { addDays, timeId } from '../src/model/time.ts';
+import { isOfPlayer } from '../src/model/submissions.ts';
+import { addDays, dateOf, timeId } from '../src/model/time.ts';
 import type { Files, LetterRow } from '../src/model/types.ts';
 import { readFiles } from './read-files.ts';
 
@@ -27,23 +28,24 @@ export interface GradingCase extends Answers {
   readonly others?: readonly Numbers[];
   /** The last submission. An answer that is missing did not change. */
   readonly previous?: Partial<Answers> & { readonly days: number };
-  /** The correct letters. An area that is missing has the highest letter, and `null` is not important. */
+  /** The identifiers of the correct letters. An area that is missing has the highest letter, and `null` is not important. */
   readonly areas: Readonly<Record<string, string | null>>;
 }
 
 const FILE = '.claude/skills/correct-grading/test-airlines.json';
 const ID = 'test';
-/** The tables and the previous submissions must apply before the date of the test. */
-const DAYS_AFTER_TODAY = 100;
 
 export const readCases = (): readonly GradingCase[] =>
   JSON.parse(readFileSync(FILE, 'utf8')).airlines;
 
-export const testDate = (): string =>
-  addDays(new Date().toISOString().slice(0, 10), DAYS_AFTER_TODAY);
+/** The tables must also apply on the dates of the previous submissions. Thus, the test is after today. */
+export function testDate(): string {
+  const days = readCases().map(({ previous }) => previous?.days ?? 0);
+  return addDays(dateOf(new Date().toISOString()), Math.max(...days) + 1);
+}
 
 const withoutRecords = (): Files =>
-  new Map([...readFiles('.')].filter(([path]) => !path.startsWith('records/')));
+  new Map([...readFiles('.')].filter(([path]) => !isIn('records', path)));
 
 export const readTables = (): Register => readRegister(withoutRecords()).register;
 
@@ -56,19 +58,19 @@ const firstOf = <Item extends { readonly sequence: number }>(items: readonly Ite
 export const highestLetter = (register: Register, date: string): LetterRow =>
   firstOf(rowsOn(register, 'letters', date));
 
-/** The letter of the airline from the labels of the letters. */
+/** The identifier of the letter of the airline, from the letters of its areas. */
 export function letterFrom(
   register: Register,
   areas: Readonly<Record<string, string>>,
   date: string,
 ): string | undefined {
   const letters = rowsOn(register, 'letters', date);
-  const given = Object.entries(areas).flatMap(([areaId, label]) => {
-    const letterId = letters.find((letter) => letter.label === label)?.id;
-    if (letterId === undefined) throw new Error(`There is no letter "${label}" (${areaId}).`);
-    return [{ areaId, letterId, notes: [] }];
+  const given = Object.entries(areas).map(([areaId, letterId]) => {
+    if (!letters.some(({ id }) => id === letterId))
+      throw new Error(`There is no letter "${letterId}" (${areaId}).`);
+    return { areaId, letterId, notes: [] };
   });
-  return letterOfAirline(register, { areas: given, acceptedAt: date })?.label;
+  return letterOfAirline(register, { areas: given, acceptedAt: date })?.id;
 }
 
 /** The areas that apply to a test airline. */
@@ -80,7 +82,7 @@ export function openCase(item: GradingCase): OpenRegister {
   const files = new Map(withoutRecords());
   const { register } = readRegister(files);
   const date = testDate();
-  const start = addDays(date, -(item.previous?.days ?? 1));
+  const start = addDays(date, -(item.previous ? item.previous.days : 1));
   const staffId = rowsOn(register, 'staff', start)[0]?.id;
   const change = { at: `${start}T08:00Z`, staffId, cause: 'Test' };
   const letterId = highestLetter(register, start).id;
@@ -99,19 +101,26 @@ export function openCase(item: GradingCase): OpenRegister {
   const addSubmission = (airlineId: string, day: string, { fleet, hubs, totalRoutes }: Answers) => {
     const sentAt = `${day}T09:00Z`;
     const id = `${airlineId}-${timeId(sentAt)}`;
-    const answers = {
+    // The form table gives the questions. Thus, the test airlines stay correct if a question changes.
+    const ofUses: Readonly<Record<string, unknown>> = {
       airlineName: airlineId,
-      iataCode: 'ZZ',
-      icaoCode: 'ZZZ',
       country: item.country,
-      airlineType: item.airlineType,
       fleet: Object.entries(fleet).map(([aircraftId, number]) => ({ aircraftId, number })),
       hubs: Object.entries(hubs).map(([airportId, dailyMovements]) => ({
         airportId,
         dailyMovements,
       })),
-      totalRoutes,
+      routes: totalRoutes,
     };
+    const answers = Object.fromEntries(
+      rowsOn(register, 'form', sentAt)
+        .filter(({ use, necessary }) => !isOfPlayer(use) && (necessary || use in ofUses))
+        .map(({ id: question, use, type, example: [text = ''] }) => [
+          question,
+          ofUses[use] ??
+            (type === 'airlineType' ? item.airlineType : type === 'number' ? Number(text) : text),
+        ]),
+    );
     write(`submissions/${airlineId}/${timeId(sentAt)}`, {
       id,
       airlineId,

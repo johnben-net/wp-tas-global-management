@@ -9,7 +9,7 @@
 .bar > * {
   display: grid;
   flex: 1;
-  max-width: var(--size-field);
+  max-width: var(--size-menu);
 }
 .more {
   display: none;
@@ -22,8 +22,7 @@
   inset-block-end: calc(100% + var(--space-small));
   inset-inline-end: 0;
   padding: var(--space-small);
-  border: var(--size-line) solid var(--color-frame);
-  border-radius: var(--size-corner);
+  border-color: var(--color-frame);
   background: var(--color-background);
 }
 :root[data-screen~="telephone"] .bar > * {

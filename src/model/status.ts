@@ -1,5 +1,6 @@
 // The status and the tier that apply on a date.
-import { entries, find, type Register, rowsOn } from './register.ts';
+import { limitOf } from './limits.ts';
+import { entries, find, type Register, rowsInSequence } from './register.ts';
 import { addDays, addMonths, dateOf, type Period, startOf } from './time.ts';
 import type { Airline, Change, Player, StatusRow, TierRow } from './types.ts';
 
@@ -23,9 +24,7 @@ export function firstStatus(
   date: string,
   hasProperty: (status: StatusRow) => boolean,
 ): StatusRow | undefined {
-  return rowsOn(register, 'statuses', date)
-    .sort((a, b) => a.sequence - b.sequence)
-    .find(hasProperty);
+  return rowsInSequence(register, 'statuses', date).find(hasProperty);
 }
 
 /** The status of the airline or of its player. The larger sequence number applies. */
@@ -55,7 +54,7 @@ export function startOfStatus(register: Register, airline: Airline, date: string
 
 /** The days of a player that do not count. After `awayMonths`, the days count again. */
 export function timeAwayOf(register: Register, player: Player): Period[] {
-  const months = find(register, 'limits', 'awayMonths')?.value ?? 0;
+  const months = limitOf(register, 'awayMonths')?.value ?? 0;
   return player.timeAway.map(({ startDate, endDate }) => {
     const end = addDays(addMonths(startDate, months), 1);
     return { startDate, endDate: endDate !== null && endDate < end ? endDate : end };

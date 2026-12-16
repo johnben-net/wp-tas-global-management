@@ -1,48 +1,22 @@
-import type { AircraftItem, AirlinePage } from '../../../model/airline-page.ts';
-import { useLabel } from '../../labels.ts';
+import { List } from '../../assemblies/list.tsx';
+import { useValues } from '../../assemblies/values.tsx';
+import { useDashboard } from '../../dashboard.ts';
 import { Meter } from '../../parts/meter.tsx';
-import { Panel } from '../../parts/panel.tsx';
-import { type Column, Table } from '../../parts/table.tsx';
-import { useTexts } from '../../texts.ts';
+import type { ContentProps } from './content.ts';
 
-export function Fleet({ page }: { readonly page: AirlinePage }) {
-  const label = useLabel();
-  const texts = useTexts();
-  const columns: readonly Column<AircraftItem>[] = [
-    {
-      id: 'aircraft',
-      label: label('aircraft'),
-      type: 'name',
-      onNarrow: 'main',
-      show: (aircraft) => aircraft.label,
-    },
-    {
-      id: 'number',
-      label: label('number'),
-      type: 'number',
-      onNarrow: 'end',
-      show: ({ number }) => texts.number(number),
-    },
-    {
-      id: 'change',
-      label: label('change'),
-      type: 'number',
-      onNarrow: 'part',
-      needsLabel: true,
-      show: ({ change }) => (change === null ? null : texts.change(change)),
-    },
-    {
-      id: 'meter',
-      label: label('meter'),
-      labelIsHidden: true,
-      type: 'rest',
-      onNarrow: 'line',
-      show: ({ quotient }) => (quotient === null ? null : <Meter value={quotient} end={1} />),
-    },
-  ];
+export function Content({ page }: ContentProps) {
+  const { texts } = useDashboard();
+  const { name } = useValues();
   return (
-    <Panel title={label('fleet')}>
-      <Table columns={columns} items={page.fleet} empty={label('notGiven')} narrow="telephone" />
-    </Panel>
+    <List
+      id="fleet"
+      items={page.fleet}
+      values={{
+        name,
+        number: ({ number }) => texts.number(number),
+        change: ({ change }) => (change === null ? null : texts.change(change)),
+        meter: ({ quotient }) => (quotient === null ? null : <Meter value={quotient} end={1} />),
+      }}
+    />
   );
 }

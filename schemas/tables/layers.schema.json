@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/tables/layers",
+  "description": "One item that a person can show on the world map, or remove from it",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "isShownFirst": {
+      "description": "If true, the map shows the item when a person opens the page",
+      "type": "boolean"
+    }
+  },
+  "required": ["sequence", "isShownFirst"],
+  "unevaluatedProperties": false
+}

@@ -41,7 +41,7 @@ const byMovements = largestFirst<AirportItem>(({ movements }) => movements);
 export const AIRPORT_SEQUENCES: readonly Sequence<AirportItem>[] = [
   { id: 'congestion', compare: (a, b) => byCongestion(a, b) || byMovements(a, b) },
   { id: 'movements', compare: byMovements },
-  { id: 'name', compare: (a, b) => a.label.localeCompare(b.label) },
+  { id: 'name', compare: (a, b, compareNames) => compareNames(a.label, b.label) },
 ];
 
 export function listAirports(open: OpenRegister): AirportItem[] {
@@ -96,6 +96,7 @@ export function choicesOfAirports(open: OpenRegister, airports: readonly Airport
 }
 
 export function filterAirports(
+  open: OpenRegister,
   airports: readonly AirportItem[],
   { text, selected, removed, sequenceId }: AirportFilter,
 ): AirportItem[] {
@@ -105,5 +106,5 @@ export function filterAirports(
       !isRemoved(PROPERTIES_OF_AIRPORTS, removed, airport) &&
       hasWords([airport.id, airport.label, ...airport.airlines.map(({ label }) => label)], text),
   );
-  return putInSequence(found, AIRPORT_SEQUENCES, sequenceId);
+  return putInSequence(open.register, found, AIRPORT_SEQUENCES, sequenceId);
 }

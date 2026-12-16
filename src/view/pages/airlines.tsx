@@ -1,28 +1,27 @@
 // All airlines in the sequence of their ratings.
 import { useState } from 'react';
 import {
-  type AirlineItem,
   choicesOfAirlines,
   filterAirlines,
   listAirlines,
   NO_AIRLINE_FILTER,
   partsOfList,
 } from '../../model/airline-list.ts';
+import { List } from '../assemblies/list.tsx';
+import { useValues } from '../assemblies/values.tsx';
 import { type PageProps, useDashboard } from '../dashboard.ts';
 import { Choices } from '../parts/choices.tsx';
 import { TextField } from '../parts/field.tsx';
 import { Filters } from '../parts/filters.tsx';
 import { Keys } from '../parts/keys.tsx';
 import { Panel } from '../parts/panel.tsx';
-import { Condition, Sign } from '../parts/sign.tsx';
 import { Stack } from '../parts/stack.tsx';
-import { type Column, Table } from '../parts/table.tsx';
 import { Title } from '../parts/title.tsx';
-import { useTexts } from '../texts.ts';
 
 export function Page({ title }: PageProps) {
-  const { open, label, limit, addressOf } = useDashboard();
-  const texts = useTexts();
+  const { open, label, addressOf, texts } = useDashboard();
+  const { airlineName, sign, condition, country, player, tier, fleetSize, hubs, formDate } =
+    useValues();
   const [filter, setFilter] = useState(NO_AIRLINE_FILTER);
   const all = listAirlines(open);
   const shown = filterAirlines(all, filter);
@@ -31,103 +30,10 @@ export function Page({ title }: PageProps) {
   const numberIn = (part: boolean) =>
     texts.number(filterAirlines(all, { ...NO_AIRLINE_FILTER, isOnAllPages: part }).length);
 
-  const columns: readonly Column<AirlineItem>[] = [
-    {
-      id: 'sign',
-      label: label('rating'),
-      type: 'symbol',
-      onNarrow: 'start',
-      show: ({ sign }) => <Sign sign={sign} />,
-    },
-    {
-      id: 'condition',
-      label: label('condition'),
-      labelIsHidden: true,
-      type: 'code',
-      onNarrow: 'line',
-      show: ({ sign }) =>
-        isOnAllPages && sign.condition !== 'correct' ? <Condition sign={sign} /> : null,
-    },
-    {
-      id: 'name',
-      label: label('airline'),
-      type: 'name',
-      onNarrow: 'main',
-      show: ({ name }) => name,
-    },
-    {
-      id: 'codes',
-      label: label('codes'),
-      type: 'code',
-      onNarrow: 'hidden',
-      isLessImportant: true,
-      show: ({ codes }) => codes ?? label('notGiven'),
-    },
-    {
-      id: 'country',
-      label: label('country'),
-      type: 'text',
-      onNarrow: 'part',
-      show: ({ country }) => country?.label ?? label('notGiven'),
-    },
-    {
-      id: 'player',
-      label: label('player'),
-      type: 'code',
-      onNarrow: 'part',
-      show: ({ player }) => player.label,
-    },
-    {
-      id: 'tier',
-      label: label('tier'),
-      type: 'text',
-      onNarrow: 'hidden',
-      isLessImportant: true,
-      show: ({ tier }) => tier?.label ?? label('notGiven'),
-    },
-    {
-      id: 'fleet',
-      label: label('fleet'),
-      type: 'number',
-      onNarrow: 'hidden',
-      show: ({ fleetSize }) => texts.number(fleetSize),
-    },
-    {
-      id: 'hubs',
-      label: label('hubs'),
-      type: 'rest',
-      onNarrow: 'line',
-      show: ({ hubs }) => hubs.map(({ id }) => id).join(' '),
-    },
-    isOnAllPages
-      ? {
-          id: 'date',
-          label: label('formDate'),
-          type: 'date',
-          onNarrow: 'hidden',
-          show: ({ sentAt }) => texts.date(sentAt),
-        }
-      : {
-          id: 'status',
-          label: label('status'),
-          type: 'date',
-          onNarrow: 'line',
-          show: ({ status }) =>
-            status ? `${status.label} ${texts.date(status.startDate)}` : label('notGiven'),
-        },
-  ];
-
   return (
     <Stack>
-      <Title
-        text={label(shown.length === 1 ? 'oneAirline' : 'numberOfAirlines', {
-          number: texts.number(shown.length),
-        })}
-      >
-        {title}
-      </Title>
+      <Title text={texts.numberOf(shown.length, 'oneAirline', 'numberOfAirlines')}>{title}</Title>
       <Filters
-        label={label('filters')}
         first={
           <>
             <Keys
@@ -154,16 +60,25 @@ export function Page({ title }: PageProps) {
         />
       </Filters>
       <Panel title={parts.find(({ value }) => value === isOnAllPages)?.label ?? title}>
-        <Table
-          columns={columns}
+        <List
+          id={isOnAllPages ? 'airlines' : 'otherAirlines'}
           items={shown}
-          empty={label(all.length === 0 ? 'emptyRegister' : 'noAirlines')}
-          narrow="tablet"
-          addressOf={({ id }) => addressOf('airline', id)}
-          steps={{
-            rows: limit('listRows'),
-            label: (added) => label('showMore', { added, number: texts.number(shown.length) }),
+          total={all.length}
+          values={{
+            sign,
+            condition,
+            name: airlineName,
+            country,
+            player,
+            tier,
+            fleetSize,
+            hubs,
+            formDate,
+            codes: ({ codes }) => codes ?? label('notGiven'),
+            statusFrom: ({ status }) =>
+              status ? `${status.label} ${texts.date(status.startDate)}` : label('notGiven'),
           }}
+          addressOf={({ id }) => addressOf('airlines', id)}
         />
       </Panel>
     </Stack>

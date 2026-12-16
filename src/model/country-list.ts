@@ -19,7 +19,7 @@ export interface CountryItem extends Named {
 export const COUNTRY_SEQUENCES: readonly Sequence<CountryItem>[] = [
   { id: 'share', compare: largestFirst(({ share }) => share) },
   { id: 'movements', compare: largestFirst(({ movements }) => movements) },
-  { id: 'name', compare: (a, b) => a.label.localeCompare(b.label) },
+  { id: 'name', compare: (a, b, compareNames) => compareNames(a.label, b.label) },
 ];
 
 export function listCountries(open: OpenRegister): CountryItem[] {
@@ -39,11 +39,12 @@ export interface CountryFilter {
 }
 
 export function filterCountries(
+  open: OpenRegister,
   countries: readonly CountryItem[],
   { text, sequenceId }: CountryFilter,
 ): CountryItem[] {
   const found = countries.filter(({ id, label, airlines }) =>
     hasWords([id, label, ...airlines.map((airline) => airline.label)], text),
   );
-  return putInSequence(found, COUNTRY_SEQUENCES, sequenceId);
+  return putInSequence(open.register, found, COUNTRY_SEQUENCES, sequenceId);
 }

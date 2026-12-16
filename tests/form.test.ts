@@ -23,27 +23,36 @@ const { status, stdout } = spawnSync('node', [resolve('tools/form.ts')], {
 });
 const [emptyForm = [], example = []] = stdout
   .trimEnd()
-  .split('\n\n## Example\n\n')
+  .split('\n\nformExample\n\n')
   .map((part) => part.split('\n'));
 
 test('the empty form has one line for each question that applies', () => {
   assert.equal(status, 0);
   const [title, , ...lines] = emptyForm;
-  assert.equal(title, '## Airline form');
+  assert.equal(title, 'formTitle');
   assert.equal(lines.length, 11);
-  assert.equal(lines[0], '- **Discord name:**');
-  assert.equal(lines[1], '- **Airline name:**');
-  assert.equal(lines[4], '- **Country:** *(2-letter ISO code, for example US or CA)*');
-  assert.equal(lines[5], '- **Airline type:** *(ULCC, LCC, Hybrid, FSC, Luxury)*');
+  assert.equal(lines[0], 'formQuestion question=Discord name');
+  assert.equal(lines[1], 'formQuestion question=Airline name');
+  assert.equal(
+    lines[4],
+    'formQuestion question=Country formNote note=2-letter ISO code, for example US or CA',
+  );
+  assert.equal(
+    lines[5],
+    'formQuestion question=Airline type formNote note=ULCC, LCC, Hybrid, FSC, Luxury',
+  );
   assert.equal(
     lines.at(-1),
-    '- **Full route list:** *(GCMap format, for example LIS-OPO/FAO/FNC)* *(voluntary)*',
+    'formQuestion question=Full route list formNote note=GCMap format, for example LIS-OPO/FAO/FNC formNote note=voluntary',
   );
 });
 
 test('the example has an answer for each question, and a list if there are more lines', () => {
-  assert.equal(example.filter((line) => line.startsWith('- **')).length, 11);
-  assert.ok(example.includes('- **Country:** PT'));
-  const fleet = example.findIndex((line) => line.startsWith('- **Aircraft'));
-  assert.deepEqual(example.slice(fleet + 1, fleet + 3), ['  - A20N: 6', '  - AT76: 3']);
+  assert.equal(example.filter((line) => line.startsWith('formQuestion ')).length, 11);
+  assert.ok(example.includes('formQuestion question=Country PT'));
+  const fleet = example.findIndex((line) => line.startsWith('formQuestion question=Aircraft'));
+  assert.deepEqual(example.slice(fleet + 1, fleet + 3), [
+    'formAnswer line=A20N: 6',
+    'formAnswer line=AT76: 3',
+  ]);
 });

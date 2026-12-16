@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/tables/causes",
+  "description": "One cause of an item in the staff list. If it has an end date, the staff list does not use it after that date.",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "decisionId": {
+      "description": "The label of the decision",
+      "$ref": "/common#/$defs/tableId",
+      "refersTo": "labels"
+    }
+  },
+  "required": ["decisionId"],
+  "unevaluatedProperties": false
+}

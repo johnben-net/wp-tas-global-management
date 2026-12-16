@@ -78,7 +78,7 @@ test('a staff member can add records until their end date', () => {
   const later = withEnd('2027-06-30');
   assert.deepEqual(send(rename(later), 'pat-account', later), []);
   const stopped = withEnd('2026-12-31');
-  assert.match(send(rename(stopped), 'pat-account', stopped).join(), /not a staff member/);
+  assert.match(send(rename(stopped), 'pat-account', stopped).join(), /accountIsNotStaffMember/);
 });
 
 test('a staff member can add a submission and its evaluation', () => {
@@ -113,60 +113,65 @@ test('a staff member can complete an audit that a different staff member started
   const after = edit(BEFORE, AUDIT, (audit) => (audit.result = { ...result, staffId: 'pat' }));
   assert.deepEqual(send(after), []);
   const again = edit(after, AUDIT, (audit) => (audit.result.decision = 'realistic'));
-  assert.deepEqual(send(again, 'pat-account', after), ['result: You cannot change this field.']);
+  assert.deepEqual(send(again, 'pat-account', after), ['result: fieldCannotChange']);
 });
 
 const REFUSED: readonly [name: string, after: Files, account: string, message: RegExp][] = [
-  ['a person who is not staff', edit(BEFORE, BO, (p) => (p.discordName = 'x')), 'x', /not a staff/],
+  [
+    'a person who is not staff',
+    edit(BEFORE, BO, (p) => (p.discordName = 'x')),
+    'x',
+    /accountIsNotStaffMember/,
+  ],
   [
     'a person who adds their name to the staff table',
     edit(BEFORE, 'tables/staff.json', (table) =>
       table.rows.push({ ...table.rows[1], id: 'new', gitHubAccount: 'new-account' }),
     ),
     'new-account',
-    /not a staff/,
+    /accountIsNotStaffMember/,
   ],
   [
     'a change to a table',
     edit(BEFORE, 'tables/letters.json', (table) => (table.rows[3].sufficientForClipper = true)),
     'pat-account',
-    /Only the owner/,
+    /onlyOwnerCanChange/,
   ],
   [
     'a change to a previous submission',
     edit(BEFORE, SUBMISSION, (record) => (record.answers.totalRoutes = 9)),
     'pat-account',
-    /answers: You cannot change/,
+    /answers: fieldCannotChange/,
   ],
   [
     'a change to a previous evaluation',
     edit(BEFORE, EVALUATION, (record) => (record.areas[0].letterId = 'letterD')),
     'pat-account',
-    /areas: You cannot change/,
+    /areas: fieldCannotChange/,
   ],
   [
     'a change to a previous status change',
     edit(BEFORE, BO, (player) => (player.statusChanges[0].cause = 'Other')),
     'pat-account',
-    /previous item/,
+    /previousItemIsDifferent/,
   ],
   [
     'a different player for an airline',
     edit(BEFORE, 'records/airlines/steppe-air.json', (airline) => (airline.playerId = 'kim')),
     'pat-account',
-    /playerId: You cannot change/,
+    /playerId: fieldCannotChange/,
   ],
   [
     'a different start date',
     edit(BEFORE, BO, (player) => (player.startDate = '2020-01-01')),
     'pat-account',
-    /startDate: You cannot change/,
+    /startDate: fieldCannotChange/,
   ],
   [
     'a record that is not there',
     new Map([...BEFORE].filter(([path]) => path !== AUDIT)),
     'pat-account',
-    /cannot remove a record/,
+    /recordIsRemoved/,
   ],
   [
     'the name of a different staff member',
@@ -174,7 +179,7 @@ const REFUSED: readonly [name: string, after: Files, account: string, message: R
       player.statusChanges.push(newChange({ statusId: 'inactive' }, 'kim')),
     ),
     'pat-account',
-    /does not agree with the GitHub account/,
+    /staffMemberIsDifferent/,
   ],
   [
     'a staff member who changes their tier',
@@ -182,7 +187,7 @@ const REFUSED: readonly [name: string, after: Files, account: string, message: R
       player.tierChanges.push(newChange({ tierId: 'clipperGold' }, 'kim')),
     ),
     'kim-account',
-    /about your status/,
+    /recordIsAboutStaffMember/,
   ],
   [
     'a staff member who adds a submission for their airline',
@@ -192,7 +197,7 @@ const REFUSED: readonly [name: string, after: Files, account: string, message: R
       submission('kim-air', '2026-12-20T09:00Z', 'kim'),
     ),
     'kim-account',
-    /about your status/,
+    /recordIsAboutStaffMember/,
   ],
   [
     'an evaluation that replaces a previous evaluation with a new name',
@@ -202,7 +207,7 @@ const REFUSED: readonly [name: string, after: Files, account: string, message: R
       evaluation('steppe-air', 'steppe-air-20261216t0900', '2026-12-16T12:01Z', ['scale']),
     ),
     'pat-account',
-    /cannot remove a record/,
+    /recordIsRemoved/,
   ],
   [
     'a time after the time of the check',
@@ -213,7 +218,7 @@ const REFUSED: readonly [name: string, after: Files, account: string, message: R
       }),
     ),
     'pat-account',
-    /after the time of the check/,
+    /timeIsAfterCheck/,
   ],
   [
     'a new player who starts with a high tier',
@@ -225,7 +230,7 @@ const REFUSED: readonly [name: string, after: Files, account: string, message: R
       statusChanges: [newChange({ statusId: 'active' })],
     }),
     'pat-account',
-    /tierChanges: A new record must have only one change, "noClipper"/,
+    /tierChanges: startIsNotCorrect id=noClipper/,
   ],
   [
     'a new airline that starts INACTIVE',
@@ -234,7 +239,7 @@ const REFUSED: readonly [name: string, after: Files, account: string, message: R
       statusChanges: [newChange({ statusId: 'inactive' })],
     }),
     'pat-account',
-    /only one change, "active"/,
+    /startIsNotCorrect id=active/,
   ],
   [
     'a staff member who adds a player record with their Discord name',
@@ -244,13 +249,13 @@ const REFUSED: readonly [name: string, after: Files, account: string, message: R
       discordName: 'PAT',
     }),
     'pat-account',
-    /about your status/,
+    /recordIsAboutStaffMember/,
   ],
   [
     'a new airline above the maximum',
     add(BEFORE, 'records/airlines/new-air.json', newAirline('new-air', 'bo')),
     'pat-account',
-    /2 airlines, and the maximum is 1/,
+    /airlinesAreMoreThanMaximum maximum=1 number=2/,
   ],
   [
     'an INACTIVE airline that becomes ACTIVE above the maximum',
@@ -258,7 +263,7 @@ const REFUSED: readonly [name: string, after: Files, account: string, message: R
       airline.statusChanges.push(newChange({ statusId: 'active' })),
     ),
     'pat-account',
-    /2 airlines, and the maximum is 1/,
+    /airlinesAreMoreThanMaximum maximum=1 number=2/,
   ],
 ];
 
@@ -297,7 +302,7 @@ test('stops a player who becomes ACTIVE again with too many airlines', () => {
     player.statusChanges.push(newChange({ statusId: 'active' })),
   );
   assert.deepEqual(send(after, 'pat-account', away), [
-    'The player has 3 airlines, and the maximum is 1.',
+    'airlinesAreMoreThanMaximum maximum=1 number=3',
   ]);
 });
 
@@ -313,7 +318,7 @@ test('stops a new airline that replaces an airline of a player above the maximum
   );
   const after = add(without, 'records/airlines/third-air.json', newAirline('third-air', 'bo'));
   assert.deepEqual(send(after, 'pat-account', start), [
-    'The player has 2 airlines, and the maximum is 1.',
+    'airlinesAreMoreThanMaximum maximum=1 number=2',
   ]);
 });
 
@@ -324,9 +329,9 @@ test('a staff member can complete a row of `timeAway`, but cannot change its sta
   const complete = edit(start, BO, (player) => (player.timeAway[0].endDate = '2026-12-28'));
   assert.deepEqual(send(complete, 'pat-account', start), []);
   const different = edit(start, BO, (player) => (player.timeAway[0].startDate = '2026-12-01'));
-  assert.match(send(different, 'pat-account', start).join(), /previous item/);
+  assert.match(send(different, 'pat-account', start).join(), /previousItemIsDifferent/);
   const removed = edit(start, BO, (player) => (player.timeAway = []));
-  assert.match(send(removed, 'pat-account', start).join(), /previous item/);
+  assert.match(send(removed, 'pat-account', start).join(), /previousItemIsDifferent/);
 });
 
 /** Adds a submission and its evaluation on the same day. */
@@ -351,7 +356,7 @@ test('stops an evaluation with an incorrect position, but not because of a previ
   assert.deepEqual(send(evaluate(BEFORE, 'old-air', '20', { after: 'steppe-air' })), []);
   // At this time, "kim-air" has no evaluation.
   const incorrect = evaluate(BEFORE, 'old-air', '20', { after: 'kim-air' });
-  assert.match(send(incorrect).join(), /"kim-air" did not have the letter A/);
+  assert.match(send(incorrect).join(), /positionIsNotPossible airline=kim-air letter=A/);
   assert.deepEqual(
     send(evaluate(incorrect, 'old-air', '22', { areas: ['growth'] }), 'pat-account', incorrect),
     [],
@@ -362,14 +367,14 @@ test('stops a late evaluation that changes the position of a previous one', () =
   const before = evaluate(BEFORE, 'old-air', '22', { after: 'steppe-air' });
   const change = { letter: 'letterB', areas: ['growth'] };
   const late = evaluate(before, 'steppe-air', '20', change);
-  assert.match(send(late, 'pat-account', before).join(), /position of this previous evaluation/);
+  assert.match(send(late, 'pat-account', before).join(), /previousPositionIsDifferent/);
   assert.deepEqual(send(evaluate(before, 'steppe-air', '23', change), 'pat-account', before), []);
 });
 
 test('stops a new evaluation of a submission that is not the last one', () => {
   const before = evaluate(BEFORE, 'old-air', '20');
   const old = evaluate(before, 'old-air', '22', { sentOn: '18' });
-  assert.match(send(old, 'pat-account', before).join(), /newer submission/);
+  assert.match(send(old, 'pat-account', before).join(), /submissionIsNotNewest/);
 });
 
 test('stops a date that is after the date of the check', () => {
@@ -378,14 +383,14 @@ test('stops a date that is after the date of the check', () => {
   assert.deepEqual(away('2026-12-20', '2027-01-01'), []);
   // A player can tell the staff before they stop.
   assert.deepEqual(away('2027-02-01', null), []);
-  assert.deepEqual(away('2026-12-20', '2072-05-01'), ['A date is after the date of the check.']);
+  assert.deepEqual(away('2026-12-20', '2072-05-01'), ['dateIsAfterCheck']);
   const airline = { ...newAirline('new-air', 'bo'), startDate: '2072-05-01' };
   const before = edit(BEFORE, 'records/airlines/steppe-air.json', (record) =>
     record.statusChanges.push(newChange({ statusId: 'inactive' })),
   );
   assert.deepEqual(
     send(add(before, 'records/airlines/new-air.json', airline), 'pat-account', before),
-    ['A date is after the date of the check.'],
+    ['dateIsAfterCheck'],
   );
 });
 
@@ -408,12 +413,12 @@ test('a new player starts with the first tier that applies at that time', () => 
       before,
     );
   assert.deepEqual(player('basic'), []);
-  assert.match(player('clipperSilver').join(), /must have only one change, "basic"/);
+  assert.match(player('clipperSilver').join(), /startIsNotCorrect id=basic/);
 });
 
 test('stops a file that is not a record, and gives no exception', () => {
   for (const text of ['{ "id": ', 'null', '3'])
     assert.deepEqual(send(new Map(BEFORE).set('records/audits/bad.json', text)), [
-      'The file is not a correct record.',
+      'recordIsNotCorrect',
     ]);
 });

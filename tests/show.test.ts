@@ -63,11 +63,11 @@ test('shows the values with the drafts, and does not change the register', () =>
 test('tells Claude if an item or a draft is not there', () => {
   const unknown = show('airline', 'nobody');
   assert.equal(unknown.status, 1);
-  assert.match(unknown.stderr, /no values for "airline nobody"/);
+  assert.match(unknown.stderr, /valuesAreMissing item=airline nobody/);
   const empty = show('places', '--drafts', join(top, 'empty'));
   assert.equal(empty.status, 1);
   assert.equal(empty.value, undefined);
-  assert.match(empty.stderr, /There are no drafts/);
+  assert.match(empty.stderr, /draftsAreMissing/);
 });
 
 test('shows the problems of a defective draft', () => {

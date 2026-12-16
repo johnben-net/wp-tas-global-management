@@ -5,11 +5,11 @@
   "fonts": [
     {
       "name": "Cell 7x9",
-      "file": "cell.woff"
+      "file": "9845c/cell.woff"
     },
     {
       "name": "Stick",
-      "file": "stick.woff"
+      "file": "9845c/stick.woff"
     }
   ],
   "usesFullPixels": true,
@@ -20,6 +20,7 @@
   },
   "values": {
     "unit": 1,
+    "symbolSquare": 12,
     "color": {
       "background": "#000000",
       "text": "#00ff00",
@@ -29,6 +30,8 @@
       "selectedItem": "#00ffff",
       "frame": "#00ff00",
       "line": "#3366ff",
+      "focus": "#ffffff",
+      "limit": "#ffffff",
       "correct": "#00ff00",
       "usual": "#ffffff",
       "caution": "#ffff00",
@@ -61,33 +64,56 @@
       "grid": "line",
       "route": "title"
     },
+    "globe": {
+      "smallestZoom": 0.7,
+      "largestZoom": 16,
+      "largestZoomForPoints": 4,
+      "partOfFrame": 0.85,
+      "partOfScreen": 0.5,
+      "largestLatitude": 85,
+      "movementTime": 650,
+      "keyZoom": 1.6,
+      "keyDrag": 40,
+      "wheelSpeed": 0.0016,
+      "smallestDrag": 5,
+      "gridSpace": 30,
+      "gridLatitude": 80,
+      "lineStep": 2,
+      "landDetail": 4,
+      "smallestIsland": 8
+    },
     "type": {
       "text": {
         "fonts": ["Cell 7x9", "ui-monospace", "monospace"],
+        "weight": 400,
         "size": 15,
         "line": 15,
         "letters": "none"
       },
       "label": {
         "fonts": ["Cell 7x9", "ui-monospace", "monospace"],
+        "weight": 400,
         "size": 15,
         "line": 15,
         "letters": "uppercase"
       },
       "title": {
         "fonts": ["Stick", "Cell 7x9", "ui-monospace", "monospace"],
+        "weight": 400,
         "size": 36,
         "line": 30,
         "letters": "uppercase"
       },
       "value": {
         "fonts": ["Cell 7x9", "ui-monospace", "monospace"],
+        "weight": 400,
         "size": 30,
         "line": 30,
         "letters": "none"
       },
       "rating": {
         "fonts": ["Cell 7x9", "ui-monospace", "monospace"],
+        "weight": 400,
         "size": 45,
         "line": 45,
         "letters": "none"
@@ -101,6 +127,12 @@
       "large": 12,
       "huge": 21
     },
+    "grid": {
+      "columns": 12,
+      "third": 4,
+      "half": 6,
+      "twoThirds": 8
+    },
     "size": {
       "line": 1,
       "corner": 0,
@@ -108,12 +140,21 @@
       "symbol": 12,
       "meter": 13,
       "tick": 3,
+      "dash": 3,
+      "stop": 3,
       "focus": 4,
       "field": 342,
+      "menu": 342,
+      "side": 342,
       "map": 420,
       "largestSymbol": 33,
       "landDot": 1,
       "landSpace": 4
+    },
+    "line": {
+      "frame": "solid",
+      "row": "dotted",
+      "join": "round"
     },
     "column": {
       "symbol": 4,

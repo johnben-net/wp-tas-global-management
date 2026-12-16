@@ -7,7 +7,7 @@ import { readCorrectRegister } from '../src/model/register-checks.ts';
 import { calculate } from '../src/model/results.ts';
 import { makeStaffList, type StaffItem } from '../src/model/staff-list.ts';
 import { addDays } from '../src/model/time.ts';
-import { edit } from './sample.ts';
+import { edit, rowIn } from './sample.ts';
 import { FIRST, type PlayerData, World } from './world.ts';
 
 type Change = [id: string, date: string];
@@ -292,4 +292,15 @@ test('each start date agrees with the first date that a check of all the dates f
   }
   // Make sure that the random registers have sufficient items for this test.
   assert.ok(count > 4000, `${count}`);
+});
+
+test('the cause table can stop a cause without a change to the code', () => {
+  const world = oneAirline().rating('steppe', { sentOn: FIRST, letter: 'letterB' });
+  assert.equal(linesOn(world, '2027-04-11').length, 1);
+  const stopped = new World().with(
+    edit(world.all(), 'tables/causes.json', (causes) => {
+      rowIn(causes, 'ratingIsOutOfDate').endDate = '2027-04-01';
+    }),
+  );
+  assert.deepEqual(linesOn(stopped, '2027-04-11'), []);
 });

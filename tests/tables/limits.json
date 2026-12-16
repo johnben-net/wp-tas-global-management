@@ -48,6 +48,70 @@
       "endDate": null,
       "value": 50,
       "unit": "rows"
+    },
+    {
+      "id": "runwayLength",
+      "label": "The smallest length of a runway that increases the capacity of an airport",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 1500,
+      "unit": "meters"
+    },
+    {
+      "id": "runwayAngle",
+      "label": "The largest angle between 2 parallel runways",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 15,
+      "unit": "degrees"
+    },
+    {
+      "id": "runwayDistance",
+      "label": "The smallest distance between 2 parallel runways that can operate at the same time",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 760,
+      "unit": "meters"
+    },
+    {
+      "id": "decimals",
+      "label": "Decimals of a number that is not a full number",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 1,
+      "unit": "decimals"
+    },
+    {
+      "id": "decimalPercent",
+      "label": "Distance from 0% and 100% in which a percentage has decimals",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 1,
+      "unit": "percent"
+    },
+    {
+      "id": "toolDigits",
+      "label": "Digits of a number that the tool `show.ts` gives",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 4,
+      "unit": "digits"
+    },
+    {
+      "id": "sendCycles",
+      "label": "Maximum number of times that GitHub tries to add the records of one pull request",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 5,
+      "unit": "cycles"
+    },
+    {
+      "id": "sharedAirlines",
+      "label": "Smallest number of airlines at a hub that the filter of the world map shows",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 2,
+      "unit": "airlines"
     }
   ]
 }

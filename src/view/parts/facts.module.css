@@ -11,8 +11,6 @@
 .fact dt {
   flex: 1;
   min-width: min-content;
-  font: var(--type-label);
-  text-transform: var(--type-label-letters);
 }
 .fact dd {
   min-width: 0;

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "map",
+      "label": "World map",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 10,
+      "parentId": null,
+      "isKeyOnTelephone": true,
+      "opens": ["airports", "countries"]
+    },
+    {
+      "id": "airlines",
+      "label": "Airlines",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 20,
+      "parentId": null,
+      "isKeyOnTelephone": true,
+      "opens": []
+    },
+    {
+      "id": "airline",
+      "label": "Airline",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 21,
+      "parentId": "airlines",
+      "isKeyOnTelephone": false,
+      "opens": ["airlines"]
+    },
+    {
+      "id": "airports",
+      "label": "Airports",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 30,
+      "parentId": null,
+      "isKeyOnTelephone": false,
+      "opens": []
+    },
+    {
+      "id": "countries",
+      "label": "Countries",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 40,
+      "parentId": null,
+      "isKeyOnTelephone": false,
+      "opens": []
+    },
+    {
+      "id": "players",
+      "label": "Players",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 50,
+      "parentId": null,
+      "isKeyOnTelephone": false,
+      "opens": ["players"]
+    },
+    {
+      "id": "staff",
+      "label": "Staff list",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 60,
+      "parentId": null,
+      "isKeyOnTelephone": false,
+      "opens": []
+    }
+  ]
+}

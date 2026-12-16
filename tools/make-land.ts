@@ -17,12 +17,10 @@ interface Topology {
   readonly objects: Readonly<Record<string, { readonly geometries?: readonly Shape[] } & Shape>>;
 }
 
-/** The number of steps in one degree. */
-const SCALE = 50;
-/** All distances are on a sphere with the radius 1. A person cannot see a smaller difference. */
-const DIFFERENCE = 0.0011;
-const SMALLEST_LAND = 0.0035;
-const SMALLEST_LAKE = 0.02;
+const FILE = 'maps/land.json';
+/** The file also contains its source and the numbers for its points. The schema gives their functions. */
+const before = JSON.parse(readFileSync(FILE, 'utf8'));
+const { schemaVersion, source, scale, details } = before;
 
 const [path] = process.argv.slice(2);
 if (path === undefined) throw new Error('Give the location of the TopoJSON file.');
@@ -54,11 +52,11 @@ const positionOf = ([longitude, latitude]: Point): Vector => vectorOf({ longitud
 /** Removes the points that are almost on the line between the other points. */
 function simplify(points: readonly Point[]): readonly Point[] {
   const [start, end] = [points[0], points.at(-1)];
-  if (start === undefined || end === undefined || points.length < 3) return points;
+  if (start === undefined || end === undefined || points.length <= 2) return points;
   const [first, last] = [positionOf(start), positionOf(end)];
   const distances = points.map((point) => distanceToLine(positionOf(point), first, last));
   const largest = Math.max(...distances);
-  if (largest <= DIFFERENCE) return [start, end];
+  if (largest <= details.difference) return [start, end];
   const middle = distances.indexOf(largest);
   return [...simplify(points.slice(0, middle + 1)).slice(0, -1), ...simplify(points.slice(middle))];
 }
@@ -81,7 +79,7 @@ function sizeOf(ring: readonly number[]): number {
 function textOf(points: readonly Point[]): string {
   let [x, y] = [0, 0];
   const numbers = points.flatMap(([longitude, latitude]) => {
-    const [right, up] = [Math.round(longitude * SCALE), Math.round(latitude * SCALE)];
+    const [right, up] = [Math.round(longitude * scale), Math.round(latitude * scale)];
     const step = [right - x, up - y];
     [x, y] = [right, up];
     return step;
@@ -101,7 +99,9 @@ function newIdOf(id: number): number {
 
 const land = areasIn('land')
   .map((rings) =>
-    rings.filter((ring, index) => sizeOf(ring) > (index === 0 ? SMALLEST_LAND : SMALLEST_LAKE)),
+    rings.filter(
+      (ring, index) => sizeOf(ring) > (index === 0 ? details.smallestLand : details.smallestLake),
+    ),
   )
   .filter(([outline]) => outline !== undefined)
   .map((rings) => rings.map((ring) => ring.map(newIdOf)));
@@ -113,16 +113,13 @@ const borders = [...Map.groupBy(uses, (id) => id)]
   .map(([id]) => newIdOf(id));
 
 const file = {
-  schemaVersion: 1,
-  source: {
-    label: 'Natural Earth',
-    url: 'https://www.naturalearthdata.com/',
-    credit: 'Made with Natural Earth. This data is in the public domain.',
-  },
-  scale: SCALE,
+  schemaVersion,
+  source,
+  scale,
+  details,
   arcs: used,
   land,
   borders,
 };
-writeFileSync('maps/land.json', `${JSON.stringify(file)}\n`);
+writeFileSync(FILE, `${JSON.stringify(file)}\n`);
 console.log(`${used.length} arcs, ${land.length} land areas, ${borders.length} borders`);

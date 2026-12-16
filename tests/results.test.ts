@@ -165,8 +165,7 @@ test('an airline is the last one with its letter if the airline before it is not
   assert.deepEqual(result.problems, [
     {
       path: 'records/evaluations/altai/20270210t1200.json',
-      message:
-        'At that time, "old" did not have the letter A. Thus, this airline is the last one with the letter.',
+      message: 'positionIsNotPossible airline=old letter=A',
     },
   ]);
 });

@@ -26,7 +26,7 @@ test('a new necessary question applies only to new submissions', () => {
   assert.deepEqual(messages(files), []);
   assert.deepEqual(messages(add(files, PATH, newSubmission({ slogan: 'Fly blue' }))), []);
   assert.deepEqual(messages(add(files, PATH, newSubmission({}))), [
-    'The answer to "Slogan" is missing.',
+    'answerIsMissing question=Slogan',
   ]);
 });
 
@@ -36,7 +36,7 @@ test('a question that stopped stays correct in previous submissions', () => {
   });
   assert.deepEqual(messages(files), []);
   assert.deepEqual(messages(add(files, PATH, newSubmission({}))), [
-    'The question "totalRoutes" did not apply on this date.',
+    'questionDidNotApply id=totalRoutes',
   ]);
 });
 
@@ -54,7 +54,7 @@ test('a new area applies only to new evaluations', () => {
     'world',
   ]);
   const path = 'records/evaluations/steppe-air/20270302t0900.json';
-  assert.deepEqual(messages(add(files, path, record)), ['The area "brand" is missing.']);
+  assert.deepEqual(messages(add(files, path, record)), ['areaIsMissing id=brand']);
 });
 
 test('one table can get a new version without the other tables', () => {
@@ -121,11 +121,14 @@ test('a new record type is one new schema, and the checks apply to it', () => {
   assert.deepEqual(messages(correct), []);
   assert.deepEqual(sendFrom(files, correct, 'pat-account'), []);
   const own = add(files, path, { id: 'festival', playerId: 'kim' });
-  assert.match(sendFrom(files, own, 'kim-account').join(), /about your status/);
+  assert.match(sendFrom(files, own, 'kim-account').join(), /recordIsAboutStaffMember/);
   const unknown = add(files, path, { id: 'festival' });
-  assert.match(sendFrom(files, unknown, 'pat-account').join(), /which player it is about/);
+  assert.match(sendFrom(files, unknown, 'pat-account').join(), /playerIsNotKnown/);
   const misplaced = add(files, 'records/events/x/y.json', { id: 'festival', playerId: 'bo' });
-  assert.match(messages(misplaced).join(), /location must be records\/events\/festival.json/);
+  assert.match(
+    messages(misplaced).join(),
+    /locationIsNotCorrect location=records\/events\/festival\.json/,
+  );
 });
 
 test('staff can give the first value to a new field in a previous record', () => {

@@ -207,8 +207,12 @@ test('each cause and each decision has a label', () => {
     return [...decisions, ...corrections];
   });
   assert.equal(new Set(lines.map(({ cause }) => cause)).size, 10);
-  for (const { cause, decision } of lines)
-    for (const id of [cause, decision]) assert.ok(find(open.register, 'labels', id), id);
+  for (const { cause, causeText, decisionText } of lines) {
+    // A text with a value that is missing contains the name of the value.
+    for (const text of [causeText, decisionText]) assert.doesNotMatch(text, /[{}]/, cause);
+    assert.notEqual(causeText, cause);
+    assert.notEqual(decisionText, cause);
+  }
 });
 
 test('the remaining time starts again after a tier change, and it is 0 after the last date', () => {

@@ -34,6 +34,16 @@
           }
         }
       }
+    },
+    {
+      "includes": ["index.html"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "useValidLang": "off"
+          }
+        }
+      }
     }
   ]
 }
