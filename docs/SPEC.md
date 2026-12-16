@@ -286,10 +286,12 @@ The record has the identifier, the name, the start date, and the player who star
 | Sources | Name, address, contents, and `credit` | The owner |
 | Countries | Code, name, departures in one year, and the year | World Bank, registered carrier departures |
 | Airports | Code, name, country, position, daily movement capacity, and the date | OurAirports for the position. The daily average of real movements for the capacity. |
-| Aircraft types | Code, name, and passenger or cargo | The manufacturer |
+| Aircraft types | Code, name, and passenger or cargo | The owner for the types and their names, and Wikipedia for the ICAO codes |
 | World rules | Countries, airports, text, start date, and end date | The staff |
 
 - The airport table has each `large_airport` from OurAirports. It also has each `medium_airport` that has airline flights with a schedule. It also has 44 other airports in China.
+- The aircraft table has only the types that are in TAS. TAS has no cargo aircraft.
+- The code of an aircraft type is its ICAO code. If the source does not give an ICAO code for only this type, the code comes from the name, for example `A321200` and `CRJ550`.
 - Each value has the identifier of its source. A value without a source is not permitted.
 - The departures of all countries are from the same year.
 - The sources do not count the same movements. For example, some sources include private aircraft. The table of sources gives these differences.

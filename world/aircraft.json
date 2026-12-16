@@ -1,4 +1,629 @@
 {
   "schemaVersion": 1,
-  "rows": []
+  "rows": [
+    {
+      "id": "BCS1",
+      "label": "Airbus A220-100",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "BCS3",
+      "label": "Airbus A220-300",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A318",
+      "label": "Airbus A318-100",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A319",
+      "label": "Airbus A319-100",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A320",
+      "label": "Airbus A320-200",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A321100",
+      "label": "Airbus A321-100",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A321200",
+      "label": "Airbus A321-200",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A19N",
+      "label": "Airbus A319neo",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A20N",
+      "label": "Airbus A320neo",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A321neo",
+      "label": "Airbus A321neo",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A321LR",
+      "label": "Airbus A321LR",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A321XLR",
+      "label": "Airbus A321XLR",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A332",
+      "label": "Airbus A330-200",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A333",
+      "label": "Airbus A330-300",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A338",
+      "label": "Airbus A330-800",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A339",
+      "label": "Airbus A330-900",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A343",
+      "label": "Airbus A340-300",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A346",
+      "label": "Airbus A340-600",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A350900",
+      "label": "Airbus A350-900",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A350900ULR",
+      "label": "Airbus A350-900ULR",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A3501000",
+      "label": "Airbus A350-1000",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A3501000ULR",
+      "label": "Airbus A350-1000ULR",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "A388",
+      "label": "Airbus A380-800",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "AT46",
+      "label": "ATR 42-600",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "AT76",
+      "label": "ATR 72-600",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B712",
+      "label": "Boeing 717-200",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B736",
+      "label": "Boeing 737-600",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B737",
+      "label": "Boeing 737-700",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B738",
+      "label": "Boeing 737-800",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B737900",
+      "label": "Boeing 737-900",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B737900ER",
+      "label": "Boeing 737-900ER",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B37M",
+      "label": "Boeing 737 MAX 7",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B737MAX8",
+      "label": "Boeing 737 MAX 8",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B737MAX8200",
+      "label": "Boeing 737 MAX 8200",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B39M",
+      "label": "Boeing 737 MAX 9",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B3XM",
+      "label": "Boeing 737 MAX 10",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B744",
+      "label": "Boeing 747-400",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B747400D",
+      "label": "Boeing 747-400D",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B748",
+      "label": "Boeing 747-8",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B752",
+      "label": "Boeing 757-200",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B753",
+      "label": "Boeing 757-300",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B763",
+      "label": "Boeing 767-300ER",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B764",
+      "label": "Boeing 767-400ER",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B777200",
+      "label": "Boeing 777-200",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B777200ER",
+      "label": "Boeing 777-200ER",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B77L",
+      "label": "Boeing 777-200LR",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B773",
+      "label": "Boeing 777-300",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B77W",
+      "label": "Boeing 777-300ER",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B779",
+      "label": "Boeing 777-9",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B788",
+      "label": "Boeing 787-8",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B789",
+      "label": "Boeing 787-9",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "B78X",
+      "label": "Boeing 787-10",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "CRJ2",
+      "label": "Bombardier CRJ-200",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "CRJ550",
+      "label": "Bombardier CRJ-550",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "CRJ700",
+      "label": "Bombardier CRJ-700",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "CRJ705",
+      "label": "Bombardier CRJ-705",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "CRJ900",
+      "label": "Bombardier CRJ-900",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "CRJX",
+      "label": "Bombardier CRJ-1000",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "AJ27",
+      "label": "COMAC C909",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "C919100STD",
+      "label": "COMAC C919-100STD",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "C919100ER",
+      "label": "COMAC C919-100ER",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "DH8A",
+      "label": "DHC Dash 8 Q100",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "DH8B",
+      "label": "DHC Dash 8 Q200",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "DH8C",
+      "label": "DHC Dash 8 Q300",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "DH8D",
+      "label": "DHC Dash 8 Q400",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "ERJ135",
+      "label": "Embraer ERJ-135",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "ERJ140",
+      "label": "Embraer ERJ-140",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "E145",
+      "label": "Embraer ERJ-145",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "ERJ145XR",
+      "label": "Embraer ERJ-145XR",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "E170",
+      "label": "Embraer E170",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "E175",
+      "label": "Embraer E175",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "E175LR",
+      "label": "Embraer E175LR",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "E190",
+      "label": "Embraer E190",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "E195",
+      "label": "Embraer E195",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "E290",
+      "label": "Embraer E190-E2",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "E295",
+      "label": "Embraer E195-E2",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "Superjet10095B",
+      "label": "UAC Superjet 100-95B",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    },
+    {
+      "id": "Superjet10095LR",
+      "label": "UAC Superjet 100-95LR",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "service": "passenger",
+      "sourceId": "aircraftCodes"
+    }
+  ]
 }

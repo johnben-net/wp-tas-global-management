@@ -23,8 +23,7 @@ Each staff member must have a GitHub account and a Claude subscription that incl
 Each step gives a result that the owner can examine. These parts of steps 1 to 4 are not complete:
 
 - The row of each staff member in `tables/staff.json`
-- The aircraft types in `world/aircraft.json`. The owner must supply the names from the game.
-- The evaluation of 3 airlines from the role-play. The aircraft types and the 3 forms are necessary first.
+- The evaluation of 3 airlines from the role-play. The 3 forms are necessary first.
 
 The sequence is:
 
