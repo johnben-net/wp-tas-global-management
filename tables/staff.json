@@ -1,4 +1,15 @@
 {
   "schemaVersion": 1,
-  "rows": []
+  "rows": [
+    {
+      "id": "7twelve",
+      "label": "7twelve",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "discordName": "7twelve",
+      "gitHubAccount": "johnben-net",
+      "playerId": null,
+      "isOwner": true
+    }
+  ]
 }

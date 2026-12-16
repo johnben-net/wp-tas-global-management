@@ -28,3 +28,4 @@ This document gives each decision of the owner, its date, and the text from the 
 | D22 | 2026-12-15 | The specification is approved. The project is made from it. | "Yes, approve it" |
 | D23 | 2026-12-15 | The name of the repository is `wp-tas-global-management`. The letters "wp" are for the world, WorldPort, and "tas" is for the game. | "let's make it 'wp-tas-global-management' instead" |
 | D24 | 2026-12-15 | Ajv compares the files with their schemas. Biome examines the format and the code. | "Add both" |
+| D25 | 2026-12-15 | GitHub can add correct records automatically. Only `records.yml` can use the event `pull_request_target`. | "Yes, allow it" |

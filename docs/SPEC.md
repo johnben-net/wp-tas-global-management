@@ -457,6 +457,8 @@ If a pull request of a staff member changes a different folder, GitHub stops it.
 
 The file `.github/workflows/records.yml` does steps 3 and 4. It can change the repository. Thus, it uses only the code from `main`, and it reads the pull request only as data. It does not use a file from the pull request before the checks are satisfactory.
 
+Usually, GitHub stops the event `pull_request_target` in a public repository. One Actions policy of the repository lets only `records.yml` use this event.
+
 These checks apply to each record:
 
 - The record is a file, not a link to a different file.

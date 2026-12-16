@@ -17,8 +17,7 @@ Each staff member must have a GitHub account and a Claude subscription that incl
 
 Each step gives a result that the owner can examine. These parts of step 1 are not complete:
 
-- The row of the owner and of each staff member in `tables/staff.json`
-- The approval of `.github/workflows/records.yml`. From 2026-12-02, GitHub stops the event `pull_request_target` in each public repository. The owner must give approval for this one file in the Actions settings.
+- The row of each staff member in `tables/staff.json`
 
 The sequence is:
 
