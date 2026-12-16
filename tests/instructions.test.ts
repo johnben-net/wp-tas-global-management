@@ -1,5 +1,5 @@
 // Each area and each procedure has its instruction file, and each file that they refer to is available.
-// The specification refers to the tables and does not repeat their numbers.
+// The specification refers to the tables and does not repeat their rows.
 import assert from 'node:assert/strict';
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { basename, dirname } from 'node:path';
@@ -9,7 +9,7 @@ const SPEC = 'docs/SPEC.md';
 const SKILLS = '.claude/skills';
 const AREAS = `${SKILLS}/examine-airline/areas`;
 
-const rowsOf = (table: string): { id: string }[] =>
+const rowsOf = (table: string): { id: string; label: string }[] =>
   JSON.parse(readFileSync(`tables/${table}.json`, 'utf8')).rows;
 
 test('the specification does not repeat a number of a table', () => {
@@ -23,6 +23,23 @@ test('the specification does not repeat a number of a table', () => {
       (line) => cell.test(line) || (/\d/.test(line) && limits.some((id) => line.includes(id))),
     );
   assert.deepEqual(copies, []);
+});
+
+test('the specification does not repeat a row of a table', () => {
+  const [, section = ''] = readFileSync(SPEC, 'utf8').split(/^## .*Tables$|^## .*Records$/m);
+  const firstCells = section
+    .split('\n')
+    .flatMap((line) => /^\| *([^|]+?) *\|/.exec(line)?.[1] ?? []);
+  assert.ok(firstCells.length > 1);
+  // The specification gives the function of each limit, because its other sections contain their names.
+  const names = globSync('tables/*.json')
+    .map((path) => basename(path, '.json'))
+    .filter((table) => table !== 'limits' && table !== 'labels')
+    .flatMap((table) => rowsOf(table).flatMap(({ id, label }) => [`\`${id}\``, label]));
+  assert.deepEqual(
+    firstCells.filter((cell) => names.includes(cell)),
+    [],
+  );
 });
 
 test('each file that the specification names is available', () => {

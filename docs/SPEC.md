@@ -78,60 +78,42 @@ Each row in a table has an identifier, a label, a start date, and an end date. T
 
 Only the limits, the labels, the causes, the lists, the facts, and the layers are different. The code contains their identifiers, because it must know the function of each one. It does not contain their values or their texts.
 
-Each number of a row is only in its table. This section gives the function of the number, not its value.
+Each value of a row is only in its table. This section gives the functions of the properties, not the contents of the rows.
 
-If a row has a color on the dashboard, the row gives the name of a function from section 8.1. It does not give the color. For example, the row of the letter C gives the name "caution".
+If a row has a color on the dashboard, the row gives the name of a function from section 8.1. It does not give the color. For example, the row of a letter can give the name "caution".
 
 ### 4.1 Form
 
-Each row is one question. The register makes the Discord form from this table. The column "Use" tells the code the function of the answer.
+[`tables/form.json`](../tables/form.json) gives the questions. Each row is one question, and the register makes the Discord form from this table. Each row has these properties:
 
-| Identifier | Label | Type | Use | Necessary |
-|---|---|---|---|---|
-| `discordName` | Discord username | Text | Player name | Yes |
-| `airlineName` | Airline name | Text | Airline name | Yes |
-| `iataCode` | Airline IATA code | IATA code | IATA code | Yes |
-| `icaoCode` | Airline ICAO code | ICAO code | ICAO code | Yes |
-| `country` | Country | Country | Country | Yes |
-| `airlineType` | Airline type | Airline type | Show only | Yes |
-| `fleet` | Aircraft inventory | Aircraft list | Fleet | Yes |
-| `hubs` | Bases and daily movements at each base | Hub list | Hubs | Yes |
-| `totalRoutes` | Total number of routes | Number | Routes | Yes |
-| `routeList` | Full route list | Route list | Route list | No |
+| Property | Function |
+|---|---|
+| `type` | The format of the answer. Each type has one schema in `schemas/answer-types/` that examines its answers, and one function in `src/model/answers.ts` that changes them to text. |
+| `use` | The function of the answer in the code |
+| `necessary` | If Yes, the player must answer the question |
+| `help` | A short text that the form shows after the question. It can be empty. |
+| `example` | The lines of the answer in the completed example. The airline in the example is not in the role-play. |
 
-- Each type has one schema in `schemas/answer-types/` that examines its answers, and one function in `src/model/answers.ts` that changes them to text.
-- The answer with the use "Player name" goes into the player record. All other answers go into the submission.
-- A new question usually has the use "Show only". Claude and the dashboard show its answer, and no code changes.
+These rules apply:
+
+- The answer with the use `playerName` goes into the player record. All other answers go into the submission.
+- A new question usually has the use `showOnly`. Claude and the dashboard show its answer, and no code changes.
 - If a question that was not necessary becomes necessary, make a new row.
-- The property `help` gives a short text that the form shows after the question. It can be empty.
-- The property `example` gives the lines of the answer in the completed example. The airline in the example is not in the role-play.
 - The players speak different languages. Thus, the player gives a country with its 2-letter code from the standard ISO 3166, for example `PT`. The dashboard shows the name of the country.
 - The player gives the aircraft with their codes and the routes in the GCMap format. The dashboard shows the routes in the same format. For example, `LIS-OPO/FAO` is the 2 routes from LIS to OPO and to FAO.
 - The command `node tools/form.ts` shows the empty form and the completed example as one Markdown text for Discord.
 - The form has no question about the alliance, the parent company, or the causes of a change.
 
-The answer to the question "Airline type" is one row of the table `tables/airline-types.json`. Claude compares an airline with real airlines of the same type. The definitions are a **(proposal)**.
-
-| Label | Definition |
-|---|---|
-| ULCC | Ultra-low-cost carrier. The price of a ticket includes only the seat. All other services increase the price. |
-| LCC | Low-cost carrier. The prices are low, and the airline gives only a small number of services. |
-| Hybrid | The prices are low, but the airline also gives some of the services of an FSC. |
-| FSC | Full-service carrier. The price of a ticket includes the usual services. The airline usually has more than one cabin class and connections between flights. |
-| Luxury | The airline gives a higher level of service than an FSC. Most of its tickets have high prices. |
+The answer to the question about the airline type is one row of [`tables/airline-types.json`](../tables/airline-types.json). The property `definition` gives the services and the prices of that type. Claude compares an airline with real airlines of the same type. The definitions are a **(proposal)**.
 
 ### 4.2 Areas
 
-| Identifier | Claude examines |
-|---|---|
-| `scale` | If the fleet can do the movements, and if the fleet has sufficient work |
-| `growth` | The changes from the last submission, and if there is a good cause for them in the market or in the role-play |
-| `network` | The passenger or cargo demand at the hubs and for the routes |
-| `fleet` | If the number of aircraft types and their dimensions agree with the fleet size and the hubs |
-| `airports` | If each hub has sufficient capacity for the movements of all the airlines of the register |
-| `world` | Traffic rights, world rules, and the results of audits |
+[`tables/areas.json`](../tables/areas.json) gives the areas. Each row has these properties:
 
-The property `needsPreviousSubmission` tells Claude to give no letter to this area if the airline has no previous submission. Only `growth` has this property.
+| Property | Function |
+|---|---|
+| `examine` | The data and the conditions that Claude examines |
+| `needsPreviousSubmission` | If Yes, Claude gives no letter to this area if the airline has no previous submission |
 
 ### 4.3 Letters
 
@@ -188,13 +170,7 @@ An airline that is not on all pages is on the Airlines page only if a person sel
 
 ### 4.6 Privileges
 
-All privileges are a **(proposal)**. A tier also has the privileges of the tiers before it. The maximum number of airlines is in the tier table.
-
-| Tier | Privileges |
-|---|---|
-| Clipper Silver | A badge on the dashboard, a role on Discord, and evaluations before players without Clipper status |
-| Clipper Gold | Can start an alliance, can recommend world events, and is first when 2 players want the same airport with congestion |
-| Clipper Platinum | Can operate world events, can give recommendations about new rules, and can help the staff with new players |
+[`tables/privileges.json`](../tables/privileges.json) gives the privileges. All privileges are a **(proposal)**. The property `tierId` gives the lowest tier that has the privilege. The higher tiers also have it. The maximum number of airlines is in the tier table.
 
 ### 4.7 Limits
 
@@ -416,7 +392,7 @@ The register does not keep these values. The model calculates them from the reco
 | Applicable submission | The submission of the last evaluation |
 | New profile | The values of the last submission, if it has no evaluation. The other airlines keep their applicable submissions. |
 | Applicable status | The status of the airline or the status of the player. Use the status with the larger sequence number. |
-| Fleet size | The total of the numbers in the answer with the use "Fleet" |
+| Fleet size | The total of the numbers in the answer with the use `fleet` |
 | Hub status | INACTIVE if the daily movements are 0. If not, ACTIVE. |
 | Airline movements | The total of the daily movements at all hubs |
 | Airport movements | The total of the daily movements of all airlines that have a hub at the airport. The model adds the applicable submissions of these airlines. |
