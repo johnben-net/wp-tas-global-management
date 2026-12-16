@@ -8,11 +8,14 @@
 4. Do real airlines also operate in WorldPort? At this time, Claude compares each airline with all the demand of the real world.
 5. Must the subsequent airlines of a player start with an A? At this time, a B or a C is sufficient. Then, the player has the correction time to get an A, or the staff can change the tier.
 6. Is 6 months the correct value for `awayMonths`?
+7. Is MapLibre necessary? The design shows the globe without it. Make the decision after the map test.
+8. Are the limits of the congestion levels, 50% and 100%, correct?
+9. Must the airport table also contain the city? The names of many airports are too long for a list. A city, for example "Lisbon", is short.
 
 ## 2. Tests before the dashboard
 
 1. **Staff access:** The Claude of one staff member sends a sample record in a pull request. The test shows if GitHub can add the record automatically, and if Claude can get data from the internet.
-2. **Map:** A test page shows 5,000 sample routes on a telephone.
+2. **Map:** A test page shows the globe with 5,000 sample routes on a telephone.
 
 Each staff member must have a GitHub account and a Claude subscription that includes Claude Code.
 
@@ -31,6 +34,6 @@ The sequence is:
 3. Instruction files, and the evaluation of 3 airlines from the role-play. The instructions must tell staff members to use the private email address from GitHub in their commits.
 4. Model and its tests
 5. Initial data: all players and airlines
-6. Dashboard: airlines, airline, and rules. A change from `records.yml` does not start other GitHub procedures. Thus, `records.yml` must also publish the dashboard.
-7. Dashboard: world map, airports, and countries
-8. Dashboard: players, staff list, and removed airlines
+6. Dashboard: theme, airlines, and airline. The pages operate with sample data. To complete this step, the owner must start GitHub Pages with the source "GitHub Actions". Then, start `publish.yml` manually one time. Make sure that it also operates after a change from the owner and after a pull request with records.
+7. Dashboard: world map, airports, and countries. Do the map test first. Also add the globe to the airline page.
+8. Dashboard: players and staff list

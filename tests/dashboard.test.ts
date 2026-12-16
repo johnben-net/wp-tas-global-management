@@ -1,0 +1,233 @@
+// All pages open, also after the owner adds, changes, or removes a unit.
+import assert from 'node:assert/strict';
+import { after, test } from 'node:test';
+import { createElement } from 'react';
+import { renderToString } from 'react-dom/server';
+import { createServer } from 'vite';
+import { openRegister } from '../src/model/results.ts';
+import type { Files } from '../src/model/types.ts';
+import { readFiles } from '../tools/read-files.ts';
+import { add, addRow, type Data, edit } from './sample.ts';
+import { SAMPLE_DATE, sampleWorld } from './sample-world.ts';
+
+// Node.js cannot read a view or a style. Thus, Vite changes them first.
+const vite = await createServer({ appType: 'custom', server: { middlewareMode: true, ws: false } });
+after(() => vite.close());
+const { App } = await vite.ssrLoadModule('/src/view/app.tsx');
+const { makeDashboard } = await vite.ssrLoadModule('/src/view/dashboard.ts');
+
+const SAMPLE = sampleWorld();
+const rowsOf = (files: Files, path: string): Data[] => JSON.parse(files.get(path) ?? '').rows;
+const row = (files: Data, id: string) => files.rows.find((item: Data) => item.id === id);
+
+const htmlOf = (files: Files, address: string, date = SAMPLE_DATE): string =>
+  renderToString(
+    createElement(App, { dashboard: makeDashboard(openRegister(files, date), true), address }),
+  ).replace(/<!-- -->/g, '');
+const textOf = (html: string) => html.replace(/<[^>]*>/g, '\n');
+
+/** Opens all pages in the page table, and then all pages that a link opens. */
+function openAll(files: Files, date = SAMPLE_DATE): Map<string, string> {
+  const ids = rowsOf(files, 'tables/pages.json').map(({ id }) => `#/${id}`);
+  const pages = new Map<string, string>();
+  const next = ['', ...ids];
+  for (const address of next) {
+    if (pages.has(address)) continue;
+    const html = htmlOf(files, address, date);
+    pages.set(address, textOf(html));
+    next.push(...[...html.matchAll(/href="(#[^"]*)"/g)].map(([, link = '']) => link));
+  }
+  return pages;
+}
+
+/** Opens all pages with the sample world, and makes sure that each value in them has a text. */
+function showAll(files: Files): string {
+  const pages = openAll(files);
+  for (const [address, text] of pages)
+    assert.doesNotMatch(text, /undefined|NaN|\[object|Infinity|\{\w+\}/, address);
+  return [...pages.values()].join('\n');
+}
+
+const labelIn = (files: Files, id: string): string =>
+  rowsOf(files, 'tables/labels.json').find((item) => item.id === id).label;
+
+test('all pages open with the sample world', () => {
+  const text = showAll(SAMPLE);
+  const labels = ['outOfDate', 'unrated'].map((id) => labelIn(SAMPLE, id));
+  for (const words of ['Lusovia', 'B4', '+30%', ...labels]) assert.ok(text.includes(words), words);
+});
+
+test('the links open a page for each airline', () => {
+  const { airlines } = openRegister(SAMPLE, SAMPLE_DATE).results;
+  const pages = openAll(SAMPLE);
+  // The first view of the list shows only the airlines that are on all pages.
+  const ids = [...airlines.keys()].filter((id) => !['prairie', 'halcyon'].includes(id));
+  for (const id of ids) assert.ok(pages.has(`#/airline/${id}`), id);
+});
+
+// These 2 tests use the tables of the repository. They do not examine values, because the owner can change them.
+test('all pages open with the data of the repository', () => {
+  const today = new Date().toISOString().slice(0, 10);
+  assert.ok(openAll(readFiles('.'), today).size > 0);
+});
+
+test('all pages open with the sample world and the tables of the repository', () => {
+  const tables = new Map([...readFiles('.')].filter(([path]) => path.startsWith('tables/')));
+  assert.match(showAll(sampleWorld(tables)), /Lusovia/);
+});
+
+test('an address that is not correct shows a message', () => {
+  for (const address of ['#/other', '#/airline/no-air', '#/airline', '#/airline/%'])
+    assert.ok(textOf(htmlOf(SAMPLE, address)).includes(labelIn(SAMPLE, 'notFound')), address);
+});
+
+const FORM = 'tables/form.json';
+const AREA = { startDate: '2026-01-01', examine: 'The brand', needsPreviousSubmission: false };
+
+const CHANGES: readonly [string, (files: Files) => Files, RegExp][] = [
+  [
+    'a new question',
+    (files) => {
+      const fields = { label: 'Slogan', type: 'text', use: 'showOnly', necessary: false };
+      const name = 'records/submissions/lusovia/20270310t0800.json';
+      return edit(addRow(files, FORM, 'slogan', fields), name, ({ answers }) => {
+        answers.slogan = 'Fly blue';
+      });
+    },
+    /Slogan\s+Fly blue/,
+  ],
+  [
+    'a question that stopped',
+    (files) =>
+      edit(files, FORM, (form) => {
+        row(form, 'parentCompany').endDate = '2027-03-15';
+      }),
+    /Grupo Lusovia/,
+  ],
+  [
+    'a new area',
+    (files) =>
+      edit(
+        addRow(files, 'tables/areas.json', 'brand', { ...AREA, startDate: '2027-03-19' }),
+        'tables/areas.json',
+        (areas) => {
+          row(areas, 'scale').label = 'Dimensions';
+        },
+      ),
+    /Dimensions/,
+  ],
+  [
+    'a new letter, and a letter with a different function',
+    (files) =>
+      edit(files, 'tables/letters.json', (letters) => {
+        // The previous evaluations do not know this letter. Thus, it starts after them.
+        const fields = { label: 'A+', sequence: 5, startDate: '2027-03-19' };
+        letters.rows.push({ ...letters.rows[0], ...fields, id: 'letterAPlus' });
+        row(letters, 'letterB').label = 'BB';
+        row(letters, 'letterB').function = 'new';
+      }),
+    /BB4/,
+  ],
+  [
+    'a new tier name',
+    (files) =>
+      edit(files, 'tables/tiers.json', (tiers) => {
+        row(tiers, 'noClipper').label = 'Member';
+      }),
+    /Member/,
+  ],
+  [
+    'a new status',
+    (files) =>
+      edit(
+        edit(files, 'tables/statuses.json', ({ rows }) =>
+          rows.push({ ...rows[0], id: 'paused', label: 'PAUSED', sequence: 15 }),
+        ),
+        'records/airlines/lusovia.json',
+        ({ statusChanges }) =>
+          statusChanges.push({ ...statusChanges[0], statusId: 'paused', at: '2027-03-15T10:00Z' }),
+      ),
+    /PAUSED/,
+  ],
+  [
+    'a new level',
+    (files) =>
+      edit(files, 'tables/levels.json', ({ rows }) =>
+        rows.push({ ...rows[0], id: 'veryLow', label: 'Very low', maximum: 0.3 }),
+      ),
+    /Very low/,
+  ],
+  [
+    'a different text',
+    (files) =>
+      edit(files, 'tables/labels.json', (labels) => {
+        row(labels, 'fleetSize').label = 'Total aircraft';
+      }),
+    /Total aircraft/,
+  ],
+  [
+    'a label that is missing',
+    (files) =>
+      edit(files, 'tables/labels.json', (labels) => {
+        labels.rows = labels.rows.filter(({ id }: Data) => id !== 'fleetSize');
+      }),
+    /fleetSize/,
+  ],
+];
+
+for (const [name, change, expected] of CHANGES)
+  test(`all pages open after this change: ${name}`, () => {
+    const files = change(SAMPLE);
+    assert.deepEqual(openRegister(files, SAMPLE_DATE).results.problems, []);
+    assert.match(showAll(files), expected);
+  });
+
+test('if a page stops, its links become usual text, and the other pages stay', () => {
+  const stop = (id: string) =>
+    edit(SAMPLE, 'tables/pages.json', (pages) => {
+      row(pages, id).endDate = '2027-01-01';
+    });
+  assert.match(htmlOf(SAMPLE, '#/airlines'), /href="#\/airline\/lusovia"/);
+  const withoutAirline = htmlOf(stop('airline'), '#/airlines');
+  assert.doesNotMatch(withoutAirline, /href="#\/airline\//);
+  assert.match(withoutAirline, /Lusovia/);
+  const withoutList = htmlOf(stop('airlines'), '#/airline/lusovia');
+  assert.doesNotMatch(withoutList, /href="#\/airlines"/);
+  assert.match(withoutList, /Lusovia/);
+});
+
+test('a defective record does not stop the pages', () => {
+  const files = edit(SAMPLE, 'records/airlines/amberline.json', (airline) => {
+    airline.playerId = 'no-person';
+  });
+  const text = showAll(files);
+  assert.doesNotMatch(text, /Amberline/);
+  assert.match(text, /Lusovia/);
+});
+
+test('a page that gets a new name has this name in its title and its links', () => {
+  const files = edit(SAMPLE, 'tables/pages.json', (pages) => {
+    row(pages, 'airlines').label = 'Carriers';
+  });
+  assert.match(htmlOf(files, '#/airlines'), /<h1[^>]*>Carriers</);
+  assert.match(htmlOf(files, '#/airline/lusovia'), /<a [^>]*href="#\/airlines">Carriers</);
+});
+
+test('a register without airlines shows its message, not the one for the filters', () => {
+  const files = new Map([...SAMPLE].filter(([path]) => !path.startsWith('records/')));
+  const text = textOf(htmlOf(files, '#/airlines'));
+  assert.ok(text.includes(labelIn(files, 'emptyRegister')));
+  assert.ok(!text.includes(labelIn(files, 'noAirlines')));
+});
+
+test('a long list shows only some airlines first', () => {
+  let files = SAMPLE;
+  const airline = JSON.parse(files.get('records/airlines/lusovia.json') ?? '');
+  for (let number = 10; number < 70; number += 1) {
+    const id = `air-${number}`;
+    files = add(files, `records/airlines/${id}.json`, { ...airline, id });
+  }
+  const text = textOf(htmlOf(files, '#/airlines'));
+  assert.match(text, /Show 19 more of 69/);
+  assert.doesNotMatch(text, /air-69/);
+});

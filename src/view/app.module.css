@@ -1,0 +1,18 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.page {
+  flex: 1;
+  padding: var(--space-large);
+}
+.page:focus {
+  outline: none;
+}
+.sample {
+  padding: var(--space-small) var(--space-large);
+  color: var(--color-new);
+  font: var(--type-label);
+  text-transform: var(--type-label-letters);
+}

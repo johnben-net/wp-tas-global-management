@@ -1,0 +1,18 @@
+.figures {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-medium);
+}
+.figures dt {
+  font: var(--type-label);
+  text-transform: var(--type-label-letters);
+}
+.value {
+  margin-block: var(--space-tiny);
+  font: var(--type-value);
+  text-transform: var(--type-value-letters);
+}
+:root[data-screen~="telephone"] .figures {
+  grid-auto-flow: row;
+}

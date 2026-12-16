@@ -13,11 +13,12 @@ import {
   findPlaces,
   type LetterSequence,
   type RatingCondition,
+  type Ratings,
   ratingOn,
   readRatings,
   submissionWithoutEvaluation,
 } from './ratings.ts';
-import { entries } from './register.ts';
+import { entries, type Register } from './register.ts';
 import { readCorrectRegister } from './register-checks.ts';
 import { makeStaffList, type StaffItem } from './staff-list.ts';
 import { applicableStatus } from './status.ts';
@@ -52,10 +53,30 @@ export interface Results {
   readonly problems: readonly Problem[];
 }
 
+/** The register on one date. The pages get their values from it. */
+export interface OpenRegister {
+  readonly register: Register;
+  readonly ratings: Ratings;
+  readonly results: Results;
+}
+
 /** Calculates all values for a date, for example "2026-12-15". */
-export function calculate(files: Files, date: string): Results {
+export function openRegister(files: Files, date: string): OpenRegister {
   const { register, problems } = readCorrectRegister(files);
   const ratings = readRatings(register);
+  return { register, ratings, results: calculateFrom(register, ratings, problems, date) };
+}
+
+export function calculate(files: Files, date: string): Results {
+  return openRegister(files, date).results;
+}
+
+function calculateFrom(
+  register: Register,
+  ratings: Ratings,
+  problems: readonly Problem[],
+  date: string,
+): Results {
   const places = findPlaces(register, ratings, date);
   const airports = examineAirports(register, ratings, date);
 

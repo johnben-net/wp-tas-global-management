@@ -22,7 +22,7 @@
       "label": "Network",
       "startDate": "2026-12-15",
       "endDate": null,
-      "examine": "The passenger or cargo demand for the routes, and the function of each hub",
+      "examine": "The passenger or cargo demand at the hubs and for the routes",
       "needsPreviousSubmission": false
     },
     {
@@ -30,7 +30,7 @@
       "label": "Fleet",
       "startDate": "2026-12-15",
       "endDate": null,
-      "examine": "The number of aircraft types, and their relation to the network",
+      "examine": "If the number of aircraft types and their dimensions agree with the fleet size and the hubs",
       "needsPreviousSubmission": false
     },
     {

@@ -18,12 +18,16 @@ export interface AreaRow extends Row {
   readonly needsPreviousSubmission: boolean;
 }
 
+/** The name of a value in a theme. A row selects it, and the theme gives its appearance. */
+export type FunctionName = 'correct' | 'usual' | 'caution' | 'problem' | 'new';
+export type CongestionName = 'low' | 'moderate' | 'high';
+
 export interface LetterRow extends Row {
   readonly sequence: number;
   readonly definition: string;
   readonly sufficientForClipper: boolean;
   readonly sufficientForNewAirline: boolean;
-  readonly color: string;
+  readonly function: FunctionName;
 }
 
 export interface StatusRow extends Row {
@@ -31,8 +35,10 @@ export interface StatusRow extends Row {
   readonly getsPlace: boolean;
   readonly isInShares: boolean;
   readonly isUsedForTier: boolean;
-  readonly location: string;
-  readonly color: string;
+  /** If not, only the airline page, the player page, and the filter INACTIVE show the airline. */
+  readonly isOnAllPages: boolean;
+  readonly isInStaffList: boolean;
+  readonly function: FunctionName;
 }
 
 export interface TierRow extends Row {
@@ -41,12 +47,24 @@ export interface TierRow extends Row {
   readonly ratingsMustBeSufficient: boolean;
   readonly activeMonths: number;
   readonly condition: string | null;
-  readonly color: string;
 }
 
 export interface LimitRow extends Row {
   readonly value: number;
   readonly unit: string;
+}
+
+export interface LevelRow extends Row {
+  /** The largest congestion of this level. It is empty for the highest level. */
+  readonly maximum: number | null;
+  readonly function: CongestionName;
+}
+
+export interface PageRow extends Row {
+  readonly sequence: number;
+  /** The page with the list of these items. It is empty if the page has a key at the bottom of the screen. */
+  readonly parentId: string | null;
+  readonly isKeyOnTelephone: boolean;
 }
 
 export interface CountryRow extends Row {
@@ -111,10 +129,10 @@ export interface Evaluation extends Item {
   readonly areas: readonly {
     readonly areaId: string;
     readonly letterId: string;
-    readonly cause: string;
+    readonly notes: readonly string[];
   }[];
-  readonly letter: { readonly letterId: string; readonly cause: string };
-  readonly position: { readonly afterAirlineId: string | null; readonly cause: string };
+  readonly letterId: string;
+  readonly afterAirlineId: string | null;
 }
 
 export interface Audit extends Item {
@@ -144,12 +162,16 @@ export interface TableKinds {
   readonly statuses: StatusRow;
   readonly tiers: TierRow;
   readonly limits: LimitRow;
+  readonly levels: LevelRow;
+  readonly pages: PageRow;
+  readonly labels: Row;
   readonly staff: StaffRow;
 }
 
 export interface WorldKinds {
   readonly countries: CountryRow;
   readonly airports: AirportRow;
+  readonly aircraft: Row;
 }
 
 export type Kinds = RecordKinds & TableKinds & WorldKinds;

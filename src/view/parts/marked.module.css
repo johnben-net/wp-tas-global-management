@@ -1,0 +1,15 @@
+.correct {
+  color: var(--color-correct);
+}
+.usual {
+  color: var(--color-usual);
+}
+.caution {
+  color: var(--color-caution);
+}
+.problem {
+  color: var(--color-problem);
+}
+.new {
+  color: var(--color-new);
+}

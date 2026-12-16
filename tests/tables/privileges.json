@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "badge",
+      "label": "A badge on the dashboard",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "tierId": "clipperSilver"
+    },
+    {
+      "id": "discordRole",
+      "label": "A role on Discord",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "tierId": "clipperSilver"
+    },
+    {
+      "id": "firstEvaluation",
+      "label": "Evaluations before players without Clipper status",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "tierId": "clipperSilver"
+    },
+    {
+      "id": "startAlliance",
+      "label": "Can start an alliance",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "tierId": "clipperGold"
+    },
+    {
+      "id": "recommendEvent",
+      "label": "Can recommend world events",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "tierId": "clipperGold"
+    },
+    {
+      "id": "firstAtAirport",
+      "label": "Is first when 2 players want the same airport with congestion",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "tierId": "clipperGold"
+    },
+    {
+      "id": "operateEvent",
+      "label": "Can operate world events",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "tierId": "clipperPlatinum"
+    },
+    {
+      "id": "recommendRule",
+      "label": "Can give recommendations about new rules",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "tierId": "clipperPlatinum"
+    },
+    {
+      "id": "helpNewPlayers",
+      "label": "Can help the staff with new players",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "tierId": "clipperPlatinum"
+    }
+  ]
+}

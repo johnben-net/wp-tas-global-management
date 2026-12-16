@@ -1,13 +1,39 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "files": { "includes": ["**", "!docs", "!.claude/skills", "!package-lock.json"] },
-  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
-  "javascript": { "formatter": { "quoteStyle": "single" } },
-  "json": { "formatter": { "expand": "auto" } },
+  "files": {
+    "includes": ["**", "!docs", "!.claude/skills", "!package-lock.json", "!dist"]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "json": {
+    "formatter": {
+      "expand": "auto"
+    }
+  },
   "overrides": [
     {
       "includes": ["world/airports.json", "world/countries.json"],
-      "formatter": { "lineWidth": 320 }
+      "formatter": {
+        "lineWidth": 320
+      }
+    },
+    {
+      "includes": ["src/view/**/*.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noJsxLiterals": "error"
+          }
+        }
+      }
     }
   ]
 }

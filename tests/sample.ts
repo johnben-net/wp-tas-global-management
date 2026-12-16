@@ -1,5 +1,5 @@
-// A sample register. It uses the tables and schemas of the repository, and sample players and airlines.
-// It does not use the world data of the repository. Thus, a new world rule cannot stop the tests.
+// A sample register with sample players and airlines. The tests have their tables in `tests/tables/`.
+// Thus, the owner can change a mechanic in `tables/` or the world data, and the tests stay correct.
 
 import { checkPullRequest } from '../src/model/change-checks.ts';
 import type { Files } from '../src/model/types.ts';
@@ -59,7 +59,7 @@ export const submission = (airlineId: string, sentAt: string, staffId = 'pat') =
   },
 });
 
-const area = (areaId: string) => ({ areaId, letterId: 'letterA', cause: 'Sample cause' });
+const area = (areaId: string) => ({ areaId, letterId: 'letterA', notes: ['Sample note'] });
 
 export const evaluation = (
   airlineId: string,
@@ -74,11 +74,8 @@ export const evaluation = (
   acceptedAt,
   staffId,
   areas: areas.map(area),
-  letter: { letterId: 'letterA', cause: 'Sample cause' },
-  position: { afterAirlineId: null, cause: 'Sample cause' },
-  comparison: [],
-  nextSteps: [],
-  missingData: [],
+  letterId: 'letterA',
+  afterAirlineId: null,
   sources: [],
 });
 
@@ -163,7 +160,11 @@ const RECORDS: Readonly<Record<string, Data>> = {
 };
 
 export function sampleFiles(): Files {
-  const files = new Map([...readFiles('.')].filter(([path]) => /^(schemas|tables)\//.test(path)));
+  const files = new Map([
+    // The code contains the identifiers of the labels and the pages. Thus, these 2 tables are the same.
+    ...[...readFiles('.')].filter(([path]) => /^(schemas\/|tables\/(labels|pages)\.)/.test(path)),
+    ...readFiles('tests'),
+  ]);
   for (const [path, rows] of Object.entries(DATA))
     files.set(path, JSON.stringify({ schemaVersion: 1, rows }));
   for (const [path, record] of Object.entries(RECORDS)) files.set(path, JSON.stringify(record));

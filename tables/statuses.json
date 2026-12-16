@@ -10,8 +10,9 @@
       "getsPlace": true,
       "isInShares": true,
       "isUsedForTier": true,
-      "location": "allPages",
-      "color": "green"
+      "isOnAllPages": true,
+      "isInStaffList": true,
+      "function": "correct"
     },
     {
       "id": "inactive",
@@ -22,8 +23,9 @@
       "getsPlace": false,
       "isInShares": false,
       "isUsedForTier": false,
-      "location": "airlineAndPlayerPages",
-      "color": "gray"
+      "isOnAllPages": false,
+      "isInStaffList": true,
+      "function": "usual"
     },
     {
       "id": "removed",
@@ -34,8 +36,9 @@
       "getsPlace": false,
       "isInShares": false,
       "isUsedForTier": false,
-      "location": "removedAirlinesPage",
-      "color": "brown"
+      "isOnAllPages": false,
+      "isInStaffList": false,
+      "function": "usual"
     }
   ]
 }

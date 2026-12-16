@@ -32,6 +32,14 @@
       "endDate": null,
       "value": 6,
       "unit": "months"
+    },
+    {
+      "id": "listRows",
+      "label": "Rows of a list that a page shows first, and that the key adds",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "value": 50,
+      "unit": "rows"
     }
   ]
 }

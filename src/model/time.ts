@@ -31,6 +31,17 @@ export function addDays(date: string, days: number): string {
   return dateOf(new Date(Date.parse(date) + days * DAY).toISOString());
 }
 
+/** Finds the date when a condition started. The condition continues from that date until `date`. */
+export function startOf(
+  changeDates: readonly string[],
+  date: string,
+  isTrue: (date: string) => boolean,
+): string {
+  const previousDates = changeDates.filter((other) => other <= date).sort();
+  const lastFalse = previousDates.findLastIndex((other) => !isTrue(other));
+  return previousDates[lastFalse + 1] ?? date;
+}
+
 export function daysBetween(first: string, last: string): number {
   return (Date.parse(last) - Date.parse(first)) / DAY;
 }

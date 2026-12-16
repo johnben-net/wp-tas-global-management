@@ -1,0 +1,36 @@
+.field {
+  display: block;
+  position: relative;
+  flex: 0 1 var(--size-field);
+  max-width: 100%;
+}
+.label {
+  display: block;
+  margin-bottom: var(--space-tiny);
+  font: var(--type-label);
+  text-transform: var(--type-label-letters);
+}
+.control {
+  display: block;
+  width: 100%;
+  height: var(--size-key);
+  padding: 0 var(--space-medium);
+  border: var(--size-line) solid var(--color-item);
+  border-radius: var(--size-corner);
+  color: var(--color-input);
+}
+.list::after {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: var(--space-medium);
+  color: var(--color-item);
+  line-height: var(--size-key);
+  content: var(--symbol-select) / "";
+  pointer-events: none;
+}
+.control option {
+  background: var(--color-background);
+}
+:root[data-screen~="telephone"] .field {
+  flex-basis: 100%;
+}

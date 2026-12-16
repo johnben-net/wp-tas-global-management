@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/tables/pages",
+  "description": "One page of the dashboard",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "parentId": {
+      "description": "The page with the list of these items. Empty if the page has its key in the navigation bar.",
+      "anyOf": [
+        {
+          "type": "string",
+          "refersTo": "pages"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "isKeyOnTelephone": {
+      "description": "If not, the page is behind the key \"More\" on a telephone",
+      "type": "boolean"
+    }
+  },
+  "required": ["sequence", "parentId", "isKeyOnTelephone"],
+  "unevaluatedProperties": false
+}

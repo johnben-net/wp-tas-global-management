@@ -24,21 +24,13 @@
       "minLength": 1,
       "pattern": "\\S"
     },
-    "color": {
-      "enum": [
-        "red",
-        "orange",
-        "yellow",
-        "green",
-        "teal",
-        "blue",
-        "purple",
-        "pink",
-        "brown",
-        "gray",
-        "silver",
-        "gold"
-      ]
+    "function": {
+      "description": "The names of the group \"Functions\" of a theme that a row can select",
+      "enum": ["correct", "usual", "caution", "problem", "new"]
+    },
+    "congestion": {
+      "description": "The names of the group \"Congestion\" of a theme that a row can select",
+      "enum": ["low", "moderate", "high"]
     },
     "service": {
       "enum": ["passenger", "cargo"]

@@ -1,0 +1,5 @@
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-small);
+}

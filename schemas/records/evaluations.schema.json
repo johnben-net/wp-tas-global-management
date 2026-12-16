@@ -34,70 +34,26 @@
             "type": "string",
             "refersTo": "letters"
           },
-          "cause": {
-            "$ref": "/common#/$defs/text"
+          "notes": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "$ref": "/common#/$defs/text",
+              "maxLength": 80
+            }
           }
         },
-        "required": ["areaId", "letterId", "cause"],
+        "required": ["areaId", "letterId", "notes"],
         "additionalProperties": false
       }
     },
-    "letter": {
-      "type": "object",
-      "properties": {
-        "letterId": {
-          "type": "string",
-          "refersTo": "letters"
-        },
-        "cause": {
-          "$ref": "/common#/$defs/text"
-        }
-      },
-      "required": ["letterId", "cause"],
-      "additionalProperties": false
+    "letterId": {
+      "type": "string",
+      "refersTo": "letters"
     },
-    "position": {
-      "type": "object",
-      "properties": {
-        "afterAirlineId": {
-          "type": ["string", "null"],
-          "refersTo": "airlines"
-        },
-        "cause": {
-          "$ref": "/common#/$defs/text"
-        }
-      },
-      "required": ["afterAirlineId", "cause"],
-      "additionalProperties": false
-    },
-    "comparison": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "airlineId": {
-            "type": "string",
-            "refersTo": "airlines"
-          },
-          "differences": {
-            "$ref": "/common#/$defs/text"
-          }
-        },
-        "required": ["airlineId", "differences"],
-        "additionalProperties": false
-      }
-    },
-    "nextSteps": {
-      "type": "array",
-      "items": {
-        "$ref": "/common#/$defs/text"
-      }
-    },
-    "missingData": {
-      "type": "array",
-      "items": {
-        "$ref": "/common#/$defs/text"
-      }
+    "afterAirlineId": {
+      "type": ["string", "null"],
+      "refersTo": "airlines"
     },
     "sources": {
       "type": "array",
@@ -126,11 +82,8 @@
     "acceptedAt",
     "staffId",
     "areas",
-    "letter",
-    "position",
-    "comparison",
-    "nextSteps",
-    "missingData",
+    "letterId",
+    "afterAirlineId",
     "sources"
   ],
   "additionalProperties": false

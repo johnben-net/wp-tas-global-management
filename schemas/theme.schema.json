@@ -1,0 +1,368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/theme",
+  "description": "One theme of the dashboard. Section 8.1 of the specification gives the function of each name.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "label": {
+      "$ref": "#/$defs/text"
+    },
+    "colorScheme": {
+      "description": "The browser uses this for the parts that it makes",
+      "enum": ["dark", "light"]
+    },
+    "fonts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+\\.woff2?$"
+          }
+        },
+        "required": ["name", "file"],
+        "additionalProperties": false
+      }
+    },
+    "usesFullPixels": {
+      "description": "If true, the unit is a full number of pixels. A font with dots needs this.",
+      "type": "boolean"
+    },
+    "widths": {
+      "description": "The maximum width of each type of screen, in pixels",
+      "type": "object",
+      "properties": {
+        "telephone": {
+          "$ref": "#/$defs/number"
+        },
+        "tablet": {
+          "$ref": "#/$defs/number"
+        },
+        "laptop": {
+          "$ref": "#/$defs/number"
+        }
+      },
+      "required": ["telephone", "tablet", "laptop"],
+      "additionalProperties": false
+    },
+    "values": {
+      "$ref": "#/$defs/values",
+      "required": ["unit", "color", "congestion", "type", "space", "size", "column", "symbol"],
+      "properties": {
+        "color": {
+          "required": [
+            "background",
+            "text",
+            "title",
+            "input",
+            "item",
+            "selectedItem",
+            "frame",
+            "line",
+            "correct",
+            "usual",
+            "caution",
+            "problem",
+            "new"
+          ]
+        },
+        "congestion": {
+          "required": ["low", "moderate", "high", "notGiven"]
+        },
+        "type": {
+          "required": ["text", "label", "title", "value", "rating"]
+        },
+        "space": {
+          "required": ["tiny", "row", "small", "medium", "large", "huge"]
+        },
+        "size": {
+          "required": ["line", "corner", "key", "symbol", "meter", "tick", "focus", "field"]
+        },
+        "column": {
+          "required": ["symbol", "code", "number", "date", "text", "name"]
+        },
+        "symbol": {
+          "required": ["back", "open", "select", "separator"]
+        }
+      }
+    },
+    "onTelephone": {
+      "description": "The values that are different on a telephone",
+      "$ref": "#/$defs/values"
+    },
+    "withHighContrast": {
+      "description": "The values that are different if a person selects more contrast",
+      "$ref": "#/$defs/values"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "label",
+    "colorScheme",
+    "fonts",
+    "usesFullPixels",
+    "widths",
+    "values",
+    "onTelephone",
+    "withHighContrast"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "values": {
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "All the dimensions are in this unit. The unit is in pixels.",
+          "$ref": "#/$defs/number",
+          "exclusiveMinimum": 0
+        },
+        "color": {
+          "description": "The functions. Each name tells what the color shows.",
+          "type": "object",
+          "properties": {
+            "background": {
+              "$ref": "#/$defs/color"
+            },
+            "text": {
+              "$ref": "#/$defs/color"
+            },
+            "title": {
+              "$ref": "#/$defs/color"
+            },
+            "input": {
+              "$ref": "#/$defs/color"
+            },
+            "item": {
+              "$ref": "#/$defs/color"
+            },
+            "selectedItem": {
+              "$ref": "#/$defs/color"
+            },
+            "frame": {
+              "$ref": "#/$defs/color"
+            },
+            "line": {
+              "$ref": "#/$defs/color"
+            },
+            "correct": {
+              "$ref": "#/$defs/color"
+            },
+            "usual": {
+              "$ref": "#/$defs/color"
+            },
+            "caution": {
+              "$ref": "#/$defs/color"
+            },
+            "problem": {
+              "$ref": "#/$defs/color"
+            },
+            "new": {
+              "$ref": "#/$defs/color"
+            }
+          },
+          "additionalProperties": false
+        },
+        "congestion": {
+          "description": "The levels of the congestion",
+          "type": "object",
+          "properties": {
+            "low": {
+              "$ref": "#/$defs/level"
+            },
+            "moderate": {
+              "$ref": "#/$defs/level"
+            },
+            "high": {
+              "$ref": "#/$defs/level"
+            },
+            "notGiven": {
+              "$ref": "#/$defs/level"
+            }
+          },
+          "additionalProperties": false
+        },
+        "type": {
+          "description": "The fonts and the dimensions of the text",
+          "type": "object",
+          "properties": {
+            "text": {
+              "$ref": "#/$defs/type"
+            },
+            "label": {
+              "$ref": "#/$defs/type"
+            },
+            "title": {
+              "$ref": "#/$defs/type"
+            },
+            "value": {
+              "$ref": "#/$defs/type"
+            },
+            "rating": {
+              "$ref": "#/$defs/type"
+            }
+          },
+          "additionalProperties": false
+        },
+        "space": {
+          "description": "The space between items",
+          "type": "object",
+          "properties": {
+            "tiny": {
+              "$ref": "#/$defs/number"
+            },
+            "row": {
+              "$ref": "#/$defs/number"
+            },
+            "small": {
+              "$ref": "#/$defs/number"
+            },
+            "medium": {
+              "$ref": "#/$defs/number"
+            },
+            "large": {
+              "$ref": "#/$defs/number"
+            },
+            "huge": {
+              "$ref": "#/$defs/number"
+            }
+          },
+          "additionalProperties": false
+        },
+        "size": {
+          "description": "The dimensions of the parts",
+          "type": "object",
+          "properties": {
+            "line": {
+              "$ref": "#/$defs/number"
+            },
+            "corner": {
+              "$ref": "#/$defs/number"
+            },
+            "key": {
+              "$ref": "#/$defs/number"
+            },
+            "symbol": {
+              "$ref": "#/$defs/number"
+            },
+            "meter": {
+              "$ref": "#/$defs/number"
+            },
+            "tick": {
+              "$ref": "#/$defs/number"
+            },
+            "focus": {
+              "$ref": "#/$defs/number"
+            },
+            "field": {
+              "$ref": "#/$defs/number"
+            }
+          },
+          "additionalProperties": false
+        },
+        "column": {
+          "description": "The width of each type of column, in characters",
+          "type": "object",
+          "properties": {
+            "symbol": {
+              "$ref": "#/$defs/number"
+            },
+            "code": {
+              "$ref": "#/$defs/number"
+            },
+            "number": {
+              "$ref": "#/$defs/number"
+            },
+            "date": {
+              "$ref": "#/$defs/number"
+            },
+            "text": {
+              "$ref": "#/$defs/number"
+            },
+            "name": {
+              "$ref": "#/$defs/number"
+            }
+          },
+          "additionalProperties": false
+        },
+        "symbol": {
+          "description": "The symbols in the text",
+          "type": "object",
+          "properties": {
+            "back": {
+              "$ref": "#/$defs/text"
+            },
+            "open": {
+              "$ref": "#/$defs/text"
+            },
+            "select": {
+              "$ref": "#/$defs/text"
+            },
+            "separator": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "number": {
+      "type": "number",
+      "minimum": 0
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
+    "level": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "description": "A name of the group \"color\"",
+          "type": "string"
+        },
+        "symbol": {
+          "description": "A path in a square from -6 to 6",
+          "type": "string",
+          "pattern": "^[MLHVAZ0-9 .,-]+$"
+        }
+      },
+      "required": ["color", "symbol"],
+      "additionalProperties": false
+    },
+    "type": {
+      "type": "object",
+      "properties": {
+        "fonts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1
+        },
+        "size": {
+          "$ref": "#/$defs/number"
+        },
+        "line": {
+          "$ref": "#/$defs/number"
+        },
+        "letters": {
+          "enum": ["none", "uppercase"]
+        }
+      },
+      "required": ["fonts", "size", "line", "letters"],
+      "additionalProperties": false
+    }
+  }
+}

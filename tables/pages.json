@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "airlines",
+      "label": "Airlines",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 20,
+      "parentId": null,
+      "isKeyOnTelephone": true
+    },
+    {
+      "id": "airline",
+      "label": "Airline",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 21,
+      "parentId": "airlines",
+      "isKeyOnTelephone": false
+    }
+  ]
+}

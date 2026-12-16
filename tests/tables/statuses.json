@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "active",
+      "label": "ACTIVE",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 10,
+      "getsPlace": true,
+      "isInShares": true,
+      "isUsedForTier": true,
+      "isOnAllPages": true,
+      "isInStaffList": true,
+      "function": "correct"
+    },
+    {
+      "id": "inactive",
+      "label": "INACTIVE",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 20,
+      "getsPlace": false,
+      "isInShares": false,
+      "isUsedForTier": false,
+      "isOnAllPages": false,
+      "isInStaffList": true,
+      "function": "usual"
+    },
+    {
+      "id": "removed",
+      "label": "REMOVED",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 30,
+      "getsPlace": false,
+      "isInShares": false,
+      "isUsedForTier": false,
+      "isOnAllPages": false,
+      "isInStaffList": false,
+      "function": "usual"
+    }
+  ]
+}

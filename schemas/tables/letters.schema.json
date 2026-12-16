@@ -19,8 +19,8 @@
     "sufficientForNewAirline": {
       "type": "boolean"
     },
-    "color": {
-      "$ref": "/common#/$defs/color"
+    "function": {
+      "$ref": "/common#/$defs/function"
     }
   },
   "required": [
@@ -28,7 +28,7 @@
     "definition",
     "sufficientForClipper",
     "sufficientForNewAirline",
-    "color"
+    "function"
   ],
   "unevaluatedProperties": false
 }

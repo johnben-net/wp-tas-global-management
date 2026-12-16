@@ -24,9 +24,6 @@
     },
     "condition": {
       "type": ["string", "null"]
-    },
-    "color": {
-      "$ref": "/common#/$defs/color"
     }
   },
   "required": [
@@ -34,8 +31,7 @@
     "maximumAirlines",
     "ratingsMustBeSufficient",
     "activeMonths",
-    "condition",
-    "color"
+    "condition"
   ],
   "unevaluatedProperties": false
 }

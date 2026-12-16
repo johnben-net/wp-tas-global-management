@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "ratingMonths",
+      "label": "Time from a submission until its rating is OUT OF DATE",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "value": 3,
+      "unit": "months"
+    },
+    {
+      "id": "correctionMonths",
+      "label": "Time that a player has to correct a problem",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "value": 1,
+      "unit": "months"
+    },
+    {
+      "id": "removalMonths",
+      "label": "Time from INACTIVE until the staff can remove an airline",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "value": 3,
+      "unit": "months"
+    },
+    {
+      "id": "awayMonths",
+      "label": "Maximum time that does not count after a player tells the staff that they will stop",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "value": 6,
+      "unit": "months"
+    },
+    {
+      "id": "listRows",
+      "label": "Rows of a list that a page shows first, and that the key adds",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "value": 50,
+      "unit": "rows"
+    }
+  ]
+}

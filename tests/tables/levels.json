@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "low",
+      "label": "Low",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "maximum": 0.5,
+      "function": "low"
+    },
+    {
+      "id": "moderate",
+      "label": "Moderate",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "maximum": 1,
+      "function": "moderate"
+    },
+    {
+      "id": "high",
+      "label": "High",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "maximum": null,
+      "function": "high"
+    }
+  ]
+}

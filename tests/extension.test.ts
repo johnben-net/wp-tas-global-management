@@ -72,7 +72,7 @@ test('a letter above A is one new row', () => {
     definition: 'An example for other airlines',
     sufficientForClipper: true,
     sufficientForNewAirline: true,
-    color: 'teal',
+    function: 'correct',
   });
   assert.deepEqual(messages(files), []);
 });
@@ -84,15 +84,15 @@ test('a tier and a status are one new row each', () => {
     ratingsMustBeSufficient: true,
     activeMonths: 12,
     condition: null,
-    color: 'teal',
   });
   const withStatus = addRow(withTier, 'tables/statuses.json', 'newStatus', {
     sequence: 15,
     getsPlace: false,
     isInShares: true,
     isUsedForTier: true,
-    location: 'allPages',
-    color: 'yellow',
+    isOnAllPages: true,
+    isInStaffList: true,
+    function: 'caution',
   });
   const used = edit(withStatus, 'records/players/kim.json', (player) =>
     player.tierChanges.push({

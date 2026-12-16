@@ -1,0 +1,8 @@
+.large {
+  display: inline-block;
+  padding: 0 var(--space-small);
+  border: var(--size-line) solid;
+  border-radius: var(--size-corner);
+  font: var(--type-rating);
+  text-transform: var(--type-rating-letters);
+}

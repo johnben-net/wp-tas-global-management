@@ -28,7 +28,7 @@ Do section 1 of `.claude/skills/send-records/SKILL.md`.
 
 If a necessary answer is missing, write a short message that the staff member can send to the player. The message gives the missing answers.
 
-If the player wrote an alliance that is not in the register, use `.claude/skills/add-alliance/SKILL.md` first. If it is not possible to add the alliance, do not include the answer. Write this in `missingData`.
+If the player wrote an alliance that is not in the register, use `.claude/skills/add-alliance/SKILL.md` first. If it is not possible to add the alliance, do not include the answer. Tell the staff member.
 
 ## Step 5: New items
 
@@ -40,7 +40,7 @@ If the player wrote an alliance that is not in the register, use `.claude/skills
 1. Write the submission as a draft. If the player or the airline is new, also write these records as drafts. Section 7 of `.claude/skills/send-records/SKILL.md` gives the procedure.
 2. Get the values of the airline with the drafts. The values of the new submission are in `newProfile`, and its changes are in `changes`.
 3. Show the staff member each change that is large for this airline. Give the previous value, the new value, and the number of days between them.
-4. If the staff member knows a cause in the role-play, use it. If they do not know one, continue.
+4. If the staff member knows a cause in the role-play, use it and write it as a note of the area `growth`. If they do not know one, continue.
 
 ## Steps 7 to 11: Examine the airline
 
@@ -50,4 +50,4 @@ Use `.claude/skills/examine-airline/SKILL.md`.
 
 Do sections 2 to 5 of `.claude/skills/send-records/SKILL.md`. Send all the records of this submission in one pull request.
 
-Write a short message for the player with the letter, the most important cause, and the items in `nextSteps`.
+Write a short message for the player with the letter, the place, and the notes. For each problem in the notes, tell the player how they can correct it. Do not recommend that an airline becomes larger only to get a better rating. The register does not keep this message.

@@ -15,6 +15,11 @@ test('the sample register has no problems', () => {
   assert.deepEqual(checkRegister(sampleFiles()), []);
 });
 
+test('an area with the highest letter can have no notes', () => {
+  const files = edit(sampleFiles(), EVALUATION, (e) => (e.areas[0].notes = []));
+  assert.deepEqual(checkRegister(files), []);
+});
+
 /** Each row makes one error in the sample register and gives the message that must show. */
 const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, message: RegExp][] =
   [
@@ -66,9 +71,45 @@ const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, 
       /"scale" is in the .* 2 times/,
     ],
     [
+      'an unknown letter of the airline',
+      EVALUATION,
+      (e) => (e.letterId = 'letterZ'),
+      /letterId: .*no item "letterZ" in letters/,
+    ],
+    [
+      'an unknown airline in the position',
+      EVALUATION,
+      (e) => (e.afterAirlineId = 'nobody'),
+      /afterAirlineId: .*no item "nobody" in airlines/,
+    ],
+    [
+      'a low letter without a note',
+      EVALUATION,
+      (e) => Object.assign(e.areas[0], { letterId: 'letterC', notes: [] }),
+      /The area "scale" must have a note/,
+    ],
+    [
+      'too many notes for one area',
+      EVALUATION,
+      (e) => (e.areas[0].notes = ['One', 'Two', 'Three']),
+      /areas\/0\/notes: must NOT have more than 2 items/,
+    ],
+    [
+      'a note that is too long',
+      EVALUATION,
+      (e) => (e.areas[0].notes = ['A long note. '.repeat(10)]),
+      /areas\/0\/notes\/0: must NOT have more than 80 characters/,
+    ],
+    [
+      'an empty note',
+      EVALUATION,
+      (e) => (e.areas[0].notes = [' ']),
+      /areas\/0\/notes\/0: must match pattern/,
+    ],
+    [
       'an airline after the same airline',
       EVALUATION,
-      (e) => (e.position.afterAirlineId = 'steppe-air'),
+      (e) => (e.afterAirlineId = 'steppe-air'),
       /after the same airline/,
     ],
     [
@@ -102,7 +143,12 @@ const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, 
       (t) => t.rows.push(t.rows[0]),
       /"noClipper" is in the data 2 times/,
     ],
-    ['an unknown color', 'tables/letters.json', (t) => (t.rows[0].color = 'mauve'), /Use one of/],
+    [
+      'an unknown function',
+      'tables/letters.json',
+      (t) => (t.rows[0].function = 'green'),
+      /function: Use one of these: correct, usual/,
+    ],
     [
       'an unknown type of question',
       'tables/form.json',
@@ -122,10 +168,28 @@ const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, 
       /hubs: The type must be "hubList"/,
     ],
     [
+      'no level for a high congestion',
+      'tables/levels.json',
+      (t) => (t.rows[2].maximum = 2),
+      /One level must have no maximum/,
+    ],
+    [
+      '2 levels with the same maximum',
+      'tables/levels.json',
+      (t) => (t.rows[0].maximum = 1),
+      /2 levels have the maximum 1/,
+    ],
+    [
+      'an unknown parent of a page',
+      'tables/pages.json',
+      (t) => (t.rows[1].parentId = 'other'),
+      /There is no item "other" in pages/,
+    ],
+    [
       'a limit that is missing',
       'tables/limits.json',
       (t) => t.rows.pop(),
-      /limit "awayMonths" is necessary/,
+      /limit "listRows" is necessary/,
     ],
     [
       'a question with an end date that the model cannot read',

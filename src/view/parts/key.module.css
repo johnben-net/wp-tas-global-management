@@ -1,0 +1,53 @@
+.key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--size-key);
+  min-height: var(--size-key);
+  padding: 0 var(--space-medium);
+  border: var(--size-line) solid var(--color-item);
+  border-radius: var(--size-corner);
+  background: var(--color-background);
+  color: var(--color-item);
+  font: var(--type-label);
+  text-transform: var(--type-label-letters);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.key:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--size-line);
+  text-underline-offset: var(--space-tiny);
+}
+.selected,
+.key:active {
+  background: var(--color-selected-item);
+  color: var(--color-background);
+}
+.back::before {
+  margin-inline-end: var(--space-medium);
+  content: var(--symbol-back) / "";
+}
+
+/* The focus has 4 corners, because a line around a key is the same as its frame. */
+.key:focus-visible {
+  outline: none;
+}
+.key:focus-visible::after {
+  --corner: conic-gradient(var(--color-title) 0 0);
+  --long: var(--size-focus) var(--size-line) no-repeat;
+  --high: var(--size-line) var(--size-focus) no-repeat;
+  position: absolute;
+  inset: calc(-1 * var(--size-focus));
+  background:
+    var(--corner) 0 0 / var(--long),
+    var(--corner) 0 0 / var(--high),
+    var(--corner) 100% 0 / var(--long),
+    var(--corner) 100% 0 / var(--high),
+    var(--corner) 0 100% / var(--long),
+    var(--corner) 0 100% / var(--high),
+    var(--corner) 100% 100% / var(--long),
+    var(--corner) 100% 100% / var(--high);
+  content: "";
+}

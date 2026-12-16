@@ -2,7 +2,7 @@
 import type { Files } from '../src/model/types.ts';
 import { type Data, edit, evaluation, sampleFiles, submission } from './sample.ts';
 
-type Changes = readonly (readonly [id: string, date: string])[];
+export type Changes = readonly (readonly [id: string, date: string])[];
 
 export interface PlayerData {
   readonly statuses?: Changes;
@@ -15,12 +15,18 @@ export interface AirlineData {
   readonly statuses?: Changes;
 }
 
+/** The letter and the notes of each area, for example `{ scale: ['A'], fleet: ['B', 'Too many types'] }`. */
+export type Areas = Readonly<Record<string, readonly [letter: string, ...notes: string[]]>>;
+
 export interface RatingData {
   readonly sentOn: string;
   readonly acceptedOn?: string;
   readonly letter?: string;
   readonly after?: string;
   readonly answers?: Data;
+  /** If true, the submission has only these answers. If not, it also has the usual sample answers. */
+  readonly isComplete?: boolean;
+  readonly areas?: Areas;
 }
 
 export const FIRST = '2027-01-10';
@@ -73,12 +79,12 @@ export class World {
     });
   }
 
-  submission(airlineId: string, { sentOn, answers = {} }: RatingData): this {
+  submission(airlineId: string, { sentOn, answers = {}, isComplete }: RatingData): this {
     const record = submission(airlineId, `${sentOn}T08:00Z`);
     const time = `${sentOn.replaceAll('-', '')}t0800`;
     return this.set(`submissions/${airlineId}/${time}`, {
       ...record,
-      answers: { ...record.answers, ...answers },
+      answers: isComplete ? answers : { ...record.answers, ...answers },
     });
   }
 
@@ -94,8 +100,15 @@ export class World {
     this.submission(airlineId, data);
     return this.set(`evaluations/${airlineId}/${acceptedOn.replaceAll('-', '')}t1200`, {
       ...record,
-      letter: { ...record.letter, letterId: letter },
-      position: { ...record.position, afterAirlineId: after },
+      ...(data.areas && {
+        areas: Object.entries(data.areas).map(([areaId, [areaLetter, ...notes]]) => ({
+          areaId,
+          letterId: `letter${areaLetter}`,
+          notes,
+        })),
+      }),
+      letterId: letter,
+      afterAirlineId: after,
     });
   }
 

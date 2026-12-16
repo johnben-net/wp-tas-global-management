@@ -30,7 +30,7 @@ Correct the cause of a problem, not its effect.
 
 **The staff make the decisions, and the register keeps them.** The repository is the only source for each player, airline, evaluation, and world rule.
 
-- **Claude examines and recommends. A staff member accepts.** Each accepted record has a date, a name, and a cause.
+- **Claude examines and recommends. A staff member accepts.** Each accepted record has a date and a name. A change and an audit result also have a cause. An evaluation has letters and notes.
 - **The dashboard only reads.** The dashboard calculates all that it shows from the records. The dashboard does not keep data.
 - **A calculated value is not a record.** Examples are the airline profile, the fleet size, the market share, the congestion, and the place.
 - **All records stay.** A new evaluation does not replace the previous evaluation.
@@ -59,7 +59,9 @@ Correct the cause of a problem, not its effect.
 ## 3. One location, one name
 
 - **One name for one item.** The data field, the code, and the dashboard use the same name. The glossary in the specification gives the names.
-- **No values in the code.** Each constant, limit, and label is in a table.
+- **No values in the code.** Each limit, label, and text is in a table. Each color, font, dimension, and symbol is in a theme.
+- **No identifiers of rows in the code.** The code reads the properties of a row. Only the identifiers of limits, labels, and pages can be in the code.
+- **Only one function calculates a value.** If 2 pages show the same value, they read the same result.
 - **A record refers to a different record with an identifier.** Do not copy the data of one record to a different record.
 - **Each value is in one record.** If you must change the same value in 2 records, one of them contains a copy. Remove the copy.
 - **An identifier does not change.** The name of an airline can change, but its identifier stays the same.
@@ -73,13 +75,28 @@ Each mechanic of the role-play is a table, and the code reads the table. The cod
 | A question on the submission form           | One row in the form table                          |
 | An area of the evaluation                   | One row in the area table and its instruction file |
 | The letters of the rating                   | One row in the letter table                        |
-| A tier or a privilege                       | One row in the tier table                          |
+| A tier or a privilege                       | One row in the tier table or the privilege table   |
 | A status                                    | One row in the status table                        |
-| The colors, type, or space of the dashboard | One theme file                                     |
-| A page of the dashboard                     | One page module                                    |
+| A limit of the congestion                   | One row in the level table                         |
+| A text on the dashboard                     | One row in the label table                         |
+| The colors, type, or space of the dashboard | One theme folder                                   |
+| The theme that the dashboard uses           | `themes/selected.json`                             |
+| A page of the dashboard                     | One row in the page table and one page module      |
+| A panel of the airline page                 | One panel module and one line in the page module   |
+| A column of a list                          | One item in the page module                        |
+| A filter of the airline list                | One line in `src/model/airline-list.ts`            |
+| The appearance of one part on all pages     | The part module and its style file                 |
 | The evaluation procedure of Claude          | The instruction file                               |
 
-The submission form, the checks, the airline page, and the instructions for Claude all read the form table. Thus, one new row changes all of them. A new type of question, for example a picture, also makes one new module necessary.
+The submission form, the checks, the airline page, and the instructions for Claude all read the form table. Thus, one new row changes all of them. A new type of question, for example a picture, also makes one new schema and one new function in `src/model/answers.ts` necessary.
+
+These changes also touch one more unit:
+
+- **A new text:** A page, a panel, a column, and a filter can have a name that is not in the label table. Then, add one row to the label table.
+- **A new value:** A view does not calculate. If a page must show a new value, add it to the model module of that page.
+- **A new function of a color:** This is also applicable to a new symbol of a level. Add its name to the 2 schemas `common` and `theme`, and to each theme. Also add it to `src/model/types.ts` and to the part that shows it. The checks find a location that you did not change.
+
+If a change makes it necessary to touch a unit that is not in this table, the units are not correctly isolated. Correct that problem first. Then, make the change.
 
 These rules keep the previous records correct:
 
@@ -105,18 +122,57 @@ These rules keep the previous records correct:
 
 ## 6. Structure of the code
 
-The code has these layers. A layer can read only the layers before it in this sequence. A check makes sure of this.
+### 6.1 Layers
 
-1. **Data:** tables, schemas, and records. This layer has no code.
-2. **Model:** functions that examine data and calculate values. These functions do not read files, the time, or the network.
-3. **View:** pages and components that show the results of the model.
-4. **Theme:** the colors, type, and space of the views.
+The code has these layers. A layer can read only the layers that this table gives.
 
-- A view does not calculate. A model function does not use a view.
-- A view does not contain the value of a color or a space. It uses the name of the value, and the theme gives the value.
+| Layer     | Location       | Contents                                              | Can read        |
+| --------- | -------------- | ----------------------------------------------------- | --------------- |
+| **Data**  | Data folders   | Tables, schemas, and records. This layer has no code. | -               |
+| **Model** | `src/model/`   | Functions that examine data and calculate values      | Data            |
+| **View**  | `src/view/`    | Pages and parts that show the results of the model    | Model           |
+| **Theme** | `src/theme/`   | The change from a theme file to the names of a style  | The theme files |
+| **Start** | `src/main.tsx` | The connection of the other layers                    | All layers      |
+
+- The model does not read files, the time, the network, or the screen. It gets them as parameters.
+- A view does not calculate. It gets all values, their sequence, and the result of a filter from the model.
+- A view does not read a theme file. It uses only the names that the theme gives.
+- Only the start module knows all layers. Thus, you can replace one layer, and the others stay as they are.
+
+### 6.2 Modules
+
+- **One function for each module.** If you must use the word "and" to give the function of a module, make 2 modules.
+- **A page does not know the other pages.** It uses only their identifiers, to make a link. If you remove a page, its links become usual text.
+- **A part does not know the pages or the register.** It shows only the data that a page gives it. For example, a table part does not know if it shows airlines or players.
+- **A module uses only the exported items of a different module.** Export only the items that other modules use.
+- **The code finds its units.** The dashboard finds the pages in their folder. Do not write a list of the pages in a different location.
+- **Each external library is behind one module or one layer.** Only the views use React. Get the approval of the owner before you add a library.
+- **Each part has its style file.** A style applies only to its part. Thus, a change to one part does not change a different part.
+
+### 6.3 Themes
+
+- A part does not contain the value of a color, a font, a dimension, or a symbol. It uses the name of the value.
+- The name of a value tells its function, not its appearance. Use "caution", not "yellow".
 - A theme contains only these values. Thus, a new theme cannot change or remove data.
-- Only the views use React. Each other external library, for example MapLibre, is behind one module. Get the approval of the owner before you add a library.
-- Each map and each chart has a table with the same data, because a screen reader cannot read a map.
+- The tests compare the names in the styles with 2 very different themes. Thus, each theme operates with all pages.
+
+### 6.4 Checks of the structure
+
+`tools/code-checks.ts` does these checks. They are part of `npm run check`.
+
+- A module reads a layer, a page, or a library that it must not read.
+- The model reads the time, the network, or the screen.
+- A color, a font, a dimension, or a symbol is not in a theme file.
+- A text on the dashboard is not in a table.
+- The identifier of a row is in the code.
+- A module, an exported item, a label, a style, or a name of the theme is not in use.
+- A name of the theme, a label, a limit, or a page is missing.
+
+If you make a new rule for the structure, also add its check here. If a check cannot find the error, the rule is only a recommendation.
+
+### 6.5 Persons who cannot see the screen
+
+Each map and each chart has a table with the same data, because a screen reader cannot read a map.
 
 ## 7. Evaluations by Claude
 
@@ -141,9 +197,11 @@ All text is in ASD-STE100 Simplified Technical English (STE), Issue 9. This incl
 
 - All checks must be satisfactory before a change goes into the `main` branch.
 - **Data checks:** Each record agrees with its schema, and each identifier refers to a record in the register.
-- **Code checks:** The types, the format, the layers, and the tests are correct.
-- **Dashboard checks:** Each page opens on a telephone and a computer, in each theme, without errors.
-- **Change checks:** The tests add a question, an area, a tier, a status, and a theme to a copy of the data. All pages must continue to operate.
+- **Code checks:** The types, the format, the structure in section 6.4, and the tests are correct.
+- **Dashboard checks:** The tests open each page and each link, with the sample world and with the data of the repository.
+- **Screen checks:** A test cannot see the screen. After a change to a page, a part, or a theme, use `npm run sample`. Examine each changed page on a computer and at the width of a telephone.
+- **Tables of the tests:** The tests have their mechanics in `tests/tables/`. Thus, the owner can change a row in `tables/`, and the tests stay correct. If you add a property to a table, also add it there.
+- **Change checks:** The tests add, change, and remove units in a copy of the data. These units are questions, areas, letters, tiers, statuses, levels, labels, pages, and themes. All pages must continue to operate.
 - **Each corrected error gets a test.** Make sure that the test finds the error before you correct it.
 - Do not change a check only to get a satisfactory result.
 

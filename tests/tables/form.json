@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "discordName",
+      "label": "Discord name",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "type": "text",
+      "use": "playerName",
+      "necessary": true
+    },
+    {
+      "id": "airlineName",
+      "label": "Airline name",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "type": "text",
+      "use": "airlineName",
+      "necessary": true
+    },
+    {
+      "id": "airlineCodes",
+      "label": "Airline codes",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "type": "text",
+      "use": "airlineCodes",
+      "necessary": true
+    },
+    {
+      "id": "country",
+      "label": "Country",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "type": "country",
+      "use": "country",
+      "necessary": true
+    },
+    {
+      "id": "fleet",
+      "label": "Aircraft, with the number of each type",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "type": "aircraftList",
+      "use": "fleet",
+      "necessary": true
+    },
+    {
+      "id": "hubs",
+      "label": "Hubs and primary bases, with the daily movements at each one",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "type": "hubList",
+      "use": "hubs",
+      "necessary": true
+    },
+    {
+      "id": "totalRoutes",
+      "label": "Total number of routes",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "type": "number",
+      "use": "routes",
+      "necessary": true
+    },
+    {
+      "id": "alliance",
+      "label": "Alliance",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "type": "alliance",
+      "use": "alliance",
+      "necessary": false
+    },
+    {
+      "id": "parentCompany",
+      "label": "Parent company",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "type": "text",
+      "use": "showOnly",
+      "necessary": false
+    },
+    {
+      "id": "routeList",
+      "label": "Full route list",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "type": "routeList",
+      "use": "routeList",
+      "necessary": false
+    }
+  ]
+}

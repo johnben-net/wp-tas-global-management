@@ -3,6 +3,11 @@ import { total } from './numbers.ts';
 import { entries, type Register } from './register.ts';
 import type { Submission } from './types.ts';
 
+export interface AircraftNumber {
+  readonly aircraftId: string;
+  readonly number: number;
+}
+
 export interface Hub {
   readonly airportId: string;
   readonly dailyMovements: number;
@@ -12,6 +17,7 @@ export interface Hub {
 export const TYPES_OF_USES: Readonly<Record<string, string>> = {
   playerName: 'text',
   airlineName: 'text',
+  airlineCodes: 'text',
   country: 'country',
   fleet: 'aircraftList',
   hubs: 'hubList',
@@ -32,6 +38,10 @@ export function nameIn(register: Register, submission: Submission): string | nul
   return (answerWith(register, submission, 'airlineName') as string | undefined) ?? null;
 }
 
+export function codesIn(register: Register, submission: Submission): string | null {
+  return (answerWith(register, submission, 'airlineCodes') as string | undefined) ?? null;
+}
+
 export function countryIn(register: Register, submission: Submission): string | null {
   return (answerWith(register, submission, 'country') as string | undefined) ?? null;
 }
@@ -44,8 +54,15 @@ export function hubsIn(register: Register, submission: Submission): readonly Hub
   return (answerWith(register, submission, 'hubs') as Hub[] | undefined) ?? null;
 }
 
+export function fleetIn(
+  register: Register,
+  submission: Submission,
+): readonly AircraftNumber[] | null {
+  return (answerWith(register, submission, 'fleet') as AircraftNumber[] | undefined) ?? null;
+}
+
 export function fleetSizeIn(register: Register, submission: Submission): number | null {
-  const fleet = answerWith(register, submission, 'fleet') as { number: number }[] | undefined;
+  const fleet = fleetIn(register, submission);
   return fleet ? total(fleet.map(({ number }) => number)) : null;
 }
 

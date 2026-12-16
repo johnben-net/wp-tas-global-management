@@ -1,6 +1,6 @@
 // The status and the tier that apply on a date.
 import { entries, find, type Register } from './register.ts';
-import { addDays, addMonths, dateOf, type Period } from './time.ts';
+import { addDays, addMonths, dateOf, type Period, startOf } from './time.ts';
 import type { Airline, Change, Player, StatusRow, TierRow } from './types.ts';
 
 /** The changes on or before a date. The last one is applicable. */
@@ -28,6 +28,18 @@ export function applicableStatus(
   const ofPlayer = player && statusOf(register, player, date);
   if (ofAirline === undefined || ofPlayer === undefined) return undefined;
   return ofPlayer.sequence > ofAirline.sequence ? ofPlayer : ofAirline;
+}
+
+/** The date when the applicable status started, for the airline or for its player. */
+export function startOfStatus(register: Register, airline: Airline, date: string): string {
+  const statusId = applicableStatus(register, airline, date)?.id;
+  const player = find(register, 'players', airline.playerId);
+  const changes = [...airline.statusChanges, ...(player?.statusChanges ?? [])];
+  return startOf(
+    changes.map(({ at }) => dateOf(at)),
+    date,
+    (on) => applicableStatus(register, airline, on)?.id === statusId,
+  );
 }
 
 /** The days of a player that do not count. After `awayMonths`, the days count again. */

@@ -12,7 +12,7 @@
       "maximum": 1200
     },
     "unit": {
-      "enum": ["months"]
+      "enum": ["months", "rows"]
     }
   },
   "required": ["value", "unit"],

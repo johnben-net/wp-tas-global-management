@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "label": "Plain",
+  "colorScheme": "light",
+  "fonts": [],
+  "usesFullPixels": false,
+  "widths": {
+    "telephone": 600,
+    "tablet": 900,
+    "laptop": 1200
+  },
+  "values": {
+    "unit": 1.1,
+    "color": {
+      "background": "#ffffff",
+      "text": "#222222",
+      "title": "#111111",
+      "input": "#111111",
+      "item": "#0b57a4",
+      "selectedItem": "#0b57a4",
+      "frame": "#b8bec6",
+      "line": "#d6dae0",
+      "correct": "#1b6e37",
+      "usual": "#444444",
+      "caution": "#8a5300",
+      "problem": "#b3261e",
+      "new": "#7b2fa8"
+    },
+    "congestion": {
+      "low": {
+        "color": "correct",
+        "symbol": "M-4 4L4 4L0 -4Z"
+      },
+      "moderate": {
+        "color": "caution",
+        "symbol": "M-4 -2H4V2H-4Z"
+      },
+      "high": {
+        "color": "problem",
+        "symbol": "M-4 -4L4 4M4 -4L-4 4"
+      },
+      "notGiven": {
+        "color": "usual",
+        "symbol": "M-4 0H4"
+      }
+    },
+    "type": {
+      "text": {
+        "fonts": ["system-ui", "sans-serif"],
+        "size": 14,
+        "line": 20,
+        "letters": "none"
+      },
+      "label": {
+        "fonts": ["system-ui", "sans-serif"],
+        "size": 12,
+        "line": 16,
+        "letters": "none"
+      },
+      "title": {
+        "fonts": ["Georgia", "serif"],
+        "size": 30,
+        "line": 36,
+        "letters": "none"
+      },
+      "value": {
+        "fonts": ["system-ui", "sans-serif"],
+        "size": 26,
+        "line": 32,
+        "letters": "none"
+      },
+      "rating": {
+        "fonts": ["Georgia", "serif"],
+        "size": 40,
+        "line": 48,
+        "letters": "none"
+      }
+    },
+    "space": {
+      "tiny": 4,
+      "row": 8,
+      "small": 8,
+      "medium": 14,
+      "large": 18,
+      "huge": 34
+    },
+    "size": {
+      "line": 1,
+      "corner": 10,
+      "key": 36,
+      "symbol": 14,
+      "meter": 8,
+      "tick": 1,
+      "focus": 2,
+      "field": 320
+    },
+    "column": {
+      "symbol": 5,
+      "code": 12,
+      "number": 9,
+      "date": 12,
+      "text": 16,
+      "name": 20
+    },
+    "symbol": {
+      "back": "←",
+      "open": "→",
+      "select": "▾",
+      "separator": ","
+    }
+  },
+  "onTelephone": {
+    "size": {
+      "key": 44
+    }
+  },
+  "withHighContrast": {
+    "color": {
+      "line": "#5a6472",
+      "frame": "#5a6472"
+    }
+  }
+}

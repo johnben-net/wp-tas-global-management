@@ -10,7 +10,7 @@ import {
   tierOf,
   timeAwayOf,
 } from './status.ts';
-import { addDays, dateOf, isComplete, lastDateOf, lastOf } from './time.ts';
+import { addDays, dateOf, isComplete, lastDateOf, lastOf, startOf } from './time.ts';
 import type { Airline, Player, StatusRow } from './types.ts';
 
 export type StaffCause =
@@ -45,7 +45,7 @@ interface Context {
 type IsTrue = (date: string) => boolean;
 
 function isRemoved(status: StatusRow | undefined): boolean {
-  return status?.location === 'removedAirlinesPage';
+  return status?.isInStaffList === false;
 }
 
 /** All dates on which a condition of a player or of their airlines can change. */
@@ -70,13 +70,6 @@ function changeDatesOf({ register, ratings }: Context, player: Player): string[]
     ...lastDates.map((last) => addDays(last, 1)),
     ...tiers.flatMap(({ startDate, endDate }) => [startDate, endDate]).filter((on) => on !== null),
   ];
-}
-
-/** Finds the date when a condition started. The condition continues from that date until `date`. */
-function startOf(changeDates: readonly string[], date: string, isTrue: IsTrue): string {
-  const previousDates = changeDates.filter((other) => other <= date).sort();
-  const lastFalse = previousDates.findLastIndex((other) => !isTrue(other));
-  return previousDates[lastFalse + 1] ?? date;
 }
 
 /** The player has time to correct these problems. */

@@ -12,7 +12,7 @@ description: Examines if one route of an airline is realistic and writes the aud
    - Passenger demand: the population, the visitors, the industry, and the persons who live in one region and come from the other
    - Cargo demand: the industry in the 2 regions, and the items that it makes
    - Flights in the real world on this route or on an equivalent route
-   - The function of the route in the network, for example connections at a hub
+   - The connections that the route can make possible at a hub of the airline
    - The traffic rights, and the world rules that apply on this date
 5. Select the decision: realistic or not realistic. A route that has no flights in the real world can be realistic, if there is a good cause.
 6. Show the staff member the route, the facts with their sources, the decision, and its cause.

@@ -19,13 +19,24 @@
     "isUsedForTier": {
       "type": "boolean"
     },
-    "location": {
-      "enum": ["allPages", "airlineAndPlayerPages", "removedAirlinesPage"]
+    "isOnAllPages": {
+      "type": "boolean"
     },
-    "color": {
-      "$ref": "/common#/$defs/color"
+    "isInStaffList": {
+      "type": "boolean"
+    },
+    "function": {
+      "$ref": "/common#/$defs/function"
     }
   },
-  "required": ["sequence", "getsPlace", "isInShares", "isUsedForTier", "location", "color"],
+  "required": [
+    "sequence",
+    "getsPlace",
+    "isInShares",
+    "isUsedForTier",
+    "isOnAllPages",
+    "isInStaffList",
+    "function"
+  ],
   "unevaluatedProperties": false
 }

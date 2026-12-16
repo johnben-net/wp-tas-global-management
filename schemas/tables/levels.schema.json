@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/tables/levels",
+  "description": "One level of the congestion",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "maximum": {
+      "description": "The largest congestion of this level. 1 is equal to 100%. Empty if there is no maximum.",
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "function": {
+      "$ref": "/common#/$defs/congestion"
+    }
+  },
+  "required": ["maximum", "function"],
+  "unevaluatedProperties": false
+}

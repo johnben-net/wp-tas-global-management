@@ -1,6 +1,6 @@
 # Specification: staff register
 
-This document gives the contents and the operation of the register. `docs/DECISIONS.md` gives the cause of each decision. `docs/BACKLOG.md` gives the subsequent work. At this time, the register has its tables, its world data, its record formats, its checks, its instruction files, and its calculated values. It has no records and no dashboard.
+This document gives the contents and the operation of the register. `docs/DECISIONS.md` gives the cause of each decision. `docs/BACKLOG.md` gives the subsequent work. At this time, the register has its tables, its world data, its record formats, its checks, its instruction files, and its calculated values. The dashboard has 2 pages: Airlines and Airline. The register has no records, and the dashboard is not on the internet.
 
 The owner approved this specification on December 15, 2026. The text **(proposal)** shows a first value. The staff use it, and the owner can change it after the first evaluations.
 
@@ -30,6 +30,7 @@ The documents, the data, the code, and the dashboard use these names.
 | Evaluation | The result when Claude examines one submission and a staff member accepts it |
 | Area | One part of an evaluation, for example the fleet |
 | Letter | The result of an evaluation. Section 4.3 gives the letters. |
+| Note | One short fact that had an effect on the letter of an area |
 | Place | The position of an airline in the sequence of all airlines |
 | Rating | The letter and the place |
 | Clipper status | The membership of a player. It has tiers. |
@@ -43,6 +44,8 @@ The documents, the data, the code, and the dashboard use these names.
 | World rule | A rule of a country or an airport in the role-play |
 | Register | All the tables and records in the repository |
 | Dashboard | The pages that show the register |
+| Panel | One part of a page, with a title |
+| Theme | The colors, fonts, dimensions, and symbols of the dashboard |
 
 All daily numbers are for one day in the game. One day on the calendar is one week in the game. All months are calendar months.
 
@@ -53,9 +56,10 @@ The name of the repository is `wp-tas-global-management`.
 | Folder | Contents | Changed by |
 |---|---|---|
 | `records/` | Players, airlines, submissions, evaluations, audits, and alliances | Staff members |
-| `tables/` | The mechanics: form, areas, letters, statuses, tiers, privileges, limits, staff, and labels | Owner |
+| `tables/` | The mechanics: form, areas, letters, statuses, tiers, privileges, limits, levels, pages, labels, and staff | Owner |
 | `world/` | Countries, airports, aircraft types, and world rules | Owner |
-| `schemas/` | One schema for each record type and each table | Owner |
+| `schemas/` | One schema for each record type, for each table, and for the themes | Owner |
+| `themes/` | One folder for each theme, and the file that selects one of them | Owner |
 | `.github/workflows/` | The procedures that GitHub does automatically | Owner |
 | `.claude/skills/` | The instruction files for the procedures in section 7 | Owner |
 | `src/` | The code, in layers | Owner |
@@ -69,9 +73,9 @@ All records and tables are JSON files. Each file has a version number, `schemaVe
 
 Each row in a table has an identifier, a label, a start date, and an end date. The end date is empty while the row is in use. The row does not apply on its end date. The identifier of a row contains only letters and numbers, for example `clipperSilver`. The code uses the properties of a row and does not contain its identifier.
 
-Only the limits in section 4.7 are different. The code contains their identifiers, because it must know the function of each limit.
+Only the limits, the labels, and the pages are different. The code contains their identifiers, because it must know the function of each one.
 
-If a row has a color on the dashboard, the row gives the name of a color from section 8.1.
+If a row has a color on the dashboard, the row gives the name of a function from section 8.1. It does not give the color. For example, the row of the letter C gives the name "caution".
 
 ### 4.1 Form
 
@@ -90,7 +94,7 @@ Each row is one question. The register makes the Discord form from this table. T
 | `parentCompany` | Parent company | Text | Show only | No |
 | `routeList` | Full route list | Route list | Route list | No |
 
-- Each type has one schema in `schemas/answer-types/` that examines its answers, and one module that shows them.
+- Each type has one schema in `schemas/answer-types/` that examines its answers, and one function in `src/model/answers.ts` that changes them to text.
 - The answer with the use "Player name" goes into the player record. All other answers go into the submission.
 - A new question usually has the use "Show only". Claude and the dashboard show its answer, and no code changes.
 - If a question that was not necessary becomes necessary, make a new row.
@@ -101,8 +105,8 @@ Each row is one question. The register makes the Discord form from this table. T
 |---|---|
 | `scale` | If the market and the fleet are sufficient for the network, the hubs, and the market share |
 | `growth` | The changes from the last submission, and if there is a good cause for them in the market or in the role-play |
-| `network` | The passenger or cargo demand for the routes, and the function of each hub |
-| `fleet` | The number of aircraft types, and their relation to the network |
+| `network` | The passenger or cargo demand at the hubs and for the routes |
+| `fleet` | If the number of aircraft types and their dimensions agree with the fleet size and the hubs |
 | `world` | Traffic rights, world rules, and the data of the other airlines |
 
 The property `needsPreviousSubmission` tells Claude to give no letter to this area if the airline has no previous submission. Only `growth` has this property.
@@ -122,11 +126,13 @@ The sequence numbers have space between them for new letters. An A is not a rewa
 
 ### 4.4 Statuses
 
-| Status | Sequence | Gets a place | Is in market shares and congestion | Is used for the tier and the maximum number | Location on the dashboard |
-|---|---|---|---|---|---|
-| ACTIVE | 10 | Yes | Yes | Yes | All pages |
-| INACTIVE | 20 | No | No | No | The airline page and the player page |
-| REMOVED | 30 | No | No | No | The page of removed airlines |
+| Status | Sequence | Gets a place | Is in market shares and congestion | Is used for the tier and the maximum number | Is on all pages | Is in the staff list |
+|---|---|---|---|---|---|---|
+| ACTIVE | 10 | Yes | Yes | Yes | Yes | Yes |
+| INACTIVE | 20 | No | No | No | No | Yes |
+| REMOVED | 30 | No | No | No | No | No |
+
+An airline that is not on all pages is on the Airlines page only if a person selects INACTIVE. It also has its airline page and is on the page of its player.
 
 ### 4.5 Tiers
 
@@ -159,6 +165,7 @@ All limits are a **(proposal)**.
 | `correctionMonths` | 1 | The time that a player has to correct a problem |
 | `removalMonths` | 3 | The time from INACTIVE until the staff can remove an airline |
 | `awayMonths` | 6 | The maximum time in `timeAway` that does not count |
+| `listRows` | 50 | The number of rows that a list shows first |
 
 If you change a limit or a tier, also write the date of the change in the `startDate` of `correctionMonths`. Then, each player gets the full correction time.
 
@@ -166,6 +173,28 @@ If you change a limit or a tier, also write the date of the change in the `start
 
 - **Staff:** one row for each staff member, with the GitHub account and the Discord name. If the staff member is also a player, the row has the identifier of the player.
 - **Labels:** all the text that the dashboard shows and that is not in a different table.
+
+### 4.9 Levels of the congestion
+
+The levels are a **(proposal)**. A level applies if the congestion is not more than its maximum. If 2 levels apply, use the one with the smaller maximum.
+
+| Level | Maximum |
+|---|---|
+| Low | 50% |
+| Moderate | 100% |
+| High | No maximum |
+
+### 4.10 Pages
+
+Each page has one row. The identifier of the row is also the name of its module in `src/view/pages/`.
+
+| Property | Function |
+|---|---|
+| `sequence` | The position of the page. The page with the smallest number opens first. |
+| `parentId` | The page that opens this page. If it is empty, the page has a key at the bottom of the screen. |
+| `isKeyOnTelephone` | If No, the key is behind the key "More" on a telephone |
+
+If a page gets an end date, the dashboard does not show its key and its links. The other pages do not change.
 
 ## 5. Records
 
@@ -225,12 +254,9 @@ Location: `records/evaluations/<airline>/<time>.json`
 | `submissionId` | The submission that Claude examined |
 | `acceptedAt` | The time when the staff member accepted the evaluation |
 | `staffId` | The staff member who accepted it |
-| `areas` | For each area: the letter and its cause |
-| `letter` | The letter of the airline and its cause |
-| `position` | `afterAirlineId`, the airline immediately before this airline in the sequence, and the cause. If this airline is the first with its letter, `afterAirlineId` is empty. |
-| `comparison` | The equivalent airlines, and the differences |
-| `nextSteps` | The changes that can increase the rating |
-| `missingData` | The data that the player did not give or that Claude did not find |
+| `areas` | For each area: the letter and a maximum of 2 notes. An area with the highest letter can have no notes. All other areas have a minimum of one note. |
+| `letterId` | The letter of the airline |
+| `afterAirlineId` | The airline immediately before this airline in the sequence. If this airline is the first with its letter, this field is empty. |
 | `sources` | The name, the address, and the date of each source |
 
 ### 5.5 Audit
@@ -276,7 +302,7 @@ The owner can replace the capacity of an airport. If there is no source for a ca
 
 The register does not keep these values. The model calculates them from the records, the tables, and the date in UTC. The dashboard gets the date when a person opens a page. Thus, a rating can become OUT OF DATE without a change to the repository.
 
-One function, `calculate` in `src/model/results.ts`, gives all the values. The dashboard and the command `node tools/show.ts` use only this function. Thus, Claude and the dashboard have the same values.
+`src/model/results.ts` gives all the values. The dashboard and the command `node tools/show.ts` use only this module. Thus, Claude and the dashboard have the same values. One more module for each page selects the values of that page and puts them in their sequence, for example `src/model/airline-list.ts`.
 
 | Value | Procedure |
 |---|---|
@@ -288,7 +314,7 @@ One function, `calculate` in `src/model/results.ts`, gives all the values. The d
 | Airline movements | The total of the daily movements at all hubs |
 | Airport movements | The total of the daily movements of all airlines that have a hub at the airport. The model adds the applicable submissions of these airlines. |
 | Airport share | The daily movements of the airline at the airport, divided by the airport movements |
-| Congestion | The airport movements, divided by the capacity |
+| Congestion | The airport movements, divided by the capacity. Section 4.9 gives its level. |
 | Country share | The airline movements, divided by the daily movements of the country in the real world. To get the daily movements, multiply the departures in one year by 2 and divide by 365. Each flight has one take-off and one landing. |
 | Country share of the hubs in the country | The country share without the movements at hubs in other countries |
 | Flights for each aircraft | The airline movements, divided by the fleet size |
@@ -380,18 +406,19 @@ Section 7 of the project rules applies to all procedures. The staff member must 
 5. If the player is new, also use section 7.2. If the airline is new and the player is not, also use section 7.3.
 6. Find the changes from the last submission. Show the large changes to the staff member. If the staff member knows a cause in the role-play, use it.
 7. Examine the airline without a comparison. Use the submission, the world data, and data about the real market.
-8. Compare the airline with equivalent airlines in the register and their evaluations.
-9. Give a letter and a cause to each area. Then, give the letter of the airline.
-10. Read the evaluations of the airlines with the same letter, and find the position of the airline.
+8. Compare the airline with equivalent airlines in the register. Use their submissions, their values, and their evaluations.
+9. Give a letter to each area, with notes if they are necessary. Then, give the letter of the airline.
+10. Compare the airline with the airlines that have the same letter, and find its position. Use the same data as in step 8.
 11. Show the evaluation to the staff member in the format of section 7.5.
-12. After the staff member accepts it, write the submission and the evaluation, do the checks, and send a pull request.
+12. After the staff member accepts it, write the submission and the evaluation, do the checks, and send a pull request. Then, write a message for the player. It tells how they can correct each problem.
 
 These rules apply:
 
 - Do not use the tier of the player.
 - Do not use the dimensions of the airline as a cause. Use the market, the fleet, and the cause of the growth.
 - Do not examine the range of an aircraft or the length of a runway. TAS does this.
-- If you do not find data, write this in `missingData`.
+- Do not write a fact that the form, the register, or a source does not give. For example, the form does not give the function of each aircraft type.
+- If you do not find data that is important for a letter, tell the staff member.
 - If Claude and the staff member do not agree on a letter, Claude does not write the evaluation. The owner makes the decision. **(proposal)**
 
 ### 7.2 New player
@@ -401,7 +428,7 @@ The first submission of a person is also their application. Claude does the proc
 | Recommendation | Condition | Result |
 |---|---|---|
 | Accept | The letter is sufficient for a new airline | Claude also writes the player and the airline. |
-| Change | The letter is not sufficient, but the player can correct the airline | The staff send the recommended changes to the person. |
+| Change | The letter is not sufficient, but the player can correct the airline | The staff send the necessary changes to the person. |
 | Do not accept | The person does not want to obey the rules of the role-play | The staff tell the person. |
 
 The repository contains only accepted applications.
@@ -428,11 +455,13 @@ Claude shows each evaluation in this sequence:
 
 1. The airline, the country, the fleet size, and the number of hubs
 2. The changes from the last submission
-3. A table with the area, the letter, and the cause
-4. The letter, the place, and their causes
-5. The equivalent airlines and the differences
-6. The changes that can increase the rating
-7. The missing data
+3. A table with the area, the letter, and the notes
+4. The letter, and the area that was the most important
+5. The place, and the differences from the airline before it and the airline after it
+6. The missing data, if it is important for a letter
+7. The sources
+
+The register keeps only the letters, the notes, the position, and the sources. The other items help the staff member to make the decision.
 
 ## 8. Dashboard
 
@@ -440,32 +469,84 @@ All persons can open the dashboard. It does not contain private data. Each page 
 
 | Page | Contents |
 |---|---|
-| World map | All hubs on a map. The dimension of a point shows the movements, and its color shows the congestion. A person can select an airline, a country, or an airport. If an airline gave a route list, the map shows its routes. |
-| Airlines | All airlines in the sequence of their places, with the letter, the country, the player, the tier, the fleet size, the hubs, and the date. A person can find and select airlines. |
-| Airline | The profile, the hubs and their statuses, the fleet, the rating and its causes, the changes, and all previous evaluations |
+| World map | All hubs on a globe. The dimension of a symbol shows the movements. Its shape and its color show the congestion. A person can select an airline, a country, or an airport. The button "Map settings" opens the filters for the country, the congestion, and the rating. If an airline gave a route list, the globe shows its routes. |
+| Airlines | All airlines in the sequence of their places, with the letter, the country, the player, the tier, the fleet size, the hubs, and the date. A person can find airlines, and can select ACTIVE or INACTIVE. INACTIVE also shows the REMOVED airlines. |
+| Airline | The rating, the letter and the notes of each area, and all previous evaluations. The profile and its changes, the hubs, the fleet, and the other answers. A globe with the hubs. |
 | Airports | All airports with a hub, the congestion, and the share of each airline |
 | Countries | The airlines of each country and their shares |
 | Players | Each player, the tier, the airlines, the time in the role-play, and the status |
-| Rules | The letters, the areas, the tiers, the privileges, and the form that the player can copy |
-| Staff list | The items in section 6.4, the missing data, and the data report |
-| Removed airlines | The airlines with the status REMOVED |
+| Staff list | The items in section 6.4 and the data report |
 
 - The first page is the world map. **(proposal)**
 - The sequence of airlines does not use their dimensions. The page does not let a person put the airlines in the sequence of fleet size.
 - Each color has a label or a symbol with the same function.
+- A table that is too wide for a telephone shows each row as some short lines.
+- Use short text. Do not add text that tells how a page or a rating operates.
 - Each item has an address. Thus, a person can send a link to an airline on Discord.
 
 ### 8.1 Themes
 
-A theme is one file that gives a value to each of these names:
+The owner can change the appearance of the dashboard when this is necessary. The pages, the model, and the data do not change.
 
-- Colors for the background, the text, the lines, the links, and the selected items
-- 12 colors with names. Each row of the letter, status, and tier tables selects one of them.
-- The colors for low, moderate, and high congestion
-- The type, the dimensions of the text, the space, and the shape of the corners
-- The colors of the land areas and the sea on the map
+A theme is one folder in `themes/`. It contains `theme.json` and the font files. `themes/selected.json` selects the theme that the dashboard uses. To get a new appearance, add one theme folder and change that selection.
 
-A check makes sure that each theme gives all values and that a person can read the text. The first release has one light theme and one dark theme. **(proposal)**
+A theme gives a value to each of these names:
+
+| Group | Names |
+|---|---|
+| Functions | Background, text, title, text that a person writes, item that a person can select, selected item, frame, line, correct, usual, caution, problem, and new |
+| Congestion | The color and the symbol for low, moderate, high, and not given |
+| Type | The font, the dimension, and the type of letters for the text, the labels, the titles, the values, and the rating |
+| Space and dimensions | The space between the parts, the lines, the corners, the keys, the meters, and the columns of the tables |
+| Symbols | The symbols to go back, to open an item, and to select from a list |
+| Map | The land areas, the sea, the coasts, the borders, the grid, and the routes. The map adds these names. |
+
+A theme also gives the widths of the screens. It can give different values for a telephone and for a person who selects more contrast.
+
+These rules apply:
+
+- A name tells the function of the value, not its appearance. For example, the name is "caution", not "yellow".
+- A page and a component contain no color, font, dimension, or symbol. They contain only the names.
+- The map reads the same names.
+- Each row of the letter and status tables selects one of the names in the group "Functions". Each row of the level table selects one of the names in the group "Congestion". Thus, a new letter does not change a theme.
+- A check finds a color, a font, or a dimension that is not in a theme file.
+- A check makes sure that each theme gives all values and that a person can read the text.
+- The tests also compare the names with a very different theme. Only the tests use that theme.
+
+### 8.2 The 9845C theme
+
+This is the first theme. It is almost the same as the screen of a graphics computer from 1980. The background is black. There is no light theme.
+
+The theme has 8 colors. Each color has the functions in this table and no other function:
+
+| Color | Function |
+|---|---|
+| Black | The background |
+| Green | Text, values, and a correct condition |
+| White | Titles, the data that a person writes, and a usual condition |
+| Cyan | Items that a person can select, and selected items |
+| Yellow | A condition that can become a problem, and data that is OUT OF DATE |
+| Red | A problem |
+| Magenta | New items |
+| Blue | Lines, land areas, and coasts. Do not use it for text. |
+
+These values use the names:
+
+| Value | Name | Color and symbol |
+|---|---|---|
+| Letter A | Correct | Green |
+| Letter B | Usual | White |
+| Letter C | Caution | Yellow |
+| Letter D | Problem | Red |
+| Low congestion | Low | Green circle |
+| Moderate congestion | Moderate | Yellow diamond |
+| High congestion | High | Red double diamond |
+| Capacity that is not given | Not given | White square |
+
+- The text uses a font with dots. Each letter has the same width. The titles use letters that are made from lines.
+- The font contains the letters with marks that the names of airports, airlines, and players use.
+- Use thin lines, not areas with color. The corners are square.
+- The tiers have labels and no color.
 
 ## 9. Software
 
@@ -498,6 +579,8 @@ If a pull request of a staff member changes a different folder, GitHub stops it.
 
 The file `.github/workflows/records.yml` does steps 3 and 4. It can change the repository. Thus, it uses only the code from `main`, and it reads the pull request only as data. It does not use a file from the pull request before the checks are satisfactory.
 
+The file `.github/workflows/publish.yml` does step 5. It uses only `main`, and it does all checks before it publishes. It also starts after each change from the owner. It operates only if GitHub Pages is on in the settings of the repository, with the source "GitHub Actions". At this time, GitHub Pages is off.
+
 Usually, GitHub stops the event `pull_request_target` in a public repository. One Actions policy of the repository lets only `records.yml` use this event.
 
 These checks apply to each record:
@@ -507,6 +590,7 @@ These checks apply to each record:
 - Each identifier refers to an item in the register.
 - The file is in the correct location for its identifier.
 - The evaluation and its submission have the same airline.
+- Each area with a letter that is not the highest one has a minimum of one note.
 - The status changes and the tier changes are in the sequence of their times.
 - A record does not use a row after the end date of the row.
 - An evaluation is not before its submission. An audit result is not before the start of the audit. An end date is not before its start date.
@@ -552,4 +636,5 @@ The rules give the procedure for a defective record, page, and change. The dashb
 | A value has no source | Not given |
 | A record is defective | The record is not on the page. The data report shows its location and the error. |
 | A page has an error | This page has an error. The other pages operate correctly. |
+| There is no page at an address, or no airline with that identifier | There is no page at this address. |
 | The map cannot start | The table with the same data |

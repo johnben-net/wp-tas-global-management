@@ -1,0 +1,156 @@
+.table {
+  width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+.table :is(th, td) {
+  padding: var(--space-row) var(--space-medium) var(--space-row) 0;
+  border-bottom: var(--size-line) dotted var(--color-line);
+  font: inherit;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+.table thead :is(th, td) {
+  border-bottom: var(--size-line) solid var(--color-frame);
+  font: var(--type-label);
+  text-transform: var(--type-label-letters);
+  white-space: nowrap;
+}
+.table tbody tr {
+  position: relative;
+}
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* The columns */
+.symbol {
+  width: var(--column-symbol);
+}
+.code {
+  width: var(--column-code);
+}
+.number {
+  width: var(--column-number);
+}
+.date {
+  width: var(--column-date);
+}
+.text {
+  width: var(--column-text);
+}
+.name {
+  width: var(--column-name);
+}
+.table .number {
+  padding-inline-end: var(--space-huge);
+  text-align: end;
+}
+.label {
+  display: none;
+}
+
+/* The full row is a link. */
+.link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--size-line);
+  text-underline-offset: var(--space-tiny);
+}
+.link:focus-visible {
+  outline: none;
+}
+.link:focus-visible::after {
+  outline: var(--size-line) solid var(--color-title);
+}
+.table .last {
+  width: var(--space-huge);
+  padding-inline-end: 0;
+  color: var(--color-item);
+  text-align: end;
+}
+.open::after {
+  content: var(--symbol-open) / "";
+}
+
+.after {
+  margin-top: var(--space-large);
+}
+
+:root[data-screen~="laptop"] .lessImportant {
+  display: none;
+}
+
+/* On a narrow screen, each row is some short lines. */
+:root[data-screen~="tablet"] .fromTablet,
+:root[data-screen~="telephone"] .fromTelephone {
+  display: block;
+
+  & thead,
+  & .hidden,
+  & :is(th, td):empty:not(.last) {
+    display: none;
+  }
+  & tbody {
+    display: block;
+  }
+  & tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    padding-block: var(--space-medium);
+    border-bottom: var(--size-line) dotted var(--color-line);
+  }
+  & tbody tr:last-child {
+    border-bottom: 0;
+  }
+  /* This item starts a new line. */
+  & tbody tr::after {
+    flex-basis: 100%;
+    order: 1;
+    content: "";
+  }
+  & :is(th, td) {
+    width: auto;
+    padding: 0;
+    border: 0;
+    text-align: start;
+  }
+  & .start {
+    width: var(--column-symbol);
+  }
+  & .main {
+    flex: 1;
+    padding-inline-end: var(--space-medium);
+  }
+  & .part {
+    order: 2;
+    padding-top: var(--space-tiny);
+  }
+  & .part:has(~ .part)::after {
+    margin-inline-end: var(--space-small);
+    content: var(--symbol-separator) / "";
+  }
+  & .line {
+    flex-basis: 100%;
+    order: 3;
+    padding-top: var(--space-tiny);
+  }
+  & .label {
+    display: inline;
+  }
+  & .forReader {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  &.withStart tbody tr {
+    padding-inline-start: var(--column-symbol);
+  }
+  &.withStart .start {
+    margin-inline-start: calc(-1 * var(--column-symbol));
+  }
+}

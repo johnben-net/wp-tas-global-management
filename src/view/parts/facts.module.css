@@ -1,0 +1,21 @@
+.facts {
+  display: grid;
+  gap: var(--space-tiny);
+}
+.fact {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-medium);
+}
+/* The label gets a second line before the value. Thus, a date stays in one part. */
+.fact dt {
+  flex: 1;
+  min-width: min-content;
+  font: var(--type-label);
+  text-transform: var(--type-label-letters);
+}
+.fact dd {
+  min-width: 0;
+  text-align: end;
+  overflow-wrap: break-word;
+}

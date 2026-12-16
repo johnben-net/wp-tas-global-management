@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dashboard with sample data",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "sample", "--", "--port", "5199", "--strictPort"],
+      "port": 5199
+    }
+  ]
+}

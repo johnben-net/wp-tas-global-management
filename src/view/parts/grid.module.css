@@ -1,0 +1,17 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-huge) var(--space-large);
+}
+.third {
+  grid-column: span 4;
+}
+.half {
+  grid-column: span 6;
+}
+.twoThirds {
+  grid-column: span 8;
+}
+:root[data-screen~="tablet"] .grid > * {
+  grid-column: 1 / -1;
+}

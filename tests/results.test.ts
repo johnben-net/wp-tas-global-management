@@ -402,7 +402,7 @@ test('the owner can change the mechanics with rows', () => {
     definition: 'Sample',
     sufficientForClipper: true,
     sufficientForNewAirline: true,
-    color: 'green',
+    function: 'correct',
   });
   files = addRow(files, 'tables/tiers.json', 'clipperDiamond', {
     ...rows,
@@ -411,7 +411,6 @@ test('the owner can change the mechanics with rows', () => {
     ratingsMustBeSufficient: true,
     activeMonths: 1,
     condition: null,
-    color: 'blue',
   });
   // This status keeps the airline in the shares, but the airline gets no place.
   files = addRow(files, 'tables/statuses.json', 'paused', {
@@ -420,8 +419,9 @@ test('the owner can change the mechanics with rows', () => {
     getsPlace: false,
     isInShares: true,
     isUsedForTier: false,
-    location: 'allPages',
-    color: 'gray',
+    isOnAllPages: true,
+    isInStaffList: true,
+    function: 'usual',
   });
   // A new question replaces the question about the fleet. The previous submissions stay correct.
   files = edit(files, 'tables/form.json', (form) => {

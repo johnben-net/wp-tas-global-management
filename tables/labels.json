@@ -24,6 +24,294 @@
       "label": "This page has an error. The other pages operate correctly.",
       "startDate": "2026-12-15",
       "endDate": null
+    },
+    {
+      "id": "dashboard",
+      "label": "Staff register",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "sampleData",
+      "label": "Sample data. These airlines are not in the role-play.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "pages",
+      "label": "Pages",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "more",
+      "label": "More",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "filters",
+      "label": "Filters",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "showMore",
+      "label": "Show {added} more of {number}",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "notFound",
+      "label": "There is no page at this address.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "airline",
+      "label": "Airline",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "oneAirline",
+      "label": "{number} airline",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "numberOfAirlines",
+      "label": "{number} airlines",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "noAirlines",
+      "label": "No airline agrees with these filters.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "emptyRegister",
+      "label": "The register has no airlines.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "all",
+      "label": "All",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "findAirline",
+      "label": "Airline, player, or hub",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "rating",
+      "label": "Rating",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "condition",
+      "label": "Condition of the rating",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "letter",
+      "label": "Letter",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "lastDate",
+      "label": "Correct until",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "evaluation",
+      "label": "Evaluation",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "areas",
+      "label": "Rating of each area",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "area",
+      "label": "Area",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "notes",
+      "label": "Notes",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "player",
+      "label": "Player",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "tier",
+      "label": "Tier",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "status",
+      "label": "Status",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "country",
+      "label": "Country",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "codes",
+      "label": "Codes",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "formDate",
+      "label": "Form date",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "newForm",
+      "label": "New form",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "profile",
+      "label": "Profile",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "fleetSize",
+      "label": "Fleet size",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "movements",
+      "label": "Movements",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "routes",
+      "label": "Routes",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "changeFrom",
+      "label": "Before: {before}",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "percentFrom",
+      "label": "{change} from {before}",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "flightsForEachAircraft",
+      "label": "Daily flights for each aircraft",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "flightsForEachRoute",
+      "label": "Daily flights for each route",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "shareOfCountry",
+      "label": "Share of {country}",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "hubs",
+      "label": "Hubs",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "airport",
+      "label": "Airport",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "share",
+      "label": "Share",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "congestion",
+      "label": "Congestion",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "fleet",
+      "label": "Fleet",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "aircraft",
+      "label": "Aircraft",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "number",
+      "label": "Number",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "change",
+      "label": "Change",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "meter",
+      "label": "Number, as a line of ticks",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "answers",
+      "label": "Other answers",
+      "startDate": "2026-12-15",
+      "endDate": null
     }
   ]
 }

@@ -44,7 +44,7 @@ Put all your questions to the staff member in one message. Continue with the par
 
 ## 3. Write the text in a record
 
-All persons can read the text in the records. Use these rules for each cause, difference, and step:
+All persons can read the text in the records. Use these rules for each cause and each note:
 
 - Use Simplified Technical English. Write short sentences with usual words. Use each word for only one function.
 - Write a maximum of 25 words in a sentence and 4 sentences in a cause.
@@ -52,6 +52,8 @@ All persons can read the text in the records. Use these rules for each cause, di
 - Use the names in section 2 of the specification. Do not use a different name for the same item.
 - Give the numbers and the facts that are the cause.
 - Do not use a semicolon or a short form such as "doesn't".
+- A note gives one fact that had an effect on the letter of its area. If possible, it contains a number. It does not have to be a full sentence. Examples are "21 more aircraft in 83 days" and "No cause found".
+- `schemas/records/evaluations.schema.json` gives the maximum number of notes and their maximum length.
 - Do not write personal data. An example is the medical condition of a player.
 - Write facts about a player only if the procedure makes them necessary. Do not write if a player is good or bad.
 

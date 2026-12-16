@@ -1,0 +1,18 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-large) var(--space-huge);
+}
+.key {
+  display: none;
+}
+.others {
+  display: contents;
+}
+:root[data-screen~="telephone"] .key {
+  display: block;
+}
+:root[data-screen~="telephone"] .closed {
+  display: none;
+}

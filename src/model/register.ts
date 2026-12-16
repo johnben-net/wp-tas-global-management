@@ -1,6 +1,6 @@
 import { makeSchemaChecker, type Schema, type SchemaChecker } from './schema.ts';
-import { stoppedAt } from './time.ts';
-import type { Files, Kinds, Problem, Row } from './types.ts';
+import { appliesAt, stoppedAt } from './time.ts';
+import type { Files, Kinds, Problem, Row, TableKinds } from './types.ts';
 
 export interface Entry<T> {
   readonly path: string;
@@ -24,6 +24,17 @@ export function find<K extends keyof Kinds>(
   id: string,
 ): Kinds[K] | undefined {
   return register.items.get(kind)?.get(id)?.value as Kinds[K] | undefined;
+}
+
+/** The rows of a table that apply on a date. */
+export function rowsOn<K extends keyof TableKinds>(
+  register: Register,
+  kind: K,
+  date: string,
+): Kinds[K][] {
+  return entries(register, kind)
+    .map(({ value }) => value)
+    .filter((row) => appliesAt(row, date));
 }
 
 interface Candidate {

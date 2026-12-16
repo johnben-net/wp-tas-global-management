@@ -14,8 +14,8 @@ All these values are in `changes`:
 
 1. Does each large change have a good cause? Look in the market, the world rules, and the data from the staff member.
 2. Do the changes agree with each other? An example of a problem is many new aircraft without more movements.
-3. Does each new hub have a function that the previous hubs did not have?
-4. Was the network before the change complete and in good use? Growth from a good network is usually realistic.
+3. Does each new hub have demand that the previous hubs did not supply?
+4. Were the aircraft in good use before the change? Compare the previous movements with the previous fleet size in `changes`, and read the notes of the previous evaluation. Growth from a good network is usually realistic.
 5. Can a real airline do this in the same time in the game? Think about the pilots, the aircraft, and the airports.
 
 ## Conditions to know
@@ -24,4 +24,4 @@ All these values are in `changes`:
 - Growth only to become larger is a problem, also if it is slow.
 - An airline that does not change has no problem in this area.
 - A smaller airline is not a worse airline. A hub that stopped because of low demand is a good cause.
-- If you cannot find a cause, write this. Do not make a cause for the player.
+- If you cannot find a cause, write the note "No cause found". The form has no question about the cause. Thus, do not write that the player did not give it.

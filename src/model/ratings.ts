@@ -30,7 +30,7 @@ export function readRatings(register: Register): Ratings {
     .sort((a, b) => (key(a.value) < key(b.value) ? -1 : 1))
     .flatMap(({ path, value: evaluation }): Rating[] => {
       const submission = find(register, 'submissions', evaluation.submissionId);
-      const letter = find(register, 'letters', evaluation.letter.letterId);
+      const letter = find(register, 'letters', evaluation.letterId);
       const airline = submission && find(register, 'airlines', submission.airlineId);
       const player = airline && find(register, 'players', airline.playerId);
       // A defective player must not change the positions of the other airlines.
@@ -90,7 +90,7 @@ function findPositions(ratings: Ratings, date: string) {
   for (const { path, evaluation, submission, letter } of ratings.inSequence) {
     if (dateOf(evaluation.acceptedAt) > date) break;
     const { airlineId } = submission;
-    const { afterAirlineId } = evaluation.position;
+    const { afterAirlineId } = evaluation;
     for (const [letterId, airlines] of positions)
       positions.set(
         letterId,

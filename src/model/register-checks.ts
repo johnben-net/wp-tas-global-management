@@ -9,15 +9,21 @@ type Check = (register: Register) => Problem[];
 /** The uses that the model reads. One question must have each of these uses. */
 const USES_OF_THE_MODEL = ['playerName', 'airlineName', 'country', 'fleet', 'hubs'];
 
-/** The limits that the model reads. */
-const LIMITS_OF_THE_MODEL = ['ratingMonths', 'correctionMonths', 'removalMonths', 'awayMonths'];
+/** The limits that the model and the views read. */
+const NECESSARY_LIMITS = [
+  'ratingMonths',
+  'correctionMonths',
+  'removalMonths',
+  'awayMonths',
+  'listRows',
+];
 
 function notUnique<T>(values: readonly T[]): T[] {
   return [...new Set(values.filter((value, index) => values.indexOf(value) !== index))];
 }
 
 const checkSequences: Check = (register) =>
-  (['letters', 'statuses', 'tiers'] as const).flatMap((kind) => {
+  (['letters', 'statuses', 'tiers', 'pages'] as const).flatMap((kind) => {
     const rows = entries(register, kind);
     return notUnique(rows.map(({ value }) => value.sequence)).map((sequence) => ({
       path: rows[0]?.path ?? kind,
@@ -44,8 +50,18 @@ const checkForm: Check = (register) => {
   ].map((message) => ({ path, message }));
 };
 
+/** Each congestion must have one level. Thus, only the highest level has no maximum. */
+const checkLevels: Check = (register) => {
+  const rows = entries(register, 'levels').filter(({ value }) => value.endDate === null);
+  const maximums = rows.map(({ value }) => value.maximum);
+  return [
+    ...(maximums.includes(null) ? [] : ['One level must have no maximum.']),
+    ...notUnique(maximums).map((maximum) => `2 levels have the maximum ${maximum}.`),
+  ].map((message) => ({ path: 'tables/levels.json', message }));
+};
+
 const checkLimits: Check = (register) =>
-  LIMITS_OF_THE_MODEL.filter((id) => find(register, 'limits', id)?.endDate !== null).map((id) => ({
+  NECESSARY_LIMITS.filter((id) => find(register, 'limits', id)?.endDate !== null).map((id) => ({
     path: 'tables/limits.json',
     message: `The limit "${id}" is necessary.`,
   }));
@@ -154,13 +170,27 @@ const checkAreas: Check = (register) => {
   });
 };
 
+/** The notes are the only cause that an evaluation keeps. Thus, a low letter without a note has no cause. */
+const checkNotes: Check = (register) =>
+  entries(register, 'evaluations').flatMap(({ path, value }) => {
+    const letters = entries(register, 'letters')
+      .map((entry) => entry.value)
+      .filter((row) => appliesAt(row, value.acceptedAt))
+      .sort((a, b) => a.sequence - b.sequence);
+    return value.areas
+      .filter(({ letterId, notes }) => letterId !== letters[0]?.id && notes.length === 0)
+      .map(({ areaId }) => ({
+        path,
+        message: `The area "${areaId}" must have a note, because its letter is not the highest one.`,
+      }));
+  });
+
 const checkPositions: Check = (register) =>
   entries(register, 'evaluations')
     .filter(
       ({ value }) =>
-        value.position.afterAirlineId !== null &&
-        value.position.afterAirlineId ===
-          find(register, 'submissions', value.submissionId)?.airlineId,
+        value.afterAirlineId !== null &&
+        value.afterAirlineId === find(register, 'submissions', value.submissionId)?.airlineId,
     )
     .map(({ path }) => ({
       path,
@@ -212,10 +242,12 @@ const checkChangeTimes: Check = (register) => {
 const CHECKS: readonly Check[] = [
   checkSequences,
   checkForm,
+  checkLevels,
   checkLimits,
   checkLocations,
   checkAnswers,
   checkAreas,
+  checkNotes,
   checkPositions,
   checkPeriods,
   checkAcceptedTimes,

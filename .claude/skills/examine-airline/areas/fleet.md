@@ -1,20 +1,24 @@
 # Area: fleet
 
+The form gives only the aircraft types and the number of each type. It does not give the function of a type or the routes that it operates.
+
 ## Find
 
 - **Number of types:** Count the aircraft types. Count the aircraft that the same pilots can operate as one group. An example is the Airbus A320 family.
 - **Aircraft in each group:** Find the groups with a very small number of aircraft.
+- **Dimensions:** Find the usual number of passengers or the usual cargo weight of each type.
 
 ## Questions
 
-1. Does each group have a function in the network that the other groups cannot do?
-2. Does a small group have a good cause? Each group makes different pilots, parts, and maintenance necessary.
-3. Do the dimensions of the aircraft agree with the demand on the routes? Look at the hubs and the number of flights on each route.
-4. If the airline has cargo aircraft, is there a cargo function in the network?
-5. Do real airlines with the same function have an equivalent fleet? Differences can be good if they have a cause.
+1. Is the number of groups realistic for the fleet size? Each group makes different pilots, parts, and maintenance necessary. Compare the number with real airlines that have an equivalent fleet size.
+2. Are there groups with a very small number of aircraft? Compare them with equivalent real airlines. One small group can be realistic.
+3. Do the dimensions of the aircraft agree with the demand at the hubs? Look at the population, the visitors, and the aircraft that real airlines use at these airports.
+4. If the player gave a route list, do the dimensions of the aircraft agree with the routes? If there is no list, do not answer this question.
+5. If the airline has cargo aircraft, is there cargo demand at a minimum of one hub?
 
 ## Conditions to know
 
-- A large number of types can be realistic for an airline with many functions. A small number of types is not always good.
+- A large number of types can be realistic for a large airline. A small number of types is not always good.
 - A change from one type to a newer type can make 2 types necessary for some time.
+- Do not write which type operates a route, because the form does not give it.
 - Do not examine the range of an aircraft or the length of a runway.

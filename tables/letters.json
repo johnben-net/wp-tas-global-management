@@ -10,7 +10,7 @@
       "definition": "The airline is realistic. Its network, fleet, and growth have good causes.",
       "sufficientForClipper": true,
       "sufficientForNewAirline": true,
-      "color": "green"
+      "function": "correct"
     },
     {
       "id": "letterB",
@@ -21,7 +21,7 @@
       "definition": "The airline is realistic, but has some small problems.",
       "sufficientForClipper": false,
       "sufficientForNewAirline": true,
-      "color": "blue"
+      "function": "usual"
     },
     {
       "id": "letterC",
@@ -32,7 +32,7 @@
       "definition": "The airline has large problems that the player must correct.",
       "sufficientForClipper": false,
       "sufficientForNewAirline": true,
-      "color": "orange"
+      "function": "caution"
     },
     {
       "id": "letterD",
@@ -43,7 +43,7 @@
       "definition": "The airline is not realistic.",
       "sufficientForClipper": false,
       "sufficientForNewAirline": false,
-      "color": "red"
+      "function": "problem"
     }
   ]
 }
