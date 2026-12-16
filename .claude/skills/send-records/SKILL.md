@@ -104,7 +104,7 @@ Section 6 of the specification gives the calculated values. Do not calculate the
 | `places` | The airlines with each letter in the sequence of their positions, and their places |
 | `staffList` | The items in section 6.4 of the specification |
 
-Use identifiers, for example `node tools/show.ts airline steppe-air`. The value `null` is "Not given". An airport or a country has values only if an airline in the shares uses it. A share of 0.25 is 25%.
+Use identifiers, for example `node tools/show.ts airline steppe-air`. The value `null` is "Not given". A country has values only if an airline in the shares uses it. An airport always has a capacity, if its data is in the register. A share of 0.25 is 25%.
 
 A draft is a record that the staff member did not accept. Do these steps to see the values with a draft:
 

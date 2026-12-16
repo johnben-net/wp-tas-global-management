@@ -1,49 +1,135 @@
 // The capacity of an airport, and the time that the airlines have to correct a full airport.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { capacityOf, fairShareOf } from '../src/model/airport-capacity.ts';
+import { capacityOf, estimateOf, fairShareOf } from '../src/model/airport-capacity.ts';
 import { readCorrectRegister } from '../src/model/register-checks.ts';
 import { calculate } from '../src/model/results.ts';
 import { countRunways, type Runway } from '../tools/runways.ts';
-import { type Data, edit, sampleFiles } from './sample.ts';
+import { edit, sampleFiles } from './sample.ts';
 import { World } from './world.ts';
 
-test('the capacity comes from a source, then from the runways, then from the real movements', () => {
-  const capacity = ({ published, ...values }: Data) => {
-    const none = { dailyMovements: null, movementsDate: null, movementsSourceId: null };
-    const date = { movementsDate: '2026-12-15', movementsSourceId: 'sample' };
-    const other = values.dailyMovements ? date : none;
-    const airports = edit(sampleFiles(), 'world/airports.json', ({ rows }) =>
-      Object.assign(rows[0], { runways: null }, other, values),
-    );
-    const files = edit(airports, 'world/capacities.json', (table) => {
-      if (published) table.rows[0].dailyCapacity = published;
-      else table.rows = [];
-    });
-    const { register, problems } = readCorrectRegister(files);
-    assert.deepEqual(problems, []);
-    const { dailyCapacity, basis } = capacityOf(register, 'UBN', '2027-01-01');
-    return [dailyCapacity, basis];
+/** The data of UBN in the world tables. A value that is not there has no row and no source. */
+interface Airport {
+  readonly runways?: number;
+  readonly isLarge?: boolean;
+  readonly dailyMovements?: number;
+  readonly passengers?: number;
+  readonly stands?: number;
+  readonly published?: readonly [movements: number, period: string];
+  readonly endDate?: string;
+}
+
+function registerWith(airport: Airport) {
+  const { runways = null, dailyMovements = null, passengers, stands, published } = airport;
+  const isKnown = dailyMovements !== null;
+  const isLarge = airport.isLarge ?? false;
+  const row = {
+    id: 'UBN',
+    label: 'UBN',
+    startDate: '2026-12-15',
+    endDate: airport.endDate ?? null,
+    date: '2026-12-15',
+    sourceId: 'sample',
   };
-  const all = { dailyMovements: 300, runways: 2, published: 900 };
-  assert.deepEqual(capacity(all), [900, 'publishedCapacity']);
-  // The limit in `tests/tables/limits.json` is 720 movements for one runway.
-  assert.deepEqual(capacity({ dailyMovements: 300, runways: 2 }), [1440, 'runwayCapacity']);
-  assert.deepEqual(capacity({ dailyMovements: 300 }), [300, 'averageMovements']);
-  // In the real world, the airport has more movements than these numbers.
-  assert.deepEqual(capacity({ dailyMovements: 1548, runways: 1 }), [1548, 'averageMovements']);
-  assert.deepEqual(capacity({ ...all, dailyMovements: 950 }), [950, 'averageMovements']);
-  assert.deepEqual(capacity({}), [null, null]);
+  const [movements, period] = published ?? [];
+  const tables = {
+    capacities: published && { ...row, movements, period },
+    stands: stands && { ...row, stands },
+    passengers: passengers && { ...row, passengers },
+  };
+  let files = edit(sampleFiles(), 'world/airports.json', ({ rows }) =>
+    Object.assign(rows[0], {
+      runways,
+      isLarge,
+      dailyMovements,
+      movementsDate: isKnown ? row.date : null,
+      movementsSourceId: isKnown ? row.sourceId : null,
+    }),
+  );
+  for (const [name, data] of Object.entries(tables))
+    files = edit(files, `world/${name}.json`, (table) => (table.rows = data ? [data] : []));
+  const { register, problems } = readCorrectRegister(files);
+  assert.deepEqual(problems, []);
+  return register;
+}
+
+const capacity = (airport: Airport, date = '2027-01-01') => {
+  const { dailyCapacity, basis } = capacityOf(registerWith(airport), 'UBN', date);
+  return [dailyCapacity, basis];
+};
+
+// The limits in `tests/tables/limits.json`: 720 movements for one runway, 10 for one stand, usually 5 for
+// one stand, not less than 3 stands, 100 passengers for one movement, and 16 hours in one day.
+test('the capacity is the smallest limit of the runways and the stands', () => {
+  assert.deepEqual(capacity({ runways: 1, stands: 27 }), [270, 'standCapacity']);
+  assert.deepEqual(capacity({ runways: 1, stands: 90 }), [720, 'runwayCapacity']);
+  assert.deepEqual(capacity({ runways: 2, stands: 90 }), [900, 'standCapacity']);
+  assert.deepEqual(capacity({ stands: 27 }), [270, 'standCapacity']);
 });
 
-test('a published capacity applies until its end date', () => {
-  const files = edit(sampleFiles(), 'world/capacities.json', ({ rows }) =>
-    Object.assign(rows[0], { dailyCapacity: 900, endDate: '2028-01-01' }),
-  );
-  const { register } = readCorrectRegister(files);
-  const basisOn = (date: string) => capacityOf(register, 'UBN', date).basis;
-  assert.equal(basisOn('2027-12-31'), 'publishedCapacity');
-  assert.notEqual(basisOn('2028-01-01'), 'publishedCapacity');
+test('the traffic gives an estimate of a missing number of stands', () => {
+  // 100 movements need approximately 20 stands.
+  assert.deepEqual(capacity({ runways: 1, dailyMovements: 100 }), [200, 'trafficCapacity']);
+  assert.deepEqual(capacity({ runways: 1, dailyMovements: 600 }), [720, 'runwayCapacity']);
+  assert.deepEqual(capacity({ runways: 1, dailyMovements: 2 }), [30, 'trafficCapacity']);
+  assert.deepEqual(capacity({ dailyMovements: 100, stands: 12 }), [120, 'standCapacity']);
+  // 3,650,000 passengers in one year are 100 movements in one day.
+  const passengers = 3_650_000;
+  assert.deepEqual(capacity({ runways: 1, passengers }), [200, 'trafficCapacity']);
+  assert.deepEqual(capacity({ dailyMovements: 50, passengers }), [100, 'trafficCapacity']);
+});
+
+test('a published capacity replaces the estimate of the runways, but not the counted stands', () => {
+  const published = [900, 'day'] as const;
+  assert.deepEqual(capacity({ published, runways: 1 }), [900, 'publishedCapacity']);
+  assert.deepEqual(capacity({ published, runways: 1, stands: 40 }), [400, 'standCapacity']);
+  // The published number is better than an estimate of the stands.
+  const dailyMovements = 100;
+  assert.deepEqual(capacity({ published, dailyMovements }), [900, 'publishedCapacity']);
+  assert.deepEqual(capacity({ published: [30, 'hour'] }), [480, 'publishedCapacity']);
+  assert.deepEqual(capacity({ published: [480_000, 'year'] }), [1315, 'publishedCapacity']);
+});
+
+test('the capacity is not less than the real movements', () => {
+  assert.deepEqual(capacity({ dailyMovements: 950, runways: 1 }), [950, 'averageMovements']);
+  const published = [900, 'day'] as const;
+  assert.deepEqual(capacity({ dailyMovements: 950, published }), [950, 'averageMovements']);
+  assert.deepEqual(capacity({ dailyMovements: 300, stands: 27 }), [300, 'averageMovements']);
+  // These movements are an estimate from the passengers.
+  const passengers = 36_500_000;
+  assert.deepEqual(capacity({ passengers, runways: 1 }), [1000, 'trafficCapacity']);
+});
+
+test('an airport without traffic data gets an estimate from its size', () => {
+  // The limits are 3 stands for a usual airport, and 20 stands for a large one.
+  assert.deepEqual(capacity({ runways: 1 }), [30, 'sizeCapacity']);
+  assert.deepEqual(capacity({ runways: 1, isLarge: true }), [200, 'sizeCapacity']);
+  assert.deepEqual(capacity({ isLarge: true, dailyMovements: 2 }), [30, 'trafficCapacity']);
+  assert.deepEqual(capacity({ isLarge: true, stands: 4 }), [40, 'standCapacity']);
+});
+
+test('the capacity is empty if the limits are missing', () => {
+  const files = edit(sampleFiles(), 'tables/limits.json', (table) => (table.rows = []));
+  const withoutRows = edit(files, 'world/capacities.json', (table) => (table.rows = []));
+  const { register } = readCorrectRegister(withoutRows);
+  const { basis, dailyCapacity } = estimateOf(register, 'UBN', '2027-01-01');
+  assert.deepEqual([dailyCapacity, basis], [40, 'averageMovements']);
+  assert.equal(estimateOf(register, 'XXX', '2027-01-01').dailyCapacity, null);
+});
+
+test('a published capacity and a number of stands apply until their end date', () => {
+  const endDate = '2028-01-01';
+  const airport: Airport = { dailyMovements: 100, runways: 1, published: [900, 'day'], endDate };
+  assert.deepEqual(capacity(airport, '2027-12-31'), [900, 'publishedCapacity']);
+  assert.deepEqual(capacity(airport, endDate), [200, 'trafficCapacity']);
+  const withStands: Airport = { dailyMovements: 100, runways: 1, stands: 12, endDate };
+  assert.deepEqual(capacity(withStands, '2027-12-31'), [120, 'standCapacity']);
+  assert.deepEqual(capacity(withStands, endDate), [200, 'trafficCapacity']);
+});
+
+test('the estimate does not use the published capacity', () => {
+  const register = registerWith({ dailyMovements: 100, runways: 1, published: [900, 'day'] });
+  assert.equal(estimateOf(register, 'UBN', '2027-01-01').dailyCapacity, 200);
 });
 
 test('each airline gets the same share, and the others get the part that is not in use', () => {

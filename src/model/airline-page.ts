@@ -140,7 +140,7 @@ export function describeAirlinePage(open: OpenRegister, id: string): AirlinePage
     movements,
     share: airportShare,
     congestion: airport.congestion,
-    level: levelOf(register, airport, results.date),
+    level: levelOf(register, airport.congestion, results.date),
   }));
   const points = pointsOf(register, hubs);
   const lines = routeLinesOf(register, submission);

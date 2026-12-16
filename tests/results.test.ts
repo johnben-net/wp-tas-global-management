@@ -83,6 +83,8 @@ test('the profile of an airline', () => {
       id: 'UBN',
       movements: 60,
       dailyMovements: 40,
+      runways: 1,
+      stands: null,
       dailyCapacity: 60,
       basis: 'publishedCapacity',
       congestion: 1,
@@ -117,7 +119,7 @@ test('an airline that is INACTIVE is not in the shares', () => {
 test('a missing value or 0 gives no result', () => {
   const world = fourAirlines();
   const withoutPublished = edit(world.all(), 'world/capacities.json', (t) => (t.rows = []));
-  const withoutCapacity = edit(withoutPublished, 'world/airports.json', ({ rows }) => {
+  const withoutData = edit(withoutPublished, 'world/airports.json', ({ rows }) => {
     for (const row of rows) {
       row.dailyMovements = null;
       row.movementsDate = null;
@@ -125,9 +127,10 @@ test('a missing value or 0 gives no result', () => {
       row.runways = null;
     }
   });
-  const { profile } = airline(results(world.with(withoutCapacity)), 'altai');
+  const { profile } = airline(results(world.with(withoutData)), 'altai');
   assert.equal(profile?.countryShare, null);
-  assert.equal(profile?.hubs[0]?.airport.congestion, null);
+  // An airport without data gets an estimate from its size.
+  assert.equal(profile?.hubs[0]?.airport.basis, 'sizeCapacity');
   assert.equal(profile?.hubs[0]?.isMoreThanCapacity, false);
   assert.equal(profile?.hubs[0]?.isActive, false);
   assert.equal(profile?.hubs[0]?.airportShare, 0);
@@ -212,6 +215,7 @@ test('the changes from the previous submission', () => {
     movementsDate: null,
     movementsSourceId: null,
     runways: null,
+    isLarge: false,
     sourceId: 'sample',
   });
   assert.deepEqual(airline(results(world.with(files)), 'gobi').profile?.changes, {

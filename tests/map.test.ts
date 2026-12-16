@@ -68,12 +68,21 @@ test('a filter of the airports also applies to their airlines', () => {
 });
 
 test('a person can remove the items without a value, and put them in the list again', () => {
+  // Without these limits, an airport that has no traffic data has no capacity, and thus no level.
+  const limits = ['runwayMovements', 'smallestStands', 'largeAirportStands'];
+  const files = edit(sampleWorld(), 'tables/limits.json', (table) => {
+    table.rows = table.rows.filter(({ id }: { id: string }) => !limits.includes(id));
+  });
+  const { map: incomplete } = mapOf(files);
+  const pointsOf = (removed: MapFilter['removed']) =>
+    idsOf(showMap(incomplete, { ...NO_MAP_FILTER, removed }, '', false).globe.points);
+  const ids = incomplete.airports.filter(({ level }) => level === null).map(({ id }) => id);
+  assert.deepEqual(ids, ['ANF']);
   const removed = changeGroup({}, 'congestion', '', false);
-  const levels = (ids: readonly string[]) =>
-    airports.filter(({ id }) => ids.includes(id)).map(({ level }) => level);
-  assert.ok(!levels(idsOf(show({ removed }).globe.points)).includes(null));
+  assert.ok(!pointsOf(removed).includes('ANF'));
+  assert.equal(pointsOf(removed).length, incomplete.airports.length - 1);
   const again = changeGroup(removed, 'congestion', '', true);
-  assert.equal(show({ removed: again }).globe.points.length, map.airports.length);
+  assert.equal(pointsOf(again).length, incomplete.airports.length);
 });
 
 test('the map shows the routes of the selected airline, or all routes', () => {
@@ -130,7 +139,6 @@ test('the map settings give the number of filters and only the values on the map
       ['Low', 'low', true],
       ['Moderate', 'moderate', false],
       ['High', 'high', false],
-      [null, 'notGiven', false],
     ],
   );
   assert.deepEqual(

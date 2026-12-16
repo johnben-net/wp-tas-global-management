@@ -41,6 +41,7 @@ The documents, the data, the code, and the dashboard use these names.
 | Hub | An airport that the player gives as a hub or a primary base of the airline |
 | Movement | One take-off or one landing |
 | Capacity | The largest number of movements that an airport can have in one day |
+| Stand | A position where an aircraft of an airline can park, at the terminal or remote from it |
 | Fair share | The largest number of movements for each airline at an airport that is too full |
 | Audit | The record when Claude or the staff examine one questionable route |
 | World rule | A rule of a country or an airport in the role-play |
@@ -59,7 +60,7 @@ The name of the repository is `wp-tas-global-management`.
 |---|---|---|
 | `records/` | Players, airlines, submissions, evaluations, audits, and alliances | Staff members |
 | `tables/` | The mechanics: form, airline types, areas, letters, statuses, tiers, privileges, limits, levels, pages, panels, lists, facts, layers, labels, causes, and staff | Owner |
-| `world/` | Countries, airports, published capacities, aircraft types, and world rules | Owner |
+| `world/` | Countries, airports, published capacities, stands, passengers, aircraft types, and world rules | Owner |
 | `maps/` | The land areas and the borders that a globe shows | Owner |
 | `schemas/` | One schema for each record type, for each table, for the themes, and for the maps | Owner |
 | `themes/` | One folder for each theme, and the file that selects one of them | Owner |
@@ -182,7 +183,13 @@ An airline that is not on all pages is on the Airlines page only if a person sel
 | `correctionMonths` | The time that a player has to correct a problem |
 | `removalMonths` | The time from INACTIVE until the staff can remove an airline |
 | `awayMonths` | The maximum time in `timeAway` that does not count |
-| `runwayMovements` | The movements that one runway can have in one day. The register uses it only if no source gives the capacity of the airport. |
+| `runwayMovements` | The movements that one runway can have in one day. The register uses it only if there is no published capacity. |
+| `standMovements` | The movements that one stand can have in one day |
+| `averageStandMovements` | The average movements of one stand in one day. They give an estimate of a missing number of stands. |
+| `smallestStands` | The smallest number of stands in this estimate. An airport without traffic data also gets it. |
+| `largeAirportStands` | The number of stands of a large airport without traffic data |
+| `flightPassengers` | The average passengers for each movement. They give an estimate of missing real movements. |
+| `capacityHours` | The hours in one day with the published capacity of one hour |
 | `runwayLength` | A shorter runway does not increase the capacity of an airport |
 | `runwayAngle` | The largest angle between parallel runways |
 | `runwayDistance` | The smallest distance between parallel runways that can operate at the same time |
@@ -206,16 +213,15 @@ If you change a limit or a tier, also write the date of the change in the `start
 
 ### 4.9 Levels of the congestion
 
-[`tables/levels.json`](../tables/levels.json) gives the levels and their values. The model divides the airport movements by the measure of the level. The airport gets the first level in the sequence with a result that is not more than its maximum. Each row has these properties:
+[`tables/levels.json`](../tables/levels.json) gives the levels and their values. The airport gets the first level in the sequence with a maximum that is not less than its congestion. Each row has these properties:
 
 | Property | Function |
 |---|---|
 | `sequence` | The position of the level. The lowest congestion has the smallest number. |
-| `measure` | The daily average in the real world, or the capacity |
-| `maximum` | The largest result for this level. It is a quotient, not a percentage. If it is empty, the level has no maximum. |
+| `maximum` | The largest congestion for this level. It is a quotient, not a percentage. If it is empty, the level has no maximum. |
 | `function` | The name of a color and a symbol from the group "Congestion" in section 8.1 |
 
-Thus, the levels tell if the movements are more than in the real world, and if they are more than the capacity. If the daily average is missing, only a level without a maximum is possible.
+Thus, the levels tell how near the movements are to the capacity. Only an airport with more movements than its capacity has the highest level. More movements than in the real world have no effect on the level. An airport without a capacity has no level.
 
 ### 4.10 Pages
 
@@ -359,8 +365,10 @@ The record has the identifier, the name, the start date, and the player who star
 |---|---|---|
 | Sources | Name, address, contents, and `credit` | The owner |
 | Countries | Code, name, departures in one year, and the year | World Bank, registered carrier departures |
-| Airports | Code, name, country, position, the daily average of the movements and its date, and the number of runways that can operate at the same time | OurAirports for the position and the runways. Authorities for the movements. |
-| Capacities | Airport, published capacity for one day, and the date | Authorities, airports, and press agencies |
+| Airports | Code, name, country, position, and size. The daily average of the movements and its date. The number of runways that can operate at the same time. | OurAirports for the position, the runways, and the size. Authorities and Wikipedia for the movements. |
+| Capacities | Airport, the published movements, their period (one hour, one day, or one year), and the date | Authorities, coordinators, airports, and press agencies |
+| Stands | Airport, the number of counted stands, and the date | Coordinators, airports, press agencies, and Wikipedia |
+| Passengers | Airport, the passengers in one year, and the date. Only for an airport without real movements. | Wikipedia |
 | Aircraft types | Code, name, and passenger or cargo | The owner for the types and their names, and Wikipedia for the ICAO codes |
 | World rules | Countries, airports, text, start date, and end date | The staff |
 
@@ -377,9 +385,9 @@ The file `maps/land.json` contains the land areas and the borders of the globe. 
 
 The text of a world rule must be clear without more data. For example, it gives a number of months, not only "a new airline".
 
-To add a published capacity, the owner adds one row to `world/capacities.json`. If the source gives the movements in one year, divide them by 365. If it gives the movements in one hour, multiply them by 16. The label of the row gives the number in the source.
+The register keeps the published movements and their period as the source gives them, and the model calculates the movements for one day. The label of each row gives the number in the source. `.claude/skills/examine-airport/SKILL.md` tells Claude how to find this data.
 
-The number of runways includes only runways that are open and not shorter than `runwayLength`. `tables/limits.json` gives the limits. Runways with different directions count as one runway, because the aircraft can get near each other. Parallel runways count as one runway if the distance between them is less than `runwayDistance`. To calculate the numbers again, use `tools/make-runways.ts`.
+The number of runways includes only runways that are open and not shorter than `runwayLength`. `tables/limits.json` gives the limits. Runways with different directions count as one runway, because the aircraft can get near each other. Parallel runways count as one runway if the distance between them is less than `runwayDistance`. To calculate the numbers again, use `tools/make-runways.ts`. It also writes the size of each airport.
 
 ## 6. Calculated values
 
@@ -397,7 +405,10 @@ The register does not keep these values. The model calculates them from the reco
 | Airline movements | The total of the daily movements at all hubs |
 | Airport movements | The total of the daily movements of all airlines that have a hub at the airport. The model adds the applicable submissions of these airlines. |
 | Airport share | The daily movements of the airline at the airport, divided by the airport movements |
-| Capacity | The published capacity of the airport. If there is none, the number of runways multiplied by `runwayMovements`. If the daily average in the real world is larger than the result, use that average. |
+| Runway limit | The published capacity for one day. If there is none, the number of runways multiplied by `runwayMovements`. |
+| Stand limit | The number of stands multiplied by `standMovements`. If the stands are not counted, and there is no published capacity, the traffic gives an estimate of the stands. Divide it by `averageStandMovements`, and use a minimum of `smallestStands`. If the traffic is also missing, the size of the airport gives the number of stands. |
+| Traffic | The daily average of the real movements. If it is missing, divide the passengers in one year by `flightPassengers` and by the days in one year. |
+| Capacity | The smaller number of the runway limit and the stand limit. If the traffic is larger than the result, use the traffic. |
 | Congestion | The airport movements, divided by the capacity. Section 4.9 gives its level. |
 | Fair share | Only for an airport with more movements than the capacity. Divide the capacity equally between its airlines. If an airline does not use all of its part, the other airlines get the remaining movements. |
 | Letter of the airline | Section 4.3 gives the procedure |
@@ -537,6 +548,7 @@ Before the evaluation, Claude looks at the result "New airline" in section 6.3. 
 | Change the data of a player | Claude changes the Discord name or adds a row to `timeAway`. |
 | Examine a route | Claude examines one route, gives the cause, and writes the audit. |
 | Add an alliance | Claude writes the alliance. |
+| Examine an airport | Claude finds the published capacity, the stands, and the traffic of one airport. The owner adds them to `world/`. The owner also uses this procedure to make the estimates better. A tool compares each estimate with the published capacity. |
 | Correct the grading | Only for the owner. Claude adds a test airline with the correct letters and changes the rule. Then, 3 new sessions that do not know these letters do a test. |
 | Show the staff list | Claude shows the items in section 6.4 and writes a message for each player. The staff send the messages. |
 

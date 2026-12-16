@@ -1,0 +1,3245 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "AAA",
+      "label": "3,797 passengers in 2021",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 3797,
+      "date": "2021-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "AAC",
+      "label": "5,991 passengers in 2011",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 5991,
+      "date": "2011-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "AAE",
+      "label": "105,229 passengers in 2020",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 105229,
+      "date": "2020-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ABJ",
+      "label": "2,520,594 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2520594,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ACA",
+      "label": "684,452 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 684452,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ACC",
+      "label": "3,624,087 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 3624087,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ADK",
+      "label": "4,062 passengers in 2015",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 4062,
+      "date": "2015-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "AEP",
+      "label": "17,738,000 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 17738000,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "AER",
+      "label": "13,725,979 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 13725979,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "AFA",
+      "label": "60,800 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 60800,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "AGA",
+      "label": "2,304,045 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2304045,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "AGU",
+      "label": "984,100 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 984100,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ALA",
+      "label": "11,426,650 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 11426650,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "APO",
+      "label": "205,052 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 205052,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "AQJ",
+      "label": "309,000 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 309000,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "AQP",
+      "label": "1,980,498 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1980498,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ARH",
+      "label": "942,972 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 942972,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ASB",
+      "label": "1,300,000 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1300000,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "AVK",
+      "label": "8,900 passengers in 2010",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 8900,
+      "date": "2010-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "AVV",
+      "label": "1,350,000 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1350000,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "AXJ",
+      "label": "62,759 passengers in 2014",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 62759,
+      "date": "2014-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "BGF",
+      "label": "11,600 passengers in 2014",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 11600,
+      "date": "2014-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "BJX",
+      "label": "3,301,500 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 3301500,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "BLB",
+      "label": "259,491 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 259491,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "BLJ",
+      "label": "13,692 passengers in 2020",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 13692,
+      "date": "2020-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "BMV",
+      "label": "860,000 passengers in 2015",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 860000,
+      "date": "2015-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "BOY",
+      "label": "18,220 passengers in 2020",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 18220,
+      "date": "2020-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "BPS",
+      "label": "2,564,297 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2564297,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "BRC",
+      "label": "1,980,000 passengers in 2022",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1980000,
+      "date": "2022-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "BSK",
+      "label": "29,154 passengers in 2020",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 29154,
+      "date": "2020-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "BSO",
+      "label": "104,089 passengers in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 104089,
+      "date": "2017-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "BSZ",
+      "label": "3,586,337 passengers in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 3586337,
+      "date": "2017-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "BUS",
+      "label": "1,230,200 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1230200,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "BYN",
+      "label": "10,300 passengers in 2013",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 10300,
+      "date": "2013-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "BZL",
+      "label": "46,767 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 46767,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CAC",
+      "label": "469,296 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 469296,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CAI",
+      "label": "30,944,269 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 30944269,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CBB",
+      "label": "2,688,223 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2688223,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CBQ",
+      "label": "189,908 passengers in 2015",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 189908,
+      "date": "2015-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CCP",
+      "label": "2,099,240 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2099240,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CED",
+      "label": "22,000 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 22000,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CEK",
+      "label": "1,640,535 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1640535,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CEN",
+      "label": "531,343 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 531343,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CGP",
+      "label": "3,019,064 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 3019064,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CIJ",
+      "label": "141,610 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 141610,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CJJ",
+      "label": "4,579,221 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 4579221,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CJS",
+      "label": "2,132,786 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2132786,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CKY",
+      "label": "360,007 passengers in 2012",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 360007,
+      "date": "2012-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CLQ",
+      "label": "250,146 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 250146,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CME",
+      "label": "292,917 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 292917,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CNP",
+      "label": "3,547 passengers in 2012",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 3547,
+      "date": "2012-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "COQ",
+      "label": "18,803 passengers in 2013",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 18803,
+      "date": "2013-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "COR",
+      "label": "2,901,691 passengers in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2901691,
+      "date": "2017-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CPE",
+      "label": "127,492 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 127492,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CRD",
+      "label": "567,000 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 567000,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CSW",
+      "label": "51,201 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 51201,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CTG",
+      "label": "5,463,873 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 5463873,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CTM",
+      "label": "423,144 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 423144,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CTS",
+      "label": "23,968,186 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 23968186,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CUL",
+      "label": "2,162,362 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2162362,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CUN",
+      "label": "29,345,538 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 29345538,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CUR",
+      "label": "2,461,000 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2461000,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CUU",
+      "label": "1,956,463 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1956463,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CVM",
+      "label": "15,163 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 15163,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CXB",
+      "label": "48,719 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 48719,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CXR",
+      "label": "9,747,172 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 9747172,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CZL",
+      "label": "236,848 passengers in 2020",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 236848,
+      "date": "2020-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CZM",
+      "label": "646,606 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 646606,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "CZU",
+      "label": "26,419 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 26419,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "DAC",
+      "label": "12,720,000 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 12720000,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "DAD",
+      "label": "15,543,598 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 15543598,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "DAM",
+      "label": "1,392,699 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1392699,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "DGO",
+      "label": "569,657 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 569657,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "DJE",
+      "label": "2,203,957 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2203957,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "DKR",
+      "label": "2,200,000 passengers in 2013",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2200000,
+      "date": "2013-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "DLA",
+      "label": "1,500,000 passengers in 2014",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1500000,
+      "date": "2014-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "DLI",
+      "label": "2,340,000 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2340000,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "DLZ",
+      "label": "40,000 passengers in 2012",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 40000,
+      "date": "2012-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "DYU",
+      "label": "2,160,248 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2160248,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "EDL",
+      "label": "111,250 passengers in 2013",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 111250,
+      "date": "2013-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ENU",
+      "label": "352,820 passengers in 2015",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 352820,
+      "date": "2015-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "EOH",
+      "label": "1,274,857 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1274857,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ERS",
+      "label": "74,356 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 74356,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "EUN",
+      "label": "255,610 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 255610,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "EVN",
+      "label": "5,615,789 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 5615789,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "FAE",
+      "label": "406,453 passengers in 2022",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 406453,
+      "date": "2022-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "FAV",
+      "label": "2,477 passengers in 2011",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2477,
+      "date": "2011-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "FEZ",
+      "label": "1,417,881 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1417881,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "FGU",
+      "label": "2,135 passengers in 2021",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2135,
+      "date": "2021-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "FIH",
+      "label": "773,338 passengers in 2014",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 773338,
+      "date": "2014-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "FON",
+      "label": "13,186 passengers in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 13186,
+      "date": "2017-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "FRS",
+      "label": "186,324 passengers in 2022",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 186324,
+      "date": "2022-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "FTE",
+      "label": "327,000 passengers in 2021",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 327000,
+      "date": "2021-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "GDL",
+      "label": "18,696,600 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 18696600,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "GDX",
+      "label": "425,652 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 425652,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "GEA",
+      "label": "454,540 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 454540,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "GEO",
+      "label": "856,830 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 856830,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "GJL",
+      "label": "16,379 passengers in 2020",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 16379,
+      "date": "2020-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "GLF",
+      "label": "15,771 passengers in 2014",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 15771,
+      "date": "2014-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "GOV",
+      "label": "108,067 passengers in the year that stopped on 2011-06-30",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 108067,
+      "date": "2011-06-30",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "GRY",
+      "label": "3,436 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 3436,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "GSM",
+      "label": "517,097 passengers in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 517097,
+      "date": "2017-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "GUA",
+      "label": "4,919,850 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 4919850,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "GYE",
+      "label": "3,745,552 passengers in 2022",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 3745552,
+      "date": "2022-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "GYM",
+      "label": "7,846 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 7846,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "HAN",
+      "label": "29,304,631 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 29304631,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "HAV",
+      "label": "9,649,624 passengers in 2022",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 9649624,
+      "date": "2022-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "HFN",
+      "label": "11,183 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 11183,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "HGN",
+      "label": "6,084 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 6084,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "HLE",
+      "label": "7,649 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 7649,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "HMB",
+      "label": "311,000 passengers in 2012",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 311000,
+      "date": "2012-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "HMO",
+      "label": "2,203,100 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2203100,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "HRE",
+      "label": "1,652,432 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1652432,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "HRG",
+      "label": "9,636,689 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 9636689,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "HRI",
+      "label": "25,767 passengers in 2021",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 25767,
+      "date": "2021-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "HTA",
+      "label": "455,350 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 455350,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "HUH",
+      "label": "144,120 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 144120,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "HUI",
+      "label": "1,931,939 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1931939,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "HUX",
+      "label": "801,803 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 801803,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "HVD",
+      "label": "31,926 passengers in 2012",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 31926,
+      "date": "2012-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "IGR",
+      "label": "401,000 passengers in 2021",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 401000,
+      "date": "2021-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "IKT",
+      "label": "2,213,000 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2213000,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ILP",
+      "label": "107,065 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 107065,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "IOS",
+      "label": "633,806 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 633806,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "IQT",
+      "label": "999,373 passengers in 2015",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 999373,
+      "date": "2015-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "IRJ",
+      "label": "63,096 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 63096,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ISB",
+      "label": "6,804,439 passengers in the year that stopped on 2025-06-30",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 6804439,
+      "date": "2025-06-30",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "IVC",
+      "label": "270,924 passengers in 2013",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 270924,
+      "date": "2013-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "IZT",
+      "label": "18,306 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 18306,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "JAV",
+      "label": "83,930 passengers in 2012",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 83930,
+      "date": "2012-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "JEG",
+      "label": "19,427 passengers in 2012",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 19427,
+      "date": "2012-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "JHS",
+      "label": "22,955 passengers in 2012",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 22955,
+      "date": "2012-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "JOI",
+      "label": "532,848 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 532848,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KAN",
+      "label": "389,530 passengers in 2015",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 389530,
+      "date": "2015-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KDL",
+      "label": "11,909 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 11909,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KGD",
+      "label": "3,910,846 passengers in 2021",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 3910846,
+      "date": "2021-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KGI",
+      "label": "299,055 passengers in the year that stopped on 2022-06-30",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 299055,
+      "date": "2022-06-30",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KGL",
+      "label": "1,200,000 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1200000,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KHV",
+      "label": "2,134,476 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2134476,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KIK",
+      "label": "7,214 passengers in 2022",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 7214,
+      "date": "2022-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KIN",
+      "label": "1,777,100 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1777100,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KIS",
+      "label": "401,300 passengers in 2013",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 401300,
+      "date": "2013-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KJA",
+      "label": "2,587,734 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2587734,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KJT",
+      "label": "460,848 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 460848,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KMS",
+      "label": "453,201 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 453201,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KOV",
+      "label": "11,877 passengers in 2020",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 11877,
+      "date": "2020-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KRF",
+      "label": "8,735 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 8735,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KRR",
+      "label": "4,160,053 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 4160053,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KRT",
+      "label": "3,563,181 passengers in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 3563181,
+      "date": "2017-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KTM",
+      "label": "8,991,993 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 8991993,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KUF",
+      "label": "3,056,610 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 3056610,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KUS",
+      "label": "14,738 passengers in 2012",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 14738,
+      "date": "2012-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KUT",
+      "label": "1,824,720 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1824720,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KVX",
+      "label": "490,175 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 490175,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "KZN",
+      "label": "5,000,000 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 5000000,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "LAP",
+      "label": "1,337,600 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1337600,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "LCE",
+      "label": "186,570 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 186570,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "LET",
+      "label": "333,050 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 333050,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "LFW",
+      "label": "616,800 passengers in 2014",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 616800,
+      "date": "2014-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "LHE",
+      "label": "6,048,541 passengers in the year that stopped on 2025-06-30",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 6048541,
+      "date": "2025-06-30",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "LIF",
+      "label": "178,425 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 178425,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "LIR",
+      "label": "1,921,345 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1921345,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "LMM",
+      "label": "713,600 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 713600,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "LOS",
+      "label": "6,526,023 passengers in 2022",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 6526023,
+      "date": "2022-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "LPB",
+      "label": "2,607,457 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2607457,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "LPP",
+      "label": "98,300 passengers in 2013",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 98300,
+      "date": "2013-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "LPT",
+      "label": "179,228 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 179228,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "LPX",
+      "label": "14,082 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 14082,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "LTI",
+      "label": "11,000 passengers in 2013",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 11000,
+      "date": "2013-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "LTO",
+      "label": "183,381 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 183381,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "LUN",
+      "label": "1,795,801 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1795801,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MAM",
+      "label": "107,489 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 107489,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MBA",
+      "label": "1,313,168 passengers in 2013",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1313168,
+      "date": "2013-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MBX",
+      "label": "2,435 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2435,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MCX",
+      "label": "1,290,000 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1290000,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MDE",
+      "label": "11,779,828 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 11779828,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MDL",
+      "label": "1,320,945 passengers in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1320945,
+      "date": "2017-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MDQ",
+      "label": "301,684 passengers in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 301684,
+      "date": "2017-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MDZ",
+      "label": "1,813,623 passengers in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1813623,
+      "date": "2017-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MID",
+      "label": "3,939,692 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 3939692,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MIR",
+      "label": "1,634,374 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1634374,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MLM",
+      "label": "1,508,100 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1508100,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MMK",
+      "label": "938,022 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 938022,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MPM",
+      "label": "1,051,868 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1051868,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MQL",
+      "label": "209,300 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 209300,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MQP",
+      "label": "314,957 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 314957,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MRU",
+      "label": "3,884,056 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 3884056,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MRV",
+      "label": "2,408,000 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2408000,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MSQ",
+      "label": "2,497,631 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2497631,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MTR",
+      "label": "1,305,413 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1305413,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MTT",
+      "label": "157,913 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 157913,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MTY",
+      "label": "15,623,275 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 15623275,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MXL",
+      "label": "1,272,100 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1272100,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MXV",
+      "label": "13,000 passengers in 2010",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 13000,
+      "date": "2010-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MXX",
+      "label": "7,434 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 7434,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MZT",
+      "label": "1,736,208 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1736208,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "MZV",
+      "label": "72,150 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 72150,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NAN",
+      "label": "2,485,319 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2485319,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NAQ",
+      "label": "1,719 passengers in 2012",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1719,
+      "date": "2012-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NAW",
+      "label": "202,365 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 202365,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NBC",
+      "label": "777,263 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 777263,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NBE",
+      "label": "1,290,699 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1290699,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NBO",
+      "label": "9,067,400 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 9067400,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NDR",
+      "label": "1,053,745 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1053745,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NGE",
+      "label": "24,117 passengers in 2022",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 24117,
+      "date": "2022-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NIM",
+      "label": "165,000 passengers in 2013",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 165000,
+      "date": "2013-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NJC",
+      "label": "652,129 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 652129,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NLD",
+      "label": "167,165 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 167165,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NLU",
+      "label": "7,079,040 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 7079040,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NNT",
+      "label": "421,002 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 421002,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NOB",
+      "label": "7,350 passengers in 2014",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 7350,
+      "date": "2014-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NPE",
+      "label": "612,388 passengers in the year that stopped on 2025-06-30",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 612388,
+      "date": "2025-06-30",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NPL",
+      "label": "411,661 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 411661,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NQZ",
+      "label": "8,315,108 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 8315108,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NSN",
+      "label": "1,000,373 passengers in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1000373,
+      "date": "2017-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NUX",
+      "label": "972,668 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 972668,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "NVI",
+      "label": "49,110 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 49110,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "OAX",
+      "label": "1,864,967 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1864967,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ODB",
+      "label": "30,797 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 30797,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ODE",
+      "label": "23,183 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 23183,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ODS",
+      "label": "1,328,326 passengers in 2021",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1328326,
+      "date": "2021-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "OKI",
+      "label": "58,436 passengers in 2015",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 58436,
+      "date": "2015-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "OMS",
+      "label": "1,088,926 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1088926,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "OSS",
+      "label": "1,210,576 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1210576,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "OUA",
+      "label": "245,280 passengers in 2020",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 245280,
+      "date": "2020-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "OUD",
+      "label": "1,023,101 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1023101,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "OZZ",
+      "label": "136,007 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 136007,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PAC",
+      "label": "289,197 passengers in 2011",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 289197,
+      "date": "2011-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PAP",
+      "label": "1,893,470 passengers in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1893470,
+      "date": "2017-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PAZ",
+      "label": "1,997 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1997,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PBC",
+      "label": "1,255,041 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1255041,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PBM",
+      "label": "519,171 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 519171,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PDP",
+      "label": "165,960 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 165960,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PDS",
+      "label": "5,285 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 5285,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PEE",
+      "label": "1,519,617 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1519617,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PEZ",
+      "label": "181,000 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 181000,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PJM",
+      "label": "35,745 passengers in 2014",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 35745,
+      "date": "2014-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PKC",
+      "label": "554,057 passengers in 2020",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 554057,
+      "date": "2020-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PLS",
+      "label": "939,814 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 939814,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PMC",
+      "label": "1,117,311 passengers in 2012",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1117311,
+      "date": "2012-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PMR",
+      "label": "652,000 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 652000,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "POM",
+      "label": "1,600,000 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1600000,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "POS",
+      "label": "2,923,003 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2923003,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PQC",
+      "label": "3,700,205 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 3700205,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PUQ",
+      "label": "1,323,156 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1323156,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PVA",
+      "label": "71,101 passengers in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 71101,
+      "date": "2017-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PVR",
+      "label": "6,947,700 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 6947700,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PXM",
+      "label": "948,590 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 948590,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "QRO",
+      "label": "2,409,429 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2409429,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "QRW",
+      "label": "187,630 passengers in 2015",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 187630,
+      "date": "2015-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "QSF",
+      "label": "25,964 passengers in 2020",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 25964,
+      "date": "2020-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "QSR",
+      "label": "380,606 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 380606,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "RBA",
+      "label": "2,169,189 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2169189,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "REL",
+      "label": "252,594 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 252594,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "REN",
+      "label": "1,042 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1042,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "REX",
+      "label": "441,178 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 441178,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "RFP",
+      "label": "245,302 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 245302,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "RGA",
+      "label": "150,849 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 150849,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "RGN",
+      "label": "6,104,854 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 6104854,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "RHD",
+      "label": "167,968 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 167968,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "RJH",
+      "label": "83,451 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 83451,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "RMF",
+      "label": "1,089,000 passengers in 2012",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1089000,
+      "date": "2012-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ROS",
+      "label": "510,056 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 510056,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ROT",
+      "label": "219,948 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 219948,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ROV",
+      "label": "2,086,000 passengers in 2020",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2086000,
+      "date": "2020-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "RSA",
+      "label": "42,294 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 42294,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "RTB",
+      "label": "550,422 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 550422,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "RYK",
+      "label": "2,004 passengers in the year that stopped on 2024-06-30",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2004,
+      "date": "2024-06-30",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SAP",
+      "label": "1,345,926 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1345926,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SCL",
+      "label": "25,840,584 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 25840584,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SCO",
+      "label": "1,023,900 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1023900,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SCR",
+      "label": "19,064 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 19064,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SDE",
+      "label": "94,980 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 94980,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SEZ",
+      "label": "736,558 passengers in 2013",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 736558,
+      "date": "2013-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SFN",
+      "label": "65,039 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 65039,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SGC",
+      "label": "1,758,310 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1758310,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SGN",
+      "label": "39,859,384 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 39859384,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SIP",
+      "label": "6,830,000 passengers in 2021",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 6830000,
+      "date": "2021-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SJD",
+      "label": "7,529,900 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 7529900,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SKD",
+      "label": "1,521,158 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1521158,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SLA",
+      "label": "1,460,349 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1460349,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SLP",
+      "label": "834,795 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 834795,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SLW",
+      "label": "17,513 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 17513,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SNO",
+      "label": "348,600 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 348600,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SSH",
+      "label": "6,837,007 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 6837007,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "STI",
+      "label": "2,209,666 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2209666,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SUV",
+      "label": "366,506 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 366506,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SVD",
+      "label": "610,859 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 610859,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SVX",
+      "label": "5,953,840 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 5953840,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SYQ",
+      "label": "32,164 passengers in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 32164,
+      "date": "2017-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TAM",
+      "label": "609,476 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 609476,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TAP",
+      "label": "519,105 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 519105,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TAS",
+      "label": "9,986,445 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 9986445,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TAY",
+      "label": "44,489 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 44489,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TBB",
+      "label": "620,000 passengers in 2022",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 620000,
+      "date": "2022-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TBH",
+      "label": "2,308 passengers in 2022",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2308,
+      "date": "2022-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TBS",
+      "label": "4,750,830 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 4750830,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TDD",
+      "label": "371,138 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 371138,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TEE",
+      "label": "12,607 passengers in 2020",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 12607,
+      "date": "2020-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TGU",
+      "label": "617,526 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 617526,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TGZ",
+      "label": "1,708,535 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1708535,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TIJ",
+      "label": "12,650,000 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 12650000,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TIM",
+      "label": "761,339 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 761339,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TIN",
+      "label": "50,976 passengers in 2010",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 50976,
+      "date": "2010-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TJA",
+      "label": "339,735 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 339735,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TJM",
+      "label": "1,978,979 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1978979,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TLC",
+      "label": "1,927,498 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1927498,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TML",
+      "label": "217,958 passengers in 2021",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 217958,
+      "date": "2021-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TMR",
+      "label": "70,515 passengers in 2010",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 70515,
+      "date": "2010-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TNE",
+      "label": "74,633 passengers in 2015",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 74633,
+      "date": "2015-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TNG",
+      "label": "1,353,860 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1353860,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TNR",
+      "label": "975,000 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 975000,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TOD",
+      "label": "56,054 passengers in 2013",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 56054,
+      "date": "2013-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TPQ",
+      "label": "239,420 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 239420,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TQO",
+      "label": "1,248,645 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1248645,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TRC",
+      "label": "842,608 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 842608,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TRU",
+      "label": "560,922 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 560922,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TUC",
+      "label": "567,310 passengers in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 567310,
+      "date": "2017-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "TUN",
+      "label": "7,249,701 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 7249701,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "UFA",
+      "label": "3,222,825 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 3222825,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "UIB",
+      "label": "353,504 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 353504,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "UIO",
+      "label": "4,300,000 passengers in 2022",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 4300000,
+      "date": "2022-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ULG",
+      "label": "13,000 passengers in 2010",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 13000,
+      "date": "2010-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ULO",
+      "label": "13,602 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 13602,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "UPN",
+      "label": "175,010 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 175010,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "URE",
+      "label": "34,776 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 34776,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "USH",
+      "label": "512,000 passengers in 2021",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 512000,
+      "date": "2021-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "UUS",
+      "label": "1,069,627 passengers in 2021",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1069627,
+      "date": "2021-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "UYU",
+      "label": "42,997 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 42997,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "VCA",
+      "label": "830,000 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 830000,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "VDC",
+      "label": "402,177 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 402177,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "VDH",
+      "label": "539,908 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 539908,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "VDM",
+      "label": "37,808 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 37808,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "VDO",
+      "label": "260,434 passengers in 2019",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 260434,
+      "date": "2019-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "VER",
+      "label": "1,872,697 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1872697,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "VHM",
+      "label": "11,424 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 11424,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "VIL",
+      "label": "154,451 passengers in 2016",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 154451,
+      "date": "2016-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "VOG",
+      "label": "1,142,878 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1142878,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "VOZ",
+      "label": "809,455 passengers in 2021",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 809455,
+      "date": "2021-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "VRA",
+      "label": "2,515,308 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2515308,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "VSA",
+      "label": "1,447,408 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1447408,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "VVI",
+      "label": "4,116,329 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 4116329,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "VVO",
+      "label": "2,634,000 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 2634000,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "WDH",
+      "label": "1,257,093 passengers in 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1257093,
+      "date": "2024-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "WIL",
+      "label": "528,000 passengers in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 528000,
+      "date": "2017-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "WJR",
+      "label": "123,000 passengers in 2015",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 123000,
+      "date": "2015-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "WTB",
+      "label": "18,651 passengers in 2021",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 18651,
+      "date": "2021-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "WVB",
+      "label": "79,763 passengers in 2023",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 79763,
+      "date": "2023-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "WYA",
+      "label": "43,415 passengers in the year that stopped on 2025-06-30",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 43415,
+      "date": "2025-06-30",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "XPL",
+      "label": "970,349 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 970349,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "XQP",
+      "label": "35,752 passengers in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 35752,
+      "date": "2017-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YKS",
+      "label": "908,384 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 908384,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YOL",
+      "label": "158,896 passengers in 2015",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 158896,
+      "date": "2015-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ZCL",
+      "label": "423,818 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 423818,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ZCO",
+      "label": "504,147 passengers in 2014",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 504147,
+      "date": "2014-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ZIA",
+      "label": "1,426,000 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 1426000,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ZIH",
+      "label": "733,616 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 733616,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ZLO",
+      "label": "231,200 passengers in 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 231200,
+      "date": "2025-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ZSE",
+      "label": "98,194 passengers in 2018",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 98194,
+      "date": "2018-12-31",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "ZYL",
+      "label": "634,031 passengers in 2022",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "passengers": 634031,
+      "date": "2022-12-31",
+      "sourceId": "wikipedia"
+    }
+  ]
+}

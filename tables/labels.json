@@ -374,6 +374,18 @@
       "endDate": null
     },
     {
+      "id": "stands",
+      "label": "Stands",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "runways",
+      "label": "Runways",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
       "id": "publishedCapacity",
       "label": "Published data",
       "startDate": "2026-12-16",
@@ -381,7 +393,25 @@
     },
     {
       "id": "runwayCapacity",
-      "label": "Runway estimate",
+      "label": "Number of runways",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "standCapacity",
+      "label": "Number of stands",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "trafficCapacity",
+      "label": "Estimate from the traffic",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "sizeCapacity",
+      "label": "Estimate from the size",
       "startDate": "2026-12-16",
       "endDate": null
     },
@@ -819,7 +849,7 @@
     },
     {
       "id": "maximumIsNotUnique",
-      "label": "2 levels have the maximum {maximum} of {measure}.",
+      "label": "2 levels have the maximum {maximum}.",
       "startDate": "2026-12-15",
       "endDate": null
     },

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "/world/capacities",
-  "description": "The published capacity of one airport. The label gives the number in the source.",
-  "tableVersion": 1,
+  "description": "The published capacity of one airport. The label gives the number and the period in the source.",
+  "tableVersion": 2,
   "$ref": "/common#/$defs/row",
   "type": "object",
   "properties": {
@@ -10,10 +10,14 @@
       "type": "string",
       "refersTo": "airports"
     },
-    "dailyCapacity": {
+    "movements": {
       "type": "integer",
       "minimum": 1,
-      "description": "The largest number of movements in one day"
+      "description": "The largest number of movements in the period"
+    },
+    "period": {
+      "enum": ["hour", "day", "year"],
+      "description": "The period in the source"
     },
     "date": {
       "$ref": "/common#/$defs/date",
@@ -24,6 +28,6 @@
       "refersTo": "sources"
     }
   },
-  "required": ["dailyCapacity", "date", "sourceId"],
+  "required": ["movements", "period", "date", "sourceId"],
   "unevaluatedProperties": false
 }

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/world/stands",
+  "description": "The counted stands of one airport. The label gives the number in the source.",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "refersTo": "airports"
+    },
+    "stands": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The stands that aircraft of airlines can use at the same time"
+    },
+    "date": {
+      "$ref": "/common#/$defs/date",
+      "description": "The date of the source"
+    },
+    "sourceId": {
+      "type": "string",
+      "refersTo": "sources"
+    }
+  },
+  "required": ["stands", "date", "sourceId"],
+  "unevaluatedProperties": false
+}

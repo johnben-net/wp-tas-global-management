@@ -124,6 +124,14 @@
           "labelId": "basis"
         },
         {
+          "id": "stands",
+          "labelId": "stands"
+        },
+        {
+          "id": "runways",
+          "labelId": "runways"
+        },
+        {
           "id": "fairShare",
           "labelId": "fairShare"
         }

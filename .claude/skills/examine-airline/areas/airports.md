@@ -10,10 +10,7 @@ These values are in `hubs`. `newProfile` includes the new movements of this airl
 - **`airport.movements`:** The movements of all airlines of the register at this airport.
 - **`airport.dailyMovements`:** The daily average in the real world.
 - **`airport.dailyCapacity`:** The largest number of movements in one day.
-- **`airport.basis`:** The data that gives the capacity:
-  - `publishedCapacity` is a number from a source.
-  - `runwayCapacity` is an estimate from the number of runways.
-  - `averageMovements` is the daily average in the real world, because there is no better number.
+- **`airport.basis`:** The data that gives the capacity. `.claude/skills/examine-airport/SKILL.md` tells you what each value is.
 - **`airport.fairShare`:** The largest number of movements for each airline. It is empty if the capacity is sufficient.
 - **`excess`** of each airline in `airport.airlines`: The movements that it has more than its fair share.
 
@@ -35,10 +32,10 @@ One hub with too many movements is sufficient for a D. The movements at the othe
 
 ## Before you give a D
 
-If `basis` is not `publishedCapacity`, look for a published number first. Examples are the coordination data of the airport or the data of the authority. Change the number to movements for one day: divide a number for one year by 365, or multiply a number for one hour by 16.
+If `basis` is not `publishedCapacity` or `standCapacity`, the capacity is an estimate. Use `.claude/skills/examine-airport/SKILL.md` to find better data first.
 
-- If you find a number, tell the staff member. Only the owner can add it to `world/capacities.json`. Wait for this before you complete the evaluation.
-- If you do not find a number, give the D and tell the staff member that the capacity is an estimate. They must know this before they accept the D.
+- If you find data, tell the staff member. Only the owner can add it to the register. Wait for this before you complete the evaluation.
+- If you do not find data, give the D and tell the staff member that the capacity is an estimate. They must know this before they accept the D.
 
 ## If the airlines together have too many movements
 
@@ -49,4 +46,4 @@ If `basis` is not `publishedCapacity`, look for a published number first. Exampl
 ## Conditions to know
 
 - More movements than in the real world are not a problem if the capacity is sufficient. The airline can select a smaller airport and make it a large hub. The area "Network" examines its demand.
-- If `dailyCapacity` is empty, tell the staff member. This does not make the letter lower.
+- If `basis` is `sizeCapacity`, the register has no traffic data for the airport. Use `.claude/skills/examine-airport/SKILL.md` to find it, and tell the staff member. The missing data does not make the letter lower.

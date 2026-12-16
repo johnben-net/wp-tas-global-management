@@ -585,7 +585,6 @@ for (const [type, words] of [
   ['FunctionName', common('function')],
   ['CongestionName', common('congestion')],
   ['PanelWidth', ofTable('panels', 'width')],
-  ['measure', ofTable('levels', 'measure')],
   ['LinkedKind', schemaAt('tables/pages').properties.opens.items.enum],
 ] as const)
   test(`the type "${type}" has the words of its schema`, () => {

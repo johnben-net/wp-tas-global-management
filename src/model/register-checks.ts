@@ -77,14 +77,12 @@ const checkPages: Check = (register) => {
 const checkLevels: Check = (register) => {
   const rows = allInSequence(register, 'levels').filter(({ endDate }) => endDate === null);
   const last = rows.findIndex(({ maximum }) => maximum === null);
-  const isSame = (a: LevelRow, b: LevelRow) => a.measure === b.measure && a.maximum === b.maximum;
+  const isSame = (a: LevelRow, b: LevelRow) => a.maximum === b.maximum;
   return [
     ...(last !== -1 && last === rows.length - 1 ? [] : [register.label('lastLevelHasMaximum')]),
     ...rows
       .filter((row, index) => rows.findIndex((other) => isSame(row, other)) !== index)
-      .map(({ measure, maximum }) =>
-        register.label('maximumIsNotUnique', { maximum: String(maximum), measure }),
-      ),
+      .map(({ maximum }) => register.label('maximumIsNotUnique', { maximum: String(maximum) })),
   ].map((message) => ({ path: pathOf('levels'), message }));
 };
 

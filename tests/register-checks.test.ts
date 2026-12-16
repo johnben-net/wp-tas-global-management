@@ -185,8 +185,8 @@ const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, 
     [
       '2 levels with the same maximum',
       'tables/levels.json',
-      (t) => (t.rows[1].measure = t.rows[0].measure),
-      /maximumIsNotUnique maximum=1 measure=dailyMovements/,
+      (t) => (t.rows[1].maximum = t.rows[0].maximum),
+      /maximumIsNotUnique maximum=0.8/,
     ],
     [
       'a language that a browser does not know',

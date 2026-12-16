@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "/tables/levels",
   "description": "One level of the congestion",
-  "tableVersion": 1,
+  "tableVersion": 2,
   "$ref": "/common#/$defs/row",
   "type": "object",
   "properties": {
@@ -10,12 +10,8 @@
       "type": "integer",
       "minimum": 0
     },
-    "measure": {
-      "enum": ["dailyMovements", "dailyCapacity"],
-      "description": "The value of the airport that the movements of the register are divided by"
-    },
     "maximum": {
-      "description": "The largest result of this level. 1 is equal to 100%. Empty if there is no maximum.",
+      "description": "The largest congestion of this level. 1 is equal to 100%. Empty if there is no maximum.",
       "anyOf": [
         {
           "type": "number",
@@ -30,6 +26,6 @@
       "$ref": "/common#/$defs/congestion"
     }
   },
-  "required": ["sequence", "measure", "maximum", "function"],
+  "required": ["sequence", "maximum", "function"],
   "unevaluatedProperties": false
 }

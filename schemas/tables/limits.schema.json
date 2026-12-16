@@ -14,6 +14,9 @@
         "months",
         "rows",
         "movements",
+        "hours",
+        "stands",
+        "passengers",
         "meters",
         "degrees",
         "decimals",
@@ -73,6 +76,57 @@
           "value": {
             "minimum": 1,
             "maximum": 5000
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "hours"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "minimum": 1,
+            "maximum": 24
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "stands"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "passengers"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "minimum": 1,
+            "maximum": 500
           }
         }
       }

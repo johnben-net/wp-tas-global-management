@@ -1,0 +1,128 @@
+---
+name: examine-airport
+description: Finds the published capacity, the stands, and the traffic of an airport. These give its limit. Use this if an airline has a hub without this data. Use this if an airline can get a D in the area airports. Use this also when the owner does not agree with the limit of an airport, or wants better estimates.
+---
+
+# Examine an airport
+
+This procedure is the same for all airports. Thus, 2 persons who use the same sources get the same limit.
+
+The model calculates the limit from the data. Section 6 of the specification tells you how, and `tables/limits.json` gives its values. Do not calculate the limit manually. Only find the data. Each airport has a limit, but the limit can be an estimate.
+
+## 1. Find which data is missing
+
+Use `node tools/show.ts airport AIRPORT`. The value `basis` gives the data from which the limit comes:
+
+| `basis` | Where the limit comes from | Next step |
+|---|---|---|
+| `publishedCapacity` | From a source | Section 2 only if the airport has a new runway or a new terminal after the date of the source |
+| `standCapacity` | From the counted stands | Section 3 only if the airport has a new terminal or new stands after the date of the source |
+| `runwayCapacity` | An estimate from the number of runways | Sections 2 and 3 |
+| `trafficCapacity` | An estimate from the traffic | Sections 2 and 3 |
+| `averageMovements` | From the real movements, because the estimate is smaller than these movements | Section 2 |
+| `sizeCapacity` | An estimate from the size, because the register has no traffic data. This is the estimate with the largest error. | Sections 2 to 4 |
+
+## 2. Published capacity
+
+Look for these sources in this sequence. Examples of words that you can look for are `coordination parameters`, `capacity declaration`, and `slot`. Also use the language of the country.
+
+1. The coordinator of the airport, the airport, or the civil aviation authority
+2. A government or a press agency that gives the number of the authority
+
+If the source has more than one number, use the first one in this list:
+
+1. The largest number for one year that the authority lets the airport have. The `period` is `year`.
+2. The total for one day. The `period` is `day`.
+3. The limit for one hour. The `period` is `hour`.
+
+In these 2 conditions, change the limit for one hour to a total for one day:
+
+- The airport is open for less time than the limit `capacityHours`. Multiply the number by the open hours.
+- The document gives a different number for each hour, and the airport has many flights at night. Add the numbers of all hours.
+
+Do not use these numbers:
+
+- The passengers that a terminal can have
+- The movements for which an airport is made, if they are less than its real movements
+- A number from before the last new runway
+
+If there is no better number, you can use the movements for which the airport is made in a subsequent year. The label of the row must give that year.
+
+## 3. Stands
+
+A stand is a position where an aircraft of an airline can park. Count the stands at the terminal and the remote stands. Also count the stands for cargo aircraft.
+
+- Do not count stands for private aircraft, military aircraft, maintenance, or the removal of ice.
+- If one stand can have one large or 2 small aircraft, count it one time.
+- Do not use the number of gates or of passenger bridges. Remote stands are missing from it.
+- If the source gives only one part of the airport, use the number only if the airlines do not use the other parts.
+
+## 4. Traffic
+
+If the airport has no real movements in the register, find them for the newest full year. Do not use 2020 or 2021 if there is a different year. If you cannot find movements, find the passengers in one year. The model then makes an estimate.
+
+- Some countries do not use the calendar year. The date is the last day of the year in the source, for example 2026-03-31.
+- If the airport opened in that year, divide its movements by the number of days from its first flight.
+- If a source gives only a part of a year, do not use it. Use the newest full year.
+
+## 5. Examine the numbers
+
+1. Open each page and find the number in it. The short text in a list of results is not a source.
+2. If 2 sources do not agree, use the newest one from the airport or from its authority.
+3. Divide the real movements by the number of stands. If the result is larger than the limit `standMovements`, some stands are missing from the count. Look for a better source.
+4. If a published capacity is less than the real movements, it is usually not new. Look for a newer one.
+5. If you do not find a number, write "Not found". Do not make a number.
+
+## 6. Give the result
+
+Show the staff member a table with each number, its period, its date, its source, and the limit that the register uses at this time.
+
+Only the owner can change `world/`. If a different staff member uses this procedure, write this table for the owner. Then, stop.
+
+For the owner, add the rows:
+
+| Data | Table |
+|---|---|
+| Published capacity | `world/capacities.json` |
+| Stands | `world/stands.json` |
+| Real movements | `dailyMovements`, `movementsDate`, and `movementsSourceId` in `world/airports.json`. Divide the number for one year by 365. Section 4 gives the number of days for an airport that opened in that year. |
+| Passengers, only if the real movements are missing | `world/passengers.json` |
+| A new source | `world/sources.json` |
+
+The label of each row gives the number and the period in the source. Then, do `npm run check` and section 1 again.
+
+## 7. Make the estimates better
+
+Only the owner can do this section. Each airport with a published capacity is a test of the estimates. Thus, more data makes the test better.
+
+1. Use `node tools/grading-airports.ts`. It compares each estimate with the published capacity, and it gives the data from which the estimate comes. It also shows the real movements for each counted stand, and the usual number of stands for each size of airport.
+2. If only one airport is not correct, add its data. Do not change a value because of one airport.
+3. If the estimates of many airports have the same error, find its cause:
+
+| Result of the tool | Value in `tables/limits.json` |
+|---|---|
+| The estimates with the basis `runwayCapacity` are not correct | `runwayMovements` |
+| The estimates with the basis `trafficCapacity` are not correct | `averageStandMovements` |
+| Many airports have more movements for each counted stand than this value | `standMovements` |
+| The usual number of stands of large airports is not near this value | `largeAirportStands` |
+| The usual number of stands of the other airports is larger than this value | `smallestStands` |
+
+The tool cannot examine `flightPassengers`. Find the passengers and the movements of a minimum of 10 airports for the same year, and divide them.
+
+4. Change one value, and use the tool again. For the first 2 values in the table, the change is good only if the middle error becomes smaller.
+5. Show the owner the 2 errors, and the hubs that get a different level of the congestion.
+6. Write the decision of the owner in `docs/DECISIONS.md`. Also change the table below.
+
+### Data for the values
+
+This is the data from 2026-12-16 that gives each value. Read it before you change a value.
+
+| Value in `tables/limits.json` | Data |
+|---|---|
+| `runwayMovements` | At 13 airports with a published capacity, the middle estimate from the runways is 94% of the published number. The previous value was 1.5 times larger, and its estimates were too high. |
+| `capacityHours` | Most flights operate in the day. The value is the number of hours from 06:00 to 22:00. |
+| `standMovements` | One landing and one take-off are 2 movements. At the 21 airports with counted stands, the largest use is 8.5 movements for each stand. The value is a small quantity more than this. |
+| `averageStandMovements` | The published capacities agree better with a smaller value, and the counted stands agree better with a larger value. The value is between them. Thus, examine the 2 tests, not only the middle error. |
+| `smallestStands` | The middle estimate of the other airports with only passengers is less than this value. Thus, the value is a safe minimum. |
+| `largeAirportStands` | The middle estimate of 199 large airports with only passengers is 8.7 stands. |
+| `flightPassengers` | At 513 large airports with the 2 numbers for the same year, the middle is 119 passengers for each movement. |

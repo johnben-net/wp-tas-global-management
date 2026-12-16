@@ -60,9 +60,7 @@ export interface LimitRow extends Row {
 
 export interface LevelRow extends Row {
   readonly sequence: number;
-  /** The movements of the register are divided by this value of the airport. */
-  readonly measure: 'dailyMovements' | 'dailyCapacity';
-  /** The largest quotient of this level. It is empty for the highest level. */
+  /** The largest congestion of this level. It is empty for the highest level. */
   readonly maximum: number | null;
   readonly function: CongestionName;
 }
@@ -168,13 +166,28 @@ export interface AirportRow extends Row {
   readonly dailyMovements: number | null;
   /** The runways that can operate at the same time. */
   readonly runways: number | null;
+  readonly isLarge: boolean;
   readonly sourceId: string;
   readonly movementsSourceId: string | null;
 }
 
 /** The identifier is the one of the airport. Thus, an airport has only one published capacity. */
 export interface CapacityRow extends Row {
-  readonly dailyCapacity: number;
+  /** The largest number of movements in the period. */
+  readonly movements: number;
+  readonly period: 'hour' | 'day' | 'year';
+  readonly sourceId: string;
+}
+
+/** The number of stands of one airport, with the same type of identifier. */
+export interface StandRow extends Row {
+  readonly stands: number;
+  readonly sourceId: string;
+}
+
+/** The passengers of one airport in one year, if no source gives its real movements. */
+export interface PassengerRow extends Row {
+  readonly passengers: number;
   readonly sourceId: string;
 }
 
@@ -287,6 +300,8 @@ export interface WorldKinds {
   readonly countries: CountryRow;
   readonly airports: AirportRow;
   readonly capacities: CapacityRow;
+  readonly stands: StandRow;
+  readonly passengers: PassengerRow;
   readonly aircraft: Row;
   readonly sources: SourceRow;
 }

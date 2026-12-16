@@ -14,8 +14,8 @@ The grading has these units. Change only the applicable one:
 | The steps that find a letter | `.claude/skills/examine-airline/letters.md` |
 | The questions and the conditions of one area | Its file in `.claude/skills/examine-airline/areas/` |
 | The number of areas that give a letter to the airline | `areasForAirline` in `tables/letters.json` |
-| A limit, for example the movements of one runway | `tables/limits.json` |
-| The published capacity of an airport | One row in `world/capacities.json` |
+| The limit of one airport, or the estimates of these limits | `.claude/skills/examine-airport/SKILL.md` gives the procedure |
+| A different limit | `tables/limits.json` |
 | An airline of the test | `.claude/skills/correct-grading/test-airlines.json` |
 
 ## 1. Write the problem as a test airline

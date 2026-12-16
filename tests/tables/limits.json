@@ -35,11 +35,59 @@
     },
     {
       "id": "runwayMovements",
-      "label": "Movements that one runway can have in one day, if no source gives the capacity of the airport",
+      "label": "Movements that one runway can have in one day, if there is no published capacity",
       "startDate": "2026-12-16",
       "endDate": null,
       "value": 720,
       "unit": "movements"
+    },
+    {
+      "id": "standMovements",
+      "label": "Movements that one stand can have in one day",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 10,
+      "unit": "movements"
+    },
+    {
+      "id": "averageStandMovements",
+      "label": "Average movements of one stand in one day. They give an estimate of a missing number of stands.",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 5,
+      "unit": "movements"
+    },
+    {
+      "id": "smallestStands",
+      "label": "The smallest number of stands in an estimate. An airport without traffic data also gets it.",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 3,
+      "unit": "stands"
+    },
+    {
+      "id": "largeAirportStands",
+      "label": "The number of stands of a large airport without traffic data",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 20,
+      "unit": "stands"
+    },
+    {
+      "id": "flightPassengers",
+      "label": "Average passengers for each movement, if no source gives the movements of the airport",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 100,
+      "unit": "passengers"
+    },
+    {
+      "id": "capacityHours",
+      "label": "Hours in one day with the published capacity of one hour",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 16,
+      "unit": "hours"
     },
     {
       "id": "listRows",

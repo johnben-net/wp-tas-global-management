@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "ABT",
+      "label": "6 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 6,
+      "date": "2025-05-08",
+      "sourceId": "acl"
+    },
+    {
+      "id": "AHB",
+      "label": "13 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 13,
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "AJF",
+      "label": "5 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 5,
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "AQI",
+      "label": "4 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 4,
+      "date": "2025-09-30",
+      "sourceId": "acl"
+    },
+    {
+      "id": "AUH",
+      "label": "64 stands for passenger aircraft and 21 for cargo aircraft",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 85,
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "BHH",
+      "label": "3 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 3,
+      "date": "2025-05-08",
+      "sourceId": "acl"
+    },
+    {
+      "id": "DMM",
+      "label": "32 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 32,
+      "date": "2025-09-30",
+      "sourceId": "acl"
+    },
+    {
+      "id": "DUB",
+      "label": "111 stands, without the stands for general aviation",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 111,
+      "date": "2025-10-02",
+      "sourceId": "acl"
+    },
+    {
+      "id": "DWC",
+      "label": "72 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 72,
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "DWD",
+      "label": "4 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 4,
+      "date": "2025-05-08",
+      "sourceId": "acl"
+    },
+    {
+      "id": "DXB",
+      "label": "182 stands, with the stands for maintenance",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 182,
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "EAM",
+      "label": "8 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 8,
+      "date": "2025-06-04",
+      "sourceId": "acl"
+    },
+    {
+      "id": "EJH",
+      "label": "11 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 11,
+      "date": "2024-04-25",
+      "sourceId": "acl"
+    },
+    {
+      "id": "ELQ",
+      "label": "13 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 13,
+      "date": "2026-03-27",
+      "sourceId": "acl"
+    },
+    {
+      "id": "GIZ",
+      "label": "12 stands. 4 of them are out of operation in the summer of 2026.",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 12,
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "GLA",
+      "label": "42 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 42,
+      "date": "2025-09-30",
+      "sourceId": "acl"
+    },
+    {
+      "id": "HAS",
+      "label": "7 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 7,
+      "date": "2026-05-06",
+      "sourceId": "acl"
+    },
+    {
+      "id": "HET",
+      "label": "130 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 130,
+      "date": "2026-12-16",
+      "sourceId": "wikipediaChinese"
+    },
+    {
+      "id": "HOF",
+      "label": "5 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 5,
+      "date": "2025-09-30",
+      "sourceId": "acl"
+    },
+    {
+      "id": "KHG",
+      "label": "27 stands after the enlargement of the airport",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 27,
+      "date": "2023-07-19",
+      "sourceId": "guangming"
+    },
+    {
+      "id": "LBA",
+      "label": "24 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 24,
+      "date": "2025-10-13",
+      "sourceId": "acl"
+    },
+    {
+      "id": "LCY",
+      "label": "19 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 19,
+      "date": "2026-04-29",
+      "sourceId": "acl"
+    },
+    {
+      "id": "LGW",
+      "label": "165 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 165,
+      "date": "2025-11-03",
+      "sourceId": "acl"
+    },
+    {
+      "id": "LHR",
+      "label": "191 stands, with the stands for cargo",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 191,
+      "date": "2025-10-02",
+      "sourceId": "acl"
+    },
+    {
+      "id": "MCT",
+      "label": "85 stands for passenger aircraft and 6 for cargo aircraft",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 91,
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "NUM",
+      "label": "6 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 6,
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "ORK",
+      "label": "18 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 18,
+      "date": "2025-09-30",
+      "sourceId": "acl"
+    },
+    {
+      "id": "PEK",
+      "label": "328 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 328,
+      "date": "2026-12-16",
+      "sourceId": "wikipediaChinese"
+    },
+    {
+      "id": "RAE",
+      "label": "7 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 7,
+      "date": "2025-05-08",
+      "sourceId": "acl"
+    },
+    {
+      "id": "RAH",
+      "label": "5 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 5,
+      "date": "2025-05-08",
+      "sourceId": "acl"
+    },
+    {
+      "id": "RUH",
+      "label": "91 stands for passenger aircraft and 19 for cargo aircraft",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 110,
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "SHE",
+      "label": "71 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 71,
+      "date": "2026-12-16",
+      "sourceId": "wikipediaChinese"
+    },
+    {
+      "id": "TIF",
+      "label": "9 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 9,
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "TSN",
+      "label": "59 stands in 2017",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 59,
+      "date": "2017-12-31",
+      "sourceId": "maigoo"
+    },
+    {
+      "id": "TUI",
+      "label": "4 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 4,
+      "date": "2025-05-08",
+      "sourceId": "acl"
+    },
+    {
+      "id": "TUU",
+      "label": "9 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 9,
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "TYN",
+      "label": "60 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 60,
+      "date": "2026-12-16",
+      "sourceId": "wikipediaChinese"
+    },
+    {
+      "id": "ULH",
+      "label": "14 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 14,
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "URC",
+      "label": "177 stands in the north area",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 177,
+      "date": "2025-04-17",
+      "sourceId": "chinaDaily"
+    },
+    {
+      "id": "URY",
+      "label": "3 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 3,
+      "date": "2025-05-08",
+      "sourceId": "acl"
+    },
+    {
+      "id": "WAE",
+      "label": "3 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 3,
+      "date": "2025-05-08",
+      "sourceId": "acl"
+    },
+    {
+      "id": "XIY",
+      "label": "242 stands",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "stands": 242,
+      "date": "2026-12-16",
+      "sourceId": "wikipediaChinese"
+    }
+  ]
+}

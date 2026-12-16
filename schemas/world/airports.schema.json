@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "/world/airports",
   "description": "One airport",
-  "tableVersion": 1,
+  "tableVersion": 2,
   "$ref": "/common#/$defs/row",
   "type": "object",
   "properties": {
@@ -41,6 +41,10 @@
       "minimum": 1,
       "description": "The runways that can operate at the same time"
     },
+    "isLarge": {
+      "type": "boolean",
+      "description": "Yes if the source of the position calls the airport large"
+    },
     "sourceId": {
       "type": "string",
       "refersTo": "sources",
@@ -60,7 +64,8 @@
     "dailyMovements",
     "movementsDate",
     "movementsSourceId",
-    "runways"
+    "runways",
+    "isLarge"
   ],
   "emptyTogether": ["dailyMovements", "movementsDate", "movementsSourceId"],
   "unevaluatedProperties": false

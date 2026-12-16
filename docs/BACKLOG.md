@@ -12,6 +12,8 @@
 8. Must the airport table also contain the city? The names of many airports are too long for a list. A city, for example "Lisbon", is short.
 9. Must the form also have a question about the flights that do not use a hub? The movements do not include these flights. Thus, the calculated number of flights for each aircraft can be too small.
 
+10. Are the limits of the hubs correct? `node tools/grading-airports.ts` shows the hubs with an estimate. No source gives the number of stands of `HRB`. The other hubs in this list have sufficient stands, and their limit is an estimate from the runways. For `CCS`, we found only the passengers in 2022, and no second source gives the same number. Thus, the number is not in the register.
+
 ## 2. Tests before the first record of a staff member
 
 **New evaluation:** China Northern Airlines has letters from the previous rules. It must get a new evaluation on or after 2026-12-17, because the area `airports` starts on that date. A different staff member must accept it, because it is an airline of the owner.

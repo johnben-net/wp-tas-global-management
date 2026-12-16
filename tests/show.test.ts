@@ -60,6 +60,12 @@ test('shows the values with the drafts, and does not change the register', () =>
   assert.equal(airport.movements, 60);
 });
 
+test('shows the capacity of an airport that no airline uses', () => {
+  const { airport } = show('airport', 'PEK').value;
+  assert.deepEqual([airport.movements, airport.dailyCapacity], [0, 60]);
+  assert.equal(show('airport', 'XXX').status, 1);
+});
+
 test('tells Claude if an item or a draft is not there', () => {
   const unknown = show('airline', 'nobody');
   assert.equal(unknown.status, 1);

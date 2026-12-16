@@ -9,6 +9,12 @@ export const LIMITS = [
   'removalMonths',
   'awayMonths',
   'runwayMovements',
+  'standMovements',
+  'averageStandMovements',
+  'smallestStands',
+  'largeAirportStands',
+  'flightPassengers',
+  'capacityHours',
   'runwayLength',
   'runwayAngle',
   'runwayDistance',
@@ -25,6 +31,10 @@ export type LimitId = (typeof LIMITS)[number];
 export function limitOf(register: Register, id: LimitId): LimitRow | undefined {
   return find(register, 'limits', id);
 }
+
+/** The value of a limit for a calculation. Empty if the limit is missing. */
+export const numberOfLimit = (register: Register, id: LimitId): number | null =>
+  limitOf(register, id)?.value ?? null;
 
 /** The value of a limit that a tool cannot operate without. The dashboard must continue if a limit is missing. */
 export function valueOfLimit(register: Register, id: LimitId): number {

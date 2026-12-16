@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/world/passengers",
+  "description": "The passengers of one airport that has no source for its movements",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "refersTo": "airports"
+    },
+    "passengers": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The passengers in one year"
+    },
+    "date": {
+      "$ref": "/common#/$defs/date",
+      "description": "The last day of the period that the source uses"
+    },
+    "sourceId": {
+      "type": "string",
+      "refersTo": "sources"
+    }
+  },
+  "required": ["passengers", "date", "sourceId"],
+  "unevaluatedProperties": false
+}

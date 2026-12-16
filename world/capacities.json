@@ -1,48 +1,263 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "rows": [
+    {
+      "id": "ABT",
+      "label": "12 movements in one hour, for 15 hours in one day, in the winter of 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 180,
+      "period": "day",
+      "date": "2025-05-08",
+      "sourceId": "acl"
+    },
+    {
+      "id": "ABZ",
+      "label": "36 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 36,
+      "period": "hour",
+      "date": "2025-10-02",
+      "sourceId": "acl"
+    },
     {
       "id": "ADB",
       "label": "30 movements in one hour in the summer of 2026",
       "startDate": "2026-12-16",
       "endDate": null,
-      "dailyCapacity": 480,
+      "movements": 30,
+      "period": "hour",
       "date": "2025-10-15",
       "sourceId": "dhmi"
+    },
+    {
+      "id": "AHB",
+      "label": "19 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 19,
+      "period": "hour",
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "AJF",
+      "label": "12 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 12,
+      "period": "hour",
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "AQI",
+      "label": "10 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 10,
+      "period": "hour",
+      "date": "2025-09-30",
+      "sourceId": "acl"
+    },
+    {
+      "id": "AUH",
+      "label": "803 movements in one day in the summer of 2026. This is the total of the limits of all hours.",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 803,
+      "period": "day",
+      "date": "2025-10-01",
+      "sourceId": "acl"
     },
     {
       "id": "AYT",
       "label": "65 movements in one hour in the summer of 2026",
       "startDate": "2026-12-16",
       "endDate": null,
-      "dailyCapacity": 1040,
+      "movements": 65,
+      "period": "hour",
       "date": "2025-10-15",
       "sourceId": "dhmi"
+    },
+    {
+      "id": "BFS",
+      "label": "32 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 32,
+      "period": "hour",
+      "date": "2025-10-02",
+      "sourceId": "acl"
+    },
+    {
+      "id": "BHD",
+      "label": "15 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 15,
+      "period": "hour",
+      "date": "2025-10-02",
+      "sourceId": "acl"
+    },
+    {
+      "id": "BHH",
+      "label": "10 movements in one hour, for 15 hours in one day, in the winter of 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 150,
+      "period": "day",
+      "date": "2025-05-08",
+      "sourceId": "acl"
+    },
+    {
+      "id": "BHX",
+      "label": "36 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 36,
+      "period": "hour",
+      "date": "2025-10-02",
+      "sourceId": "acl"
     },
     {
       "id": "BJV",
       "label": "26 movements in one hour in the summer of 2026",
       "startDate": "2026-12-16",
       "endDate": null,
-      "dailyCapacity": 416,
+      "movements": 26,
+      "period": "hour",
       "date": "2025-10-15",
       "sourceId": "dhmi"
+    },
+    {
+      "id": "BRS",
+      "label": "30 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 30,
+      "period": "hour",
+      "date": "2025-09-09",
+      "sourceId": "acl"
     },
     {
       "id": "DLM",
       "label": "24 movements in one hour in the summer of 2026",
       "startDate": "2026-12-16",
       "endDate": null,
-      "dailyCapacity": 384,
+      "movements": 24,
+      "period": "hour",
       "date": "2025-10-15",
       "sourceId": "dhmi"
+    },
+    {
+      "id": "DMM",
+      "label": "54 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 54,
+      "period": "hour",
+      "date": "2025-09-30",
+      "sourceId": "acl"
+    },
+    {
+      "id": "DUB",
+      "label": "1,087 movements in one day in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 1087,
+      "period": "day",
+      "date": "2025-10-02",
+      "sourceId": "acl"
+    },
+    {
+      "id": "DWC",
+      "label": "480 movements in one day in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 480,
+      "period": "day",
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "DWD",
+      "label": "8 movements in one hour, for 8 hours in one day, in the summer of 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 64,
+      "period": "day",
+      "date": "2025-05-08",
+      "sourceId": "acl"
+    },
+    {
+      "id": "DXB",
+      "label": "1,396 movements in one day in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 1396,
+      "period": "day",
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "EAM",
+      "label": "6 movements in one hour in the winter of 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 6,
+      "period": "hour",
+      "date": "2025-06-04",
+      "sourceId": "acl"
+    },
+    {
+      "id": "EDI",
+      "label": "42 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 42,
+      "period": "hour",
+      "date": "2025-10-31",
+      "sourceId": "acl"
+    },
+    {
+      "id": "EJH",
+      "label": "10 movements in one hour in the winter of 2024",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 10,
+      "period": "hour",
+      "date": "2024-04-25",
+      "sourceId": "acl"
+    },
+    {
+      "id": "ELQ",
+      "label": "20 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 20,
+      "period": "hour",
+      "date": "2026-03-27",
+      "sourceId": "acl"
+    },
+    {
+      "id": "EMA",
+      "label": "30 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 30,
+      "period": "hour",
+      "date": "2026-07-22",
+      "sourceId": "acl"
     },
     {
       "id": "ESB",
       "label": "40 movements in one hour in the summer of 2026",
       "startDate": "2026-12-16",
       "endDate": null,
-      "dailyCapacity": 640,
+      "movements": 40,
+      "period": "hour",
       "date": "2025-10-15",
       "sourceId": "dhmi"
     },
@@ -51,27 +266,420 @@
       "label": "277,000 movements in 2030",
       "startDate": "2026-12-16",
       "endDate": null,
-      "dailyCapacity": 759,
+      "movements": 277000,
+      "period": "year",
       "date": "2026-09-16",
       "sourceId": "xinhua"
+    },
+    {
+      "id": "GCM",
+      "label": "18 movements in one hour, for 14 hours in one day, in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 252,
+      "period": "day",
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "GIZ",
+      "label": "21 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 21,
+      "period": "hour",
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "GLA",
+      "label": "34 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 34,
+      "period": "hour",
+      "date": "2025-09-30",
+      "sourceId": "acl"
+    },
+    {
+      "id": "HAS",
+      "label": "12 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 12,
+      "period": "hour",
+      "date": "2026-05-06",
+      "sourceId": "acl"
+    },
+    {
+      "id": "HOF",
+      "label": "10 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 10,
+      "period": "hour",
+      "date": "2025-09-30",
+      "sourceId": "acl"
     },
     {
       "id": "IST",
       "label": "120 movements in one hour in the summer of 2026",
       "startDate": "2026-12-16",
       "endDate": null,
-      "dailyCapacity": 1920,
+      "movements": 120,
+      "period": "hour",
       "date": "2025-10-15",
       "sourceId": "dhmi"
+    },
+    {
+      "id": "JED",
+      "label": "96 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 96,
+      "period": "hour",
+      "date": "2025-12-17",
+      "sourceId": "acl"
+    },
+    {
+      "id": "JER",
+      "label": "22 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 22,
+      "period": "hour",
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "LBA",
+      "label": "18 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 18,
+      "period": "hour",
+      "date": "2025-10-13",
+      "sourceId": "acl"
+    },
+    {
+      "id": "LCY",
+      "label": "34 movements in one hour in the winter of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 34,
+      "period": "hour",
+      "date": "2026-04-29",
+      "sourceId": "acl"
+    },
+    {
+      "id": "LGW",
+      "label": "895 movements in 17 hours in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 895,
+      "period": "day",
+      "date": "2025-11-03",
+      "sourceId": "acl"
+    },
+    {
+      "id": "LHR",
+      "label": "480,000 movements in one year",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 480000,
+      "period": "year",
+      "date": "2025-10-02",
+      "sourceId": "acl"
+    },
+    {
+      "id": "LPL",
+      "label": "30 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 30,
+      "period": "hour",
+      "date": "2026-05-13",
+      "sourceId": "acl"
+    },
+    {
+      "id": "LTN",
+      "label": "33 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 33,
+      "period": "hour",
+      "date": "2025-09-24",
+      "sourceId": "acl"
+    },
+    {
+      "id": "LUX",
+      "label": "30 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 30,
+      "period": "hour",
+      "date": "2025-10-02",
+      "sourceId": "acl"
+    },
+    {
+      "id": "MAN",
+      "label": "57 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 57,
+      "period": "hour",
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "MCT",
+      "label": "30 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 30,
+      "period": "hour",
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "NCL",
+      "label": "30 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 30,
+      "period": "hour",
+      "date": "2026-02-25",
+      "sourceId": "acl"
+    },
+    {
+      "id": "NUM",
+      "label": "12 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 12,
+      "period": "hour",
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "ORK",
+      "label": "20 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 20,
+      "period": "hour",
+      "date": "2025-09-30",
+      "sourceId": "acl"
+    },
+    {
+      "id": "OTP",
+      "label": "39 movements in one hour in the winter of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 39,
+      "period": "hour",
+      "date": "2026-05-29",
+      "sourceId": "acl"
+    },
+    {
+      "id": "PEK",
+      "label": "88 movements in one hour",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 88,
+      "period": "hour",
+      "date": "2011-12-31",
+      "sourceId": "caacSlots"
+    },
+    {
+      "id": "RAE",
+      "label": "12 movements in one hour in the winter of 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 12,
+      "period": "hour",
+      "date": "2025-05-08",
+      "sourceId": "acl"
+    },
+    {
+      "id": "RAH",
+      "label": "14 movements in one hour, for 8 hours in one day, in the winter of 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 112,
+      "period": "day",
+      "date": "2025-05-08",
+      "sourceId": "acl"
+    },
+    {
+      "id": "RDO",
+      "label": "35 movements in the day and 10 at night in the summer of 2027",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 45,
+      "period": "day",
+      "date": "2026-09-30",
+      "sourceId": "acl"
+    },
+    {
+      "id": "RIX",
+      "label": "29 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 29,
+      "period": "hour",
+      "date": "2025-09-24",
+      "sourceId": "acl"
+    },
+    {
+      "id": "RUH",
+      "label": "65 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 65,
+      "period": "hour",
+      "date": "2025-10-01",
+      "sourceId": "acl"
     },
     {
       "id": "SAW",
       "label": "42 movements in one hour in the summer of 2026",
       "startDate": "2026-12-16",
       "endDate": null,
-      "dailyCapacity": 672,
+      "movements": 42,
+      "period": "hour",
       "date": "2025-10-15",
       "sourceId": "dhmi"
+    },
+    {
+      "id": "SHE",
+      "label": "30 movements in one hour since 2020-05-03",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 30,
+      "period": "hour",
+      "date": "2020-05-03",
+      "sourceId": "liaoning"
+    },
+    {
+      "id": "SOU",
+      "label": "22 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 22,
+      "period": "hour",
+      "date": "2025-09-30",
+      "sourceId": "acl"
+    },
+    {
+      "id": "STN",
+      "label": "264,000 movements in one year",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 264000,
+      "period": "year",
+      "date": "2025-10-02",
+      "sourceId": "acl"
+    },
+    {
+      "id": "TIF",
+      "label": "12 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 12,
+      "period": "hour",
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "TUI",
+      "label": "2 movements in one hour, for 8 hours in one day, in the winter of 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 16,
+      "period": "day",
+      "date": "2025-05-08",
+      "sourceId": "acl"
+    },
+    {
+      "id": "TUU",
+      "label": "15 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 15,
+      "period": "hour",
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "ULH",
+      "label": "10 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 10,
+      "period": "hour",
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "URY",
+      "label": "8 movements in one hour, for 15 hours in one day, in the winter of 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 120,
+      "period": "day",
+      "date": "2025-05-08",
+      "sourceId": "acl"
+    },
+    {
+      "id": "WAE",
+      "label": "6 movements in one hour, for 8 hours in one day, in the summer of 2025",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 48,
+      "period": "day",
+      "date": "2025-05-08",
+      "sourceId": "acl"
+    },
+    {
+      "id": "WAW",
+      "label": "565 movements in one day in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 565,
+      "period": "day",
+      "date": "2025-09-18",
+      "sourceId": "acl"
+    },
+    {
+      "id": "YNB",
+      "label": "18 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 18,
+      "period": "hour",
+      "date": "2025-10-01",
+      "sourceId": "acl"
+    },
+    {
+      "id": "YTZ",
+      "label": "246 movements in one day from Monday to Friday in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 246,
+      "period": "day",
+      "date": "2025-09-30",
+      "sourceId": "acl"
+    },
+    {
+      "id": "ZQN",
+      "label": "11 movements in one hour, for 15 hours in one day, in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "movements": 165,
+      "period": "day",
+      "date": "2025-09-29",
+      "sourceId": "acl"
     }
   ]
 }

@@ -23,6 +23,8 @@ export function AirportDetails({ airport, back, addressOf }: AirportDetailsProps
     movements,
     realMovements,
     capacity,
+    runways: ({ runways }) => texts.number(runways),
+    stands: ({ stands }) => texts.number(stands),
     basis: ({ basis }) => basis && label(basis),
     fairShare: ({ fairShare }) => (fairShare ? texts.number(fairShare) : null),
   });

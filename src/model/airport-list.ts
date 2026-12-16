@@ -23,6 +23,8 @@ export interface AirportItem extends Named {
   readonly country: Named | null;
   readonly movements: number;
   readonly dailyMovements: number | null;
+  readonly runways: number | null;
+  readonly stands: number | null;
   readonly dailyCapacity: number | null;
   readonly basis: CapacityBasis | null;
   readonly congestion: number | null;
@@ -48,22 +50,28 @@ export function listAirports(open: OpenRegister): AirportItem[] {
   const { register, results } = open;
   const airports = [...results.airports.values()].map((airport) => {
     const { id, airlines, movements, dailyMovements, dailyCapacity, basis } = airport;
-    const { congestion, fairShare } = airport;
+    const { congestion, fairShare, runways, stands } = airport;
     const row = find(register, 'airports', id);
     return {
       ...nameOf(register, 'airports', id),
       country: row ? nameOf(register, 'countries', row.countryId) : null,
       movements,
       dailyMovements,
+      runways,
+      stands,
       dailyCapacity,
       basis,
       congestion,
       fairShare,
-      level: levelOf(register, airport, results.date),
+      level: levelOf(register, congestion, results.date),
       airlines: describeShares(open, airlines),
-      sourceIds: row
-        ? [row.sourceId, row.movementsSourceId, find(register, 'capacities', id)?.sourceId ?? null]
-        : [],
+      sourceIds: [
+        row?.sourceId ?? null,
+        row?.movementsSourceId ?? null,
+        ...(['passengers', 'stands', 'capacities'] as const).map(
+          (kind) => find(register, kind, id)?.sourceId ?? null,
+        ),
+      ],
     };
   });
   const points = new Map(pointsOf(register, airports).map((point) => [point.id, point]));

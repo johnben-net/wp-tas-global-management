@@ -19,6 +19,7 @@ const FUNCTIONS_WITH_ID = new Map([
   ['readLabels', 'labels'],
   ['limit', 'limits'],
   ['limitOf', 'limits'],
+  ['numberOfLimit', 'limits'],
   ['valueOfLimit', 'limits'],
   ['numberOf', 'labels'],
 ]);

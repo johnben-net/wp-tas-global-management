@@ -103,12 +103,15 @@ const DATA: Readonly<Record<string, Data>> = {
       movementsDate: START,
       movementsSourceId: 'sample',
       runways: 1,
+      isLarge: false,
       sourceId: 'sample',
     }),
   ),
   'world/capacities.json': ['UBN', 'PEK'].map((id) =>
-    row(id, { dailyCapacity: 60, date: START, sourceId: 'sample' }),
+    row(id, { movements: 60, period: 'day', date: START, sourceId: 'sample' }),
   ),
+  'world/stands.json': [],
+  'world/passengers.json': [],
   'world/aircraft.json': [row('B738', { service: 'passenger', sourceId: 'sample' })],
   'world/world-rules.json': [],
   'tables/staff.json': [
@@ -191,6 +194,9 @@ function withTestTexts(text: string): string {
   return JSON.stringify(table);
 }
 
+const versionOf = (files: Files, path: string): number =>
+  JSON.parse(files.get(`schemas/${path.replace('.json', '.schema.json')}`) ?? '{}').tableVersion;
+
 export function sampleFiles(): Files {
   const files = new Map([
     // The code contains the identifiers of the labels. Thus, the tests use the same rows.
@@ -199,7 +205,7 @@ export function sampleFiles(): Files {
   ]);
   files.set(LABELS, withTestTexts(files.get(LABELS) ?? ''));
   for (const [path, rows] of Object.entries(DATA))
-    files.set(path, JSON.stringify({ schemaVersion: 1, rows }));
+    files.set(path, JSON.stringify({ schemaVersion: versionOf(files, path), rows }));
   for (const [path, record] of Object.entries(RECORDS)) files.set(path, JSON.stringify(record));
   return files;
 }

@@ -7,7 +7,7 @@
       "startDate": "2026-12-15",
       "endDate": null,
       "url": "https://ourairports.com/data/",
-      "contents": "The code, the name, the country, the position, and the runways of each airport on 2026-12-16",
+      "contents": "The code, the name, the country, the position, the runways, and the size of each airport on 2026-12-16",
       "credit": "OurAirports. This data is in the public domain."
     },
     {
@@ -79,7 +79,7 @@
       "startDate": "2026-12-15",
       "endDate": null,
       "url": "https://en.wikipedia.org/",
-      "contents": "The movements in 2025 at the airports of Hong Kong, Macao, Taoyuan, and Kaohsiung, divided by the number of days",
+      "contents": "The movements in one year, divided by the number of days, and the passengers in one year. Some airports have only data that is not new. At some airports, the movements include private aircraft and training flights.",
       "credit": "Wikipedia, the pages about these airports."
     },
     {
@@ -97,7 +97,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "url": "https://www.news.cn/20260916/037450e2229845fa9aaddb57ce53246f/c.html",
-      "contents": "The movements in one year for which Fuzhou Airport is made, divided by the number of days. The year is 2030.",
+      "contents": "The movements in one year for which Fuzhou Airport is made. The year is 2030.",
       "credit": "Xinhua, 2026-09-16."
     },
     {
@@ -106,8 +106,71 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "url": "https://www.dhmi.gov.tr/Documents/TURKISH%20COORDINATED%20AIRPORTS%20CAPACITY%20PARAMETERS.pdf",
-      "contents": "The maximum movements in one hour in the summer of 2026, multiplied by 16 hours",
+      "contents": "The maximum movements in one hour in the summer of 2026",
       "credit": "General Directorate of State Airports Authority of Türkiye, coordinated airports."
+    },
+    {
+      "id": "acl",
+      "label": "Airport Coordination Limited",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "url": "https://www.acl-uk.org/airport-info/",
+      "contents": "The maximum movements and the number of stands in the capacity documents of coordinated airports. The label of each row gives the season.",
+      "credit": "Airport Coordination Limited, the capacity documents of the airports."
+    },
+    {
+      "id": "caacSlots",
+      "label": "Civil Aviation Administration of China, decisions about capacity",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/ZFGW/201602/t20160224_29140.html",
+      "contents": "The maximum movements in one hour at Beijing Capital Airport",
+      "credit": "Civil Aviation Administration of China."
+    },
+    {
+      "id": "liaoning",
+      "label": "Liaoning State-owned Assets Commission",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "url": "https://gzw.ln.gov.cn/gzw/xxgk/sj/sqsj/0E6C9672DBD1439286EBE1E57FC7E03F/index.shtml",
+      "contents": "The maximum movements in one hour at Shenyang Airport",
+      "credit": "State-owned Assets Supervision and Administration Commission of Liaoning."
+    },
+    {
+      "id": "guangming",
+      "label": "Guangming Daily",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "url": "https://m.gmw.cn/2023-07/19/content_1303445758.htm",
+      "contents": "The number of stands at Kashgar Airport",
+      "credit": "Guangming Daily, 2023-07-19."
+    },
+    {
+      "id": "chinaDaily",
+      "label": "China Daily",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "url": "https://cn.chinadaily.com.cn/a/202504/17/WS6800bddba310e29a7c4a9cfe.html",
+      "contents": "The number of stands in the north area of Urumqi Airport",
+      "credit": "China Daily, 2025-04-17."
+    },
+    {
+      "id": "maigoo",
+      "label": "Maigoo",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "url": "https://m.maigoo.com/citiao/137081.html",
+      "contents": "The number of stands at Tianjin Airport in 2017, from the website of the airport",
+      "credit": "Maigoo, from the website of Tianjin Airport."
+    },
+    {
+      "id": "wikipediaChinese",
+      "label": "Wikipedia in Chinese",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "url": "https://zh.wikipedia.org/",
+      "contents": "The number of stands at airports in China",
+      "credit": "Wikipedia in Chinese, the pages about these airports."
     }
   ]
 }

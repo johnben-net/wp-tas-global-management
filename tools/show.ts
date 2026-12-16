@@ -5,19 +5,23 @@
 import { parseArgs } from 'node:util';
 import { listOf } from '../src/model/labels.ts';
 import { valueOfLimit } from '../src/model/limits.ts';
-import { openRegister, type Results } from '../src/model/results.ts';
+import { examineAirport } from '../src/model/market.ts';
+import { find } from '../src/model/register.ts';
+import { type OpenRegister, openRegister } from '../src/model/results.ts';
 import { dateOf } from '../src/model/time.ts';
 import { readFiles } from './read-files.ts';
 import { showProblems } from './show-problems.ts';
 
-const VIEWS: Readonly<Record<string, (results: Results, id: string) => unknown>> = {
-  airline: ({ airlines }, id) => airlines.get(id),
-  player: ({ players }, id) => players.get(id),
-  airport: ({ airports }, id) => airports.get(id),
-  conflicts: ({ conflicts }) => conflicts,
-  country: ({ countries }, id) => countries.get(id),
-  places: ({ letters }) => letters,
-  staffList: ({ staffList }) => staffList,
+const VIEWS: Readonly<Record<string, (open: OpenRegister, id: string) => unknown>> = {
+  airline: ({ results }, id) => results.airlines.get(id),
+  player: ({ results }, id) => results.players.get(id),
+  airport: ({ register, results }, id) =>
+    results.airports.get(id) ??
+    (find(register, 'airports', id) && examineAirport(register, id, [], results.date)),
+  conflicts: ({ results }) => results.conflicts,
+  country: ({ results }, id) => results.countries.get(id),
+  places: ({ results }) => results.letters,
+  staffList: ({ results }) => results.staffList,
 };
 
 const { values, positionals } = parseArgs({
@@ -27,8 +31,9 @@ const { values, positionals } = parseArgs({
 const [view = '', id = ''] = positionals;
 const drafts = values.drafts === undefined ? undefined : readFiles(values.drafts);
 const files = new Map([...readFiles('.'), ...(drafts ?? [])]);
-const { register, results } = openRegister(files, dateOf(new Date().toISOString()));
-const value = VIEWS[view]?.(results, id);
+const open = openRegister(files, dateOf(new Date().toISOString()));
+const { register, results } = open;
+const value = VIEWS[view]?.(open, id);
 
 showProblems(register.label, results.problems);
 if (drafts?.size === 0) {

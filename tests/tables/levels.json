@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "rows": [
     {
       "id": "low",
@@ -7,8 +7,7 @@
       "startDate": "2026-12-15",
       "endDate": null,
       "sequence": 10,
-      "measure": "dailyMovements",
-      "maximum": 1,
+      "maximum": 0.8,
       "function": "low"
     },
     {
@@ -17,7 +16,6 @@
       "startDate": "2026-12-15",
       "endDate": null,
       "sequence": 20,
-      "measure": "dailyCapacity",
       "maximum": 1,
       "function": "moderate"
     },
@@ -27,7 +25,6 @@
       "startDate": "2026-12-15",
       "endDate": null,
       "sequence": 30,
-      "measure": "dailyCapacity",
       "maximum": null,
       "function": "high"
     }

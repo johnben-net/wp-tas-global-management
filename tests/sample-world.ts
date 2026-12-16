@@ -231,7 +231,7 @@ const AIRLINES: Readonly<Record<string, SampleAirline>> = {
       {
         sentOn: '2027-03-01',
         fleet: { B38M: 410, A21N: 296, E295: 180, B789: 94, B77W: 52 },
-        hubs: { ATL: 1264, DFW: 1088, ORD: 842, LAX: 606, JFK: 388 },
+        hubs: { ATL: 1264, DFW: 1088, ORD: 842, LAX: 1250, JFK: 388 },
         routes: 514,
         areas: {
           scale: ['D', '1,032 aircraft in the first form', 'No cause found'],
@@ -345,7 +345,7 @@ const rowsOn = (files: Files, path: string, date: string): Data[] =>
 export function sampleWorld(tables: Files = new Map()): Files {
   const withoutStaff = [...tables].filter(([path]) => path !== 'tables/staff.json');
   const real = [...readFiles('.')].filter(([path]) =>
-    /^world\/(airports|capacities|countries|sources)\.json$/.test(path),
+    /^world\/(airports|capacities|countries|passengers|sources|stands)\.json$/.test(path),
   );
   let data: Files = add(new Map([...real, ...withoutStaff]), 'world/aircraft.json', {
     schemaVersion: 1,

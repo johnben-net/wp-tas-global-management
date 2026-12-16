@@ -1,4 +1,4 @@
-// Writes the number of runways of each airport into `world/airports.json`. Then, use
+// Writes the number of runways and the size of each airport into `world/airports.json`. Then, use
 // `npx biome check --write world` to give the file its usual format.
 // The files `airports.csv` and `runways.csv` come from OurAirports. Example:
 //   node tools/make-runways.ts FOLDER
@@ -73,19 +73,27 @@ function runwayOf(line: Line): Runway[] {
   return [{ length, direction, middle: middleOf(line) }];
 }
 
-const codes = new Map(readLines('airports.csv').map((line) => [line.id, line.iata_code]));
-const runways = Map.groupBy(readLines('runways.csv'), (line) => codes.get(line.airport_ref));
-const table: { schemaVersion: number; rows: { id: string; runways: number | null }[] } = JSON.parse(
-  readFileSync(TABLE, 'utf8'),
+const airports = readLines('airports.csv');
+const codes = new Map(airports.map((line) => [line.id, line.iata_code]));
+const large = new Set(
+  airports.filter(({ type }) => type === 'large_airport').map((line) => line.iata_code),
 );
+const runways = Map.groupBy(readLines('runways.csv'), (line) => codes.get(line.airport_ref));
+interface Table {
+  readonly schemaVersion: number;
+  readonly rows: { id: string; runways: number | null; isLarge: boolean }[];
+}
+const table: Table = JSON.parse(readFileSync(TABLE, 'utf8'));
 const { register } = readRegister(readFiles('.'));
 const limits = {
   length: valueOfLimit(register, 'runwayLength'),
   angle: valueOfLimit(register, 'runwayAngle'),
   distance: valueOfLimit(register, 'runwayDistance'),
 };
-for (const row of table.rows)
+for (const row of table.rows) {
   row.runways = countRunways((runways.get(row.id) ?? []).flatMap(runwayOf), limits);
+  row.isLarge = large.has(row.id);
+}
 
 // One line for each airport. Thus, a person can see which airports a change touches.
 const { rows, ...other } = table;

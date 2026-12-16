@@ -82,7 +82,8 @@ function dailyMovementsOf(register: Register, countryId: string): number | null 
   return departures === null ? null : (departures * MOVEMENTS_IN_FLIGHT) / DAYS_IN_YEAR;
 }
 
-function examineAirport(
+/** The capacity of an airport, and the shares of these airlines. */
+export function examineAirport(
   register: Register,
   id: string,
   airlines: readonly { readonly airlineId: string; readonly movements: number }[],
