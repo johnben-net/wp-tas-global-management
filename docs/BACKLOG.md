@@ -2,7 +2,7 @@
 
 ## 1. Decisions to make
 
-1. Are the conditions, the privileges, and the limits in sections 4.3 to 4.7 of the specification correct? Examine them after the first evaluations.
+1. Are the conditions, the privileges, and the limits in the tables correct? Sections 4.3 to 4.7 of the specification give their functions. Examine them after the first evaluations.
 2. Can all staff members add world rules, or only the owner?
 3. Which license does the repository have?
 4. Do real airlines also operate in WorldPort? At this time, Claude compares each airline with all the demand of the real world.

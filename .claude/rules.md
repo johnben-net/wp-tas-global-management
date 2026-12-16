@@ -61,6 +61,7 @@ Correct the cause of a problem, not its effect.
 - **One name for one item.** The data field, the code, and the dashboard use the same name. The glossary in the specification gives the names.
 - **No values in the code.** The code contains no number, no text, no name of a page, and no format that a person can select. Each limit, label, and text is in a table. Each color, font, dimension, symbol, and movement of the globe is in a theme. This rule applies to the dashboard, the model, and the tools.
 - **Only facts are in `src/constants.ts`.** A fact is a value that no person can change, for example the number of degrees in a circle. Other modules can contain only the numbers 0, 1, and 2 of usual mathematics.
+- **No numbers of a table in the specification.** The specification gives the function of each number and the name of its table. Thus, a change to the table does not make the specification incorrect. A test finds a column with only a number, and a limit with a number in the same line.
 - **No identifiers of rows in the code.** The code reads the properties of a row. Only the identifiers of limits, labels, causes, lists, facts, and layers can be in the code.
 - **Only one function calculates a value.** If 2 pages show the same value, they read the same result.
 - **A record refers to a different record with an identifier.** Do not copy the data of one record to a different record.

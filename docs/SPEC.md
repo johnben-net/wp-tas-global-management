@@ -1,6 +1,6 @@
 # Specification: staff register
 
-This document gives the contents and the operation of the register. `docs/DECISIONS.md` gives the cause of each decision. `docs/BACKLOG.md` gives the subsequent work. At this time, the register has its tables, its world data, its record formats, its checks, its instruction files, and its calculated values. The dashboard has 7 pages: World map, Airlines, Airline, Airports, Countries, Players, and Staff list. The register has no records, and the dashboard is not on the internet.
+This document gives the contents and the operation of the register. `docs/DECISIONS.md` gives the cause of each decision. `docs/BACKLOG.md` gives the subsequent work. At this time, the register has its tables, its world data, its record formats, its checks, its instruction files, and its calculated values. The table `tables/pages.json` gives the pages of the dashboard.
 
 The owner approved this specification on December 15, 2026. The text **(proposal)** shows a first value. The staff use it, and the owner can change it after the first evaluations.
 
@@ -29,13 +29,13 @@ The documents, the data, the code, and the dashboard use these names.
 | Submission | The answers of a player to the form, on one date |
 | Evaluation | The result when Claude examines one submission and a staff member accepts it |
 | Area | One part of an evaluation, for example the fleet |
-| Letter | The result for an area or for an airline. Section 4.3 gives the letters. |
+| Letter | The result for an area or for an airline. `tables/letters.json` gives the letters. |
 | Note | One short fact that had an effect on the letter of an area |
 | Place | The position of an airline in the sequence of all airlines |
 | Rating | The letter and the place |
 | Clipper status | The membership of a player. It has tiers. |
 | Tier | One level of Clipper status |
-| Counted airline | An airline with a status that is used for the tier. Section 4.4 gives these statuses. |
+| Counted airline | An airline with a status that is used for the tier. `tables/statuses.json` gives these statuses. |
 | Privilege | An item that a tier lets a player do |
 | Status | ACTIVE, INACTIVE, or REMOVED |
 | Hub | An airport that the player gives as a hub or a primary base of the airline |
@@ -77,6 +77,8 @@ All records and tables are JSON files. Each file has a version number, `schemaVe
 Each row in a table has an identifier, a label, a start date, and an end date. The end date is empty while the row is in use. The row does not apply on its end date. The identifier of a row contains only letters and numbers, for example `clipperSilver`. The code uses the properties of a row and does not contain its identifier.
 
 Only the limits, the labels, the causes, the lists, the facts, and the layers are different. The code contains their identifiers, because it must know the function of each one. It does not contain their values or their texts.
+
+Each number of a row is only in its table. This section gives the function of the number, not its value.
 
 If a row has a color on the dashboard, the row gives the name of a function from section 8.1. It does not give the color. For example, the row of the letter C gives the name "caution".
 
@@ -133,14 +135,16 @@ The property `needsPreviousSubmission` tells Claude to give no letter to this ar
 
 ### 4.3 Letters
 
-The last column is a **(proposal)**.
+[`tables/letters.json`](../tables/letters.json) gives the letters and their values. Each row has these properties:
 
-| Letter | Sequence | Definition | Areas for the airline | Sufficient for Clipper status | Sufficient for a new airline |
-|---|---|---|---|---|---|
-| A | 10 | The airline is realistic. The player does not have to correct it. | 1 | Yes | Yes |
-| B | 20 | The airline is realistic, but the player must correct a small part of it. | 1 | No | Yes |
-| C | 30 | A large part of the airline is not realistic. The player must change that part. | 2 | No | Yes |
-| D | 40 | 50% or more of the airline is not realistic, or the airline cannot operate. | 2 | No | No |
+| Property | Function |
+|---|---|
+| `sequence` | The position of the letter. The highest letter has the smallest number. |
+| `definition` | The condition of an airline with this letter |
+| `areasForAirline` | The number of areas that must have this letter before the airline gets it |
+| `sufficientForClipper` | If Yes, the letter is sufficient for Clipper status |
+| `sufficientForNewAirline` | If Yes, the letter is sufficient for a new airline **(proposal)** |
+| `function` | The name of a function from section 8.1 |
 
 Claude gives a letter to each area. `.claude/skills/examine-airline/letters.md` gives the steps. These rules apply:
 
@@ -148,30 +152,39 @@ Claude gives a letter to each area. `.claude/skills/examine-airline/letters.md` 
 - Claude counts a problem only if it can write the correction and give a fact as its cause. Advice has no effect on a letter.
 - A large share of an airport or a country is not a problem, because the real airlines are not in the role-play.
 
-The register calculates the letter of the airline from the letters of its areas. It finds the lowest letter. If the number of areas with this letter is not less than the number in the column "Areas for the airline", the airline gets this letter. If not, the airline gets the next higher letter. For example, one area with a D and no other problem gives a C to the airline. Thus, one area decreases the rating, but it does not set the rating.
+The register calculates the letter of the airline from the letters of its areas. It finds the lowest letter. If the number of areas with this letter is not less than its `areasForAirline`, the airline gets this letter. If not, the airline gets the next higher letter.
+
+For example, the table can make 2 areas necessary for the lowest letter. Then, one area with this letter gives the airline only the next higher letter. Thus, one area decreases the rating, but it does not set the rating.
 
 The sequence numbers have space between them for new letters. An A is not a reward for a large airline. A small airline with a good network can get an A.
 
 ### 4.4 Statuses
 
-| Status | Sequence | Gets a place | Is in market shares and congestion | Is used for the tier and the maximum number | Is on all pages | Is in the staff list |
-|---|---|---|---|---|---|---|
-| ACTIVE | 10 | Yes | Yes | Yes | Yes | Yes |
-| INACTIVE | 20 | No | No | No | No | Yes |
-| REMOVED | 30 | No | No | No | No | No |
+[`tables/statuses.json`](../tables/statuses.json) gives the statuses and their values. Each row has these properties:
+
+| Property | Function |
+|---|---|
+| `sequence` | The position of the status. If a player and their airline have different statuses, the status with the larger number applies. |
+| `getsPlace` | If Yes, an airline with this status can get a place |
+| `isInShares` | If Yes, the market shares and the congestion include the airline |
+| `isUsedForTier` | If Yes, the airline is a counted airline for the tier and the maximum number |
+| `isOnAllPages` | If Yes, all pages show the airline |
+| `isInStaffList` | If Yes, the staff list can show the airline |
+| `function` | The name of a function from section 8.1 |
 
 An airline that is not on all pages is on the Airlines page only if a person selects INACTIVE. It also has its airline page, and the page "Players" shows it with its player.
 
 ### 4.5 Tiers
 
-The maximum numbers and the necessary ratings are decisions. The other conditions are a **(proposal)**.
+[`tables/tiers.json`](../tables/tiers.json) gives the tiers and their values. The maximum numbers and the necessary ratings are decisions. The other conditions are a **(proposal)**. Each row has these properties:
 
-| Tier | Sequence | Maximum number of airlines | All ratings must be sufficient | ACTIVE months | Condition that the staff examine |
-|---|---|---|---|---|---|
-| No Clipper status | 0 | 1 | No | 0 | None |
-| Clipper Silver | 10 | 2 | Yes | 1 | The player participates in the role-play |
-| Clipper Gold | 20 | 3 | Yes | 3 | The player participates frequently |
-| Clipper Platinum | 30 | 4 | Yes | 6 | The player helps other players or makes events |
+| Property | Function |
+|---|---|
+| `sequence` | The position of the tier. The highest tier has the largest number. |
+| `maximumAirlines` | The maximum number of airlines that the player can have |
+| `ratingsMustBeSufficient` | If Yes, all ratings must be sufficient for Clipper status |
+| `activeMonths` | The number of ACTIVE months before a player can get the tier. Section 6.3 tells how to calculate them. |
+| `condition` | The condition that the staff examine. It can be empty. |
 
 ### 4.6 Privileges
 
@@ -185,26 +198,26 @@ All privileges are a **(proposal)**. A tier also has the privileges of the tiers
 
 ### 4.7 Limits
 
-All limits are a **(proposal)**.
+[`tables/limits.json`](../tables/limits.json) gives the value and the unit of each limit. All limits are a **(proposal)**.
 
-| Identifier | Value | Function |
-|---|---|---|
-| `ratingMonths` | 3 | After this time without a new submission, a rating is OUT OF DATE |
-| `correctionMonths` | 1 | The time that a player has to correct a problem |
-| `removalMonths` | 3 | The time from INACTIVE until the staff can remove an airline |
-| `awayMonths` | 6 | The maximum time in `timeAway` that does not count |
-| `runwayMovements` | 720 | The movements that one runway can have in one day. The register uses it only if no source gives the capacity of the airport. |
-| `runwayLength` | 1,500 m | A shorter runway does not increase the capacity of an airport |
-| `runwayAngle` | 15 degrees | The largest angle between 2 parallel runways |
-| `runwayDistance` | 760 m | The smallest distance between 2 parallel runways that can operate at the same time |
-| `listRows` | 50 | The number of rows that a list shows first |
-| `decimals` | 1 | The decimals of a number that is not a full number |
-| `decimalPercent` | 1% | The distance from 0% and 100% in which a percentage has decimals |
-| `toolDigits` | 4 | The digits of a number that `tools/show.ts` gives |
-| `sendCycles` | 5 | The number of times that GitHub tries to add the records of one pull request |
-| `sharedAirlines` | 2 | The smallest number of airlines at a hub that the filter of the world map shows |
+| Identifier | Function |
+|---|---|
+| `ratingMonths` | After this time without a new submission, a rating is OUT OF DATE |
+| `correctionMonths` | The time that a player has to correct a problem |
+| `removalMonths` | The time from INACTIVE until the staff can remove an airline |
+| `awayMonths` | The maximum time in `timeAway` that does not count |
+| `runwayMovements` | The movements that one runway can have in one day. The register uses it only if no source gives the capacity of the airport. |
+| `runwayLength` | A shorter runway does not increase the capacity of an airport |
+| `runwayAngle` | The largest angle between parallel runways |
+| `runwayDistance` | The smallest distance between parallel runways that can operate at the same time |
+| `listRows` | The number of rows that a list shows first |
+| `decimals` | The decimals of a number that is not a full number |
+| `decimalPercent` | The distance from the smallest and the largest percentage in which a percentage has decimals |
+| `toolDigits` | The digits of a number that `tools/show.ts` gives |
+| `sendCycles` | The number of times that GitHub tries to add the records of one pull request |
+| `sharedAirlines` | The smallest number of airlines at a hub that the filter of the world map shows |
 
-Each limit has a unit, and the schema gives the smallest and the largest value for each unit. For example, a limit in months can be from 1 to 60.
+Each limit has a unit, and the schema gives the smallest and the largest value for each unit.
 
 If you change a limit or a tier, also write the date of the change in the `startDate` of `correctionMonths`. Then, each player gets the full correction time.
 
@@ -217,15 +230,16 @@ If you change a limit or a tier, also write the date of the change in the `start
 
 ### 4.9 Levels of the congestion
 
-The model divides the airport movements by the measure of the level. Use the first level in the sequence with a result that is not more than its maximum.
+[`tables/levels.json`](../tables/levels.json) gives the levels and their values. The model divides the airport movements by the measure of the level. The airport gets the first level in the sequence with a result that is not more than its maximum. Each row has these properties:
 
-| Level | Sequence | Measure | Maximum |
-|---|---|---|---|
-| Low | 10 | The daily average in the real world | 100% |
-| Moderate | 20 | The capacity | 100% |
-| High | 30 | The capacity | No maximum |
+| Property | Function |
+|---|---|
+| `sequence` | The position of the level. The lowest congestion has the smallest number. |
+| `measure` | The daily average in the real world, or the capacity |
+| `maximum` | The largest result for this level. It is a quotient, not a percentage. If it is empty, the level has no maximum. |
+| `function` | The name of a color and a symbol from the group "Congestion" in section 8.1 |
 
-Thus, "Low" is not more than in the real world. "Moderate" is more than in the real world, but not more than the capacity. "High" is more than the capacity. If the daily average is missing, only the level "High" is possible.
+Thus, the levels tell if the movements are more than in the real world, and if they are more than the capacity. If the daily average is missing, only a level without a maximum is possible.
 
 ### 4.10 Pages
 
@@ -340,7 +354,7 @@ Location: `records/evaluations/<airline>/<time>.json`
 | `submissionId` | The submission that Claude examined |
 | `acceptedAt` | The time when the staff member accepted the evaluation |
 | `staffId` | The staff member who accepted it |
-| `areas` | For each area: the letter and a maximum of 2 notes. An area with the highest letter can have no notes. All other areas have a minimum of one note. |
+| `areas` | For each area: the letter and the notes. The schema gives the maximum number of notes. An area with the highest letter can have no notes. All other areas have a minimum of one note. |
 | `afterAirlineId` | The airline immediately before this airline in the sequence. If this airline is the first with its letter, this field is empty. |
 | `sources` | The name, the address, and the date of each source |
 
@@ -374,7 +388,7 @@ The record has the identifier, the name, the start date, and the player who star
 | Aircraft types | Code, name, and passenger or cargo | The owner for the types and their names, and Wikipedia for the ICAO codes |
 | World rules | Countries, airports, text, start date, and end date | The staff |
 
-- The airport table has each `large_airport` from OurAirports. It also has each `medium_airport` that has airline flights with a schedule. It also has 44 other airports in China.
+- The airport table has each `large_airport` from OurAirports. It also has each `medium_airport` that has airline flights with a schedule. It also has some other airports in China.
 - The aircraft table has only the types that are in TAS. TAS has no cargo aircraft.
 - The code of an aircraft type is its ICAO code. If more than one type has the same ICAO code, the standard type uses it. For example, `A21N` is the A321neo, and `B38M` is the 737 MAX 8.
 - The code of the other types comes from the name, for example `A321LR` and `CRJ550`. This is also the rule if the source gives no ICAO code or more than one.
@@ -389,7 +403,7 @@ The text of a world rule must be clear without more data. For example, it gives 
 
 To add a published capacity, the owner adds one row to `world/capacities.json`. If the source gives the movements in one year, divide them by 365. If it gives the movements in one hour, multiply them by 16. The label of the row gives the number in the source.
 
-The number of runways includes only runways that are open and not shorter than `runwayLength`. Section 4.7 gives the limits. Runways with different directions count as one runway, because the aircraft can get near each other. Parallel runways count as one runway if the distance between them is less than `runwayDistance`. To calculate the numbers again, use `tools/make-runways.ts`.
+The number of runways includes only runways that are open and not shorter than `runwayLength`. `tables/limits.json` gives the limits. Runways with different directions count as one runway, because the aircraft can get near each other. Parallel runways count as one runway if the distance between them is less than `runwayDistance`. To calculate the numbers again, use `tools/make-runways.ts`.
 
 ## 6. Calculated values
 
@@ -446,7 +460,7 @@ For each player, the model calculates these results:
 
 - **Sufficient ratings:** The player has a minimum of one counted airline. Each counted airline has a CORRECT rating with a letter that is sufficient for Clipper status.
 - **ACTIVE months:** The time from the last change to ACTIVE or from the last change to a lower tier. Use the last of these 2 dates. A player who is not ACTIVE has no ACTIVE months.
-- **Possible tier:** The highest tier with satisfactory ratings and ACTIVE months. If it is higher than the tier of the player, the staff examine the last condition in the tier table and make the decision.
+- **Possible tier:** The highest tier with satisfactory ratings and ACTIVE months. If it is higher than the tier of the player, the staff examine the `condition` of that tier and make the decision.
 - **New airline:** The player can start a new airline if all these conditions apply:
   - The player is ACTIVE.
   - Each counted airline has a sufficient rating. A player without a counted airline also obeys this condition. **(proposal)**
