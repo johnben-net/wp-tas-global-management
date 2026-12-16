@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "china-northern-airlines-20261216t1322",
+  "submissionId": "china-northern-airlines-20261216t1315",
+  "acceptedAt": "2026-12-16T13:22Z",
+  "staffId": "7twelve",
+  "areas": [
+    {
+      "areaId": "scale",
+      "letterId": "letterB",
+      "notes": [
+        "58% to 77% of the real movements at 8 hubs",
+        "China Eastern has approximately 36% at Xi'an"
+      ]
+    },
+    {
+      "areaId": "network",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "fleet",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "world",
+      "letterId": "letterB",
+      "notes": ["130 movements at Kashgar, and 115 in the real world"]
+    }
+  ],
+  "letterId": "letterB",
+  "afterAirlineId": null,
+  "sources": [
+    {
+      "name": "Aviation Week, Beijing Capital Airport",
+      "address": "https://aviationweek.com/air-transport/airports-networks/international-growth-boosts-beijing-capital-airport",
+      "date": "2026-12-16"
+    },
+    {
+      "name": "Huanqiu, China Eastern at Xi'an",
+      "address": "https://china.huanqiu.com/article/4QwZR6KXegS",
+      "date": "2026-12-16"
+    },
+    {
+      "name": "Xinhua Finance, China Southern at Urumqi",
+      "address": "https://www.cnfin.com/hg-lb/detail/20251111/4333042_1.html",
+      "date": "2026-12-16"
+    },
+    {
+      "name": "NetEase, passengers at Chinese airports in 2025",
+      "address": "https://m.163.com/dy/article/KN35FBMH0553A9NS.html",
+      "date": "2026-12-16"
+    },
+    {
+      "name": "OAG, China Southern in 2025",
+      "address": "https://www.oag.com/china-southern-performance-stats",
+      "date": "2026-12-16"
+    }
+  ]
+}
