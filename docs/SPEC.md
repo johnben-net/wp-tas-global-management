@@ -632,7 +632,7 @@ If a pull request of a staff member changes a different folder, GitHub stops it.
 
 The file `.github/workflows/records.yml` does steps 3 and 4. It can change the repository. Thus, it uses only the code from `main`, and it reads the pull request only as data. It does not use a file from the pull request before the checks are satisfactory.
 
-The file `.github/workflows/publish.yml` does step 5. It uses only `main`, and it does all checks before it publishes. It also starts after each change from the owner. It operates only if GitHub Pages is on in the settings of the repository, with the source "GitHub Actions". At this time, GitHub Pages is off.
+The file `.github/workflows/publish.yml` does step 5. It uses only `main`, and it does all checks before it publishes. It also starts after each change from the owner. It operates only if GitHub Pages is on in the settings of the repository, with the source "GitHub Actions". The address of the dashboard is `https://johnben-net.github.io/wp-tas-global-management/`. All persons can open it.
 
 Usually, GitHub stops the event `pull_request_target` in a public repository. One Actions policy of the repository lets only `records.yml` use this event.
 
