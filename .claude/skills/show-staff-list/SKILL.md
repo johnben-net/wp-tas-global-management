@@ -8,7 +8,7 @@ description: Shows the players and airlines for which the staff can make a decis
 This procedure does not write records.
 
 1. Do section 1 of `.claude/skills/send-records/SKILL.md`.
-2. Get the items with `node tools/show.ts staffList`. Section 6.4 of the specification gives the cause and the decision for each identifier. If `canDecide` is `true`, the staff can make the decision immediately.
+2. Get the items with `node tools/show.ts staffList`. Section 6.4 of the specification gives the cause and the decision for each identifier. If `canDecide` is `true`, the staff can make the decision immediately. If the decision changes a tier or a status, `tierId` or `statusId` gives the new one.
 3. Show one table in the same sequence. Its columns are the item, the cause, the start date of the cause, the last date to correct it, and the decision.
 4. If there are no items, tell the staff member. If an item is about the staff member, tell them that a different staff member must make the decision.
 5. If a decision causes one more item, write this in the table. For example, a lower tier can make the number of airlines too high. Section 7 of `.claude/skills/send-records/SKILL.md` tells how to find the effects.

@@ -474,6 +474,246 @@
       "label": "Sources",
       "startDate": "2026-12-16",
       "endDate": null
+    },
+    {
+      "id": "findPlayer",
+      "label": "Player or airline",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "onePlayer",
+      "label": "{number} player",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "numberOfPlayers",
+      "label": "{number} players",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "noPlayers",
+      "label": "No player agrees with these filters.",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "noPlayersInRegister",
+      "label": "The register has no players.",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "numberOfMaximum",
+      "label": "{number} of {maximum}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "airlineNames",
+      "label": "Names of the airlines",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "months",
+      "label": "Months",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "oneItemOn",
+      "label": "{date}, {number} item",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "numberOfItemsOn",
+      "label": "{date}, {number} items",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "decisions",
+      "label": "Decisions to make, {number}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "corrections",
+      "label": "Time to correct, {number}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "dataReport",
+      "label": "Data report, {number}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "noDecisions",
+      "label": "There are no decisions to make.",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "noCorrections",
+      "label": "There are no problems to correct.",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "noProblems",
+      "label": "All data is correct.",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "cause",
+      "label": "Cause",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "decision",
+      "label": "Decision",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "decisionAfterDate",
+      "label": "Decision after that date",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "from",
+      "label": "From",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "lastDateToCorrect",
+      "label": "Last date",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "remainingDays",
+      "label": "Remaining days",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "record",
+      "label": "Record",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "problem",
+      "label": "Problem",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "ratingIsOutOfDate",
+      "label": "Rating {outOfDate}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "ratingIsNotSufficient",
+      "label": "Rating not sufficient",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "tooManyAirlines",
+      "label": "Too many airlines",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "evaluationIsMissing",
+      "label": "No evaluation",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "noActiveAirline",
+      "label": "No {activeStatus} airline",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "playerIsInactive",
+      "label": "Player not {activeStatus}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "airlineIsInactive",
+      "label": "Airline not {activeStatus}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "higherTierIsPossible",
+      "label": "Higher tier possible",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "auditHasNoResult",
+      "label": "Audit with no result",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "changeAirline",
+      "label": "Change the airline to {status}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "changePlayer",
+      "label": "Change the player to {status}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "changeTier",
+      "label": "Change the player to {tier}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "selectAirlines",
+      "label": "The player selects the airlines that become {status}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "examineAirline",
+      "label": "Examine the airline",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "examineTier",
+      "label": "Examine the tier: {tier}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "completeAudit",
+      "label": "Complete the audit: {from} to {to}",
+      "startDate": "2026-12-16",
+      "endDate": null
     }
   ]
 }

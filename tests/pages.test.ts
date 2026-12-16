@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import { globSync } from 'node:fs';
 import { basename } from 'node:path';
 import { test } from 'node:test';
-import { choicesOf, filterAirlines, listAirlines, partsOfList } from '../src/model/airline-list.ts';
+import {
+  choicesOfAirlines,
+  filterAirlines,
+  listAirlines,
+  partsOfList,
+} from '../src/model/airline-list.ts';
 import { describeAirlinePage } from '../src/model/airline-page.ts';
 import { linesOf, TYPES_OF_ANSWERS } from '../src/model/answers.ts';
 import { levelOf } from '../src/model/names.ts';
@@ -49,7 +54,7 @@ test('the filters find airlines', () => {
     'all words of a hub',
   );
   assert.deepEqual(findIds({ text: 'lis', selected: { country: 'GB' } }), []);
-  const [countries] = choicesOf(airlines);
+  const [countries] = choicesOfAirlines(open, airlines);
   assert.deepEqual(countries?.items.slice(0, 2), [
     { id: 'CA', label: 'Canada' },
     { id: 'CL', label: 'Chile' },
@@ -57,7 +62,8 @@ test('the filters find airlines', () => {
 });
 
 test('each filter has a label', () => {
-  for (const { id } of choicesOf(airlines)) assert.ok(find(open.register, 'labels', id), id);
+  for (const { id } of choicesOfAirlines(open, airlines))
+    assert.ok(find(open.register, 'labels', id), id);
 });
 
 test('each part of the list has the name of its first status', () => {

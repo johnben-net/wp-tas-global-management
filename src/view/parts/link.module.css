@@ -1,0 +1,8 @@
+.link {
+  color: var(--color-item);
+}
+.link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--size-line);
+  text-underline-offset: var(--space-tiny);
+}

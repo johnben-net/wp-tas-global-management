@@ -8,13 +8,13 @@ import {
 } from '../../model/country-list.ts';
 import { creditsOf } from '../../model/credits.ts';
 import { type PageProps, useDashboard } from '../dashboard.ts';
+import { AirlineNames } from '../parts/airline-names.tsx';
 import { Credits } from '../parts/credits.tsx';
 import { ListField, TextField } from '../parts/field.tsx';
 import { Filters } from '../parts/filters.tsx';
 import { Measured } from '../parts/measured.tsx';
 import { endOf } from '../parts/meter.tsx';
 import { Panel } from '../parts/panel.tsx';
-import { Shares } from '../parts/shares.tsx';
 import { Stack } from '../parts/stack.tsx';
 import { type Column, Table } from '../parts/table.tsx';
 import { Title } from '../parts/title.tsx';
@@ -64,7 +64,9 @@ export function Page({ title }: PageProps) {
       label: label('airlines'),
       type: 'rest',
       onNarrow: 'line',
-      show: ({ airlines }) => <Shares items={airlines} percent={texts.percent} />,
+      show: ({ airlines }) => (
+        <AirlineNames items={airlines} textOf={({ share }) => texts.share(share)} />
+      ),
     },
   ];
   return (

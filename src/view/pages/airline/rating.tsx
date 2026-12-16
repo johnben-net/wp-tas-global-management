@@ -1,6 +1,7 @@
 import type { AirlinePage, EvaluationItem } from '../../../model/airline-page.ts';
-import { useLabel } from '../../labels.ts';
+import { useDashboard } from '../../dashboard.ts';
 import { Facts } from '../../parts/facts.tsx';
+import { Link } from '../../parts/link.tsx';
 import { Marked } from '../../parts/marked.tsx';
 import { Panel } from '../../parts/panel.tsx';
 import { Condition, Sign } from '../../parts/sign.tsx';
@@ -9,13 +10,16 @@ import { type Column, Table } from '../../parts/table.tsx';
 import { useTexts } from '../../texts.ts';
 
 export function Rating({ page }: { readonly page: AirlinePage }) {
-  const label = useLabel();
+  const { label, addressOf } = useDashboard();
   const texts = useTexts();
   const { airline, lastDate, newSubmissionAt, evaluations } = page;
   const { sign, player, tier, status, sentAt } = airline;
 
   const facts = [
-    { label: label('player'), value: player },
+    {
+      label: label('player'),
+      value: <Link address={addressOf('players', player.id)}>{player.label}</Link>,
+    },
     { label: label('tier'), value: tier?.label ?? label('notGiven') },
     {
       label: label('status'),

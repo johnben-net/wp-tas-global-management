@@ -1,6 +1,6 @@
 # Specification: staff register
 
-This document gives the contents and the operation of the register. `docs/DECISIONS.md` gives the cause of each decision. `docs/BACKLOG.md` gives the subsequent work. At this time, the register has its tables, its world data, its record formats, its checks, its instruction files, and its calculated values. The dashboard has 5 pages: World map, Airlines, Airline, Airports, and Countries. The register has no records, and the dashboard is not on the internet.
+This document gives the contents and the operation of the register. `docs/DECISIONS.md` gives the cause of each decision. `docs/BACKLOG.md` gives the subsequent work. At this time, the register has its tables, its world data, its record formats, its checks, its instruction files, and its calculated values. The dashboard has 7 pages: World map, Airlines, Airline, Airports, Countries, Players, and Staff list. The register has no records, and the dashboard is not on the internet.
 
 The owner approved this specification on December 15, 2026. The text **(proposal)** shows a first value. The staff use it, and the owner can change it after the first evaluations.
 
@@ -133,7 +133,7 @@ The sequence numbers have space between them for new letters. An A is not a rewa
 | INACTIVE | 20 | No | No | No | No | Yes |
 | REMOVED | 30 | No | No | No | No | No |
 
-An airline that is not on all pages is on the Airlines page only if a person selects INACTIVE. It also has its airline page and is on the page of its player.
+An airline that is not on all pages is on the Airlines page only if a person selects INACTIVE. It also has its airline page, and the page "Players" shows it with its player.
 
 ### 4.5 Tiers
 
@@ -477,13 +477,14 @@ All persons can open the dashboard. It does not contain private data. Each page 
 | Airline | The rating, the letter and the notes of each area, and all previous evaluations. The profile and its changes, the hubs, the fleet, and the other answers. A globe with the hubs and the routes. |
 | Airports | All airports with a hub, the movements, the capacity, the congestion, and the share of each airline. Also the sources of the data. |
 | Countries | The airlines of each country, their movements, and their share of the real world. Also the source of the data. |
-| Players | Each player, the tier, the airlines, the time in the role-play, and the status |
-| Staff list | The items in section 6.4 and the data report |
+| Players | All players with the tier, the status and its start date, and the months in the role-play. Also their airlines, with the number and the maximum. The ACTIVE players are first, then the players with the highest tier. A person can find a player or an airline, and can select a tier or a status. |
+| Staff list | The items in section 6.4: first the decisions to make, then the problems that a player has time to correct. Each item has its cause, its dates, and the decision. A large screen also shows the days until the last date. Also the data report, which shows each problem in the data. |
 
 - The first page is the world map. **(proposal)**
 - The map settings contain filters for the country, the congestion, the rating, and the hubs with 2 or more airlines. They can also show or remove the borders, the airport codes, and the routes.
 - A person turns the globe with a finger, a mouse, or the arrow keys. A wheel makes it larger or smaller if the page is not higher than the screen.
 - The address of the map can contain an airline, an airport, or a country. Thus, the lists of airports and countries open the map at the applicable item.
+- The address of the page "Players" can contain a player. Thus, the name of a player on the airline page and on the map opens the page "Players" with only this player.
 - The sequence of airlines does not use their dimensions. The page does not let a person put the airlines in the sequence of fleet size.
 - Each color has a label or a symbol with the same function.
 - A table that is too wide for a telephone shows each row as some short lines.

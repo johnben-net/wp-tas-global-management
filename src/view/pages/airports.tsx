@@ -3,7 +3,7 @@ import { useState } from 'react';
 import {
   AIRPORT_SEQUENCES,
   type AirportItem,
-  countriesOf,
+  choicesOfAirports,
   filterAirports,
   groupAirports,
   listAirports,
@@ -11,6 +11,8 @@ import {
 import { creditsOf } from '../../model/credits.ts';
 import { changeGroup } from '../../model/groups.ts';
 import { type PageProps, useDashboard } from '../dashboard.ts';
+import { AirlineNames } from '../parts/airline-names.tsx';
+import { Choices } from '../parts/choices.tsx';
 import { Congestion } from '../parts/congestion.tsx';
 import { Credits } from '../parts/credits.tsx';
 import { ListField, TextField } from '../parts/field.tsx';
@@ -18,7 +20,6 @@ import { Filters } from '../parts/filters.tsx';
 import { Groups } from '../parts/groups.tsx';
 import { endOf } from '../parts/meter.tsx';
 import { Panel } from '../parts/panel.tsx';
-import { Shares } from '../parts/shares.tsx';
 import { Stack } from '../parts/stack.tsx';
 import { type Column, Table } from '../parts/table.tsx';
 import { Title } from '../parts/title.tsx';
@@ -29,7 +30,7 @@ export function Page({ title }: PageProps) {
   const texts = useTexts();
   const [filter, setFilter] = useState({
     text: '',
-    countryId: '',
+    selected: {},
     removed: {},
     sequenceId: AIRPORT_SEQUENCES[0]?.id ?? '',
   });
@@ -81,7 +82,9 @@ export function Page({ title }: PageProps) {
       label: label('airlines'),
       type: 'rest',
       onNarrow: 'line',
-      show: ({ airlines }) => <Shares items={airlines} percent={texts.percent} />,
+      show: ({ airlines }) => (
+        <AirlineNames items={airlines} textOf={({ share }) => texts.share(share)} />
+      ),
     },
   ];
 
@@ -104,12 +107,10 @@ export function Page({ title }: PageProps) {
           />
         }
       >
-        <ListField
-          label={label('country')}
-          all={label('all')}
-          items={countriesOf(all)}
-          value={filter.countryId}
-          onChange={(countryId) => setFilter({ ...filter, countryId })}
+        <Choices
+          items={choicesOfAirports(open, all)}
+          selected={filter.selected}
+          onChange={(selected) => setFilter({ ...filter, selected })}
         />
         <ListField
           label={label('sequence')}

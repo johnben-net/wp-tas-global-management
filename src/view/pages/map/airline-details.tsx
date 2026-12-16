@@ -3,6 +3,7 @@ import { useDashboard } from '../../dashboard.ts';
 import { Facts } from '../../parts/facts.tsx';
 import { Key } from '../../parts/key.tsx';
 import { Level } from '../../parts/level.tsx';
+import { Link } from '../../parts/link.tsx';
 import { Panel } from '../../parts/panel.tsx';
 import { Condition, Sign } from '../../parts/sign.tsx';
 import { Stack } from '../../parts/stack.tsx';
@@ -54,7 +55,10 @@ export function AirlineDetails({ airline }: { readonly airline: MapAirline }) {
         <Facts
           items={[
             { label: label('country'), value: country?.label ?? label('notGiven') },
-            { label: label('player'), value: player },
+            {
+              label: label('player'),
+              value: <Link address={addressOf('players', player.id)}>{player.label}</Link>,
+            },
             { label: label('tier'), value: tier?.label ?? label('notGiven') },
             { label: label('fleetSize'), value: texts.number(fleetSize) },
             { label: label('routes'), value: texts.number(routes) },

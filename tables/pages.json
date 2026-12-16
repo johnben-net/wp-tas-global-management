@@ -45,6 +45,24 @@
       "sequence": 40,
       "parentId": null,
       "isKeyOnTelephone": false
+    },
+    {
+      "id": "players",
+      "label": "Players",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 50,
+      "parentId": null,
+      "isKeyOnTelephone": false
+    },
+    {
+      "id": "staff",
+      "label": "Staff list",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sequence": 60,
+      "parentId": null,
+      "isKeyOnTelephone": false
     }
   ]
 }

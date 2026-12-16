@@ -61,9 +61,38 @@ test('all pages open with the sample world', () => {
 test('the links open a page for each airline', () => {
   const { airlines } = openRegister(SAMPLE, SAMPLE_DATE).results;
   const pages = openAll(SAMPLE);
-  // The first view of the list shows only the airlines that are on all pages.
-  const ids = [...airlines.keys()].filter((id) => !['prairie', 'halcyon'].includes(id));
-  for (const id of ids) assert.ok(pages.has(`#/airline/${id}`), id);
+  for (const id of airlines.keys()) assert.ok(pages.has(`#/airline/${id}`), id);
+});
+
+test('the staff list shows each problem in the data', () => {
+  const path = 'records/players/drew.json';
+  const files = edit(SAMPLE, path, (player) => {
+    player.discordName = '';
+  });
+  const { problems } = openRegister(files, SAMPLE_DATE).results;
+  const text = textOf(htmlOf(files, '#/staff'));
+  assert.ok(problems.some((problem) => problem.path === path));
+  // Some symbols are different in the HTML text.
+  for (const { path, message } of problems)
+    for (const words of [path, message.split(/["'&<>]/)[0] ?? '']) assert.ok(text.includes(words));
+  assert.ok(!textOf(htmlOf(SAMPLE, '#/staff')).includes(path));
+});
+
+test('the staff list uses the names in the tables', () => {
+  const files = edit(SAMPLE, 'tables/statuses.json', (statuses) => {
+    rowIn(statuses, 'active').label = 'FLYING';
+    rowIn(statuses, 'inactive').label = 'DORMANT';
+  });
+  const text = textOf(htmlOf(files, '#/staff'));
+  for (const words of ['No FLYING airline', 'Change the player to DORMANT', 'UBN to PEK'])
+    assert.ok(text.includes(words), words);
+  assert.doesNotMatch(text, /ACTIVE/);
+});
+
+test('the address of a player shows only this player', () => {
+  const text = textOf(htmlOf(SAMPLE, '#/players/tiago'));
+  assert.ok(text.includes('Lusovia'));
+  assert.ok(!text.includes('Fjordlys'));
 });
 
 // These 2 tests use the tables of the repository. They do not examine values, because the owner can change them.

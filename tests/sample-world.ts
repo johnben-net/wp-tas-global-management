@@ -55,6 +55,12 @@ const TIERS: Readonly<Record<string, Changes>> = {
     ['clipperGold', '2027-03-18'],
   ],
   wanjiku: [['clipperSilver', '2027-02-02']],
+  marlow: [['clipperSilver', '2027-01-25']],
+};
+
+/** The changes of the status after the start. */
+const STATUSES: Readonly<Record<string, Changes>> = {
+  devon: [['inactive', '2027-03-01']],
 };
 
 /** Each departure airport has a text with its arrival airports. This makes a route list. */
@@ -353,12 +359,13 @@ export function sampleWorld(tables: Files = new Map()): Files {
   const world = new World().with(data);
   for (const player of new Set(Object.values(AIRLINES).map((airline) => airline.player)))
     world.player(player, {
-      statuses: [['active', START]],
+      statuses: [['active', START], ...(STATUSES[player] ?? [])],
       tiers: [['noClipper', START], ...(TIERS[player] ?? [])],
     });
   const first: Changes = [['active', START]];
   for (const [id, { player, statuses = first }] of Object.entries(AIRLINES))
     world.airline(id, { player, statuses });
+  world.audit('gla-sin', 'thistle', '2027-03-16');
 
   const files = world.all();
   const answersOn = (date: string, given: Readonly<Record<string, unknown>>) =>

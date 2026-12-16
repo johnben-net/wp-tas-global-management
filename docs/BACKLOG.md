@@ -35,4 +35,4 @@ The sequence is:
 5. Initial data: all players and airlines
 6. Dashboard: theme, airlines, and airline. The pages operate with sample data. To complete this step, the owner must start GitHub Pages with the source "GitHub Actions". Then, start `publish.yml` manually one time. Make sure that it also operates after a change from the owner and after a pull request with records.
 7. Dashboard: world map, airports, and countries. The globe is also on the airline page. The pages operate with sample data.
-8. Dashboard: players and staff list
+8. Dashboard: players and staff list. The pages operate with sample data.

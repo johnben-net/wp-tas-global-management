@@ -1,5 +1,5 @@
 // The status and the tier that apply on a date.
-import { entries, find, type Register } from './register.ts';
+import { entries, find, type Register, rowsOn } from './register.ts';
 import { addDays, addMonths, dateOf, type Period, startOf } from './time.ts';
 import type { Airline, Change, Player, StatusRow, TierRow } from './types.ts';
 
@@ -15,6 +15,17 @@ export function statusOf(
 ): StatusRow | undefined {
   const last = changesUntil(item.statusChanges, date).at(-1);
   return last && find(register, 'statuses', last.statusId);
+}
+
+/** The first status in the sequence that has a property, for example the first one that gets no place. */
+export function firstStatus(
+  register: Register,
+  date: string,
+  hasProperty: (status: StatusRow) => boolean,
+): StatusRow | undefined {
+  return rowsOn(register, 'statuses', date)
+    .sort((a, b) => a.sequence - b.sequence)
+    .find(hasProperty);
 }
 
 /** The status of the airline or of its player. The larger sequence number applies. */

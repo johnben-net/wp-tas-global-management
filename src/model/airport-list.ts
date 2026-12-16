@@ -1,7 +1,10 @@
 // The airports that are a hub of an airline, with their congestion and the shares of the airlines.
+
+import { type Choice, choicesOf, isSelected, type Selected } from './choices.ts';
 import { type GlobePoint, pointsOf } from './globe-data.ts';
 import {
   congestionOf,
+  countryOf,
   type GroupedProperty,
   groupItems,
   isRemoved,
@@ -58,13 +61,15 @@ export function listAirports(open: OpenRegister): AirportItem[] {
 
 export interface AirportFilter {
   readonly text: string;
-  /** Empty for all countries. */
-  readonly countryId: string;
+  readonly selected: Selected;
   readonly removed: Removed;
   readonly sequenceId: string;
 }
 
-/** To add a property, add one item here. The pages find it. */
+/** To add a list from which a person can select, add one item here. The page finds it. */
+const LISTS: readonly Property<AirportItem>[] = [countryOf()];
+
+/** To add a property that a person can remove, add one item here. The pages find it. */
 export const PROPERTIES_OF_AIRPORTS: readonly Property<AirportItem>[] = [congestionOf()];
 
 export function groupAirports(
@@ -75,21 +80,17 @@ export function groupAirports(
   return PROPERTIES_OF_AIRPORTS.map((property) => groupItems(open, property, airports, removed));
 }
 
-/** The countries of the airports, in the sequence of their names. */
-export function countriesOf(airports: readonly AirportItem[]): Named[] {
-  const countries = new Map(
-    airports.flatMap(({ country }) => country ?? []).map((country) => [country.id, country]),
-  );
-  return [...countries.values()].sort((a, b) => a.label.localeCompare(b.label));
+export function choicesOfAirports(open: OpenRegister, airports: readonly AirportItem[]): Choice[] {
+  return choicesOf(open, LISTS, airports);
 }
 
 export function filterAirports(
   airports: readonly AirportItem[],
-  { text, countryId, removed, sequenceId }: AirportFilter,
+  { text, selected, removed, sequenceId }: AirportFilter,
 ): AirportItem[] {
   const found = airports.filter(
     (airport) =>
-      (countryId === '' || airport.country?.id === countryId) &&
+      isSelected(LISTS, selected, airport) &&
       !isRemoved(PROPERTIES_OF_AIRPORTS, removed, airport) &&
       hasWords([airport.id, airport.label, ...airport.airlines.map(({ label }) => label)], text),
   );

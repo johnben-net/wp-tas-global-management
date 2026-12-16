@@ -2,7 +2,7 @@
 import { changeGroup } from '../../../model/groups.ts';
 import { type MapFilter, type MapSettings, NO_MAP_FILTER } from '../../../model/world-map.ts';
 import { useLabel } from '../../labels.ts';
-import { ListField } from '../../parts/field.tsx';
+import { Choices } from '../../parts/choices.tsx';
 import { Groups } from '../../parts/groups.tsx';
 import { Key } from '../../parts/key.tsx';
 import { Options } from '../../parts/options.tsx';
@@ -30,21 +30,11 @@ export function Settings({ settings, filter, onFilter, layers, onLayers }: Setti
   return (
     <Panel title={label('mapSettings')}>
       <Stack isSmall>
-        {settings.choices.map(({ id, items }) => (
-          <ListField
-            key={id}
-            label={label(id)}
-            all={label('all')}
-            items={items}
-            value={airlines.selected[id] ?? ''}
-            onChange={(itemId) =>
-              onFilter({
-                ...filter,
-                airlines: { ...airlines, selected: { ...airlines.selected, [id]: itemId } },
-              })
-            }
-          />
-        ))}
+        <Choices
+          items={settings.choices}
+          selected={airlines.selected}
+          onChange={(selected) => onFilter({ ...filter, airlines: { ...airlines, selected } })}
+        />
         {settings.properties.map((property) => (
           <Groups
             key={property.id}

@@ -75,6 +75,22 @@ test('a Clipper player with a rating that is not sufficient gets one month for e
   assert.deepEqual(linesOn(world([gold, ['noClipper', '2027-04-07']]), '2027-04-08'), []);
 });
 
+test('an item gives the tier or the status after its decision', () => {
+  const after = (world: World, date: string) =>
+    listOn(world, date).map(({ cause, tierId, statusId }) => [cause, tierId, statusId]);
+  const tiers: Change[] = [NO_CLIPPER, ['clipperGold', '2027-01-20']];
+  const inactive = oneAirline({ statuses: [ACTIVE, ['inactive', '2027-02-01']], tiers });
+  assert.deepEqual(after(inactive.rating('steppe', { sentOn: FIRST }), '2027-05-02'), [
+    ['playerIsInactive', 'noClipper', null],
+    ['airlineIsInactive', null, 'removed'],
+  ]);
+  const gold = oneAirline({ tiers }).rating('steppe', { sentOn: FIRST, letter: 'letterB' });
+  assert.deepEqual(after(gold, '2027-04-11'), [
+    ['ratingIsNotSufficient', 'clipperSilver', null],
+    ['ratingIsOutOfDate', null, 'inactive'],
+  ]);
+});
+
 test('2 short problems are not one long problem', () => {
   const world = new World()
     .player('bo', { tiers: [NO_CLIPPER, ['clipperSilver', '2027-01-11']] })

@@ -148,6 +148,8 @@ export interface Evaluation extends Item {
 
 export interface Audit extends Item {
   readonly airlineId: string;
+  readonly fromAirportId: string;
+  readonly toAirportId: string;
   readonly startedAt: string;
   readonly result: { readonly at: string } | null;
 }

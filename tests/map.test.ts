@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { describeAirlinePage } from '../src/model/airline-page.ts';
 import {
   AIRPORT_SEQUENCES,
-  countriesOf,
+  choicesOfAirports,
   filterAirports,
   groupAirports,
   listAirports,
@@ -134,7 +134,7 @@ test('the map settings give the number of filters and only the values on the map
 });
 
 test('the list of airports has the correct sequence and filters', () => {
-  const filter = { text: '', countryId: '', removed: {}, sequenceId: 'congestion' };
+  const filter = { text: '', selected: {}, removed: {}, sequenceId: 'congestion' };
   const list = (changes: object) => filterAirports(airports, { ...filter, ...changes });
   const values = list({}).map(({ congestion }) => congestion ?? -1);
   assert.deepEqual(
@@ -148,9 +148,9 @@ test('the list of airports has the correct sequence and filters', () => {
     'OPO',
     'PDL',
   ]);
-  assert.deepEqual(idsOf(list({ countryId: 'PT', text: 'faro' })), ['FAO']);
+  assert.deepEqual(idsOf(list({ selected: { country: 'PT' }, text: 'faro' })), ['FAO']);
   assert.equal(list({ removed: { congestion: ['low', 'moderate', ''] } }).length, 0);
-  assert.ok(countriesOf(airports).some(({ label }) => label === 'Portugal'));
+  assert.ok(choicesOfAirports(open, airports)[0]?.items.some(({ label }) => label === 'Portugal'));
   assert.equal(groupAirports(open, airports, {})[0]?.id, 'congestion');
   for (const { id } of [...AIRPORT_SEQUENCES, ...COUNTRY_SEQUENCES])
     assert.ok(find(open.register, 'labels', id), id);

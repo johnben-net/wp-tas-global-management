@@ -6,6 +6,7 @@ import {
   airlinesOf,
   applicableStatus,
   changesUntil,
+  firstStatus,
   statusOf,
   tierOf,
   timeAwayOf,
@@ -29,8 +30,14 @@ export interface StaffItem {
   readonly playerId: string;
   readonly airlineId: string | null;
   readonly auditId: string | null;
+  /** The tier after the decision. It is empty if the decision is not about a tier. */
+  readonly tierId: string | null;
+  /** The status of the airline or the player after the decision. It is empty if the decision is not about a status. */
+  readonly statusId: string | null;
   /** The date when the cause started. */
   readonly startDate: string;
+  /** The date when the correction time started. It is empty if there is no correction time. */
+  readonly firstDate: string | null;
   /** The last date when the player can correct the problem. It is empty if there is no correction time. */
   readonly lastDate: string | null;
   readonly canDecide: boolean;
@@ -72,25 +79,36 @@ function changeDatesOf({ register, ratings }: Context, player: Player): string[]
   ];
 }
 
+/** The tier or the status after a decision. */
+type After = Partial<Pick<StaffItem, 'tierId' | 'statusId'>>;
+const NO_CHANGE = { tierId: null, statusId: null };
+
+/** The airline or the player is not in use, but it is in the staff list. */
+const isStopped = (status: StatusRow) => !status.isUsedForTier && !isRemoved(status);
+
 /** The player has time to correct these problems. */
 function findProblems(context: Context, player: Player, changeDates: readonly string[]) {
   const { register, ratings, date } = context;
   const tierChange = changesUntil(player.tierChanges, date).at(-1);
   const limit = find(register, 'limits', 'correctionMonths');
   const timeAway = timeAwayOf(register, player);
-  const examine = (cause: StaffCause, airlineId: string | null, isTrue: IsTrue): StaffItem[] => {
+  const examine = (
+    cause: StaffCause,
+    airlineId: string | null,
+    isTrue: IsTrue,
+    after: After = {},
+  ): StaffItem[] => {
     if (!isTrue(date) || limit === undefined) return [];
     const startDate = startOf(changeDates, date, isTrue);
     // The time starts again after a tier change. It does not start before the limit applies.
-    const from = lastOf(startDate, limit.startDate, dateOf(tierChange?.at ?? startDate));
-    const lastDate = lastDateOf(from, limit.value, timeAway);
+    const firstDate = lastOf(startDate, limit.startDate, dateOf(tierChange?.at ?? startDate));
+    const lastDate = lastDateOf(firstDate, limit.value, timeAway);
     // If the player sent a new form, the staff must examine it before they make a decision.
     const isWaiting =
       airlineId !== null && submissionWithoutEvaluation(ratings, airlineId, date) !== undefined;
-    const canDecide = !isWaiting && isComplete(from, limit.value, timeAway, date);
-    return [
-      { cause, playerId: player.id, airlineId, auditId: null, startDate, lastDate, canDecide },
-    ];
+    const canDecide = !isWaiting && isComplete(firstDate, limit.value, timeAway, date);
+    const item = { ...NO_CHANGE, ...after, cause, playerId: player.id, airlineId, auditId: null };
+    return [{ ...item, startDate, firstDate, lastDate, canDecide }];
   };
 
   const isOutOfDate = (airline: Airline) => (on: string) =>
@@ -101,10 +119,15 @@ function findProblems(context: Context, player: Player, changeDates: readonly st
     examineAirlines(register, ratings, player.id, on).some(
       ({ airlineId, isSufficient }) => airlineId === airline.id && !isSufficient,
     );
+  const sequence = tierOf(register, player, date)?.sequence ?? 0;
+  const tierBefore = tiersOn(register, date).findLast((tier) => tier.sequence < sequence);
+  const statusId = firstStatus(register, date, isStopped)?.id ?? null;
   return [
     ...airlinesOf(register, player.id).flatMap((airline) => [
-      ...examine('ratingIsOutOfDate', airline.id, isOutOfDate(airline)),
-      ...examine('ratingIsNotSufficient', airline.id, isNotSufficient(airline)),
+      ...examine('ratingIsOutOfDate', airline.id, isOutOfDate(airline), { statusId }),
+      ...examine('ratingIsNotSufficient', airline.id, isNotSufficient(airline), {
+        tierId: tierBefore?.id ?? null,
+      }),
     ]),
     ...examine(
       'tooManyAirlines',
@@ -112,6 +135,7 @@ function findProblems(context: Context, player: Player, changeDates: readonly st
       (on) =>
         examineAirlines(register, ratings, player.id, on).length >
         (tierOf(register, player, on)?.maximumAirlines ?? 0),
+      { statusId },
     ),
   ];
 }
@@ -126,16 +150,17 @@ function findDecisions(context: Context, player: Player, changeDates: readonly s
     airlineId: string | null,
     afterMonths: number | undefined,
     isTrue: IsTrue,
+    after: After = {},
   ): StaffItem[] => {
     if (afterMonths === undefined || !isTrue(date)) return [];
     const startDate = startOf(changeDates, date, isTrue);
     if (!isComplete(startDate, afterMonths, timeAway, date)) return [];
-    const item = { cause, playerId: player.id, airlineId, auditId: null, startDate };
-    return [{ ...item, lastDate: null, canDecide: true }];
+    const item = { ...NO_CHANGE, ...after, cause, playerId: player.id, airlineId, auditId: null };
+    return [{ ...item, startDate, firstDate: null, lastDate: null, canDecide: true }];
   };
 
-  const hasTier =
-    (tierOf(register, player, date)?.sequence ?? 0) > (tiersOn(register, date)[0]?.sequence ?? 0);
+  const [firstTier] = tiersOn(register, date);
+  const hasTier = (tierOf(register, player, date)?.sequence ?? 0) > (firstTier?.sequence ?? 0);
   const canGoUp = (on: string) => {
     const { possibleTierId } = examinePlayer(register, ratings, player, on);
     const possible = possibleTierId === null ? undefined : find(register, 'tiers', possibleTierId);
@@ -147,7 +172,7 @@ function findDecisions(context: Context, player: Player, changeDates: readonly s
       submissionWithoutEvaluation(ratings, airline.id, on) !== undefined);
   const isInactive = (airline: Airline) => (on: string) => {
     const status = applicableStatus(register, airline, on);
-    return status !== undefined && !status.isUsedForTier && !isRemoved(status);
+    return status !== undefined && isStopped(status);
   };
   return [
     ...examine(
@@ -157,18 +182,24 @@ function findDecisions(context: Context, player: Player, changeDates: readonly s
       (on) =>
         statusOf(register, player, on)?.isUsedForTier === true &&
         examineAirlines(register, ratings, player.id, on).length === 0,
+      { statusId: firstStatus(register, date, isStopped)?.id ?? null },
     ),
     ...examine(
       'playerIsInactive',
       null,
       hasTier ? months : undefined,
       (on) => statusOf(register, player, on)?.isUsedForTier === false,
+      { tierId: firstTier?.id ?? null },
     ),
     ...airlinesOf(register, player.id).flatMap((airline) => [
       ...examine('evaluationIsMissing', airline.id, 0, needsEvaluation(airline)),
-      ...examine('airlineIsInactive', airline.id, months, isInactive(airline)),
+      ...examine('airlineIsInactive', airline.id, months, isInactive(airline), {
+        statusId: firstStatus(register, date, isRemoved)?.id ?? null,
+      }),
     ]),
-    ...examine('higherTierIsPossible', null, 0, canGoUp),
+    ...examine('higherTierIsPossible', null, 0, canGoUp, {
+      tierId: examinePlayer(register, ratings, player, date).possibleTierId,
+    }),
   ];
 }
 
@@ -177,9 +208,19 @@ function findAudits({ register, date }: Context): StaffItem[] {
     const airline = find(register, 'airlines', audit.airlineId);
     if (audit.result !== null || airline === undefined) return [];
     if (isRemoved(applicableStatus(register, airline, date))) return [];
-    const item = { playerId: airline.playerId, airlineId: airline.id, auditId: audit.id };
-    const startDate = dateOf(audit.startedAt);
-    return [{ ...item, cause: 'auditHasNoResult', startDate, lastDate: null, canDecide: true }];
+    return [
+      {
+        ...NO_CHANGE,
+        cause: 'auditHasNoResult',
+        playerId: airline.playerId,
+        airlineId: airline.id,
+        auditId: audit.id,
+        startDate: dateOf(audit.startedAt),
+        firstDate: null,
+        lastDate: null,
+        canDecide: true,
+      },
+    ];
   });
 }
 

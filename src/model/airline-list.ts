@@ -1,10 +1,12 @@
 // The airlines as a list shows them: their names, their ratings, and the filters of the list.
+import { type Choice, choicesOf, isSelected, type Selected } from './choices.ts';
+import { countryOf, type Property } from './groups.ts';
 import { type Mark, markOf, type Named, nameOf } from './names.ts';
 import type { RatingCondition } from './ratings.ts';
-import { find, rowsOn } from './register.ts';
+import { find } from './register.ts';
 import type { AirlineResult, OpenRegister } from './results.ts';
 import { hasWords } from './search.ts';
-import { applicableStatus, startOfStatus } from './status.ts';
+import { applicableStatus, firstStatus, startOfStatus } from './status.ts';
 import { codesIn } from './submissions.ts';
 
 /** The letter and the place. The letter is empty if the airline is UNRATED. */
@@ -19,7 +21,7 @@ export interface AirlineItem {
   readonly name: string;
   readonly codes: string | null;
   readonly country: Named | null;
-  readonly player: string;
+  readonly player: Named;
   readonly tier: Named | null;
   readonly fleetSize: number | null;
   readonly routes: number | null;
@@ -30,20 +32,13 @@ export interface AirlineItem {
   readonly sign: Sign;
 }
 
-/**
- * The values that a person can select from a list. The identifier is also the one of the label.
- * To add a filter, add one line here. The page finds it.
- */
-const FILTERS: readonly {
-  readonly id: string;
-  readonly itemOf: (airline: AirlineItem) => Named | null;
-}[] = [{ id: 'country', itemOf: ({ country }) => country }];
+/** To add a list from which a person can select, add one item here. The pages find it. */
+const PROPERTIES: readonly Property<AirlineItem>[] = [countryOf()];
 
 export interface AirlineFilter {
   readonly text: string;
   readonly isOnAllPages: boolean;
-  /** The identifier that a person selected in each list. It is empty or missing for all items. */
-  readonly selected: Readonly<Record<string, string>>;
+  readonly selected: Selected;
 }
 
 export const NO_AIRLINE_FILTER: AirlineFilter = { text: '', isOnAllPages: true, selected: {} };
@@ -69,7 +64,7 @@ export function describeAirline(
     name: profile?.name ?? id,
     codes: submission ? codesIn(register, submission) : null,
     country: profile?.countryId ? nameOf(register, 'countries', profile.countryId) : null,
-    player: player?.discordName ?? playerId,
+    player: { id: playerId, label: player?.discordName ?? playerId },
     tier: player?.tierId ? nameOf(register, 'tiers', player.tierId) : null,
     fleetSize: profile?.fleetSize ?? null,
     routes: profile?.routes ?? null,
@@ -109,35 +104,23 @@ export function filterAirlines<Airline extends AirlineItem>(
 ): Airline[] {
   return airlines.filter((airline) => {
     if (airline.isOnAllPages !== isOnAllPages) return false;
-    for (const { id, itemOf } of FILTERS)
-      if (selected[id] && itemOf(airline)?.id !== selected[id]) return false;
+    if (!isSelected(PROPERTIES, selected, airline)) return false;
     const { name, codes, player, hubs } = airline;
-    return hasWords([name, codes, player, ...hubs.flatMap(({ id, label }) => [id, label])], text);
-  });
-}
-
-/** A list from which a person can select one item. */
-export interface Choice {
-  readonly id: string;
-  readonly items: readonly Named[];
-}
-
-/** Each filter, with the items that the airlines have. */
-export function choicesOf(airlines: readonly AirlineItem[]): Choice[] {
-  return FILTERS.map(({ id, itemOf }) => {
-    const items = new Map(
-      airlines.flatMap((airline) => itemOf(airline) ?? []).map((item) => [item.id, item]),
+    return hasWords(
+      [name, codes, player.label, ...hubs.flatMap(({ id, label }) => [id, label])],
+      text,
     );
-    return { id, items: [...items.values()].sort((a, b) => a.label.localeCompare(b.label)) };
   });
+}
+
+export function choicesOfAirlines(open: OpenRegister, airlines: readonly AirlineItem[]): Choice[] {
+  return choicesOf(open, PROPERTIES, airlines);
 }
 
 /** The 2 parts of the list. Each part has the name of its first status. */
 export function partsOfList({ register, results }: OpenRegister) {
-  const statuses = rowsOn(register, 'statuses', results.date);
-  const sorted = statuses.sort((a, b) => a.sequence - b.sequence);
   return [true, false].flatMap((value) => {
-    const first = sorted.find(({ isOnAllPages }) => isOnAllPages === value);
+    const first = firstStatus(register, results.date, ({ isOnAllPages }) => isOnAllPages === value);
     return first ? [{ value, label: first.label }] : [];
   });
 }

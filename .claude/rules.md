@@ -84,7 +84,7 @@ Each mechanic of the role-play is a table, and the code reads the table. The cod
 | A page of the dashboard                     | One row in the page table and one page module      |
 | A panel of the airline page                 | One panel module and one line in the page module   |
 | A column of a list                          | One item in the page module                        |
-| A filter of the airline list                | One line in `src/model/airline-list.ts`            |
+| A filter of a list                          | One item in the model module of that list          |
 | An airline property in the map settings     | One item in `src/model/world-map.ts`               |
 | An airport property in the map settings     | One item in `src/model/airport-list.ts`            |
 | A sequence of a different list              | One line in the model module of that list          |
@@ -98,6 +98,7 @@ These changes also touch one more unit:
 
 - **A new text:** A page, a panel, a column, and a filter can have a name that is not in the label table. Then, add one row to the label table.
 - **A new value:** A view does not calculate. If a page must show a new value, add it to the model module of that page.
+- **A new cause in the staff list:** Add the cause to `src/model/staff-list.ts` and its decision to `src/model/staff-page.ts`. Add the 2 texts to the label table. The type check finds a decision that is missing.
 - **A new function of a color:** This is also applicable to a new symbol of a level. Add its name to the 2 schemas `common` and `theme`, and to each theme. Also add it to `src/model/types.ts` and to the part that shows it. The checks find a location that you did not change.
 
 If a change makes it necessary to touch a unit that is not in this table, the units are not correctly isolated. Correct that problem first. Then, make the change.

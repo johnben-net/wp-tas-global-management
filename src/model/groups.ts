@@ -46,6 +46,15 @@ export const congestionOf = <Item extends { readonly level: Named | null }>(): P
     levelsOn(register, results.date).map((level) => ({ ...level, symbol: level.function })),
 });
 
+export const countryOf = <Item extends { readonly country: Named | null }>(): Property<Item> => ({
+  id: 'country',
+  valueIn: ({ country }) => country,
+  valuesFrom: ({ register }) =>
+    entries(register, 'countries')
+      .map(({ value }) => value)
+      .sort((a, b) => a.label.localeCompare(b.label)),
+});
+
 export const ratingOf = <
   Item extends { readonly sign: { readonly letter: Named | null } },
 >(): Property<Item> => ({
@@ -66,7 +75,12 @@ export function groupItems<Item>(
   removed: Removed,
 ): GroupedProperty {
   const byId = Map.groupBy(items, (item) => valueIn(item)?.id ?? NOT_GIVEN);
-  const values = valuesFrom(open);
+  const values = valuesFrom(open).concat();
+  // The row of a value can be defective. Then, the value is after the others.
+  for (const item of items) {
+    const value = valueIn(item);
+    if (value && !values.some(({ id }) => id === value.id)) values.push(value);
+  }
   const hasSymbols = values.some(({ symbol }) => symbol !== undefined);
   const groupOf = (
     id: string,

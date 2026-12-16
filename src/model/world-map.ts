@@ -2,8 +2,7 @@
 import {
   type AirlineFilter,
   type AirlineItem,
-  type Choice,
-  choicesOf,
+  choicesOfAirlines,
   filterAirlines,
   listAirlines,
   NO_AIRLINE_FILTER,
@@ -15,6 +14,7 @@ import {
   listAirports,
   PROPERTIES_OF_AIRPORTS,
 } from './airport-list.ts';
+import type { Choice } from './choices.ts';
 import { type GlobeData, type GlobeLine, routeLinesOf, targetOf } from './globe-data.ts';
 import {
   type GroupedProperty,
@@ -161,7 +161,7 @@ export function describeSettings(
 ): MapSettings {
   const isUsed = (value: { readonly length: number }) => value.length > 0;
   return {
-    choices: choicesOf(map.airlines),
+    choices: choicesOfAirlines(open, map.airlines),
     properties: [
       ...groupAirports(open, map.airports, removed),
       ...PROPERTIES_OF_AIRLINES.map((property) =>

@@ -36,6 +36,8 @@ export interface Texts {
   number(value: number | null): string;
   decimal(value: number | null): string;
   percent(value: number | null): string;
+  /** The share of an airline after its name. It is empty if there is no share. */
+  share(value: number | null): string;
   date(value: string | null): string;
   change(value: number | null): string;
   /** Empty if there is no previous value. */
@@ -52,6 +54,7 @@ export function useTexts(): Texts {
     number: orNotGiven((value: number) => NUMBER.format(value)),
     decimal: orNotGiven((value: number) => DECIMAL.format(value)),
     percent: orNotGiven(percentText),
+    share: (value) => (value === null ? '' : percentText(value)),
     date: orNotGiven(dateText),
     change: orNotGiven((value: number) => CHANGE.format(value)),
     totalChange({ before, quotient }) {

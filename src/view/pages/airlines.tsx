@@ -2,14 +2,15 @@
 import { useState } from 'react';
 import {
   type AirlineItem,
-  choicesOf,
+  choicesOfAirlines,
   filterAirlines,
   listAirlines,
   NO_AIRLINE_FILTER,
   partsOfList,
 } from '../../model/airline-list.ts';
 import { type PageProps, useDashboard } from '../dashboard.ts';
-import { ListField, TextField } from '../parts/field.tsx';
+import { Choices } from '../parts/choices.tsx';
+import { TextField } from '../parts/field.tsx';
 import { Filters } from '../parts/filters.tsx';
 import { Keys } from '../parts/keys.tsx';
 import { Panel } from '../parts/panel.tsx';
@@ -74,7 +75,7 @@ export function Page({ title }: PageProps) {
       label: label('player'),
       type: 'code',
       onNarrow: 'part',
-      show: ({ player }) => player,
+      show: ({ player }) => player.label,
     },
     {
       id: 'tier',
@@ -146,18 +147,11 @@ export function Page({ title }: PageProps) {
           </>
         }
       >
-        {choicesOf(all).map(({ id, items }) => (
-          <ListField
-            key={id}
-            label={label(id)}
-            all={label('all')}
-            items={items}
-            value={filter.selected[id] ?? ''}
-            onChange={(itemId) =>
-              setFilter({ ...filter, selected: { ...filter.selected, [id]: itemId } })
-            }
-          />
-        ))}
+        <Choices
+          items={choicesOfAirlines(open, all)}
+          selected={filter.selected}
+          onChange={(selected) => setFilter({ ...filter, selected })}
+        />
       </Filters>
       <Panel title={parts.find(({ value }) => value === isOnAllPages)?.label ?? title}>
         <Table

@@ -132,7 +132,7 @@
     order: 2;
     padding-top: var(--space-tiny);
   }
-  & .part:has(~ .part)::after {
+  & .part:has(~ .part:not(:empty))::after {
     margin-inline-end: var(--space-small);
     content: var(--symbol-separator) / "";
   }
