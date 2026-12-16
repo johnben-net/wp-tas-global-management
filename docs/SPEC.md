@@ -56,7 +56,7 @@ The name of the repository is `wp-tas-global-management`.
 | Folder | Contents | Changed by |
 |---|---|---|
 | `records/` | Players, airlines, submissions, evaluations, audits, and alliances | Staff members |
-| `tables/` | The mechanics: form, areas, letters, statuses, tiers, privileges, limits, levels, pages, labels, and staff | Owner |
+| `tables/` | The mechanics: form, airline types, areas, letters, statuses, tiers, privileges, limits, levels, pages, labels, and staff | Owner |
 | `world/` | Countries, airports, aircraft types, and world rules | Owner |
 | `maps/` | The land areas and the borders that a globe shows | Owner |
 | `schemas/` | One schema for each record type, for each table, for the themes, and for the maps | Owner |
@@ -84,21 +84,36 @@ Each row is one question. The register makes the Discord form from this table. T
 
 | Identifier | Label | Type | Use | Necessary |
 |---|---|---|---|---|
-| `discordName` | Discord name | Text | Player name | Yes |
+| `discordName` | Discord username | Text | Player name | Yes |
 | `airlineName` | Airline name | Text | Airline name | Yes |
-| `airlineCodes` | Airline codes | Text | Airline codes | Yes |
+| `iataCode` | Airline IATA code | IATA code | IATA code | Yes |
+| `icaoCode` | Airline ICAO code | ICAO code | ICAO code | Yes |
 | `country` | Country | Country | Country | Yes |
-| `fleet` | Aircraft, with the number of each type | Aircraft list | Fleet | Yes |
-| `hubs` | Hubs and primary bases, with the daily movements at each one | Hub list | Hubs | Yes |
+| `airlineType` | Airline type | Airline type | Show only | Yes |
+| `fleet` | Aircraft inventory | Aircraft list | Fleet | Yes |
+| `hubs` | Bases and daily movements at each base | Hub list | Hubs | Yes |
 | `totalRoutes` | Total number of routes | Number | Routes | Yes |
-| `alliance` | Alliance | Alliance | Alliance | No |
-| `parentCompany` | Parent company | Text | Show only | No |
 | `routeList` | Full route list | Route list | Route list | No |
 
 - Each type has one schema in `schemas/answer-types/` that examines its answers, and one function in `src/model/answers.ts` that changes them to text.
 - The answer with the use "Player name" goes into the player record. All other answers go into the submission.
 - A new question usually has the use "Show only". Claude and the dashboard show its answer, and no code changes.
 - If a question that was not necessary becomes necessary, make a new row.
+- The property `help` gives a short text that the form shows after the question. It can be empty.
+- The property `example` gives the lines of the answer in the completed example. The airline in the example is not in the role-play.
+- The player gives the aircraft with their codes and the routes in the GCMap format. The dashboard shows the routes in the same format. For example, `LIS-OPO/FAO` is the 2 routes from LIS to OPO and to FAO.
+- The command `node tools/form.ts` shows the empty form as Markdown for Discord. With `--example`, it shows the completed example.
+- The form has no question about the alliance, the parent company, or the causes of a change.
+
+The answer to the question "Airline type" is one row of the table `tables/airline-types.json`. Claude compares an airline with real airlines of the same type. The definitions are a **(proposal)**.
+
+| Label | Definition |
+|---|---|
+| ULCC | Ultra-low-cost carrier. The price of a ticket includes only the seat. All other services increase the price. |
+| LCC | Low-cost carrier. The prices are low, and the airline gives only a small number of services. |
+| Hybrid | The prices are low, but the airline also gives some of the services of an FSC. |
+| FSC | Full-service carrier. The price of a ticket includes the usual services. The airline usually has more than one cabin class and connections between flights. |
+| Luxury | The airline gives a higher level of service than an FSC. Most of its tickets have high prices. |
 
 ### 4.2 Areas
 
@@ -277,7 +292,7 @@ Location: `records/audits/<audit>.json`
 
 Location: `records/alliances/<alliance>.json`
 
-The record has the identifier, the name, the start date, and the player who started the alliance. The airlines of an alliance come from their last submissions.
+The record has the identifier, the name, the start date, and the player who started the alliance. The form has no question about the alliance. Thus, the register does not know the airlines of an alliance.
 
 ### 5.7 World data
 
@@ -291,7 +306,8 @@ The record has the identifier, the name, the start date, and the player who star
 
 - The airport table has each `large_airport` from OurAirports. It also has each `medium_airport` that has airline flights with a schedule. It also has 44 other airports in China.
 - The aircraft table has only the types that are in TAS. TAS has no cargo aircraft.
-- The code of an aircraft type is its ICAO code. If the source does not give an ICAO code for only this type, the code comes from the name, for example `A321200` and `CRJ550`.
+- The code of an aircraft type is its ICAO code. If more than one type has the same ICAO code, the standard type uses it. For example, `A21N` is the A321neo, and `B38M` is the 737 MAX 8.
+- The code of the other types comes from the name, for example `A321LR` and `CRJ550`. This is also the rule if the source gives no ICAO code or more than one.
 - Each value has the identifier of its source. A value without a source is not permitted.
 - The departures of all countries are from the same year.
 - The sources do not count the same movements. For example, some sources include private aircraft. The table of sources gives these differences.
@@ -451,7 +467,7 @@ Before the evaluation, Claude looks at the result "New airline" in section 6.3. 
 | Examine a tier | Claude compares the player with the conditions and gives a recommendation. Then, Claude adds one tier change. |
 | Change the data of a player | Claude changes the Discord name or adds a row to `timeAway`. |
 | Examine a route | Claude examines one route, gives the cause, and writes the audit. |
-| Add an alliance | Claude writes the alliance. If a submission contains an alliance that is not in the register, Claude uses this procedure first. |
+| Add an alliance | Claude writes the alliance. |
 | Show the staff list | Claude shows the items in section 6.4 and writes a message for each player. The staff send the messages. |
 
 ### 7.5 Format of an evaluation

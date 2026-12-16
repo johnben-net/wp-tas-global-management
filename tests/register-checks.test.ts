@@ -2,7 +2,16 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { checkRegister } from '../src/model/register-checks.ts';
 import { readFiles } from '../tools/read-files.ts';
-import { add, type Data, EVALUATION, edit, SUBMISSION, sampleFiles, submission } from './sample.ts';
+import {
+  add,
+  type Data,
+  EVALUATION,
+  edit,
+  rowIn,
+  SUBMISSION,
+  sampleFiles,
+  submission,
+} from './sample.ts';
 
 const PLAYER = 'records/players/bo.json';
 const AIRLINE = 'records/airlines/steppe-air.json';
@@ -152,19 +161,19 @@ const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, 
     [
       'an unknown type of question',
       'tables/form.json',
-      (t) => (t.rows[8].type = 'picture'),
+      (t) => (rowIn(t, 'parentCompany').type = 'picture'),
       /no schema for the type "picture"/,
     ],
     [
       'no question for the fleet',
       'tables/form.json',
-      (t) => (t.rows[4].endDate = '2027-01-01'),
+      (t) => (rowIn(t, 'fleet').endDate = '2027-01-01'),
       /No question has the use "fleet"/,
     ],
     [
       'a question that the model cannot read',
       'tables/form.json',
-      (t) => (t.rows[5].type = 'text'),
+      (t) => (rowIn(t, 'hubs').type = 'text'),
       /hubs: The type must be "hubList"/,
     ],
     [
@@ -194,7 +203,7 @@ const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, 
     [
       'a question with an end date that the model cannot read',
       'tables/form.json',
-      (t) => Object.assign(t.rows[5], { type: 'text', endDate: '2027-06-01' }),
+      (t) => Object.assign(rowIn(t, 'hubs'), { type: 'text', endDate: '2027-06-01' }),
       /hubs: The type must be "hubList"/,
     ],
     [
@@ -263,6 +272,24 @@ const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, 
       SUBMISSION,
       (s) => s.answers.hubs.push({ airportId: 'UBN', dailyMovements: 5 }),
       /hubs: .*"UBN" is in the list 2 times/,
+    ],
+    [
+      'an IATA code with 3 letters',
+      SUBMISSION,
+      (s) => (s.answers.iataCode = 'SMP'),
+      /iataCode: must match pattern/,
+    ],
+    [
+      'an ICAO code with 2 letters',
+      SUBMISSION,
+      (s) => (s.answers.icaoCode = 'SA'),
+      /icaoCode: must match pattern/,
+    ],
+    [
+      'an airline type that is not in the table',
+      SUBMISSION,
+      (s) => (s.answers.airlineType = 'charter'),
+      /airlineType: .*"charter"/,
     ],
     [
       'an aircraft 2 times',

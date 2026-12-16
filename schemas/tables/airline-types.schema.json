@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/tables/airline-types",
+  "description": "One type of airline",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "definition": {
+      "$ref": "/common#/$defs/text"
+    }
+  },
+  "required": ["definition"],
+  "unevaluatedProperties": false
+}

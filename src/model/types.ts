@@ -11,6 +11,8 @@ export interface FormRow extends Row {
   readonly type: string;
   readonly use: string;
   readonly necessary: boolean;
+  readonly help: string | null;
+  readonly example: readonly string[];
 }
 
 export interface AreaRow extends Row {
@@ -170,6 +172,7 @@ export interface RecordKinds {
 
 export interface TableKinds {
   readonly form: FormRow;
+  readonly 'airline-types': Row;
   readonly areas: AreaRow;
   readonly letters: LetterRow;
   readonly statuses: StatusRow;

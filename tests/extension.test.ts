@@ -20,6 +20,8 @@ test('a new necessary question applies only to new submissions', () => {
     type: 'text',
     use: 'showOnly',
     necessary: true,
+    help: null,
+    example: ['Fly blue'],
   });
   assert.deepEqual(messages(files), []);
   assert.deepEqual(messages(add(files, PATH, newSubmission({ slogan: 'Fly blue' }))), []);

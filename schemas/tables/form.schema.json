@@ -13,7 +13,8 @@
       "enum": [
         "playerName",
         "airlineName",
-        "airlineCodes",
+        "iataCode",
+        "icaoCode",
         "country",
         "fleet",
         "hubs",
@@ -25,8 +26,27 @@
     },
     "necessary": {
       "type": "boolean"
+    },
+    "help": {
+      "anyOf": [
+        {
+          "$ref": "/common#/$defs/text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A short text that the form shows after the question"
+    },
+    "example": {
+      "type": "array",
+      "items": {
+        "$ref": "/common#/$defs/text"
+      },
+      "minItems": 1,
+      "description": "The lines of the answer in the completed example"
     }
   },
-  "required": ["type", "use", "necessary"],
+  "required": ["type", "use", "necessary", "help", "example"],
   "unevaluatedProperties": false
 }

@@ -2,6 +2,7 @@
 import type { AirlinePage } from '../../../model/airline-page.ts';
 import { useLabel } from '../../labels.ts';
 import { Facts } from '../../parts/facts.tsx';
+import { Lines } from '../../parts/lines.tsx';
 import { Panel } from '../../parts/panel.tsx';
 
 export function Answers({ page }: { readonly page: AirlinePage }) {
@@ -14,7 +15,7 @@ export function Answers({ page }: { readonly page: AirlinePage }) {
         <Facts
           items={page.answers.map((answer) => ({
             label: answer.label,
-            value: answer.lines.map((line) => <div key={line}>{line}</div>),
+            value: <Lines lines={answer.lines} />,
           }))}
         />
       )}

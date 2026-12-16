@@ -18,5 +18,5 @@
 
 - A world rule is more important than a condition in the real world.
 - The airline that was first at an airport does not get a lower letter because a new airline came.
-- A parent company or an alliance can be the cause of a hub in a different country. The traffic rights are also necessary.
+- The form has no question about a parent company or an alliance. If the staff member tells you about one, it can be the cause of a hub in a different country. The traffic rights are also necessary.
 - If the capacity of an airport is empty, tell the staff member. Do not use a different number as its capacity.

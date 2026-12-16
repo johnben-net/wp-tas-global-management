@@ -118,7 +118,14 @@ const CHANGES: readonly [string, (files: Files) => Files, RegExp][] = [
   [
     'a new question',
     (files) => {
-      const fields = { label: 'Slogan', type: 'text', use: 'showOnly', necessary: false };
+      const fields = {
+        label: 'Slogan',
+        type: 'text',
+        use: 'showOnly',
+        necessary: false,
+        help: null,
+        example: ['Fly'],
+      };
       const name = 'records/submissions/lusovia/20270310t0800.json';
       return edit(addRow(files, FORM, 'slogan', fields), name, ({ answers }) => {
         answers.slogan = 'Fly blue';

@@ -8,7 +8,10 @@ type Reader = (register: Register, answer: never) => readonly string[];
 const READERS: Readonly<Record<string, Reader>> = {
   text: (_, text: string) => [text],
   number: (_, number: number) => [String(number)],
+  iataCode: (_, code: string) => [code],
+  icaoCode: (_, code: string) => [code],
   country: (register, id: string) => [nameOf(register, 'countries', id).label],
+  airlineType: (register, id: string) => [nameOf(register, 'airline-types', id).label],
   alliance: (register, id: string) => [find(register, 'alliances', id)?.name ?? id],
   aircraftList: (register, list: readonly AircraftNumber[]) =>
     list.map(({ aircraftId, number }) => {
@@ -16,10 +19,10 @@ const READERS: Readonly<Record<string, Reader>> = {
     }),
   hubList: (_, list: readonly Hub[]) =>
     list.map(({ airportId, dailyMovements }) => `${airportId} ${dailyMovements}`),
-  // One line for each airport, because a list can have hundreds of routes.
+  // The GCMap format, for example "LIS-OPO/FAO". Each airport has one line, because a list can have many routes.
   routeList: (_, list: readonly Route[]) =>
-    [...Map.groupBy(list, ({ fromAirportId }) => fromAirportId)].map(([from, routes]) =>
-      [`${from}:`, ...routes.map(({ toAirportId }) => toAirportId)].join(' '),
+    [...Map.groupBy(list, ({ fromAirportId }) => fromAirportId)].map(
+      ([from, routes]) => `${from}-${routes.map(({ toAirportId }) => toAirportId).join('/')}`,
     ),
 };
 

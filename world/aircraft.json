@@ -50,7 +50,7 @@
       "sourceId": "aircraftCodes"
     },
     {
-      "id": "A321200",
+      "id": "A321",
       "label": "Airbus A321-200",
       "startDate": "2026-12-16",
       "endDate": null,
@@ -74,7 +74,7 @@
       "sourceId": "aircraftCodes"
     },
     {
-      "id": "A321neo",
+      "id": "A21N",
       "label": "Airbus A321neo",
       "startDate": "2026-12-16",
       "endDate": null,
@@ -146,7 +146,7 @@
       "sourceId": "aircraftCodes"
     },
     {
-      "id": "A350900",
+      "id": "A359",
       "label": "Airbus A350-900",
       "startDate": "2026-12-16",
       "endDate": null,
@@ -162,7 +162,7 @@
       "sourceId": "aircraftCodes"
     },
     {
-      "id": "A3501000",
+      "id": "A35K",
       "label": "Airbus A350-1000",
       "startDate": "2026-12-16",
       "endDate": null,
@@ -234,7 +234,7 @@
       "sourceId": "aircraftCodes"
     },
     {
-      "id": "B737900",
+      "id": "B739",
       "label": "Boeing 737-900",
       "startDate": "2026-12-16",
       "endDate": null,
@@ -258,7 +258,7 @@
       "sourceId": "aircraftCodes"
     },
     {
-      "id": "B737MAX8",
+      "id": "B38M",
       "label": "Boeing 737 MAX 8",
       "startDate": "2026-12-16",
       "endDate": null,
@@ -346,7 +346,7 @@
       "sourceId": "aircraftCodes"
     },
     {
-      "id": "B777200",
+      "id": "B772",
       "label": "Boeing 777-200",
       "startDate": "2026-12-16",
       "endDate": null,
@@ -434,7 +434,7 @@
       "sourceId": "aircraftCodes"
     },
     {
-      "id": "CRJ700",
+      "id": "CRJ7",
       "label": "Bombardier CRJ-700",
       "startDate": "2026-12-16",
       "endDate": null,
@@ -450,7 +450,7 @@
       "sourceId": "aircraftCodes"
     },
     {
-      "id": "CRJ900",
+      "id": "CRJ9",
       "label": "Bombardier CRJ-900",
       "startDate": "2026-12-16",
       "endDate": null,
@@ -474,7 +474,7 @@
       "sourceId": "aircraftCodes"
     },
     {
-      "id": "C919100STD",
+      "id": "C919",
       "label": "COMAC C919-100STD",
       "startDate": "2026-12-16",
       "endDate": null,
@@ -522,7 +522,7 @@
       "sourceId": "aircraftCodes"
     },
     {
-      "id": "ERJ135",
+      "id": "E135",
       "label": "Embraer ERJ-135",
       "startDate": "2026-12-16",
       "endDate": null,
@@ -610,7 +610,7 @@
       "sourceId": "aircraftCodes"
     },
     {
-      "id": "Superjet10095B",
+      "id": "SU95",
       "label": "UAC Superjet 100-95B",
       "startDate": "2026-12-16",
       "endDate": null,

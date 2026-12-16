@@ -22,7 +22,8 @@ export interface Route {
 export const TYPES_OF_USES: Readonly<Record<string, string>> = {
   playerName: 'text',
   airlineName: 'text',
-  airlineCodes: 'text',
+  iataCode: 'iataCode',
+  icaoCode: 'icaoCode',
   country: 'country',
   fleet: 'aircraftList',
   hubs: 'hubList',
@@ -44,8 +45,12 @@ export function nameIn(register: Register, submission: Submission): string | nul
   return (answerWith(register, submission, 'airlineName') as string | undefined) ?? null;
 }
 
+/** The IATA code and the ICAO code, for example "LV / LSV". */
 export function codesIn(register: Register, submission: Submission): string | null {
-  return (answerWith(register, submission, 'airlineCodes') as string | undefined) ?? null;
+  const codes = ['iataCode', 'icaoCode'].flatMap(
+    (use) => (answerWith(register, submission, use) as string | undefined) ?? [],
+  );
+  return codes.length === 0 ? null : codes.join(' / ');
 }
 
 export function countryIn(register: Register, submission: Submission): string | null {

@@ -478,3 +478,34 @@ Real world
 arrival
 class
 menu
+#
+# From the form of the owner, 2026-12-16
+Discord username
+Aircraft inventory
+base
+bases
+Hybrid
+Luxury
+Low-cost carrier
+Ultra-low-cost carrier
+Full-service carrier
+service
+services
+ticket
+tickets
+price
+prices
+seat
+cabin class
+colon
+parentheses
+takeoff
+takeoffs
+landings
+Markdown
+code block
+code blocks
+GCMap
+GCMap format
+ICAO code
+ICAO codes

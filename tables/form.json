@@ -3,12 +3,14 @@
   "rows": [
     {
       "id": "discordName",
-      "label": "Discord name",
+      "label": "Discord username",
       "startDate": "2026-12-15",
       "endDate": null,
       "type": "text",
       "use": "playerName",
-      "necessary": true
+      "necessary": true,
+      "help": null,
+      "example": ["example_player"]
     },
     {
       "id": "airlineName",
@@ -17,16 +19,31 @@
       "endDate": null,
       "type": "text",
       "use": "airlineName",
-      "necessary": true
+      "necessary": true,
+      "help": null,
+      "example": ["Lusovia"]
     },
     {
-      "id": "airlineCodes",
-      "label": "Airline codes",
+      "id": "iataCode",
+      "label": "Airline IATA code",
       "startDate": "2026-12-15",
       "endDate": null,
-      "type": "text",
-      "use": "airlineCodes",
-      "necessary": true
+      "type": "iataCode",
+      "use": "iataCode",
+      "necessary": true,
+      "help": "2 letters or numbers",
+      "example": ["LV"]
+    },
+    {
+      "id": "icaoCode",
+      "label": "Airline ICAO code",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "type": "icaoCode",
+      "use": "icaoCode",
+      "necessary": true,
+      "help": "3 letters",
+      "example": ["LSV"]
     },
     {
       "id": "country",
@@ -35,25 +52,42 @@
       "endDate": null,
       "type": "country",
       "use": "country",
-      "necessary": true
+      "necessary": true,
+      "help": null,
+      "example": ["Portugal"]
+    },
+    {
+      "id": "airlineType",
+      "label": "Airline type",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "type": "airlineType",
+      "use": "showOnly",
+      "necessary": true,
+      "help": null,
+      "example": ["Hybrid"]
     },
     {
       "id": "fleet",
-      "label": "Aircraft, with the number of each type",
+      "label": "Aircraft inventory",
       "startDate": "2026-12-15",
       "endDate": null,
       "type": "aircraftList",
       "use": "fleet",
-      "necessary": true
+      "necessary": true,
+      "help": "ICAO code of each type, with the number of aircraft",
+      "example": ["A20N: 6", "AT76: 3"]
     },
     {
       "id": "hubs",
-      "label": "Hubs and primary bases, with the daily movements at each one",
+      "label": "Bases and daily movements at each base",
       "startDate": "2026-12-15",
       "endDate": null,
       "type": "hubList",
       "use": "hubs",
-      "necessary": true
+      "necessary": true,
+      "help": "total of takeoffs + landings",
+      "example": ["LIS: 34", "OPO: 16"]
     },
     {
       "id": "totalRoutes",
@@ -62,25 +96,9 @@
       "endDate": null,
       "type": "number",
       "use": "routes",
-      "necessary": true
-    },
-    {
-      "id": "alliance",
-      "label": "Alliance",
-      "startDate": "2026-12-15",
-      "endDate": null,
-      "type": "alliance",
-      "use": "alliance",
-      "necessary": false
-    },
-    {
-      "id": "parentCompany",
-      "label": "Parent company",
-      "startDate": "2026-12-15",
-      "endDate": null,
-      "type": "text",
-      "use": "showOnly",
-      "necessary": false
+      "necessary": true,
+      "help": null,
+      "example": ["14"]
     },
     {
       "id": "routeList",
@@ -89,7 +107,9 @@
       "endDate": null,
       "type": "routeList",
       "use": "routeList",
-      "necessary": false
+      "necessary": false,
+      "help": "GCMap format, for example LIS-OPO/FAO/FNC",
+      "example": ["LIS-OPO/FAO/FNC/PDL/MAD/BCN/LGW/AMS/ZRH/RAK", "OPO-FNC/MAD/GVA/LUX"]
     }
   ]
 }

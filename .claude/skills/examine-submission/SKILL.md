@@ -9,7 +9,12 @@ Section 7.1 of the specification gives the steps and the rules. This file tells 
 
 ## Empty form
 
-If the staff member wants an empty form, read `tables/form.json`. Write one line for each question that applies on this date, with its label. Add "(not necessary)" to each question that is not necessary. Write the form as text that the staff member can copy to Discord. Then, stop.
+If the staff member wants an empty form, do these steps and then stop:
+
+1. Get the empty form with `node tools/form.ts` and the completed example with `node tools/form.ts --example`.
+2. Show the 2 texts in 2 code blocks. Thus, the staff member can copy it to Discord with its Markdown.
+
+Do not change the text. It comes from the form table.
 
 ## Step 1: Prepare
 
@@ -19,16 +24,16 @@ Do section 1 of `.claude/skills/send-records/SKILL.md`.
 
 1. Get the full text of the form, and the time when the player sent it. Discord shows the local time of the staff member. If you do not know their time zone, they must give it. Change the time to UTC.
 2. Make one answer for each question in `tables/form.json` that applied at that time. `schemas/answer-types/` gives the format of each answer.
-3. Find the identifier of each country, airport, and aircraft in `world/`. If the player wrote the name of an airport, find its code. If a city has more than one airport in `world/`, the staff member must tell you the correct one.
+3. Find the identifier of each country, airport, and aircraft in `world/`. `tables/airline-types.json` gives the identifier of the airline type. If the player wrote the name of an airport, find its code. If a city has more than one airport in `world/`, the staff member must tell you the correct one.
 4. If an aircraft or an airport is not in `world/`, stop. Tell the staff member that only the owner can add it.
-5. If the text of the player is not clear, the staff member must tell you the correct answer. Do not select one without them.
-6. Make sure that the movements are correct. One flight from a hub and back to it is 2 movements at that hub. If the player possibly counted flights or routes, tell the staff member.
-7. Make sure that the numbers are for one day in the game. One day on the calendar is one week in the game.
-8. Show the staff member a table with each question, the text of the player, and the answer for the register.
+5. If the player wrote an ICAO code that more than one aircraft type has, use the type with this code in `world/aircraft.json`. For example, `A21N` is the A321neo, and the A321LR has the code `A321LR`. Tell the staff member which type you used.
+6. Read the route list in the GCMap format. `LIS-OPO/FAO` is 2 routes from LIS. `LIS-OPO-FAO` is the route LIS-OPO and the route OPO-FAO. If the player used a different format, change it.
+7. If the text of the player is not clear, the staff member must tell you the correct answer. Do not select one without them.
+8. Make sure that the movements are correct. One flight from a hub and back to it is 2 movements at that hub. If the player possibly counted flights or routes, tell the staff member.
+9. Make sure that the numbers are for one day in the game. One day on the calendar is one week in the game.
+10. Show the staff member a table with each question, the text of the player, and the answer for the register.
 
 If a necessary answer is missing, write a short message that the staff member can send to the player. The message gives the missing answers.
-
-If the player wrote an alliance that is not in the register, use `.claude/skills/add-alliance/SKILL.md` first. If it is not possible to add the alliance, do not include the answer. Tell the staff member.
 
 ## Step 5: New items
 

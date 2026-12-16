@@ -23,6 +23,11 @@ Use sufficient sources for a good answer to each question in the area files. The
 
 The form gives only the answers to its questions. For example, it gives the aircraft types and their numbers. It does not give the function of an aircraft type, the function of a hub, or the flights on each route. Do not write these items as facts, and do not make a letter lower because of them.
 
+The answer `airlineType` gives the type of the airline, and `tables/airline-types.json` gives its definition. Use this type in all areas:
+
+- Compare the airline with real airlines of the same type.
+- No type is better than a different type. If the fleet, the hubs, or the routes do not agree with the type, write a note in the applicable area.
+
 ## 2. Examine each area
 
 Do not read the evaluations of other airlines before you complete this section.

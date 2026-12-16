@@ -51,8 +51,10 @@ export const submission = (airlineId: string, sentAt: string, staffId = 'pat') =
   staffId,
   answers: {
     airlineName: airlineId,
-    airlineCodes: 'SA / SMP',
+    iataCode: 'SA',
+    icaoCode: 'SMP',
     country: 'MN',
+    airlineType: 'fsc',
     fleet: [{ aircraftId: 'B738', number: 12 }],
     hubs: [{ airportId: 'UBN', dailyMovements: 40 }],
     totalRoutes: 18,

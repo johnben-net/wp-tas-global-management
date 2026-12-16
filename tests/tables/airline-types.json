@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "ulcc",
+      "label": "ULCC",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "definition": "Ultra-low-cost carrier. The price of a ticket includes only the seat. All other services increase the price."
+    },
+    {
+      "id": "lcc",
+      "label": "LCC",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "definition": "Low-cost carrier. The prices are low, and the airline gives only a small number of services."
+    },
+    {
+      "id": "hybrid",
+      "label": "Hybrid",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "definition": "The prices are low, but the airline also gives some of the services of an FSC."
+    },
+    {
+      "id": "fsc",
+      "label": "FSC",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "definition": "Full-service carrier. The price of a ticket includes the usual services. The airline usually has more than one cabin class and connections between flights."
+    },
+    {
+      "id": "luxury",
+      "label": "Luxury",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "definition": "The airline gives a higher level of service than an FSC. Most of its tickets have high prices."
+    }
+  ]
+}

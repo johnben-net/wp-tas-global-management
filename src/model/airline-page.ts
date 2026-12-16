@@ -68,7 +68,8 @@ export interface AirlinePage {
 /** The page shows these answers in its title and its panels. It shows all others as text. */
 const USES_IN_PANELS: readonly string[] = [
   'airlineName',
-  'airlineCodes',
+  'iataCode',
+  'icaoCode',
   'country',
   'fleet',
   'hubs',

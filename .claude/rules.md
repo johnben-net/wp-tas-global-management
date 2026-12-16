@@ -73,6 +73,7 @@ Each mechanic of the role-play is a table, and the code reads the table. The cod
 | To change this item                         | Change only this unit                              |
 | ------------------------------------------- | -------------------------------------------------- |
 | A question on the submission form           | One row in the form table                          |
+| A type of airline                           | One row in the airline type table                  |
 | An area of the evaluation                   | One row in the area table and its instruction file |
 | The letters of the rating                   | One row in the letter table                        |
 | A tier or a privilege                       | One row in the tier table or the privilege table   |

@@ -29,6 +29,8 @@ interface SampleAirline {
   readonly name: string;
   readonly codes: string;
   readonly country: string;
+  /** If this is missing, the airline is an FSC. */
+  readonly type?: string;
   readonly player: string;
   readonly statuses?: Changes;
   readonly other?: Readonly<Record<string, unknown>>;
@@ -296,6 +298,7 @@ const AIRLINES: Readonly<Record<string, SampleAirline>> = {
   saffron: {
     name: 'Saffron Air',
     codes: 'SF / SFR',
+    type: 'lcc',
     country: 'IN',
     player: 'priya',
     forms: [
@@ -309,11 +312,14 @@ const AIRLINES: Readonly<Record<string, SampleAirline>> = {
   },
 };
 
-function answersOf({ name, codes, country, other }: SampleAirline, form: SampleForm) {
+function answersOf({ name, codes, country, type, other }: SampleAirline, form: SampleForm) {
+  const [iataCode, icaoCode] = codes.split(' / ');
   return {
     airlineName: name,
-    airlineCodes: codes,
+    iataCode,
+    icaoCode,
     country,
+    airlineType: type ?? 'fsc',
     fleet: Object.entries(form.fleet).map(([aircraftId, number]) => ({ aircraftId, number })),
     hubs: Object.entries(form.hubs).map(([airportId, dailyMovements]) => ({
       airportId,
@@ -328,7 +334,10 @@ function answersOf({ name, codes, country, other }: SampleAirline, form: SampleF
 const ANSWERS: Readonly<Record<string, unknown>> = {
   text: 'Sample',
   number: 1,
+  iataCode: 'XX',
+  icaoCode: 'XXX',
   country: 'PT',
+  airlineType: 'lcc',
   aircraftList: [{ aircraftId: 'A20N', number: 1 }],
   hubList: [{ airportId: 'LIS', dailyMovements: 1 }],
   routeList: [{ fromAirportId: 'LIS', toAirportId: 'OPO' }],
