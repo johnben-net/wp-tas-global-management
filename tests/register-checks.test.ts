@@ -129,6 +129,18 @@ const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, 
       /hubs: .*"UBN" in airports stopped/,
     ],
     [
+      'a capacity without a source',
+      'world/airports.json',
+      (t) => (t.rows[0].capacitySourceId = null),
+      /all of these fields, or to none: dailyCapacity/,
+    ],
+    [
+      'a source without a capacity',
+      'world/airports.json',
+      (t) => (t.rows[0].dailyCapacity = null),
+      /all of these fields, or to none: dailyCapacity/,
+    ],
+    [
       'a staff member after their end date',
       'tables/staff.json',
       (t) => (t.rows[2].endDate = '2026-12-16'),

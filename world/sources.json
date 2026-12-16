@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "ourAirports",
+      "label": "OurAirports",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "url": "https://ourairports.com/data/",
+      "contents": "The code, the name, the country, and the position of each airport on 2026-12-15",
+      "credit": "OurAirports. This data is in the public domain."
+    },
+    {
+      "id": "worldBank",
+      "label": "World Bank",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "url": "https://data.worldbank.org/indicator/IS.AIR.DPRT",
+      "contents": "The take-offs in 2023 of all airlines that have their registration in the country. This includes take-offs in other countries.",
+      "credit": "World Bank, World Development Indicators, IS.AIR.DPRT, from the International Civil Aviation Organization. CC BY 4.0."
+    },
+    {
+      "id": "eurostat",
+      "label": "Eurostat",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/avia_tf_apal/",
+      "contents": "The commercial movements in one year, divided by the number of days",
+      "credit": "Eurostat, avia_tf_apal. The register calculated the daily averages from this data. Eurostat has no responsibility for the results."
+    },
+    {
+      "id": "faa",
+      "label": "Federal Aviation Administration",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "url": "https://www.faa.gov/data_research/aviation/taf",
+      "contents": "Movements of air carriers, air taxis, and commuter airlines in the fiscal year 2024, divided by the number of days. The values for subsequent years are forecasts. Thus, the register does not use them.",
+      "credit": "Federal Aviation Administration, 2025 Terminal Area Forecast. This data is in the public domain."
+    },
+    {
+      "id": "statcan",
+      "label": "Statistics Canada",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310029601",
+      "contents": "The itinerant movements in 2025, divided by the number of days. This includes private aircraft.",
+      "credit": "Adapted from Statistics Canada, Table 23-10-0296-01, 2025. This does not constitute an endorsement by Statistics Canada of this product."
+    },
+    {
+      "id": "bitre",
+      "label": "Bureau of Infrastructure and Transport Research Economics",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "url": "https://data.gov.au/data/dataset/airport-traffic-data",
+      "contents": "Movements of airlines with a schedule in 2025, divided by the number of days",
+      "credit": "Bureau of Infrastructure and Transport Research Economics, Airport Traffic Data. CC BY 3.0 AU."
+    },
+    {
+      "id": "caac",
+      "label": "Civil Aviation Administration of China",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "url": "https://www.caac.gov.cn/",
+      "contents": "All movements in 2025, divided by the number of days. This includes training flights.",
+      "credit": "Civil Aviation Administration of China, airport data for 2025."
+    },
+    {
+      "id": "wikipedia",
+      "label": "Wikipedia",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "url": "https://en.wikipedia.org/",
+      "contents": "The movements in 2025 at the airports of Hong Kong, Macao, Taoyuan, and Kaohsiung, divided by the number of days",
+      "credit": "Wikipedia, the pages about these airports."
+    }
+  ]
+}

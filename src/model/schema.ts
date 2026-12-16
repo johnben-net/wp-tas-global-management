@@ -53,6 +53,18 @@ const uniqueField: NonNullable<FuncKeywordDefinition['validate']> = (
   return value === undefined;
 };
 
+/** Stops a value without its date or its source. All the fields have a value, or all are empty. */
+const emptyTogether: NonNullable<FuncKeywordDefinition['validate']> = (
+  fields: readonly string[],
+  item: Readonly<Record<string, unknown>>,
+) => {
+  const empty = fields.filter((field) => item[field] === null);
+  const isCorrect = empty.length === 0 || empty.length === fields.length;
+  const message = `Give a value to all of these fields, or to none: ${fields.join(', ')}.`;
+  emptyTogether.errors = isCorrect ? [] : [{ message, params: {} }];
+  return isCorrect;
+};
+
 export function makeSchemaChecker(schemas: readonly Schema[], lookUp: LookUp): SchemaChecker {
   let timeOfValue: string | undefined;
   const refersTo: NonNullable<FuncKeywordDefinition['validate']> = (
@@ -78,6 +90,13 @@ export function makeSchemaChecker(schemas: readonly Schema[], lookUp: LookUp): S
     schemaType: 'string',
     errors: true,
     validate: uniqueField,
+  });
+  ajv.addKeyword({
+    keyword: 'emptyTogether',
+    type: 'object',
+    schemaType: 'array',
+    errors: true,
+    validate: emptyTogether,
   });
   ajv.addKeyword({
     keyword: 'refersTo',

@@ -3,5 +3,11 @@
   "files": { "includes": ["**", "!docs", "!package-lock.json"] },
   "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
   "javascript": { "formatter": { "quoteStyle": "single" } },
-  "json": { "formatter": { "expand": "auto" } }
+  "json": { "formatter": { "expand": "auto" } },
+  "overrides": [
+    {
+      "includes": ["world/airports.json", "world/countries.json"],
+      "formatter": { "lineWidth": 320 }
+    }
+  ]
 }

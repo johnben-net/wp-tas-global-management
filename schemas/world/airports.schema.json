@@ -22,7 +22,8 @@
     },
     "dailyCapacity": {
       "type": ["integer", "null"],
-      "minimum": 1
+      "minimum": 1,
+      "description": "Movements in one day"
     },
     "capacityDate": {
       "anyOf": [
@@ -32,12 +33,29 @@
         {
           "type": "null"
         }
-      ]
+      ],
+      "description": "The last day of the period that the source uses"
     },
-    "source": {
-      "$ref": "/common#/$defs/text"
+    "sourceId": {
+      "type": "string",
+      "refersTo": "sources",
+      "description": "The source of the name, the country, and the position"
+    },
+    "capacitySourceId": {
+      "type": ["string", "null"],
+      "refersTo": "sources",
+      "description": "The source of the capacity"
     }
   },
-  "required": ["countryId", "latitude", "longitude", "dailyCapacity", "capacityDate", "source"],
+  "required": [
+    "countryId",
+    "latitude",
+    "longitude",
+    "sourceId",
+    "dailyCapacity",
+    "capacityDate",
+    "capacitySourceId"
+  ],
+  "emptyTogether": ["dailyCapacity", "capacityDate", "capacitySourceId"],
   "unevaluatedProperties": false
 }

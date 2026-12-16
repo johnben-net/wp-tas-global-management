@@ -85,9 +85,12 @@ export const SUBMISSION = 'records/submissions/steppe-air/20261216t0900.json';
 export const EVALUATION = 'records/evaluations/steppe-air/20261216t1200.json';
 
 const DATA: Readonly<Record<string, Data>> = {
+  'world/sources.json': [
+    row('sample', { url: 'https://example.com', contents: 'Sample', credit: 'Sample' }),
+  ],
   'world/countries.json': [
-    row('MN', { departuresInYear: 9000, year: 2025, source: 'Sample' }),
-    row('CN', { departuresInYear: null, year: null, source: 'Sample' }),
+    row('MN', { departuresInYear: 9000, year: 2025, sourceId: 'sample' }),
+    row('CN', { departuresInYear: null, year: null, sourceId: null }),
   ],
   'world/airports.json': ['UBN', 'PEK'].map((id) =>
     row(id, {
@@ -96,10 +99,11 @@ const DATA: Readonly<Record<string, Data>> = {
       longitude: 100,
       dailyCapacity: 60,
       capacityDate: START,
-      source: 'Sample',
+      capacitySourceId: 'sample',
+      sourceId: 'sample',
     }),
   ),
-  'world/aircraft.json': [row('B738', { service: 'passenger', source: 'Sample' })],
+  'world/aircraft.json': [row('B738', { service: 'passenger', sourceId: 'sample' })],
   'tables/staff.json': [
     row('lee', {
       discordName: 'lee',

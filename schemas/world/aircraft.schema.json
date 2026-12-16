@@ -9,10 +9,11 @@
     "service": {
       "$ref": "/common#/$defs/service"
     },
-    "source": {
-      "$ref": "/common#/$defs/text"
+    "sourceId": {
+      "type": "string",
+      "refersTo": "sources"
     }
   },
-  "required": ["service", "source"],
+  "required": ["service", "sourceId"],
   "unevaluatedProperties": false
 }

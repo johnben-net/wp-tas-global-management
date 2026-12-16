@@ -13,10 +13,13 @@
     "year": {
       "type": ["integer", "null"]
     },
-    "source": {
-      "$ref": "/common#/$defs/text"
+    "sourceId": {
+      "type": ["string", "null"],
+      "refersTo": "sources",
+      "description": "The source of the departures"
     }
   },
-  "required": ["departuresInYear", "year", "source"],
+  "required": ["departuresInYear", "year", "sourceId"],
+  "emptyTogether": ["departuresInYear", "year", "sourceId"],
   "unevaluatedProperties": false
 }

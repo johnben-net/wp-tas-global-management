@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/world/sources",
+  "description": "One source of the data about the real world",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "contents": {
+      "$ref": "/common#/$defs/text",
+      "description": "The data from this source, and its limits"
+    },
+    "credit": {
+      "$ref": "/common#/$defs/text",
+      "description": "The text that the dashboard must show. The source gives the conditions."
+    }
+  },
+  "required": ["url", "contents", "credit"],
+  "unevaluatedProperties": false
+}

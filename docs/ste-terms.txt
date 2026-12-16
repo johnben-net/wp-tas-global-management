@@ -288,3 +288,32 @@ Simplified Technical English
 Issue 9
 The Airline Simulator
 WorldPort
+
+# Names and terms of the sources in world/sources.json:
+Civil Aviation Administration of China
+Civil Aviation Authority
+United Kingdom
+Federal Aviation Administration
+Statistics Canada
+Bureau of Infrastructure and Transport Research Economics
+International Civil Aviation Organization
+World Development Indicators
+Terminal Area Forecast
+Airport Traffic Data
+Eurostat
+Wikipedia
+Hong Kong
+Macao
+Taoyuan
+Kaohsiung
+public domain
+take-offs
+registration
+commercial movements
+air carriers
+air taxis
+commuter airlines
+fiscal year
+forecasts
+itinerant movements
+training flights

@@ -249,10 +249,17 @@ The record has the identifier, the name, the start date, and the player who star
 
 | Table | Fields | Source |
 |---|---|---|
+| Sources | Name, address, contents, and `credit` | The owner |
 | Countries | Code, name, departures in one year, and the year | World Bank, registered carrier departures |
 | Airports | Code, name, country, position, daily movement capacity, and the date | OurAirports for the position. The daily average of real movements for the capacity. |
 | Aircraft types | Code, name, and passenger or cargo | The manufacturer |
 | World rules | Countries, airports, text, start date, and end date | The staff |
+
+- The airport table has each `large_airport` from OurAirports. It also has each `medium_airport` that has airline flights with a schedule.
+- Each value has the identifier of its source. A value without a source is not permitted.
+- The departures of all countries are from the same year.
+- The sources do not count the same movements. For example, some sources include private aircraft. The table of sources gives these differences.
+- The register uses only sources that let other persons show their data. The dashboard shows the text in `credit` for each source.
 
 The owner can replace the capacity of an airport. If there is no source for a capacity, the dashboard shows "Not given" and does not calculate the congestion.
 
