@@ -270,7 +270,7 @@ The register does not keep these values. The model calculates them from the reco
 | Airport movements | The total of the daily movements of all airlines that have a hub at the airport. The model adds the applicable submissions of these airlines. |
 | Airport share | The daily movements of the airline at the airport, divided by the airport movements |
 | Congestion | The airport movements, divided by the capacity |
-| Country share | The airline movements, divided by the real daily movements of the country. The real daily movements are the departures in one year, multiplied by 2 and divided by 365, because each flight has one take-off and one landing. |
+| Country share | The airline movements, divided by the daily movements of the country in the real world. To get the daily movements, multiply the departures in one year by 2 and divide by 365. Each flight has one take-off and one landing. |
 | Changes | The differences between 2 submissions, for each question |
 | Time in the role-play | The time from `startDate` |
 
