@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "scale",
+      "label": "Scale",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "examine": "If the market and the fleet are sufficient for the network, the hubs, and the market share",
+      "needsPreviousSubmission": false
+    },
+    {
+      "id": "growth",
+      "label": "Growth",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "examine": "The changes from the last submission, and if there is a good cause for them in the market or in the role-play",
+      "needsPreviousSubmission": true
+    },
+    {
+      "id": "network",
+      "label": "Network",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "examine": "The passenger or cargo demand for the routes, and the function of each hub",
+      "needsPreviousSubmission": false
+    },
+    {
+      "id": "fleet",
+      "label": "Fleet",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "examine": "The number of aircraft types, and their relation to the network",
+      "needsPreviousSubmission": false
+    },
+    {
+      "id": "world",
+      "label": "World",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "examine": "Traffic rights, world rules, and the data of the other airlines",
+      "needsPreviousSubmission": false
+    }
+  ]
+}

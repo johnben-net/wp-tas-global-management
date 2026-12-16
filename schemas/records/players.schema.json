@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/records/players",
+  "description": "One player",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "/common#/$defs/recordId"
+    },
+    "discordName": {
+      "$ref": "/common#/$defs/text",
+      "change": "free"
+    },
+    "startDate": {
+      "$ref": "/common#/$defs/date"
+    },
+    "statusChanges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "statusId": {
+            "type": "string",
+            "refersTo": "statuses"
+          },
+          "at": {
+            "$ref": "/common#/$defs/time"
+          },
+          "staffId": {
+            "type": "string",
+            "refersTo": "staff"
+          },
+          "cause": {
+            "$ref": "/common#/$defs/text"
+          }
+        },
+        "required": ["statusId", "at", "staffId", "cause"],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "change": "addOnly"
+    },
+    "tierChanges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tierId": {
+            "type": "string",
+            "refersTo": "tiers"
+          },
+          "at": {
+            "$ref": "/common#/$defs/time"
+          },
+          "staffId": {
+            "type": "string",
+            "refersTo": "staff"
+          },
+          "cause": {
+            "$ref": "/common#/$defs/text"
+          }
+        },
+        "required": ["tierId", "at", "staffId", "cause"],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "change": "addOnly"
+    },
+    "timeAway": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "$ref": "/common#/$defs/date"
+          },
+          "endDate": {
+            "anyOf": [
+              {
+                "$ref": "/common#/$defs/date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["startDate", "endDate"],
+        "additionalProperties": false
+      },
+      "change": "addOnly"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "discordName",
+    "startDate",
+    "statusChanges",
+    "tierChanges",
+    "timeAway"
+  ],
+  "additionalProperties": false
+}

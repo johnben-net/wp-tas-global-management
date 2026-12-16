@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/tables/labels",
+  "description": "One text that the dashboard shows",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {},
+  "required": [],
+  "unevaluatedProperties": false
+}

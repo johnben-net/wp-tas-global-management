@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/world/aircraft",
+  "description": "One aircraft type",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "service": {
+      "$ref": "/common#/$defs/service"
+    },
+    "source": {
+      "$ref": "/common#/$defs/text"
+    }
+  },
+  "required": ["service", "source"],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/tables/tiers",
+  "description": "One tier of Clipper status",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "maximumAirlines": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "ratingsMustBeSufficient": {
+      "type": "boolean"
+    },
+    "activeMonths": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "condition": {
+      "type": ["string", "null"]
+    },
+    "color": {
+      "$ref": "/common#/$defs/color"
+    }
+  },
+  "required": [
+    "sequence",
+    "maximumAirlines",
+    "ratingsMustBeSufficient",
+    "activeMonths",
+    "condition",
+    "color"
+  ],
+  "unevaluatedProperties": false
+}

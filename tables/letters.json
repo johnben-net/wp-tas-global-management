@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "letterA",
+      "label": "A",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 10,
+      "definition": "The airline is realistic. Its network, fleet, and growth have good causes.",
+      "sufficientForClipper": true,
+      "sufficientForNewAirline": true,
+      "color": "green"
+    },
+    {
+      "id": "letterB",
+      "label": "B",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 20,
+      "definition": "The airline is realistic, but has some small problems.",
+      "sufficientForClipper": false,
+      "sufficientForNewAirline": true,
+      "color": "blue"
+    },
+    {
+      "id": "letterC",
+      "label": "C",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 30,
+      "definition": "The airline has large problems that the player must correct.",
+      "sufficientForClipper": false,
+      "sufficientForNewAirline": true,
+      "color": "orange"
+    },
+    {
+      "id": "letterD",
+      "label": "D",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 40,
+      "definition": "The airline is not realistic.",
+      "sufficientForClipper": false,
+      "sufficientForNewAirline": false,
+      "color": "red"
+    }
+  ]
+}

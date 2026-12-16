@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/answer-types/aircraftList",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "aircraftId": {
+        "type": "string",
+        "refersTo": "aircraft"
+      },
+      "number": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "required": ["aircraftId", "number"],
+    "additionalProperties": false
+  },
+  "minItems": 1,
+  "uniqueField": "aircraftId"
+}

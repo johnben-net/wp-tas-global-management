@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "noClipper",
+      "label": "No Clipper status",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 0,
+      "maximumAirlines": 1,
+      "ratingsMustBeSufficient": false,
+      "activeMonths": 0,
+      "condition": null,
+      "color": "gray"
+    },
+    {
+      "id": "clipperSilver",
+      "label": "Clipper Silver",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 10,
+      "maximumAirlines": 2,
+      "ratingsMustBeSufficient": true,
+      "activeMonths": 1,
+      "condition": "The player participates in the role-play.",
+      "color": "silver"
+    },
+    {
+      "id": "clipperGold",
+      "label": "Clipper Gold",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 20,
+      "maximumAirlines": 3,
+      "ratingsMustBeSufficient": true,
+      "activeMonths": 3,
+      "condition": "The player participates frequently.",
+      "color": "gold"
+    },
+    {
+      "id": "clipperPlatinum",
+      "label": "Clipper Platinum",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 30,
+      "maximumAirlines": 4,
+      "ratingsMustBeSufficient": true,
+      "activeMonths": 6,
+      "condition": "The player helps other players or makes events.",
+      "color": "purple"
+    }
+  ]
+}

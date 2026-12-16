@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/records/submissions",
+  "description": "The answers of a player on one date. The form table gives the questions.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "/common#/$defs/recordId"
+    },
+    "airlineId": {
+      "type": "string",
+      "refersTo": "airlines"
+    },
+    "sentAt": {
+      "$ref": "/common#/$defs/time"
+    },
+    "staffId": {
+      "type": "string",
+      "refersTo": "staff"
+    },
+    "answers": {
+      "type": "object"
+    }
+  },
+  "required": ["schemaVersion", "id", "airlineId", "sentAt", "staffId", "answers"],
+  "additionalProperties": false
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/world/countries",
+  "description": "One country",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "departuresInYear": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "year": {
+      "type": ["integer", "null"]
+    },
+    "source": {
+      "$ref": "/common#/$defs/text"
+    }
+  },
+  "required": ["departuresInYear", "year", "source"],
+  "unevaluatedProperties": false
+}

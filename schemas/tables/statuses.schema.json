@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/tables/statuses",
+  "description": "One status of a player or an airline",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "getsPlace": {
+      "type": "boolean"
+    },
+    "isInShares": {
+      "type": "boolean"
+    },
+    "isUsedForTier": {
+      "type": "boolean"
+    },
+    "location": {
+      "enum": ["allPages", "airlineAndPlayerPages", "removedAirlinesPage"]
+    },
+    "color": {
+      "$ref": "/common#/$defs/color"
+    }
+  },
+  "required": ["sequence", "getsPlace", "isInShares", "isUsedForTier", "location", "color"],
+  "unevaluatedProperties": false
+}

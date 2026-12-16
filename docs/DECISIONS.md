@@ -1,0 +1,30 @@
+# Decisions: staff register
+
+This document gives each decision of the owner, its date, and the text from the owner. The specification gives the result. If a decision changes, add a new decision and write which decision it replaces. Do not change the previous decision.
+
+| Number | Date | Decision | Text from the owner |
+|---|---|---|---|
+| D1 | 2026-12-15 | A submission is voluntary. It makes or changes the profile and gives a rating. | "players voluntarily submitting their airlines or companies to the dashboard or management system for evaluation" |
+| D2 | 2026-12-15 | There are no limits on the growth of an airline. | "nor do we want to necessarily put hard limits on their growth or size, but it should absolutely affect their 'rating'" |
+| D3 | 2026-12-15 | The dimensions of an airline are not good or bad. Growth without a good cause is bad. | "Growth for the sake of growth is the ideology of cancer. But this also doesn't mean that small airlines are inherently good either." |
+| D4 | 2026-12-15 | Claude does the evaluation with its judgment. | "not a purely mechanical lookup or database process but an actual critical, objective, and intelligent output by our AI systems" |
+| D5 | 2026-12-15 | Claude examines the airline without a comparison first. Then, Claude compares it with all other airlines and keeps the result in a standard format. | "updates/stores the airline's information an rating in a standardized way within the system" |
+| D6 | 2026-12-15 | The staff do not record each route. TAS examines the range and the airports. | "TAS actually does gate things like aircraft range" |
+| D7 | 2026-12-15 | Clipper status applies to players, and ratings apply to airlines. Privileges and reputation are the primary tools of the staff. | "Clipper status tier belongs to players, not to airlines. Airlines get ratings, essentially." |
+| D8 | 2026-12-15 | The register contains operational data, ratings, and statuses. It does not contain stories and does not use data from other systems of the players. | "We do not necessarily want or need to implement anything from the Wiki into the dashboard" |
+| D9 | 2026-12-15 | A rating is a letter and a place. | "Letter and place" |
+| D10 | 2026-12-15 | Players send submissions on Discord at this time. Thus, the project uses only GitHub and has no server. | "Discord for now" |
+| D11 | 2026-12-15 | Claude finds the changes from the last submission. The player does not write them. | "It would be better if Claude sessions can compare updated forms against the ones on file" |
+| D12 | 2026-12-15 | Each mechanic and each theme can change without damage to other parts. The data and the code are in STE. | "Data shouldn't touch other data, data should be hygienic and single-sources and canonical and highly organized/structured." |
+| D13 | 2026-12-15 | The staff can mark players and airlines as ACTIVE or INACTIVE. | "the ability to mark which companies and users were active and which were not" |
+| D14 | 2026-12-15 | Only the owner and the Claude of the owner change the code. Other staff members add records. | "you and I would probably be the only ones really changing the actual underlying code" |
+| D15 | 2026-12-15 | The records are JSON. The dashboard uses TypeScript, React, Vite, and MapLibre. | "I totally agree with JSON." "Yes, go with those" |
+| D16 | 2026-12-15 | Clipper status gives the maximum number of airlines. Each player starts with one. | "Everyone starts with 1. The next highest tier would get you 2." |
+| D17 | 2026-12-15 | All airlines of the player must have a rating of A or better. | "Should be rated A or above." |
+| D18 | 2026-12-15 | An airline can become INACTIVE, and the staff can subsequently remove it. | "Airlines go inactive or are removed from roleplay over time if there are extended periods of inactivity, neglect, or if a player's rating goes down." |
+| D19 | 2026-12-15 | A low rating is not a sufficient cause to make the only airline of a player INACTIVE. | "No, they keep it" |
+| D20 | 2026-12-15 | The first submission of a new player is also the application. | "Yes, one form" |
+| D21 | 2026-12-15 | The register uses only the hubs and primary bases that the players give. The shares and the congestion come from all their submissions. | "we can probably just include people's self-attested hubs or major operating bases" |
+| D22 | 2026-12-15 | The specification is approved. The project is made from it. | "Yes, approve it" |
+| D23 | 2026-12-15 | The name of the repository is `wp-tas-global-management`. The letters "wp" are for the world, WorldPort, and "tas" is for the game. | "let's make it 'wp-tas-global-management' instead" |
+| D24 | 2026-12-15 | Ajv compares the files with their schemas. Biome examines the format and the code. | "Add both" |

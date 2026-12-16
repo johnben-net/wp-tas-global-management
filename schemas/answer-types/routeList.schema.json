@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/answer-types/routeList",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "fromAirportId": {
+        "type": "string",
+        "refersTo": "airports"
+      },
+      "toAirportId": {
+        "type": "string",
+        "refersTo": "airports"
+      },
+      "service": {
+        "$ref": "/common#/$defs/service"
+      }
+    },
+    "required": ["fromAirportId", "toAirportId", "service"],
+    "additionalProperties": false
+  }
+}

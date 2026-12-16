@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/tables/staff",
+  "description": "One staff member",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "discordName": {
+      "$ref": "/common#/$defs/text"
+    },
+    "gitHubAccount": {
+      "$ref": "/common#/$defs/text"
+    },
+    "playerId": {
+      "type": ["string", "null"],
+      "refersTo": "players"
+    },
+    "isOwner": {
+      "type": "boolean"
+    }
+  },
+  "required": ["discordName", "gitHubAccount", "playerId", "isOwner"],
+  "unevaluatedProperties": false
+}

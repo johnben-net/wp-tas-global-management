@@ -1,0 +1,330 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { checkRegister } from '../src/model/register-checks.ts';
+import type { Files } from '../src/model/types.ts';
+import {
+  add,
+  type Data,
+  EVALUATION,
+  edit,
+  evaluation,
+  SUBMISSION,
+  sampleFiles,
+  sendFrom,
+  submission,
+} from './sample.ts';
+
+const BEFORE = sampleFiles();
+const BO = 'records/players/bo.json';
+const AUDIT = 'records/audits/ubn-gru.json';
+
+const send = (after: Files, account = 'pat-account', before = BEFORE) =>
+  sendFrom(before, after, account);
+
+const newChange = (id: Data, staffId = 'pat') => ({
+  ...id,
+  at: '2026-12-20T10:00Z',
+  staffId,
+  cause: 'Sample cause',
+});
+const newAirline = (id: string, playerId: string): Data => ({
+  schemaVersion: 1,
+  id,
+  playerId,
+  startDate: '2026-12-20',
+  statusChanges: [newChange({ statusId: 'active' })],
+});
+
+test('a staff member can add the application of a new player', () => {
+  const sent = submission('new-air', '2026-12-20T09:00Z');
+  const areas = ['scale', 'network', 'fleet', 'world'];
+  const records: Readonly<Record<string, Data>> = {
+    'records/players/new.json': {
+      ...JSON.parse(BEFORE.get(BO) ?? ''),
+      id: 'new',
+      discordName: 'new',
+      startDate: '2026-12-20',
+      statusChanges: [newChange({ statusId: 'active' })],
+      tierChanges: [newChange({ tierId: 'noClipper' })],
+    },
+    'records/airlines/new-air.json': newAirline('new-air', 'new'),
+    'records/submissions/new-air/20261220t0900.json': sent,
+    'records/evaluations/new-air/20261220t1200.json': evaluation(
+      'new-air',
+      sent.id,
+      '2026-12-20T12:00Z',
+      areas,
+    ),
+    'records/alliances/new-sky.json': {
+      schemaVersion: 1,
+      id: 'new-sky',
+      name: 'New Sky',
+      startDate: '2026-12-20',
+      playerId: 'new',
+    },
+  };
+  const after = Object.entries(records).reduce(
+    (files, [path, record]) => add(files, path, record),
+    BEFORE,
+  );
+  assert.deepEqual(checkRegister(after), []);
+  assert.deepEqual(send(after), []);
+});
+
+test('a staff member can add records until their end date', () => {
+  const rename = (files: Files) => edit(files, BO, (player) => (player.discordName = 'bo-2'));
+  const withEnd = (endDate: string) =>
+    edit(BEFORE, 'tables/staff.json', (table) => (table.rows[1].endDate = endDate));
+  const later = withEnd('2027-06-30');
+  assert.deepEqual(send(rename(later), 'pat-account', later), []);
+  const stopped = withEnd('2026-12-31');
+  assert.match(send(rename(stopped), 'pat-account', stopped).join(), /not a staff member/);
+});
+
+test('a staff member can add a submission and its evaluation', () => {
+  const sent = submission('steppe-air', '2026-12-20T09:00Z');
+  const accepted = evaluation('steppe-air', sent.id, '2026-12-20T12:00Z', [
+    'scale',
+    'growth',
+    'network',
+    'fleet',
+    'world',
+  ]);
+  const after = add(
+    add(BEFORE, 'records/submissions/steppe-air/20261220t0900.json', sent),
+    'records/evaluations/steppe-air/20261220t1200.json',
+    accepted,
+  );
+  assert.deepEqual(checkRegister(after), []);
+  assert.deepEqual(send(after), []);
+});
+
+test('a staff member can add a status change, a Discord name, and a row to `timeAway`', () => {
+  const after = edit(BEFORE, BO, (player) => {
+    player.statusChanges.push(newChange({ statusId: 'inactive' }));
+    player.discordName = 'bo-2';
+    player.timeAway.push({ startDate: '2026-12-20', endDate: null });
+  });
+  assert.deepEqual(send(after), []);
+});
+
+test('a staff member can complete an audit that a different staff member started', () => {
+  const result = { decision: 'notRealistic', cause: 'No demand', at: '2026-12-20T10:00Z' };
+  const after = edit(BEFORE, AUDIT, (audit) => (audit.result = { ...result, staffId: 'pat' }));
+  assert.deepEqual(send(after), []);
+  const again = edit(after, AUDIT, (audit) => (audit.result.decision = 'realistic'));
+  assert.deepEqual(send(again, 'pat-account', after), ['result: You cannot change this field.']);
+});
+
+const REFUSED: readonly [name: string, after: Files, account: string, message: RegExp][] = [
+  ['a person who is not staff', edit(BEFORE, BO, (p) => (p.discordName = 'x')), 'x', /not a staff/],
+  [
+    'a person who adds their name to the staff table',
+    edit(BEFORE, 'tables/staff.json', (table) =>
+      table.rows.push({ ...table.rows[1], id: 'new', gitHubAccount: 'new-account' }),
+    ),
+    'new-account',
+    /not a staff/,
+  ],
+  [
+    'a change to a table',
+    edit(BEFORE, 'tables/letters.json', (table) => (table.rows[3].sufficientForClipper = true)),
+    'pat-account',
+    /Only the owner/,
+  ],
+  [
+    'a change to a previous submission',
+    edit(BEFORE, SUBMISSION, (record) => (record.answers.totalRoutes = 9)),
+    'pat-account',
+    /answers: You cannot change/,
+  ],
+  [
+    'a change to a previous evaluation',
+    edit(BEFORE, EVALUATION, (record) => (record.letter.letterId = 'letterD')),
+    'pat-account',
+    /letter: You cannot change/,
+  ],
+  [
+    'a change to a previous status change',
+    edit(BEFORE, BO, (player) => (player.statusChanges[0].cause = 'Other')),
+    'pat-account',
+    /previous item/,
+  ],
+  [
+    'a different player for an airline',
+    edit(BEFORE, 'records/airlines/steppe-air.json', (airline) => (airline.playerId = 'kim')),
+    'pat-account',
+    /playerId: You cannot change/,
+  ],
+  [
+    'a different start date',
+    edit(BEFORE, BO, (player) => (player.startDate = '2020-01-01')),
+    'pat-account',
+    /startDate: You cannot change/,
+  ],
+  [
+    'a record that is not there',
+    new Map([...BEFORE].filter(([path]) => path !== AUDIT)),
+    'pat-account',
+    /cannot remove a record/,
+  ],
+  [
+    'the name of a different staff member',
+    edit(BEFORE, BO, (player) =>
+      player.statusChanges.push(newChange({ statusId: 'inactive' }, 'kim')),
+    ),
+    'pat-account',
+    /does not agree with the GitHub account/,
+  ],
+  [
+    'a staff member who changes their tier',
+    edit(BEFORE, 'records/players/kim.json', (player) =>
+      player.tierChanges.push(newChange({ tierId: 'clipperGold' }, 'kim')),
+    ),
+    'kim-account',
+    /about your status/,
+  ],
+  [
+    'a staff member who adds a submission for their airline',
+    add(
+      BEFORE,
+      'records/submissions/kim-air/20261220t0900.json',
+      submission('kim-air', '2026-12-20T09:00Z', 'kim'),
+    ),
+    'kim-account',
+    /about your status/,
+  ],
+  [
+    'an evaluation that replaces a previous evaluation with a new name',
+    add(
+      new Map([...BEFORE].filter(([path]) => path !== EVALUATION)),
+      'records/evaluations/steppe-air/20261216t1201.json',
+      evaluation('steppe-air', 'steppe-air-20261216t0900', '2026-12-16T12:01Z', ['scale']),
+    ),
+    'pat-account',
+    /cannot remove a record/,
+  ],
+  [
+    'a time after the time of the check',
+    edit(BEFORE, BO, (player) =>
+      player.statusChanges.push({
+        ...newChange({ statusId: 'inactive' }),
+        at: '2099-01-01T00:00Z',
+      }),
+    ),
+    'pat-account',
+    /after the time of the check/,
+  ],
+  [
+    'a new player who starts with a high tier',
+    add(BEFORE, 'records/players/new.json', {
+      ...JSON.parse(BEFORE.get(BO) ?? ''),
+      id: 'new',
+      discordName: 'new',
+      tierChanges: [newChange({ tierId: 'clipperPlatinum' })],
+      statusChanges: [newChange({ statusId: 'active' })],
+    }),
+    'pat-account',
+    /tierChanges: A new record must have only one change, "noClipper"/,
+  ],
+  [
+    'a new airline that starts INACTIVE',
+    add(BEFORE, 'records/airlines/new-air.json', {
+      ...newAirline('new-air', 'bo'),
+      statusChanges: [newChange({ statusId: 'inactive' })],
+    }),
+    'pat-account',
+    /only one change, "active"/,
+  ],
+  [
+    'a staff member who adds a player record with their Discord name',
+    add(BEFORE, 'records/players/new.json', {
+      ...JSON.parse(BEFORE.get(BO) ?? ''),
+      id: 'new',
+      discordName: 'PAT',
+    }),
+    'pat-account',
+    /about your status/,
+  ],
+  [
+    'a new airline above the maximum',
+    add(BEFORE, 'records/airlines/new-air.json', newAirline('new-air', 'bo')),
+    'pat-account',
+    /2 airlines, and the maximum is 1/,
+  ],
+  [
+    'an INACTIVE airline that becomes ACTIVE above the maximum',
+    edit(BEFORE, 'records/airlines/old-air.json', (airline) =>
+      airline.statusChanges.push(newChange({ statusId: 'active' })),
+    ),
+    'pat-account',
+    /2 airlines, and the maximum is 1/,
+  ],
+];
+
+for (const [name, after, account, message] of REFUSED) {
+  test(`stops ${name}`, () => {
+    const messages = send(after, account);
+    assert.ok(
+      messages.some((text) => message.test(text)),
+      `${message} is not in: ${messages.join(' | ') || 'no problems'}`,
+    );
+  });
+}
+
+test('a player with Clipper Silver can have 2 airlines', () => {
+  const after = add(BEFORE, 'records/airlines/kim-two.json', newAirline('kim-two', 'kim'));
+  assert.deepEqual(send(after), []);
+});
+
+const OVER = ['new-air', 'third-air'].reduce(
+  (files, id) => add(files, `records/airlines/${id}.json`, newAirline(id, 'bo')),
+  BEFORE,
+);
+
+test('a player can go from 3 airlines to 2, although the maximum is 1', () => {
+  const after = edit(OVER, 'records/airlines/new-air.json', (airline) =>
+    airline.statusChanges.push(newChange({ statusId: 'inactive' })),
+  );
+  assert.deepEqual(send(after, 'pat-account', OVER), []);
+});
+
+test('stops a player who becomes ACTIVE again with too many airlines', () => {
+  const away = edit(OVER, BO, (player) =>
+    player.statusChanges.push(newChange({ statusId: 'inactive' })),
+  );
+  const after = edit(away, BO, (player) =>
+    player.statusChanges.push(newChange({ statusId: 'active' })),
+  );
+  assert.deepEqual(send(after, 'pat-account', away), [
+    'The player has 3 airlines, and the maximum is 1.',
+  ]);
+});
+
+test('the owner can correct a previous record', () => {
+  const after = edit(BEFORE, SUBMISSION, (record) => (record.answers.totalRoutes = 9));
+  assert.deepEqual(send(after, 'Owner-Account'), []);
+});
+
+test('stops a new airline that replaces an airline of a player above the maximum', () => {
+  const start = add(BEFORE, 'records/airlines/new-air.json', newAirline('new-air', 'bo'));
+  const without = edit(start, 'records/airlines/new-air.json', (airline) =>
+    airline.statusChanges.push(newChange({ statusId: 'inactive' })),
+  );
+  const after = add(without, 'records/airlines/third-air.json', newAirline('third-air', 'bo'));
+  assert.deepEqual(send(after, 'pat-account', start), [
+    'The player has 2 airlines, and the maximum is 1.',
+  ]);
+});
+
+test('a staff member can complete a row of `timeAway`, but cannot change its start', () => {
+  const start = edit(BEFORE, BO, (player) =>
+    player.timeAway.push({ startDate: '2026-12-20', endDate: null }),
+  );
+  const complete = edit(start, BO, (player) => (player.timeAway[0].endDate = '2026-12-28'));
+  assert.deepEqual(send(complete, 'pat-account', start), []);
+  const different = edit(start, BO, (player) => (player.timeAway[0].startDate = '2026-12-01'));
+  assert.match(send(different, 'pat-account', start).join(), /previous item/);
+  const removed = edit(start, BO, (player) => (player.timeAway = []));
+  assert.match(send(removed, 'pat-account', start).join(), /previous item/);
+});

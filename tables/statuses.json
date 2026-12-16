@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "active",
+      "label": "ACTIVE",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 10,
+      "getsPlace": true,
+      "isInShares": true,
+      "isUsedForTier": true,
+      "location": "allPages",
+      "color": "green"
+    },
+    {
+      "id": "inactive",
+      "label": "INACTIVE",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 20,
+      "getsPlace": false,
+      "isInShares": false,
+      "isUsedForTier": false,
+      "location": "airlineAndPlayerPages",
+      "color": "gray"
+    },
+    {
+      "id": "removed",
+      "label": "REMOVED",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "sequence": 30,
+      "getsPlace": false,
+      "isInShares": false,
+      "isUsedForTier": false,
+      "location": "removedAirlinesPage",
+      "color": "brown"
+    }
+  ]
+}

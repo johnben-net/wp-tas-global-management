@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/records/alliances",
+  "description": "One alliance",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "/common#/$defs/recordId"
+    },
+    "name": {
+      "$ref": "/common#/$defs/text"
+    },
+    "startDate": {
+      "$ref": "/common#/$defs/date"
+    },
+    "playerId": {
+      "type": "string",
+      "refersTo": "players"
+    }
+  },
+  "required": ["schemaVersion", "id", "name", "startDate", "playerId"],
+  "additionalProperties": false
+}

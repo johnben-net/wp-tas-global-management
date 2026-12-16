@@ -1,0 +1,509 @@
+# Specification: staff register
+
+This document gives the contents and the operation of the register. `docs/DECISIONS.md` gives the cause of each decision. `docs/BACKLOG.md` gives the subsequent work. At this time, the register has its tables, its record formats, and its checks. It has no records and no dashboard.
+
+The owner approved this specification on December 15, 2026. The text **(proposal)** shows a first value. The staff use it, and the owner can change it after the first evaluations.
+
+## 1. Function
+
+The name of the role-play world is WorldPort. The players use The Airline Simulator (TAS) for it. TAS does not include full finances or limits on demand. TAS does not prevent a route, a network, or an airline that is not realistic. Before the register, the staff corrected this problem manually on Discord.
+
+The register has these functions:
+
+- Keep one profile of each airline and each player.
+- Give each airline a rating for its realism.
+- Show the Clipper status of each player and its privileges.
+- Show the world on maps and charts.
+- Give the Claude of each staff member the same data about the world.
+
+The register does not contain the story of an airline. The register does not prevent the growth of an airline.
+
+## 2. Glossary
+
+The documents, the data, the code, and the dashboard use these names.
+
+| Name | Definition |
+|---|---|
+| Player | A person who has one or more airlines in the role-play |
+| Airline | One airline of one player |
+| Submission | The answers of a player to the form, on one date |
+| Evaluation | The result when Claude examines one submission and a staff member accepts it |
+| Area | One part of an evaluation, for example the fleet |
+| Letter | The result of an evaluation. Section 4.3 gives the letters. |
+| Place | The position of an airline in the sequence of all airlines |
+| Rating | The letter and the place |
+| Clipper status | The membership of a player. It has tiers. |
+| Tier | One level of Clipper status |
+| Counted airline | An airline with a status that is used for the tier. Section 4.4 gives these statuses. |
+| Privilege | An item that a tier lets a player do |
+| Status | ACTIVE, INACTIVE, or REMOVED |
+| Hub | An airport that the player gives as a hub or a primary base of the airline |
+| Movement | One take-off or one landing |
+| Audit | The record when Claude or the staff examine one questionable route |
+| World rule | A rule of a country or an airport in the role-play |
+| Register | All the tables and records in the repository |
+| Dashboard | The pages that show the register |
+
+All daily numbers are for one day in the game. One day on the calendar is one week in the game. All months are calendar months.
+
+## 3. Structure of the repository
+
+The name of the repository is `wp-tas-global-management`.
+
+| Folder | Contents | Changed by |
+|---|---|---|
+| `records/` | Players, airlines, submissions, evaluations, audits, and alliances | Staff members |
+| `tables/` | The mechanics: form, areas, letters, statuses, tiers, privileges, limits, staff, and labels | Owner |
+| `world/` | Countries, airports, aircraft types, and world rules | Owner |
+| `schemas/` | One schema for each record type and each table | Owner |
+| `.github/workflows/` | The procedures that GitHub does automatically | Owner |
+| `.claude/skills/` | One instruction file for each procedure in section 7 | Owner |
+| `src/` | The code, in layers | Owner |
+| `tools/` | The software that reads the files and does the checks | Owner |
+| `tests/` | The tests and their sample data | Owner |
+| `docs/` | The documents | Owner |
+
+All records and tables are JSON files. Each file has a version number, `schemaVersion`. Each table and each record type has its version, and one can change without the others.
+
+## 4. Tables
+
+Each row in a table has an identifier, a label, a start date, and an end date. The end date is empty while the row is in use. The row does not apply on its end date. The identifier of a row contains only letters and numbers, for example `clipperSilver`. The code uses the properties of a row and does not contain its identifier. If a row has a color on the dashboard, the row gives the name of a color from section 8.1.
+
+### 4.1 Form
+
+Each row is one question. The register makes the Discord form from this table. The column "Use" tells the code the function of the answer.
+
+| Identifier | Label | Type | Use | Necessary |
+|---|---|---|---|---|
+| `discordName` | Discord name | Text | Player name | Yes |
+| `airlineName` | Airline name | Text | Airline name | Yes |
+| `airlineCodes` | Airline codes | Text | Airline codes | Yes |
+| `country` | Country | Country | Country | Yes |
+| `fleet` | Aircraft, with the number of each type | Aircraft list | Fleet | Yes |
+| `hubs` | Hubs and primary bases, with the daily movements at each one | Hub list | Hubs | Yes |
+| `totalRoutes` | Total number of routes | Number | Routes | Yes |
+| `alliance` | Alliance | Alliance | Alliance | No |
+| `parentCompany` | Parent company | Text | Show only | No |
+| `routeList` | Full route list | Route list | Route list | No |
+
+- Each type has one schema in `schemas/answer-types/` that examines its answers, and one module that shows them.
+- The answer with the use "Player name" goes into the player record. All other answers go into the submission.
+- A new question usually has the use "Show only". Claude and the dashboard show its answer, and no code changes.
+- If a question that was not necessary becomes necessary, make a new row.
+
+### 4.2 Areas
+
+| Identifier | Claude examines |
+|---|---|
+| `scale` | If the market and the fleet are sufficient for the network, the hubs, and the market share |
+| `growth` | The changes from the last submission, and if there is a good cause for them in the market or in the role-play |
+| `network` | The passenger or cargo demand for the routes, and the function of each hub |
+| `fleet` | The number of aircraft types, and their relation to the network |
+| `world` | Traffic rights, world rules, and the data of the other airlines |
+
+The property `needsPreviousSubmission` tells Claude to give no letter to this area if the airline has no previous submission. Only `growth` has this property.
+
+### 4.3 Letters
+
+The definitions and the last column are a **(proposal)**.
+
+| Letter | Sequence | Definition | Sufficient for Clipper status | Sufficient for a new airline |
+|---|---|---|---|---|
+| A | 10 | The airline is realistic. Its network, fleet, and growth have good causes. | Yes | Yes |
+| B | 20 | The airline is realistic, but has some small problems. | No | Yes |
+| C | 30 | The airline has large problems that the player must correct. | No | Yes |
+| D | 40 | The airline is not realistic. | No | No |
+
+The sequence numbers have space between them for new letters. An A is not a reward for a large airline. A small airline with a good network can get an A.
+
+### 4.4 Statuses
+
+| Status | Sequence | Gets a place | Is in market shares and congestion | Is used for the tier and the maximum number | Location on the dashboard |
+|---|---|---|---|---|---|
+| ACTIVE | 10 | Yes | Yes | Yes | All pages |
+| INACTIVE | 20 | No | No | No | The airline page and the player page |
+| REMOVED | 30 | No | No | No | The page of removed airlines |
+
+### 4.5 Tiers
+
+The maximum numbers and the necessary ratings are decisions. The other conditions are a **(proposal)**.
+
+| Tier | Sequence | Maximum number of airlines | All ratings must be sufficient | ACTIVE months | Condition that the staff examine |
+|---|---|---|---|---|---|
+| No Clipper status | 0 | 1 | No | 0 | None |
+| Clipper Silver | 10 | 2 | Yes | 1 | The player participates in the role-play |
+| Clipper Gold | 20 | 3 | Yes | 3 | The player participates frequently |
+| Clipper Platinum | 30 | 4 | Yes | 6 | The player helps other players or makes events |
+
+### 4.6 Privileges
+
+All privileges are a **(proposal)**. A tier also has the privileges of the tiers before it. The maximum number of airlines is in the tier table.
+
+| Tier | Privileges |
+|---|---|
+| Clipper Silver | A badge on the dashboard, a role on Discord, and evaluations before players without Clipper status |
+| Clipper Gold | Can start an alliance, can recommend world events, and is first when 2 players want the same airport with congestion |
+| Clipper Platinum | Can operate world events, can give recommendations about new rules, and can help the staff with new players |
+
+### 4.7 Limits
+
+All limits are a **(proposal)**.
+
+| Identifier | Value | Function |
+|---|---|---|
+| `ratingMonths` | 3 | After this time without a new submission, a rating is OUT OF DATE |
+| `correctionMonths` | 1 | The time that a player has to correct a problem |
+| `removalMonths` | 3 | The time from INACTIVE until the staff can remove an airline |
+
+### 4.8 Staff and labels
+
+- **Staff:** one row for each staff member, with the GitHub account and the Discord name. If the staff member is also a player, the row has the identifier of the player.
+- **Labels:** all the text that the dashboard shows and that is not in a different table.
+
+## 5. Records
+
+An identifier contains only small letters, numbers, and hyphens. It does not change. Each time is in Coordinated Universal Time (UTC).
+
+The schema of each record tells the checks which fields refer to other items and which fields can change. A field cannot change if its schema does not tell this. A new record type is one new schema.
+
+The identifier of a submission or an evaluation is the airline and the time, for example `steppe-air-20261215t1430`. A submission uses `sentAt`, and an evaluation uses `acceptedAt`. Thus, an airline can have more than one on the same day.
+
+### 5.1 Player
+
+Location: `records/players/<player>.json`
+
+| Field | Contents |
+|---|---|
+| `id` | The identifier of the player |
+| `discordName` | The Discord name |
+| `startDate` | The date when the player started in the role-play |
+| `statusChanges` | A sequence of changes: status, time, staff member, and cause |
+| `tierChanges` | A sequence of changes: tier, time, staff member, and cause |
+| `timeAway` | Start date and end date of each time when the player told the staff before they stopped. The end date is empty until the player comes back. A staff member can add the end date, but cannot change the other data. |
+
+The last change in a sequence is the applicable one. Do not change or remove the previous changes. A new player starts with 2 changes: ACTIVE, and the tier with the sequence number 0. A new airline starts with ACTIVE.
+
+### 5.2 Airline
+
+Location: `records/airlines/<airline>.json`
+
+| Field | Contents |
+|---|---|
+| `id` | The identifier of the airline |
+| `playerId` | The player of the airline |
+| `startDate` | The date when the airline started in the role-play |
+| `statusChanges` | A sequence of changes: status, time, staff member, and cause |
+
+The name, the country, the hubs, and the fleet are not in this record. They are in the submissions.
+
+### 5.3 Submission
+
+Location: `records/submissions/<airline>/<time>.json`
+
+| Field | Contents |
+|---|---|
+| `id` | The airline and the time |
+| `airlineId` | The airline |
+| `sentAt` | The time when the player sent the form |
+| `staffId` | The staff member who added the submission |
+| `answers` | The answer to each question, with the identifier of the question |
+
+### 5.4 Evaluation
+
+Location: `records/evaluations/<airline>/<time>.json`
+
+| Field | Contents |
+|---|---|
+| `id` | The airline and the time |
+| `submissionId` | The submission that Claude examined |
+| `acceptedAt` | The time when the staff member accepted the evaluation |
+| `staffId` | The staff member who accepted it |
+| `areas` | For each area: the letter and its cause |
+| `letter` | The letter of the airline and its cause |
+| `position` | `afterAirlineId`, the airline immediately before this airline in the sequence, and the cause. If this airline is the first with its letter, `afterAirlineId` is empty. |
+| `comparison` | The equivalent airlines, and the differences |
+| `nextSteps` | The changes that can increase the rating |
+| `missingData` | The data that the player did not give or that Claude did not find |
+| `sources` | The name, the address, and the date of each source |
+
+### 5.5 Audit
+
+Location: `records/audits/<audit>.json`
+
+| Field | Contents |
+|---|---|
+| `id` | The identifier of the audit |
+| `airlineId` | The airline |
+| `fromAirportId`, `toAirportId`, `service` | The route, and if it is for passengers or cargo |
+| `question` | The cause of the audit |
+| `startedAt`, `staffId` | The time and the staff member |
+| `result` | Realistic or not realistic, with the cause, the time, and the staff member. This field is empty until the audit stops. |
+
+### 5.6 Alliance
+
+Location: `records/alliances/<alliance>.json`
+
+The record has the identifier, the name, the start date, and the player who started the alliance. The airlines of an alliance come from their last submissions.
+
+### 5.7 World data
+
+| Table | Fields | Source |
+|---|---|---|
+| Countries | Code, name, departures in one year, and the year | World Bank, registered carrier departures |
+| Airports | Code, name, country, position, daily movement capacity, and the date | OurAirports for the position. The daily average of real movements for the capacity. |
+| Aircraft types | Code, name, and passenger or cargo | The manufacturer |
+| World rules | Countries, airports, text, start date, and end date | The staff |
+
+The owner can replace the capacity of an airport. If there is no source for a capacity, the dashboard shows "Not given" and does not calculate the congestion.
+
+## 6. Calculated values
+
+The register does not keep these values. The model calculates them from the records, the tables, and the date. The dashboard gets the date when a person opens a page. Thus, a rating can become OUT OF DATE without a change to the repository.
+
+| Value | Procedure |
+|---|---|
+| Applicable submission | The submission of the last evaluation |
+| Applicable status | The status of the airline or the status of the player. Use the status with the larger sequence number. |
+| Fleet size | The total of the numbers in the answer with the use "Fleet" |
+| Hub status | INACTIVE if the daily movements are 0. If not, ACTIVE. |
+| Airline movements | The total of the daily movements at all hubs |
+| Airport movements | The total of the daily movements of all airlines that have a hub at the airport. The model adds the applicable submissions of these airlines. |
+| Airport share | The daily movements of the airline at the airport, divided by the airport movements |
+| Congestion | The airport movements, divided by the capacity |
+| Country share | The airline movements, divided by the real daily departures of the country. The real daily departures are the departures in one year, divided by 365. |
+| Changes | The differences between 2 submissions, for each question |
+| Time in the role-play | The time from `startDate` |
+
+- If a necessary value is missing, or if a value is divided by 0, the dashboard shows "Not given".
+- The shares and the congestion use only the hubs that the players give. The register does not calculate the movements at other airports.
+
+### 6.1 Condition of a rating
+
+- **UNRATED:** The airline has no evaluation.
+- **OUT OF DATE:** The time from the applicable submission is more than `ratingMonths`.
+- **CORRECT:** All other ratings.
+
+Only a CORRECT rating gets a place. When the model calculates a time in section 6, it does not include `timeAway`.
+
+### 6.2 Places
+
+1. Read all evaluations in the sequence of `acceptedAt`. If the times are the same, use the identifier.
+2. For each evaluation, remove the airline from its previous position.
+3. Put the airline immediately after `afterAirlineId`, with the airlines that have the same letter. If the field is empty, put the airline first.
+4. If `afterAirlineId` is not in the sequence of that letter at that time, put the airline last and add a message to the data report.
+5. After the last evaluation, remove each airline that does not get a place.
+6. Put the letters in their sequence and count the airlines. The first airline gets place 1.
+
+### 6.3 Clipper conditions
+
+For each player, the model calculates these results:
+
+- **Sufficient ratings:** The player has a minimum of one counted airline. Each counted airline has a CORRECT rating with a letter that is sufficient for Clipper status.
+- **ACTIVE months:** The time from the last change to ACTIVE or from the last change to a lower tier. Use the last of these 2 dates.
+- **Possible tier:** The highest tier with satisfactory ratings and ACTIVE months. If it is higher than the tier of the player, the staff examine the last condition in the tier table and make the decision.
+- **New airline:** The player can start a new airline if the ratings are sufficient and the number of counted airlines is less than the maximum.
+
+A player keeps a tier while the ratings are sufficient. The ACTIVE months apply only when a player gets a higher tier.
+
+### 6.4 Staff list
+
+The staff list shows the airlines and players for which a decision can be necessary. It does not include REMOVED airlines.
+
+| Cause | First step | Decision after `correctionMonths` |
+|---|---|---|
+| The rating of an ACTIVE airline is OUT OF DATE | Tell the player | Change the airline to INACTIVE |
+| The player has Clipper status, and the ratings are not sufficient | Tell the player | Change the player to the tier immediately before |
+| The player has more counted airlines than the maximum | Tell the player | The player selects the airlines that become INACTIVE |
+
+| Cause | Decision |
+|---|---|
+| An ACTIVE player has no ACTIVE airline | Change the player to INACTIVE |
+| The player is INACTIVE for more than `removalMonths` | Change the player to No Clipper status |
+| The airline is INACTIVE for more than `removalMonths` | Change the airline to REMOVED |
+| A player can get a higher tier | Examine the tier |
+| An audit has no result | Complete the audit |
+
+- The correction time starts on the date when the cause started. If the tier changed after that date, the time starts again on the date of the tier change.
+- A submission is voluntary. But an airline without new submissions becomes OUT OF DATE, and the staff can then change it to INACTIVE.
+- A low rating is not a sufficient cause to make the only airline of a player INACTIVE.
+
+## 7. Procedures for Claude
+
+Each procedure has one instruction file. Section 7 of the project rules applies to all procedures. The staff member must accept each record before Claude writes it.
+
+### 7.1 Examine a submission
+
+1. Get the newest version of the repository.
+2. Read the form. Find the player and the airline in the register.
+3. If the name of the player or the airline is not in the register, show the staff member the equivalent names. The staff member tells Claude if the item is new or has a new name.
+4. If a necessary answer is missing, tell the staff member and stop.
+5. If the player is new, also use section 7.2. If the airline is new and the player is not, also use section 7.3.
+6. Find the changes from the last submission. Show the large changes to the staff member. If the staff member knows a cause in the role-play, use it.
+7. Examine the airline without a comparison. Use the submission, the world data, and data about the real market.
+8. Compare the airline with equivalent airlines in the register and their evaluations.
+9. Give a letter and a cause to each area. Then, give the letter of the airline.
+10. Read the evaluations of the airlines with the same letter, and find the position of the airline.
+11. Show the evaluation to the staff member in the format of section 7.5.
+12. After the staff member accepts it, write the submission and the evaluation, do the checks, and send a pull request.
+
+These rules apply:
+
+- Do not use the tier of the player.
+- Do not use the dimensions of the airline as a cause. Use the market, the fleet, and the cause of the growth.
+- Do not examine the range of an aircraft or the length of a runway. TAS does this.
+- If you do not find data, write this in `missingData`.
+
+### 7.2 New player
+
+The first submission of a person is also their application. Claude does the procedure in section 7.1 and gives one of these recommendations **(proposal)**:
+
+| Recommendation | Condition | Result |
+|---|---|---|
+| Accept | The letter is sufficient for a new airline | Claude also writes the player and the airline. |
+| Change | The letter is not sufficient, but the player can correct the airline | The staff send the recommended changes to the person. |
+| Do not accept | The person does not want to obey the rules of the role-play | The staff tell the person. |
+
+The repository contains only accepted applications.
+
+### 7.3 New airline of a player
+
+Before the evaluation, Claude looks at the result "New airline" in section 6.3. If the player cannot start a new airline, Claude tells the staff member the cause and stops. The letter must be sufficient for a new airline. Claude also writes the airline.
+
+### 7.4 Other procedures
+
+| Procedure | Result |
+|---|---|
+| Examine an airline again | Claude does steps 7 to 12 with the last submission and writes only an evaluation. Use this when the letters, the areas, or the world rules change. |
+| Change a status | Claude adds one status change to a player or an airline, with the cause from the staff member. |
+| Examine a tier | Claude compares the player with the conditions and gives a recommendation. Then, Claude adds one tier change. |
+| Change the data of a player | Claude changes the Discord name or adds a row to `timeAway`. |
+| Examine a route | Claude examines one route, gives the cause, and writes the audit. |
+| Add an alliance | Claude writes the alliance. If a submission contains an alliance that is not in the register, Claude uses this procedure first. |
+| Show the staff list | Claude shows the items in section 6.4 and writes a message for each player. The staff send the messages. |
+
+### 7.5 Format of an evaluation
+
+Claude shows each evaluation in this sequence:
+
+1. The airline, the country, the fleet size, and the number of hubs
+2. The changes from the last submission
+3. A table with the area, the letter, and the cause
+4. The letter, the place, and their causes
+5. The equivalent airlines and the differences
+6. The changes that can increase the rating
+7. The missing data
+
+## 8. Dashboard
+
+All persons can open the dashboard. It does not contain private data. Each page reads only the results of the model.
+
+| Page | Contents |
+|---|---|
+| World map | All hubs on a map. The dimension of a point shows the movements, and its color shows the congestion. A person can select an airline, a country, or an airport. If an airline gave a route list, the map shows its routes. |
+| Airlines | All airlines in the sequence of their places, with the letter, the country, the player, the tier, the fleet size, the hubs, and the date. A person can find and select airlines. |
+| Airline | The profile, the hubs and their statuses, the fleet, the rating and its causes, the changes, and all previous evaluations |
+| Airports | All airports with a hub, the congestion, and the share of each airline |
+| Countries | The airlines of each country and their shares |
+| Players | Each player, the tier, the airlines, the time in the role-play, and the status |
+| Rules | The letters, the areas, the tiers, the privileges, and the form that the player can copy |
+| Staff list | The items in section 6.4, the missing data, and the data report |
+| Removed airlines | The airlines with the status REMOVED |
+
+- The first page is the world map. **(proposal)**
+- The sequence of airlines does not use their dimensions. The page does not let a person put the airlines in the sequence of fleet size.
+- Each color has a label or a symbol with the same function.
+- Each item has an address. Thus, a person can send a link to an airline on Discord.
+
+### 8.1 Themes
+
+A theme is one file that gives a value to each of these names:
+
+- Colors for the background, the text, the lines, the links, and the selected items
+- 12 colors with names. Each row of the letter, status, and tier tables selects one of them.
+- The colors for low, moderate, and high congestion
+- The type, the dimensions of the text, the space, and the shape of the corners
+- The colors of the land areas and the sea on the map
+
+A check makes sure that each theme gives all values and that a person can read the text. The first release has one light theme and one dark theme. **(proposal)**
+
+## 9. Software
+
+| Software | Function |
+|---|---|
+| TypeScript | The language of the code |
+| Node.js | Operates the checks and the tests |
+| Ajv | Compares each file with its schema |
+| Biome | Examines the format of the files and finds errors in the code |
+| React | The views |
+| Vite | Makes the dashboard from the code and the data files |
+| MapLibre | The world map. Only the pages with a map use it. |
+| Recharts **(proposal)** | The charts |
+| GitHub Actions | Does the checks and publishes the dashboard |
+| GitHub Pages | Shows the dashboard |
+
+There is no server and no database. The data files have one standard format. Thus, the project can move the data to a PostgreSQL database if this becomes necessary.
+
+## 10. How a record goes into the register
+
+Only the owner can change the repository directly. Each staff member has a copy of the repository in their GitHub account, and sends pull requests from that copy.
+
+1. Claude does the checks on the computer of the staff member. The command is `node tools/check-pull-request.ts`, with the GitHub account.
+2. Claude sends the new records in a pull request.
+3. GitHub does the checks.
+4. If the checks are satisfactory and the pull request changes only `records/`, GitHub adds the records automatically.
+5. GitHub makes the dashboard again and publishes it.
+
+If a pull request of a staff member changes a different folder, GitHub stops it. The pull request stays open, and the owner can examine it.
+
+The file `.github/workflows/records.yml` does steps 3 and 4. It can change the repository. Thus, it uses only the code from `main`, and it reads the pull request only as data. It does not use a file from the pull request before the checks are satisfactory.
+
+These checks apply to each record:
+
+- The record is a file, not a link to a different file.
+- The record agrees with its schema. Use only the questions that applied at `sentAt` and the areas that applied at `acceptedAt`.
+- Each identifier refers to an item in the register.
+- The file is in the correct location for its identifier.
+- The evaluation and its submission have the same airline.
+- The status changes and the tier changes are in the sequence of their times.
+- A record does not use a row after the end date of the row.
+- An evaluation is not before its submission. An audit result is not before the start of the audit. An end date is not before its start date.
+- The same airport or aircraft is not in a list 2 times, because the totals must count it only 1 time.
+- No table is missing.
+
+These checks also apply to a pull request of a staff member:
+
+- The GitHub account is in the staff table before the change.
+- The GitHub account agrees with `staffId` in each item that the pull request adds.
+- No item that the pull request adds is about the player or an airline of that staff member. This includes evaluations, status changes, tier changes, and audit results.
+- If a player gets a new counted airline, the number of counted airlines is not more than the maximum.
+- A new player has only the first status and the first tier. A new airline has only the first status.
+- The record shows which player it is about.
+- No time that the pull request adds is after the time of the check.
+- The pull request does not change or remove a submission, an evaluation, or an audit result.
+- The pull request does not change or remove a previous status change or tier change, a `startDate`, or a `playerId`.
+
+GitHub does the checks again if a different pull request went into the repository first. Thus, 2 staff members cannot use the same free position for an airline.
+
+Only the owner can do these tasks:
+
+- Correct an error in a previous record. The message of the commit gives the cause.
+- Add the first player record of a staff member, together with the row in the staff table. The check compares only the Discord names. Thus, a staff member can go around this rule with an incorrect name.
+- Add the initial data of the register.
+
+### 10.1 Initial data
+
+The role-play started before the register. The owner adds all players and airlines in one task. The date when the player started in the role-play goes into `startDate` and the first status change.
+
+All players start without Clipper status. Claude examines all airlines. Then, the staff give each player the tier that agrees with the conditions. The correction time for too many airlines starts on the date of the first release. **(proposal)**
+
+## 11. Errors on the dashboard
+
+The rules give the procedure for a defective record, page, and change. The dashboard shows these messages:
+
+| Condition | Message |
+|---|---|
+| A previous record does not have a field | Not given |
+| A value has no source | Not given |
+| A record is defective | The record is not on the page. The data report shows its location and the error. |
+| A page has an error | This page has an error. The other pages operate correctly. |
+| The map cannot start | The table with the same data |

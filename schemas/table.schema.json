@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/table",
+  "description": "The structure of each table file",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rows": {
+      "type": "array"
+    }
+  },
+  "required": ["schemaVersion", "rows"],
+  "additionalProperties": false
+}

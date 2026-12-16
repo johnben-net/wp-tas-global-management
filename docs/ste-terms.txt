@@ -1,0 +1,289 @@
+# STE term list for the staff register: technical nouns, technical verbs, and names that the STE dictionary does not approve.
+# One term on each line. A comment starts with "#". The checker reads this file with --terms.
+#
+# From the owner's messages of 2026-12-15
+airline
+daily
+dashboard
+demand
+fleet
+fleet size
+Fleet size
+game
+growth
+hub
+primary base
+primary bases
+market
+market share
+market shares
+real market
+scale
+congestion
+audit
+questionable
+network
+movement
+player
+rating
+realism
+repository
+role-play
+route
+staff
+staff member
+staff members
+world
+#
+# From network-board/docs (SPEC.md and DECISIONS.md), counted on 2026-12-15:
+# airline 129, owner 117, airport 110, role 47, hub 22, player 18, database 10
+airport
+owner
+role
+#
+# From airline-simulator.com (home page and FAQ), read on 2026-12-15
+day
+finance
+range
+departure
+take-off
+landing
+#
+# New terms of this project. The document tells you what each one is.
+activity
+area
+comparison
+evaluation
+format
+judgment
+participation
+letter
+place
+privilege
+profile
+realistic
+hub status
+Hub status
+rule
+private
+submission
+world rule
+World rules
+tier
+voluntary
+country
+real airline
+real airlines
+register
+route list
+Route list
+row
+table
+week
+#
+# Air transport: usual technical nouns
+cargo
+passenger
+traffic right
+traffic rights
+Traffic rights
+#
+# Documents and software: usual technical nouns
+chart
+map
+aircraft
+calendar
+design
+document
+draft
+account
+channel
+data file
+data files
+Data files
+database
+form
+line
+message
+infrastructure
+note
+server
+instructions
+project
+section
+software
+text
+access key
+access keys
+branch
+command
+email address
+path
+public repository
+parameter
+byte
+code
+code comment
+code comments
+Code comments
+commit
+computer
+dictionary
+field
+file
+files
+function
+glossary
+identifier
+instruction file
+interface
+internet
+keyboard
+label
+labels
+kind
+layer
+library
+license
+Line-Replaceable Unit
+Line-Replaceable Units
+model
+Model
+module
+page
+pages
+password
+passwords
+Language
+programming language
+proposal
+publish
+publishes
+pull request
+pull requests
+record type
+schema
+schemas
+screen reader
+session
+subscription
+specification
+STE checker
+STE dictionary
+term
+terms
+approved words
+telephone
+theme
+Theme
+version
+view
+View
+address
+application
+applications
+average
+background
+column
+corner
+corners
+dark theme
+definition
+Definition
+folder
+hyphens
+land areas
+link
+links
+sea
+year
+#
+# From the specification: names of values, pages, and sources
+airport share
+country share
+Airport share
+Country share
+share
+shares
+staff list
+Staff list
+list
+Parent company
+Staff members
+manufacturer
+runway
+real data
+real movements
+real daily departures
+Coordinated Universal Time
+OurAirports
+World Bank
+registered carrier departures
+#
+# From the owner's message of 2026-12-15 on changes to the form, ratings, and appearance
+mechanic
+question
+questions
+Questions
+answer
+recommendation
+status
+Discord name
+personal data
+picture
+Personal data
+real name
+real world
+#
+# From the owner's message of 2026-12-15 on tiers and reputation
+alliance
+badge
+event
+events
+membership
+month
+months
+participate
+participates
+world event
+world events
+parent company
+story
+behavior
+operational
+reputation
+reward
+#
+# Names
+Clipper
+Clipper status
+Clipper Silver
+Clipper Gold
+Clipper Platinum
+FedEx
+Shenzhen
+Memphis
+Mongolia
+Brazil
+Claude
+Discord
+GitHub
+GitHub Pages
+PostgreSQL
+GitHub Actions
+Actions settings
+Git
+Git tree
+Node.js
+Biome
+JSON
+Ajv
+TypeScript
+React
+Vite
+MapLibre
+Recharts
+Simplified Technical English
+Issue 9
+The Airline Simulator
+WorldPort

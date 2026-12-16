@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/records/audits",
+  "description": "The audit of one route",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "/common#/$defs/recordId"
+    },
+    "airlineId": {
+      "type": "string",
+      "refersTo": "airlines"
+    },
+    "fromAirportId": {
+      "type": "string",
+      "refersTo": "airports"
+    },
+    "toAirportId": {
+      "type": "string",
+      "refersTo": "airports"
+    },
+    "service": {
+      "$ref": "/common#/$defs/service"
+    },
+    "question": {
+      "$ref": "/common#/$defs/text"
+    },
+    "startedAt": {
+      "$ref": "/common#/$defs/time"
+    },
+    "staffId": {
+      "type": "string",
+      "refersTo": "staff"
+    },
+    "result": {
+      "type": ["object", "null"],
+      "properties": {
+        "decision": {
+          "enum": ["realistic", "notRealistic"]
+        },
+        "cause": {
+          "$ref": "/common#/$defs/text"
+        },
+        "at": {
+          "$ref": "/common#/$defs/time"
+        },
+        "staffId": {
+          "type": "string",
+          "refersTo": "staff"
+        }
+      },
+      "required": ["decision", "cause", "at", "staffId"],
+      "additionalProperties": false,
+      "change": "once"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "airlineId",
+    "fromAirportId",
+    "toAirportId",
+    "service",
+    "question",
+    "startedAt",
+    "staffId",
+    "result"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/world/airports",
+  "description": "One airport",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "countryId": {
+      "type": "string",
+      "refersTo": "countries"
+    },
+    "latitude": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitude": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "dailyCapacity": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "capacityDate": {
+      "anyOf": [
+        {
+          "$ref": "/common#/$defs/date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source": {
+      "$ref": "/common#/$defs/text"
+    }
+  },
+  "required": ["countryId", "latitude", "longitude", "dailyCapacity", "capacityDate", "source"],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/records/evaluations",
+  "description": "The evaluation of one submission",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "/common#/$defs/recordId"
+    },
+    "submissionId": {
+      "type": "string",
+      "refersTo": "submissions"
+    },
+    "acceptedAt": {
+      "$ref": "/common#/$defs/time"
+    },
+    "staffId": {
+      "type": "string",
+      "refersTo": "staff"
+    },
+    "areas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "areaId": {
+            "type": "string",
+            "refersTo": "areas"
+          },
+          "letterId": {
+            "type": "string",
+            "refersTo": "letters"
+          },
+          "cause": {
+            "$ref": "/common#/$defs/text"
+          }
+        },
+        "required": ["areaId", "letterId", "cause"],
+        "additionalProperties": false
+      }
+    },
+    "letter": {
+      "type": "object",
+      "properties": {
+        "letterId": {
+          "type": "string",
+          "refersTo": "letters"
+        },
+        "cause": {
+          "$ref": "/common#/$defs/text"
+        }
+      },
+      "required": ["letterId", "cause"],
+      "additionalProperties": false
+    },
+    "position": {
+      "type": "object",
+      "properties": {
+        "afterAirlineId": {
+          "type": ["string", "null"],
+          "refersTo": "airlines"
+        },
+        "cause": {
+          "$ref": "/common#/$defs/text"
+        }
+      },
+      "required": ["afterAirlineId", "cause"],
+      "additionalProperties": false
+    },
+    "comparison": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "airlineId": {
+            "type": "string",
+            "refersTo": "airlines"
+          },
+          "differences": {
+            "$ref": "/common#/$defs/text"
+          }
+        },
+        "required": ["airlineId", "differences"],
+        "additionalProperties": false
+      }
+    },
+    "nextSteps": {
+      "type": "array",
+      "items": {
+        "$ref": "/common#/$defs/text"
+      }
+    },
+    "missingData": {
+      "type": "array",
+      "items": {
+        "$ref": "/common#/$defs/text"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "/common#/$defs/text"
+          },
+          "address": {
+            "$ref": "/common#/$defs/text"
+          },
+          "date": {
+            "$ref": "/common#/$defs/date"
+          }
+        },
+        "required": ["name", "address", "date"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "submissionId",
+    "acceptedAt",
+    "staffId",
+    "areas",
+    "letter",
+    "position",
+    "comparison",
+    "nextSteps",
+    "missingData",
+    "sources"
+  ],
+  "additionalProperties": false
+}

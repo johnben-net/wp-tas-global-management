@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/common",
+  "description": "Parts that the other schemas use",
+  "$defs": {
+    "recordId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "tableId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9]*$|^[A-Z0-9]{2,6}$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "time": {
+      "type": "string",
+      "format": "utc-time"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "color": {
+      "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "purple",
+        "pink",
+        "brown",
+        "gray",
+        "silver",
+        "gold"
+      ]
+    },
+    "service": {
+      "enum": ["passenger", "cargo"]
+    },
+    "row": {
+      "type": "object",
+      "description": "The fields that each row of each table has",
+      "properties": {
+        "id": {
+          "$ref": "/common#/$defs/tableId"
+        },
+        "label": {
+          "$ref": "/common#/$defs/text"
+        },
+        "startDate": {
+          "$ref": "/common#/$defs/date"
+        },
+        "endDate": {
+          "anyOf": [
+            {
+              "$ref": "/common#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": ["id", "label", "startDate", "endDate"]
+    }
+  }
+}

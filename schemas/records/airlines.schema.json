@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/records/airlines",
+  "description": "One airline",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "/common#/$defs/recordId"
+    },
+    "playerId": {
+      "type": "string",
+      "refersTo": "players"
+    },
+    "startDate": {
+      "$ref": "/common#/$defs/date"
+    },
+    "statusChanges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "statusId": {
+            "type": "string",
+            "refersTo": "statuses"
+          },
+          "at": {
+            "$ref": "/common#/$defs/time"
+          },
+          "staffId": {
+            "type": "string",
+            "refersTo": "staff"
+          },
+          "cause": {
+            "$ref": "/common#/$defs/text"
+          }
+        },
+        "required": ["statusId", "at", "staffId", "cause"],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "change": "addOnly"
+    }
+  },
+  "required": ["schemaVersion", "id", "playerId", "startDate", "statusChanges"],
+  "additionalProperties": false
+}

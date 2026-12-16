@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/answer-types/hubList",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "airportId": {
+        "type": "string",
+        "refersTo": "airports"
+      },
+      "dailyMovements": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": ["airportId", "dailyMovements"],
+    "additionalProperties": false
+  },
+  "minItems": 1,
+  "uniqueField": "airportId"
+}

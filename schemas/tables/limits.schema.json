@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/tables/limits",
+  "description": "One limit",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unit": {
+      "enum": ["months"]
+    }
+  },
+  "required": ["value", "unit"],
+  "unevaluatedProperties": false
+}

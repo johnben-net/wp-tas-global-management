@@ -1,0 +1,187 @@
+// A sample register. It uses the tables and schemas of the repository, and sample players and airlines.
+
+import { checkPullRequest } from '../src/model/change-checks.ts';
+import type { Files } from '../src/model/types.ts';
+import { readFiles } from '../tools/read-files.ts';
+
+// The tests change the data before they know its type.
+// biome-ignore lint/suspicious/noExplicitAny: a test can make data that does not agree with a type.
+export type Data = any;
+
+const START = '2026-12-15';
+
+const row = (id: string, fields: object) => ({
+  id,
+  label: id,
+  startDate: START,
+  endDate: null,
+  ...fields,
+});
+const change = (field: string, id: string, at: string, staffId = 'pat') => ({
+  [field]: id,
+  at,
+  staffId,
+  cause: 'Sample cause',
+});
+
+const player = (id: string, tiers: readonly string[]) => ({
+  schemaVersion: 1,
+  id,
+  discordName: id,
+  startDate: START,
+  statusChanges: [change('statusId', 'active', '2026-12-15T10:00Z')],
+  tierChanges: tiers.map((tier, index) => change('tierId', tier, `2026-12-1${5 + index}T10:00Z`)),
+  timeAway: [],
+});
+
+const airline = (id: string, playerId: string, status = 'active') => ({
+  schemaVersion: 1,
+  id,
+  playerId,
+  startDate: START,
+  statusChanges: [change('statusId', status, '2026-12-15T10:00Z')],
+});
+
+export const submission = (airlineId: string, sentAt: string, staffId = 'pat') => ({
+  schemaVersion: 1,
+  id: `${airlineId}-${sentAt.replace(/[-:Z]/g, '').toLowerCase()}`,
+  airlineId,
+  sentAt,
+  staffId,
+  answers: {
+    airlineName: airlineId,
+    airlineCodes: 'SA / SMP',
+    country: 'MN',
+    fleet: [{ aircraftId: 'B738', number: 12 }],
+    hubs: [{ airportId: 'UBN', dailyMovements: 40 }],
+    totalRoutes: 18,
+  },
+});
+
+const area = (areaId: string) => ({ areaId, letterId: 'letterA', cause: 'Sample cause' });
+
+export const evaluation = (
+  airlineId: string,
+  submissionId: string,
+  acceptedAt: string,
+  areas: readonly string[],
+  staffId = 'pat',
+) => ({
+  schemaVersion: 1,
+  id: `${airlineId}-${acceptedAt.replace(/[-:Z]/g, '').toLowerCase()}`,
+  submissionId,
+  acceptedAt,
+  staffId,
+  areas: areas.map(area),
+  letter: { letterId: 'letterA', cause: 'Sample cause' },
+  position: { afterAirlineId: null, cause: 'Sample cause' },
+  comparison: [],
+  nextSteps: [],
+  missingData: [],
+  sources: [],
+});
+
+export const SUBMISSION = 'records/submissions/steppe-air/20261216t0900.json';
+export const EVALUATION = 'records/evaluations/steppe-air/20261216t1200.json';
+
+const DATA: Readonly<Record<string, Data>> = {
+  'world/countries.json': [
+    row('MN', { departuresInYear: 9000, year: 2025, source: 'Sample' }),
+    row('CN', { departuresInYear: null, year: null, source: 'Sample' }),
+  ],
+  'world/airports.json': ['UBN', 'PEK'].map((id) =>
+    row(id, {
+      countryId: id === 'UBN' ? 'MN' : 'CN',
+      latitude: 45,
+      longitude: 100,
+      dailyCapacity: 60,
+      capacityDate: START,
+      source: 'Sample',
+    }),
+  ),
+  'world/aircraft.json': [row('B738', { service: 'passenger', source: 'Sample' })],
+  'tables/staff.json': [
+    row('lee', {
+      discordName: 'lee',
+      gitHubAccount: 'owner-account',
+      playerId: null,
+      isOwner: true,
+    }),
+    row('pat', {
+      discordName: 'Pat',
+      gitHubAccount: 'pat-account',
+      playerId: null,
+      isOwner: false,
+    }),
+    row('kim', {
+      discordName: 'kim',
+      gitHubAccount: 'kim-account',
+      playerId: 'kim',
+      isOwner: false,
+    }),
+  ],
+};
+
+const RECORDS: Readonly<Record<string, Data>> = {
+  'records/players/bo.json': player('bo', ['noClipper']),
+  'records/players/kim.json': player('kim', ['noClipper', 'clipperSilver']),
+  'records/airlines/steppe-air.json': airline('steppe-air', 'bo'),
+  'records/airlines/kim-air.json': airline('kim-air', 'kim'),
+  'records/airlines/old-air.json': airline('old-air', 'bo', 'inactive'),
+  [SUBMISSION]: submission('steppe-air', '2026-12-16T09:00Z'),
+  [EVALUATION]: evaluation('steppe-air', 'steppe-air-20261216t0900', '2026-12-16T12:00Z', [
+    'scale',
+    'network',
+    'fleet',
+    'world',
+  ]),
+  'records/audits/ubn-gru.json': {
+    schemaVersion: 1,
+    id: 'ubn-gru',
+    airlineId: 'steppe-air',
+    fromAirportId: 'UBN',
+    toAirportId: 'PEK',
+    service: 'passenger',
+    question: 'Is there a demand for this route?',
+    startedAt: '2026-12-16T09:00Z',
+    staffId: 'kim',
+    result: null,
+  },
+  'records/alliances/blue-sky.json': {
+    schemaVersion: 1,
+    id: 'blue-sky',
+    name: 'Blue Sky',
+    startDate: START,
+    playerId: 'bo',
+  },
+};
+
+export function sampleFiles(): Files {
+  const files = new Map([...readFiles('.')].filter(([path]) => !path.startsWith('records/')));
+  for (const [path, rows] of Object.entries(DATA))
+    files.set(path, JSON.stringify({ schemaVersion: 1, rows }));
+  for (const [path, record] of Object.entries(RECORDS)) files.set(path, JSON.stringify(record));
+  return files;
+}
+
+/** Gives a copy of the files with one file changed. */
+export function edit(files: Files, path: string, task: (data: Data) => void): Files {
+  const data: Data = JSON.parse(files.get(path) ?? '{}');
+  task(data);
+  return new Map(files).set(path, JSON.stringify(data));
+}
+
+export function add(files: Files, path: string, data: Data): Files {
+  return new Map(files).set(path, JSON.stringify(data));
+}
+
+export function addRow(files: Files, path: string, id: string, fields: object): Files {
+  return edit(files, path, (table) => table.rows.push(row(id, fields)));
+}
+
+/** Sends a pull request with all the files that are different, and gives the messages. */
+export function sendFrom(before: Files, after: Files, gitHubAccount: string): string[] {
+  const now = '2027-01-01T00:00Z';
+  const request = { before, after, changedPaths: [], gitHubAccount, now };
+  return checkPullRequest(request).map(({ message }) => message);
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/tables/areas",
+  "description": "One area of an evaluation",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "examine": {
+      "$ref": "/common#/$defs/text"
+    },
+    "needsPreviousSubmission": {
+      "type": "boolean"
+    }
+  },
+  "required": ["examine", "needsPreviousSubmission"],
+  "unevaluatedProperties": false
+}

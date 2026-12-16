@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "notGiven",
+      "label": "Not given",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "unrated",
+      "label": "UNRATED",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "outOfDate",
+      "label": "OUT OF DATE",
+      "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "pageError",
+      "label": "This page has an error. The other pages operate correctly.",
+      "startDate": "2026-12-15",
+      "endDate": null
+    }
+  ]
+}

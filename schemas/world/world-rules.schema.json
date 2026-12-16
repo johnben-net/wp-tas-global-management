@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/world/world-rules",
+  "description": "One rule of a country or an airport in the role-play",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "countryIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "refersTo": "countries"
+      }
+    },
+    "airportIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "refersTo": "airports"
+      }
+    },
+    "text": {
+      "$ref": "/common#/$defs/text"
+    }
+  },
+  "required": ["countryIds", "airportIds", "text"],
+  "unevaluatedProperties": false
+}

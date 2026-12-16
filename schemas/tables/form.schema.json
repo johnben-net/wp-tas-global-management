@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/tables/form",
+  "description": "One question on the submission form",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "type": {
+      "$ref": "/common#/$defs/tableId"
+    },
+    "use": {
+      "enum": [
+        "playerName",
+        "airlineName",
+        "airlineCodes",
+        "country",
+        "fleet",
+        "hubs",
+        "routes",
+        "alliance",
+        "routeList",
+        "showOnly"
+      ]
+    },
+    "necessary": {
+      "type": "boolean"
+    }
+  },
+  "required": ["type", "use", "necessary"],
+  "unevaluatedProperties": false
+}
