@@ -29,6 +29,15 @@
       "credit": "Eurostat, avia_tf_apal. The register calculated the daily averages from this data. Eurostat has no responsibility for the results."
     },
     {
+      "id": "dft",
+      "label": "Department for Transport",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "url": "https://www.gov.uk/government/statistical-data-sets/aviation-statistics-data-tables-avi",
+      "contents": "The commercial movements in 2024 at airports in the United Kingdom, divided by the number of days. This does not include air taxis.",
+      "credit": "Department for Transport, AVI0102. This contains public sector information licensed under the Open Government Licence v3.0."
+    },
+    {
       "id": "faa",
       "label": "Federal Aviation Administration",
       "startDate": "2026-12-15",

@@ -291,7 +291,9 @@ WorldPort
 
 # Names and terms of the sources in world/sources.json:
 Civil Aviation Administration of China
-Civil Aviation Authority
+Department for Transport
+Open Government Licence
+public sector
 United Kingdom
 Federal Aviation Administration
 Statistics Canada

@@ -19,7 +19,6 @@ Each step gives a result that the owner can examine. These parts of steps 1 and 
 
 - The row of each staff member in `tables/staff.json`
 - The aircraft types in `world/aircraft.json`. The owner must supply the names from the game.
-- The capacities of airports in the United Kingdom. The Civil Aviation Authority does not let other persons show its data. A different source is necessary.
 
 The sequence is:
 
