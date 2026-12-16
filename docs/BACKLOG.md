@@ -39,3 +39,10 @@ The sequence is:
 6. Dashboard: theme, airlines, and airline. The pages operate with sample data. GitHub Pages is on, and `publish.yml` operated correctly after a change from the owner. Make sure that it also operates after a pull request with records.
 7. Dashboard: world map, airports, and countries. The globe is also on the airline page. The pages operate with sample data.
 8. Dashboard: players and staff list. The pages operate with sample data.
+
+## 4. Subsequent functions
+
+These functions come from the owner, on 2026-12-16. Make a design and get the approval of the owner before you write code.
+
+1. **More data about an airport:** If a person selects an airport on the map, the page shows its runways. Each runway has its name, its length, its width, and its surface. OurAirports gives this data for almost all airports. If a source gives the terminals and the gates, the page also shows them. All lengths are in meters.
+2. **Claims:** An airline can claim a terminal, a concourse, or a group of gates at an airport where claims are important. The staff change the claims in the dashboard. This is not necessary at this time, but function 1 must make it possible. Thus, each terminal and each concourse has an identifier, and a claim can refer to it.

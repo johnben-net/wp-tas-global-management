@@ -139,6 +139,7 @@ These rules keep the previous records correct:
 - **One schema for each record type.** The schema gives each field, its type, its limits, and its version. A check compares each record with its schema before the change goes into the repository.
 - **A schema does not contain the rows of a table.** The schema of a submission reads the questions from the form table. The schema of an evaluation reads the areas from the area table.
 - **Each number has a unit and a source.** Data from the real world also has its date.
+- **All units are metric.** This applies to the data, the labels, and all the pages. If a source gives a different unit, a tool changes the number before it goes into the register. A test finds units that are not metric in the tables and the schemas.
 - **Missing data stays missing.** Do not write 0 or an estimate.
 - **The staff select a status.** The code does not select it. Each status has a date and the name of the staff member.
 - **The status of a player is in one location.** The register calculates its effect on the airlines of that player.

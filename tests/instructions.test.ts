@@ -79,3 +79,18 @@ for (const path of globSync(`${SKILLS}/**/*.md`)) {
     assert.deepEqual(missing, []);
   });
 }
+
+test('the tables and the schemas use only metric units', () => {
+  const unit =
+    /\b(feet|foot|ft|inch(es)?|yards?|(nautical |statute )?miles?|nmi|mph|knots?|kts?|pounds?|lbs?|gallons?|acres?|fahrenheit)\b/i;
+  assert.match('10,000 ft', unit);
+  // A name can contain one of these words. Thus, the test does not examine the names of the airports.
+  const copies = globSync(['tables/*.json', 'schemas/**/*.json', 'world/sources.json'])
+    .flatMap((path) =>
+      readFileSync(path, 'utf8')
+        .split('\n')
+        .map((line) => `${path}: ${line}`),
+    )
+    .filter((line) => unit.test(line));
+  assert.deepEqual(copies, []);
+});
