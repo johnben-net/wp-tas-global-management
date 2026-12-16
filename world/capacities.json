@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "ADB",
+      "label": "30 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "dailyCapacity": 480,
+      "date": "2025-10-15",
+      "sourceId": "dhmi"
+    },
+    {
+      "id": "AYT",
+      "label": "65 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "dailyCapacity": 1040,
+      "date": "2025-10-15",
+      "sourceId": "dhmi"
+    },
+    {
+      "id": "BJV",
+      "label": "26 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "dailyCapacity": 416,
+      "date": "2025-10-15",
+      "sourceId": "dhmi"
+    },
+    {
+      "id": "DLM",
+      "label": "24 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "dailyCapacity": 384,
+      "date": "2025-10-15",
+      "sourceId": "dhmi"
+    },
+    {
+      "id": "ESB",
+      "label": "40 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "dailyCapacity": 640,
+      "date": "2025-10-15",
+      "sourceId": "dhmi"
+    },
+    {
+      "id": "FOC",
+      "label": "277,000 movements in 2030",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "dailyCapacity": 759,
+      "date": "2026-09-16",
+      "sourceId": "xinhua"
+    },
+    {
+      "id": "IST",
+      "label": "120 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "dailyCapacity": 1920,
+      "date": "2025-10-15",
+      "sourceId": "dhmi"
+    },
+    {
+      "id": "SAW",
+      "label": "42 movements in one hour in the summer of 2026",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "dailyCapacity": 672,
+      "date": "2025-10-15",
+      "sourceId": "dhmi"
+    }
+  ]
+}

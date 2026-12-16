@@ -72,6 +72,7 @@ test('a letter above A is one new row', () => {
     label: 'A+',
     sequence: 5,
     definition: 'An example for other airlines',
+    areasForAirline: 1,
     sufficientForClipper: true,
     sufficientForNewAirline: true,
     function: 'correct',

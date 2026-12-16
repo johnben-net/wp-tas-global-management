@@ -1,5 +1,6 @@
 // The airports that are a hub of an airline, with their congestion and the shares of the airlines.
 
+import type { CapacityBasis } from './airport-capacity.ts';
 import { type Choice, choicesOf, isSelected, type Selected } from './choices.ts';
 import { type GlobePoint, pointsOf } from './globe-data.ts';
 import {
@@ -21,8 +22,12 @@ import { describeShares, type ShareItem } from './shares.ts';
 export interface AirportItem extends Named {
   readonly country: Named | null;
   readonly movements: number;
+  readonly dailyMovements: number | null;
   readonly dailyCapacity: number | null;
+  readonly basis: CapacityBasis | null;
   readonly congestion: number | null;
+  /** Empty if the capacity is sufficient. */
+  readonly fairShare: number | null;
   readonly level: LevelMark | null;
   readonly airlines: readonly ShareItem[];
   /** Empty if the airport is not in the airport table. */
@@ -42,17 +47,23 @@ export const AIRPORT_SEQUENCES: readonly Sequence<AirportItem>[] = [
 export function listAirports(open: OpenRegister): AirportItem[] {
   const { register, results } = open;
   const airports = [...results.airports.values()].map((airport) => {
-    const { id, movements, dailyCapacity, congestion, airlines } = airport;
+    const { id, airlines, movements, dailyMovements, dailyCapacity, basis } = airport;
+    const { congestion, fairShare } = airport;
     const row = find(register, 'airports', id);
     return {
       ...nameOf(register, 'airports', id),
       country: row ? nameOf(register, 'countries', row.countryId) : null,
       movements,
+      dailyMovements,
       dailyCapacity,
+      basis,
       congestion,
-      level: levelOf(register, congestion, results.date),
+      fairShare,
+      level: levelOf(register, airport, results.date),
       airlines: describeShares(open, airlines),
-      sourceIds: row ? [row.sourceId, row.capacitySourceId] : [],
+      sourceIds: row
+        ? [row.sourceId, row.movementsSourceId, find(register, 'capacities', id)?.sourceId ?? null]
+        : [],
     };
   });
   const points = new Map(pointsOf(register, airports).map((point) => [point.id, point]));

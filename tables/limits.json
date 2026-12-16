@@ -34,6 +34,14 @@
       "unit": "months"
     },
     {
+      "id": "runwayMovements",
+      "label": "Movements that one runway can have in one day, if no source gives the capacity of the airport",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 720,
+      "unit": "movements"
+    },
+    {
       "id": "listRows",
       "label": "Rows of a list that a page shows first, and that the key adds",
       "startDate": "2026-12-15",

@@ -26,6 +26,8 @@ export interface StaffLine {
   /** The tier and the status after the decision. */
   readonly tier: Named | null;
   readonly status: Named | null;
+  /** The airport that does not have sufficient capacity. */
+  readonly airport: Named | null;
   /** The route of an audit. */
   readonly route: { readonly from: string; readonly to: string } | null;
 }
@@ -35,6 +37,7 @@ const DECISIONS: Readonly<Record<StaffCause, string>> = {
   ratingIsOutOfDate: 'changeAirline',
   ratingIsNotSufficient: 'changeTier',
   tooManyAirlines: 'selectAirlines',
+  airportIsFull: 'examineAirline',
   evaluationIsMissing: 'examineAirline',
   noActiveAirline: 'changePlayer',
   playerIsInactive: 'changeTier',
@@ -45,14 +48,14 @@ const DECISIONS: Readonly<Record<StaffCause, string>> = {
 
 function describeItem(open: OpenRegister, item: StaffItem): StaffLine {
   const { register, results } = open;
-  const { cause, playerId, airlineId, auditId, startDate, firstDate, lastDate } = item;
+  const { cause, playerId, airlineId, airportId, auditId, startDate, firstDate, lastDate } = item;
   const airline = airlineId === null ? undefined : results.airlines.get(airlineId);
   const audit = auditId === null ? undefined : find(register, 'audits', auditId);
   const remainingDays = lastDate === null ? null : Math.max(0, daysBetween(results.date, lastDate));
   const days = firstDate === null || lastDate === null ? null : daysBetween(firstDate, lastDate);
   const part = divide(remainingDays, days);
   return {
-    id: [cause, playerId, airlineId, auditId].join(' '),
+    id: [cause, playerId, airlineId, airportId, auditId].join(' '),
     cause,
     player: { id: playerId, label: results.players.get(playerId)?.discordName ?? playerId },
     airline: airline ? describeAirline(open, airline) : null,
@@ -64,6 +67,7 @@ function describeItem(open: OpenRegister, item: StaffItem): StaffLine {
     decision: DECISIONS[cause],
     tier: item.tierId === null ? null : nameOf(register, 'tiers', item.tierId),
     status: item.statusId === null ? null : nameOf(register, 'statuses', item.statusId),
+    airport: airportId === null ? null : nameOf(register, 'airports', airportId),
     route: audit ? { from: audit.fromAirportId, to: audit.toAirportId } : null,
   };
 }

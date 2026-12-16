@@ -63,6 +63,14 @@ export function Page({ title }: PageProps) {
       show: ({ movements }) => texts.number(movements),
     },
     {
+      id: 'realMovements',
+      label: label('realMovements'),
+      type: 'number',
+      onNarrow: 'hidden',
+      isLessImportant: true,
+      show: ({ dailyMovements }) => texts.number(dailyMovements),
+    },
+    {
       id: 'capacity',
       label: label('capacity'),
       type: 'number',

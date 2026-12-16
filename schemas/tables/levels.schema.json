@@ -6,8 +6,16 @@
   "$ref": "/common#/$defs/row",
   "type": "object",
   "properties": {
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "measure": {
+      "enum": ["dailyMovements", "dailyCapacity"],
+      "description": "The value of the airport that the movements of the register are divided by"
+    },
     "maximum": {
-      "description": "The largest congestion of this level. 1 is equal to 100%. Empty if there is no maximum.",
+      "description": "The largest result of this level. 1 is equal to 100%. Empty if there is no maximum.",
       "anyOf": [
         {
           "type": "number",
@@ -22,6 +30,6 @@
       "$ref": "/common#/$defs/congestion"
     }
   },
-  "required": ["maximum", "function"],
+  "required": ["sequence", "measure", "maximum", "function"],
   "unevaluatedProperties": false
 }

@@ -1,4 +1,5 @@
 // The fleet, the movements, the shares, and the congestion.
+import { type Capacity, capacityOf, fairShareOf } from './airport-capacity.ts';
 import { examineChanges, type SubmissionChanges } from './changes.ts';
 import { divide, total } from './numbers.ts';
 import { type Ratings, ratingOn } from './ratings.ts';
@@ -11,11 +12,11 @@ export interface HubResult {
   readonly airportId: string;
   readonly movements: number;
   readonly isActive: boolean;
-  /** The movements of all airlines of the register at this airport. */
-  readonly airportMovements: number;
+  /** Tells if this airline has more movements than the capacity without the other airlines. */
+  readonly isMoreThanCapacity: boolean;
   readonly airportShare: number | null;
-  readonly dailyCapacity: number | null;
-  readonly congestion: number | null;
+  /** The airport with the movements of this submission. */
+  readonly airport: AirportResult;
 }
 
 export interface Profile {
@@ -40,12 +41,20 @@ export interface ShareResult {
   readonly share: number | null;
 }
 
-export interface AirportResult {
-  readonly id: string;
+export interface AirportShare extends ShareResult {
   readonly movements: number;
-  readonly dailyCapacity: number | null;
+  /** The movements that the airline has more than its fair share. */
+  readonly excess: number;
+}
+
+export interface AirportResult extends Capacity {
+  readonly id: string;
+  /** The movements of all airlines of the register at this airport. */
+  readonly movements: number;
   readonly congestion: number | null;
-  readonly airlines: readonly ShareResult[];
+  /** The largest number of movements for each airline. Empty if the capacity is sufficient. */
+  readonly fairShare: number | null;
+  readonly airlines: readonly AirportShare[];
 }
 
 export interface CountryResult {
@@ -73,31 +82,48 @@ function dailyMovementsOf(register: Register, countryId: string): number | null 
   return departures === null ? null : (departures * 2) / 365;
 }
 
+function examineAirport(
+  register: Register,
+  id: string,
+  airlines: readonly { readonly airlineId: string; readonly movements: number }[],
+): AirportResult {
+  const numbers = airlines.map((airline) => airline.movements);
+  const movements = total(numbers);
+  const capacity = capacityOf(register, id);
+  const fairShare = fairShareOf(capacity.dailyCapacity, numbers);
+  return {
+    id,
+    movements,
+    ...capacity,
+    congestion: divide(movements, capacity.dailyCapacity),
+    fairShare,
+    airlines: airlines.map((airline) => ({
+      airlineId: airline.airlineId,
+      movements: airline.movements,
+      share: divide(airline.movements, movements),
+      excess: fairShare === null ? 0 : Math.max(0, airline.movements - fairShare),
+    })),
+  };
+}
+
 export function examineAirports(
   register: Register,
   ratings: Ratings,
   date: string,
 ): Map<string, AirportResult> {
   const hubs = submissionsInShares(register, ratings, date).flatMap((submission) =>
-    (hubsIn(register, submission) ?? []).map((hub) => ({
-      ...hub,
+    (hubsIn(register, submission) ?? []).map(({ airportId, dailyMovements }) => ({
+      airportId,
       airlineId: submission.airlineId,
+      movements: dailyMovements,
     })),
   );
-  const results = [...Map.groupBy(hubs, ({ airportId }) => airportId)].map(
-    ([id, airlines]): [string, AirportResult] => {
-      const movements = total(airlines.map(({ dailyMovements }) => dailyMovements));
-      const dailyCapacity = find(register, 'airports', id)?.dailyCapacity ?? null;
-      const shares = airlines.map(({ airlineId, dailyMovements }) => ({
-        airlineId,
-        movements: dailyMovements,
-        share: divide(dailyMovements, movements),
-      }));
-      const congestion = divide(movements, dailyCapacity);
-      return [id, { id, movements, dailyCapacity, congestion, airlines: shares }];
-    },
+  return new Map(
+    [...Map.groupBy(hubs, ({ airportId }) => airportId)].map(([id, airlines]) => [
+      id,
+      examineAirport(register, id, airlines),
+    ]),
   );
-  return new Map(results);
 }
 
 export function examineCountries(
@@ -131,21 +157,21 @@ export function makeProfile(
 ): Profile {
   const { id: submissionId, airlineId, sentAt } = submission;
   const hubs = (hubsIn(register, submission) ?? []).map(
-    ({ airportId, dailyMovements }): HubResult => {
+    ({ airportId, dailyMovements: movements }): HubResult => {
       const others = (airports.get(airportId)?.airlines ?? []).filter(
         (airline) => airline.airlineId !== airlineId,
       );
-      const airportMovements =
-        total(others.map(({ movements }) => movements ?? 0)) + (isInShares ? dailyMovements : 0);
-      const dailyCapacity = find(register, 'airports', airportId)?.dailyCapacity ?? null;
+      const airport = examineAirport(register, airportId, [
+        ...others,
+        ...(isInShares ? [{ airlineId, movements }] : []),
+      ]);
       return {
         airportId,
-        movements: dailyMovements,
-        isActive: dailyMovements > 0,
-        airportMovements,
-        airportShare: isInShares ? divide(dailyMovements, airportMovements) : null,
-        dailyCapacity,
-        congestion: divide(airportMovements, dailyCapacity),
+        movements,
+        isActive: movements > 0,
+        isMoreThanCapacity: airport.dailyCapacity !== null && movements > airport.dailyCapacity,
+        airportShare: isInShares ? divide(movements, airport.movements) : null,
+        airport,
       };
     },
   );

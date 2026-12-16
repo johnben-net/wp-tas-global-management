@@ -29,7 +29,7 @@ The documents, the data, the code, and the dashboard use these names.
 | Submission | The answers of a player to the form, on one date |
 | Evaluation | The result when Claude examines one submission and a staff member accepts it |
 | Area | One part of an evaluation, for example the fleet |
-| Letter | The result of an evaluation. Section 4.3 gives the letters. |
+| Letter | The result for an area or for an airline. Section 4.3 gives the letters. |
 | Note | One short fact that had an effect on the letter of an area |
 | Place | The position of an airline in the sequence of all airlines |
 | Rating | The letter and the place |
@@ -40,6 +40,8 @@ The documents, the data, the code, and the dashboard use these names.
 | Status | ACTIVE, INACTIVE, or REMOVED |
 | Hub | An airport that the player gives as a hub or a primary base of the airline |
 | Movement | One take-off or one landing |
+| Capacity | The largest number of movements that an airport can have in one day |
+| Fair share | The largest number of movements for each airline at an airport that is too full |
 | Audit | The record when Claude or the staff examine one questionable route |
 | World rule | A rule of a country or an airport in the role-play |
 | Register | All the tables and records in the repository |
@@ -57,7 +59,7 @@ The name of the repository is `wp-tas-global-management`.
 |---|---|---|
 | `records/` | Players, airlines, submissions, evaluations, audits, and alliances | Staff members |
 | `tables/` | The mechanics: form, airline types, areas, letters, statuses, tiers, privileges, limits, levels, pages, labels, and staff | Owner |
-| `world/` | Countries, airports, aircraft types, and world rules | Owner |
+| `world/` | Countries, airports, published capacities, aircraft types, and world rules | Owner |
 | `maps/` | The land areas and the borders that a globe shows | Owner |
 | `schemas/` | One schema for each record type, for each table, for the themes, and for the maps | Owner |
 | `themes/` | One folder for each theme, and the file that selects one of them | Owner |
@@ -120,24 +122,33 @@ The answer to the question "Airline type" is one row of the table `tables/airlin
 
 | Identifier | Claude examines |
 |---|---|
-| `scale` | If the market and the fleet are sufficient for the network, the hubs, and the market share |
+| `scale` | If the fleet can do the movements, and if the fleet has sufficient work |
 | `growth` | The changes from the last submission, and if there is a good cause for them in the market or in the role-play |
 | `network` | The passenger or cargo demand at the hubs and for the routes |
 | `fleet` | If the number of aircraft types and their dimensions agree with the fleet size and the hubs |
-| `world` | Traffic rights, world rules, and the data of the other airlines |
+| `airports` | If each hub has sufficient capacity for the movements of all the airlines of the register |
+| `world` | Traffic rights, world rules, and the results of audits |
 
 The property `needsPreviousSubmission` tells Claude to give no letter to this area if the airline has no previous submission. Only `growth` has this property.
 
 ### 4.3 Letters
 
-The definitions and the last column are a **(proposal)**.
+The last column is a **(proposal)**.
 
-| Letter | Sequence | Definition | Sufficient for Clipper status | Sufficient for a new airline |
-|---|---|---|---|---|
-| A | 10 | The airline is realistic. Its network, fleet, and growth have good causes. | Yes | Yes |
-| B | 20 | The airline is realistic, but has some small problems. | No | Yes |
-| C | 30 | The airline has large problems that the player must correct. | No | Yes |
-| D | 40 | The airline is not realistic. | No | No |
+| Letter | Sequence | Definition | Areas for the airline | Sufficient for Clipper status | Sufficient for a new airline |
+|---|---|---|---|---|---|
+| A | 10 | The airline is realistic. The player does not have to correct it. | 1 | Yes | Yes |
+| B | 20 | The airline is realistic, but the player must correct a small part of it. | 1 | No | Yes |
+| C | 30 | A large part of the airline is not realistic. The player must change that part. | 2 | No | Yes |
+| D | 40 | 50% or more of the airline is not realistic, or the airline cannot operate. | 2 | No | No |
+
+Claude gives a letter to each area. `.claude/skills/examine-airline/letters.md` gives the steps. These rules apply:
+
+- All letters are usual results. There is no correct number of airlines for each letter.
+- Claude counts a problem only if it can write the correction and give a fact as its cause. Advice has no effect on a letter.
+- A large share of an airport or a country is not a problem, because the real airlines are not in the role-play.
+
+The register calculates the letter of the airline from the letters of its areas. It finds the lowest letter. If the number of areas with this letter is not less than the number in the column "Areas for the airline", the airline gets this letter. If not, the airline gets the next higher letter. For example, one area with a D and no other problem gives a C to the airline. Thus, one area decreases the rating, but it does not set the rating.
 
 The sequence numbers have space between them for new letters. An A is not a reward for a large airline. A small airline with a good network can get an A.
 
@@ -182,6 +193,7 @@ All limits are a **(proposal)**.
 | `correctionMonths` | 1 | The time that a player has to correct a problem |
 | `removalMonths` | 3 | The time from INACTIVE until the staff can remove an airline |
 | `awayMonths` | 6 | The maximum time in `timeAway` that does not count |
+| `runwayMovements` | 720 | The movements that one runway can have in one day. The register uses it only if no source gives the capacity of the airport. |
 | `listRows` | 50 | The number of rows that a list shows first |
 
 If you change a limit or a tier, also write the date of the change in the `startDate` of `correctionMonths`. Then, each player gets the full correction time.
@@ -193,13 +205,15 @@ If you change a limit or a tier, also write the date of the change in the `start
 
 ### 4.9 Levels of the congestion
 
-The levels are a **(proposal)**. A level applies if the congestion is not more than its maximum. If 2 levels apply, use the one with the smaller maximum.
+The model divides the airport movements by the measure of the level. Use the first level in the sequence with a result that is not more than its maximum.
 
-| Level | Maximum |
-|---|---|
-| Low | 50% |
-| Moderate | 100% |
-| High | No maximum |
+| Level | Sequence | Measure | Maximum |
+|---|---|---|---|
+| Low | 10 | The daily average in the real world | 100% |
+| Moderate | 20 | The capacity | 100% |
+| High | 30 | The capacity | No maximum |
+
+Thus, "Low" is not more than in the real world. "Moderate" is more than in the real world, but not more than the capacity. "High" is more than the capacity. If the daily average is missing, only the level "High" is possible.
 
 ### 4.10 Pages
 
@@ -272,7 +286,6 @@ Location: `records/evaluations/<airline>/<time>.json`
 | `acceptedAt` | The time when the staff member accepted the evaluation |
 | `staffId` | The staff member who accepted it |
 | `areas` | For each area: the letter and a maximum of 2 notes. An area with the highest letter can have no notes. All other areas have a minimum of one note. |
-| `letterId` | The letter of the airline |
 | `afterAirlineId` | The airline immediately before this airline in the sequence. If this airline is the first with its letter, this field is empty. |
 | `sources` | The name, the address, and the date of each source |
 
@@ -301,7 +314,8 @@ The record has the identifier, the name, the start date, and the player who star
 |---|---|---|
 | Sources | Name, address, contents, and `credit` | The owner |
 | Countries | Code, name, departures in one year, and the year | World Bank, registered carrier departures |
-| Airports | Code, name, country, position, daily movement capacity, and the date | OurAirports for the position. The daily average of real movements for the capacity. |
+| Airports | Code, name, country, position, the daily average of the movements and its date, and the number of runways that can operate at the same time | OurAirports for the position and the runways. Authorities for the movements. |
+| Capacities | Airport, published capacity for one day, and the date | Authorities, airports, and press agencies |
 | Aircraft types | Code, name, and passenger or cargo | The owner for the types and their names, and Wikipedia for the ICAO codes |
 | World rules | Countries, airports, text, start date, and end date | The staff |
 
@@ -318,7 +332,9 @@ The file `maps/land.json` contains the land areas and the borders of the globe. 
 
 The text of a world rule must be clear without more data. For example, it gives a number of months, not only "a new airline".
 
-The owner can replace the capacity of an airport. If there is no source for a capacity, the dashboard shows "Not given" and does not calculate the congestion.
+To add a published capacity, the owner adds one row to `world/capacities.json`. If the source gives the movements in one year, divide them by 365. If it gives the movements in one hour, multiply them by 16. The label of the row gives the number in the source.
+
+The number of runways includes only runways that are open and have a length of 1,500 m or more. Runways with different directions count as one runway, because the aircraft can get near each other. Parallel runways count as one runway if the distance between them is less than 760 m. To calculate the numbers again, use `tools/make-runways.ts`.
 
 ## 6. Calculated values
 
@@ -336,7 +352,10 @@ The register does not keep these values. The model calculates them from the reco
 | Airline movements | The total of the daily movements at all hubs |
 | Airport movements | The total of the daily movements of all airlines that have a hub at the airport. The model adds the applicable submissions of these airlines. |
 | Airport share | The daily movements of the airline at the airport, divided by the airport movements |
+| Capacity | The published capacity of the airport. If there is none, the number of runways multiplied by `runwayMovements`. If the daily average in the real world is larger than the result, use that average. |
 | Congestion | The airport movements, divided by the capacity. Section 4.9 gives its level. |
+| Fair share | Only for an airport with more movements than the capacity. Divide the capacity equally between its airlines. If an airline does not use all of its part, the other airlines get the remaining movements. |
+| Letter of the airline | Section 4.3 gives the procedure |
 | Country share | The airline movements, divided by the daily movements of the country in the real world. To get the daily movements, multiply the departures in one year by 2 and divide by 365. Each flight has one take-off and one landing. |
 | Country share of the hubs in the country | The country share without the movements at hubs in other countries |
 | Flights for each aircraft | The airline movements, divided by the fleet size |
@@ -391,6 +410,7 @@ The player has time to correct these problems:
 | `ratingIsOutOfDate` | The rating of an ACTIVE airline is OUT OF DATE | Tell the player | Change the airline to INACTIVE |
 | `ratingIsNotSufficient` | The player has Clipper status, and the rating of this counted airline is not sufficient | Tell the player | Change the player to the tier immediately before |
 | `tooManyAirlines` | The player has more counted airlines than the maximum | Tell the player | The player selects the airlines that become INACTIVE |
+| `airportIsFull` | 2 or more airlines at one airport together have more movements than its capacity | Tell all these players | Examine each airline that has more than its fair share. Its area `airports` gets a D. |
 
 The staff can make these decisions immediately:
 
@@ -405,6 +425,8 @@ The staff can make these decisions immediately:
 
 - The correction time starts on the date when the cause started. If the tier changed after that date, the time starts again on the date of the tier change.
 - The correction time does not start before the `startDate` of `correctionMonths`.
+- For a full airport, the time starts on the date when the airline became one of the airlines with the problem. A tier change does not start it again. All the airlines get the same time, and the airline that was first gets no larger share.
+- One airline that has more movements than the capacity without the other airlines is not in this list. Its area `airports` gets a D immediately.
 - A player who is INACTIVE keeps the tier until the end of `removalMonths`. **(proposal)**
 - A cause can stop and start again. Use the date of the last start. Each airline has its cause and its correction time.
 - If the last submission of the airline has no evaluation, the staff must examine it before they make a decision.
@@ -429,7 +451,7 @@ Section 7 of the project rules applies to all procedures. The staff member must 
 6. Find the changes from the last submission. Show the large changes to the staff member. If the staff member knows a cause in the role-play, use it.
 7. Examine the airline without a comparison. Use the submission, the world data, and data about the real market.
 8. Compare the airline with equivalent airlines in the register. Use their submissions, their values, and their evaluations.
-9. Give a letter to each area, with notes if they are necessary. Then, give the letter of the airline.
+9. Give a letter to each area, with notes if they are necessary. The register calculates the letter of the airline.
 10. Compare the airline with the airlines that have the same letter, and find its position. Use the same data as in step 8.
 11. Show the evaluation to the staff member in the format of section 7.5.
 12. After the staff member accepts it, write the submission and the evaluation, do the checks, and send a pull request. Then, write a message for the player. It tells how they can correct each problem.
@@ -437,6 +459,7 @@ Section 7 of the project rules applies to all procedures. The staff member must 
 These rules apply:
 
 - Do not use the tier of the player.
+- Before the staff member accepts an evaluation, show them each other airline that gets a problem because of it.
 - Do not use the dimensions of the airline as a cause. Use the market, the fleet, and the cause of the growth.
 - Do not examine the range of an aircraft or the length of a runway. TAS does this.
 - Do not write a fact that the form, the register, or a source does not give. For example, the form does not give the function of each aircraft type.
@@ -469,6 +492,7 @@ Before the evaluation, Claude looks at the result "New airline" in section 6.3. 
 | Change the data of a player | Claude changes the Discord name or adds a row to `timeAway`. |
 | Examine a route | Claude examines one route, gives the cause, and writes the audit. |
 | Add an alliance | Claude writes the alliance. |
+| Correct the grading | Only for the owner. Claude adds a test airline with the correct letters and changes the rule. Then, 3 new sessions that do not know these letters do a test. |
 | Show the staff list | Claude shows the items in section 6.4 and writes a message for each player. The staff send the messages. |
 
 ### 7.5 Format of an evaluation
@@ -478,12 +502,13 @@ Claude shows each evaluation in this sequence:
 1. The airline, the country, the fleet size, and the number of hubs
 2. The changes from the last submission
 3. A table with the area, the letter, and the notes
-4. The letter, and the area that was the most important
+4. The letter, and the areas that decreased it
 5. The place, and the differences from the airline before it and the airline after it
-6. The missing data, if it is important for a letter
-7. The sources
+6. The other airlines at each airport that is too full, with their fair shares
+7. The missing data, if it is important for a letter
+8. The sources
 
-The register keeps only the letters, the notes, the position, and the sources. The other items help the staff member to make the decision.
+The register keeps only the letters of the areas, the notes, the position, and the sources. The other items help the staff member to make the decision.
 
 ## 8. Dashboard
 
@@ -494,7 +519,7 @@ All persons can open the dashboard. It does not contain private data. Each page 
 | World map | All hubs on a globe, and the list of the airlines that have these hubs. The area of a symbol shows the movements. Its shape and its color show the congestion. A person can select an airline or an airport. The key "Map settings" opens the filters and the items that the globe shows. If an airline gave a route list, the globe shows its routes. |
 | Airlines | All airlines in the sequence of their places, with the letter, the country, the player, the tier, the fleet size, the hubs, and the date. A person can find airlines, and can select ACTIVE or INACTIVE. INACTIVE also shows the REMOVED airlines. |
 | Airline | The rating, the letter and the notes of each area, and all previous evaluations. The profile and its changes, the hubs, the fleet, and the other answers. A globe with the hubs and the routes. |
-| Airports | All airports with a hub, the movements, the capacity, the congestion, and the share of each airline. Also the sources of the data. |
+| Airports | All airports with a hub, the movements, the daily average in the real world, the capacity, the congestion, and the share of each airline. Also the sources of the data. |
 | Countries | The airlines of each country, their movements, and their share of the real world. Also the source of the data. |
 | Players | All players with the tier, the status and its start date, and the months in the role-play. Also their airlines, with the number and the maximum. The ACTIVE players are first, then the players with the highest tier. A person can find a player or an airline, and can select a tier or a status. |
 | Staff list | The items in section 6.4: first the decisions to make, then the problems that a player has time to correct. Each item has its cause, its dates, and the decision. A large screen also shows the days until the last date. Also the data report, which shows each problem in the data. |

@@ -14,7 +14,8 @@ import { useTexts } from '../../texts.ts';
 export function AirportDetails({ airport }: { readonly airport: AirportItem }) {
   const { label, addressOf } = useDashboard();
   const texts = useTexts();
-  const { id, label: name, country, movements, dailyCapacity, congestion } = airport;
+  const { id, label: name, country, movements, congestion } = airport;
+  const { dailyMovements, dailyCapacity, basis, fairShare } = airport;
   const columns: readonly Column<ShareItem>[] = [
     {
       id: 'sign',
@@ -62,7 +63,10 @@ export function AirportDetails({ airport }: { readonly airport: AirportItem }) {
         <Facts
           items={[
             { label: label('movements'), value: texts.number(movements) },
+            { label: label('realMovements'), value: texts.number(dailyMovements) },
             { label: label('dailyCapacity'), value: texts.number(dailyCapacity) },
+            ...(basis ? [{ label: label('basis'), value: label(basis) }] : []),
+            ...(fairShare ? [{ label: label('fairShare'), value: texts.number(fairShare) }] : []),
           ]}
         />
         <Congestion item={airport} end={endOf([congestion])} percent={texts.percent} />

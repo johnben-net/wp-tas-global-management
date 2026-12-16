@@ -1,4 +1,5 @@
 // The rating of each airline: its letter, its condition, and its place.
+import { letterOfAirline } from './airline-letter.ts';
 import { entries, find, type Register } from './register.ts';
 import { applicableStatus, timeAwayOf } from './status.ts';
 import { dateOf, lastDateOf } from './time.ts';
@@ -30,7 +31,7 @@ export function readRatings(register: Register): Ratings {
     .sort((a, b) => (key(a.value) < key(b.value) ? -1 : 1))
     .flatMap(({ path, value: evaluation }): Rating[] => {
       const submission = find(register, 'submissions', evaluation.submissionId);
-      const letter = find(register, 'letters', evaluation.letterId);
+      const letter = letterOfAirline(register, evaluation);
       const airline = submission && find(register, 'airlines', submission.airlineId);
       const player = airline && find(register, 'players', airline.playerId);
       // A defective player must not change the positions of the other airlines.

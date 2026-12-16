@@ -7,7 +7,7 @@
       "startDate": "2026-12-15",
       "endDate": null,
       "url": "https://ourairports.com/data/",
-      "contents": "The code, the name, the country, and the position of each airport on 2026-12-15",
+      "contents": "The code, the name, the country, the position, and the runways of each airport on 2026-12-16",
       "credit": "OurAirports. This data is in the public domain."
     },
     {
@@ -90,6 +90,24 @@
       "url": "https://en.wikipedia.org/wiki/List_of_aircraft_type_designators",
       "contents": "The ICAO codes of the aircraft types. The owner gave the names of the types that are in TAS.",
       "credit": "Wikipedia, the list of aircraft type designators."
+    },
+    {
+      "id": "xinhua",
+      "label": "Xinhua",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "url": "https://www.news.cn/20260916/037450e2229845fa9aaddb57ce53246f/c.html",
+      "contents": "The movements in one year for which Fuzhou Airport is made, divided by the number of days. The year is 2030.",
+      "credit": "Xinhua, 2026-09-16."
+    },
+    {
+      "id": "dhmi",
+      "label": "General Directorate of State Airports Authority of Türkiye",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "url": "https://www.dhmi.gov.tr/Documents/TURKISH%20COORDINATED%20AIRPORTS%20CAPACITY%20PARAMETERS.pdf",
+      "contents": "The maximum movements in one hour in the summer of 2026, multiplied by 16 hours",
+      "credit": "General Directorate of State Airports Authority of Türkiye, coordinated airports."
     }
   ]
 }

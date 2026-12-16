@@ -196,12 +196,19 @@ test('a submission without an evaluation is the new form, and the last rating ap
   assert.deepEqual(unrated?.areas, []);
 });
 
-test('each congestion has the level with the applicable maximum', () => {
-  const levels = [0, 0.5, 0.51, 1, 1.01, 9].map(
-    (congestion) => levelOf(open.register, congestion, SAMPLE_DATE)?.id,
-  );
-  assert.deepEqual(levels, ['low', 'low', 'moderate', 'moderate', 'high', 'high']);
-  assert.equal(levelOf(open.register, null, SAMPLE_DATE), null);
+test('the level of an airport compares its movements with the real movements and the capacity', () => {
+  const levels = (dailyMovements: number | null, dailyCapacity: number | null) =>
+    [0, 300, 301, 700, 701].map(
+      (movements) =>
+        levelOf(open.register, { movements, dailyMovements, dailyCapacity }, SAMPLE_DATE)?.id,
+    );
+  assert.deepEqual(levels(300, 700), ['low', 'low', 'moderate', 'moderate', 'high']);
+  // If the capacity is the real movements, no airport has the level "moderate".
+  assert.deepEqual(levels(300, 300), ['low', 'low', 'high', 'high', 'high']);
+  const none = undefined;
+  // Without the real movements, only an airport with too many movements has a level.
+  assert.deepEqual(levels(null, 700), [none, none, none, none, 'high']);
+  assert.deepEqual(levels(null, null), [none, none, none, none, none]);
 });
 
 test('the model can show each type of answer', () => {

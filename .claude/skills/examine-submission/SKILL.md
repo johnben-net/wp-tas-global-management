@@ -55,4 +55,4 @@ Use `.claude/skills/examine-airline/SKILL.md`.
 
 Do sections 2 to 5 of `.claude/skills/send-records/SKILL.md`. Send all the records of this submission in one pull request.
 
-Write a short message for the player with the letter, the place, and the notes. For each problem in the notes, tell the player how they can correct it. Do not recommend that an airline becomes larger only to get a better rating. The register does not keep this message.
+Write a short message for the player with the letter, the place, the letter of each area, and the notes. If there is advice, write that it had no effect on the letters. For each problem in the notes, tell the player how they can correct it. Do not recommend that an airline becomes larger only to get a better rating. The register does not keep this message.

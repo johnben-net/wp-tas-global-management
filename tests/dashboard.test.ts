@@ -190,7 +190,7 @@ const CHANGES: readonly [string, (files: Files) => Files, RegExp][] = [
     'a new level',
     (files) =>
       edit(files, 'tables/levels.json', ({ rows }) =>
-        rows.push({ ...rows[0], id: 'veryLow', label: 'Very low', maximum: 0.3 }),
+        rows.push({ ...rows[0], id: 'veryLow', label: 'Very low', sequence: 5, maximum: 0.3 }),
       ),
     /Very low/,
   ],

@@ -28,12 +28,13 @@ export function Page({ title }: PageProps) {
   const texts = useTexts();
   const page = useMemo(() => describeStaffPage(open), [open]);
   const { date, number, activeStatus, decisions, corrections, report } = page;
-  const textOf = (id: string, { tier, status, route }: StaffLine) =>
+  const textOf = (id: string, { tier, status, airport, route }: StaffLine) =>
     label(id, {
       outOfDate: label('outOfDate'),
       activeStatus: activeStatus?.label ?? label('notGiven'),
       status: status?.label ?? label('notGiven'),
       tier: tier?.label ?? label('notGiven'),
+      airport: airport?.id ?? label('notGiven'),
       ...route,
     });
 

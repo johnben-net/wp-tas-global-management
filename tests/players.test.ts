@@ -154,10 +154,18 @@ test('the staff list has the decisions and the problems that a player can correc
       lastDate,
       remainingDays,
     ]),
-    [['ratingIsOutOfDate', 'Cordillera del Sur', '2027-04-17', 28]],
+    [
+      ['airportIsFull', 'Lusovia', '2027-04-10', 21],
+      ['airportIsFull', 'Atlântica Norte', '2027-04-10', 21],
+      ['ratingIsOutOfDate', 'Cordillera del Sur', '2027-04-17', 28],
+    ],
   );
   // The correction time has 31 days.
-  assert.equal(corrections[0]?.remainingPart, 28 / 31);
+  assert.equal(corrections[2]?.remainingPart, 28 / 31);
+  assert.deepEqual(corrections[0]?.airport, {
+    id: 'LIS',
+    label: find(open.register, 'airports', 'LIS')?.label,
+  });
   assert.deepEqual(report, []);
 });
 
@@ -198,7 +206,7 @@ test('each cause and each decision has a label', () => {
     const { decisions, corrections } = describeStaffPage(register);
     return [...decisions, ...corrections];
   });
-  assert.equal(new Set(lines.map(({ cause }) => cause)).size, 9);
+  assert.equal(new Set(lines.map(({ cause }) => cause)).size, 10);
   for (const { cause, decision } of lines)
     for (const id of [cause, decision]) assert.ok(find(open.register, 'labels', id), id);
 });

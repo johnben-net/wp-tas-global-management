@@ -6,7 +6,7 @@
       "label": "Scale",
       "startDate": "2026-12-15",
       "endDate": null,
-      "examine": "If the market and the fleet are sufficient for the network, the hubs, and the market share",
+      "examine": "If the fleet can do the movements, and if the fleet has sufficient work",
       "needsPreviousSubmission": false
     },
     {
@@ -38,7 +38,15 @@
       "label": "World",
       "startDate": "2026-12-15",
       "endDate": null,
-      "examine": "Traffic rights, world rules, and the data of the other airlines",
+      "examine": "Traffic rights, world rules, and the results of audits",
+      "needsPreviousSubmission": false
+    },
+    {
+      "id": "airports",
+      "label": "Airports",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "examine": "If each hub has sufficient capacity for the movements of all the airlines of the register",
       "needsPreviousSubmission": false
     }
   ]

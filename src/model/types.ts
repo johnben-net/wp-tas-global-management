@@ -27,6 +27,8 @@ export type CongestionName = 'low' | 'moderate' | 'high';
 export interface LetterRow extends Row {
   readonly sequence: number;
   readonly definition: string;
+  /** The airline gets this letter if this number of its areas has it. If not, it gets the next higher letter. */
+  readonly areasForAirline: number;
   readonly sufficientForClipper: boolean;
   readonly sufficientForNewAirline: boolean;
   readonly function: FunctionName;
@@ -57,7 +59,10 @@ export interface LimitRow extends Row {
 }
 
 export interface LevelRow extends Row {
-  /** The largest congestion of this level. It is empty for the highest level. */
+  readonly sequence: number;
+  /** The movements of the register are divided by this value of the airport. */
+  readonly measure: 'dailyMovements' | 'dailyCapacity';
+  /** The largest quotient of this level. It is empty for the highest level. */
   readonly maximum: number | null;
   readonly function: CongestionName;
 }
@@ -78,9 +83,18 @@ export interface AirportRow extends Row {
   readonly countryId: string;
   readonly latitude: number;
   readonly longitude: number;
-  readonly dailyCapacity: number | null;
+  /** The daily average of the real movements. */
+  readonly dailyMovements: number | null;
+  /** The runways that can operate at the same time. */
+  readonly runways: number | null;
   readonly sourceId: string;
-  readonly capacitySourceId: string | null;
+  readonly movementsSourceId: string | null;
+}
+
+/** The identifier is the one of the airport. Thus, an airport has only one published capacity. */
+export interface CapacityRow extends Row {
+  readonly dailyCapacity: number;
+  readonly sourceId: string;
 }
 
 export interface SourceRow extends Row {
@@ -144,7 +158,6 @@ export interface Evaluation extends Item {
     readonly letterId: string;
     readonly notes: readonly string[];
   }[];
-  readonly letterId: string;
   readonly afterAirlineId: string | null;
 }
 
@@ -187,6 +200,7 @@ export interface TableKinds {
 export interface WorldKinds {
   readonly countries: CountryRow;
   readonly airports: AirportRow;
+  readonly capacities: CapacityRow;
   readonly aircraft: Row;
   readonly sources: SourceRow;
 }

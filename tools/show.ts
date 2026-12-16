@@ -11,6 +11,7 @@ const VIEWS: Readonly<Record<string, (results: Results, id: string) => unknown>>
   airline: ({ airlines }, id) => airlines.get(id),
   player: ({ players }, id) => players.get(id),
   airport: ({ airports }, id) => airports.get(id),
+  conflicts: ({ conflicts }) => conflicts,
   country: ({ countries }, id) => countries.get(id),
   places: ({ letters }) => letters,
   staffList: ({ staffList }) => staffList,

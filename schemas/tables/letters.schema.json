@@ -13,6 +13,11 @@
     "definition": {
       "$ref": "/common#/$defs/text"
     },
+    "areasForAirline": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The airline gets this letter if this number of its areas has it. If not, it gets the next higher letter."
+    },
     "sufficientForClipper": {
       "type": "boolean"
     },
@@ -26,6 +31,7 @@
   "required": [
     "sequence",
     "definition",
+    "areasForAirline",
     "sufficientForClipper",
     "sufficientForNewAirline",
     "function"

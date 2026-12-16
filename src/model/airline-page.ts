@@ -139,12 +139,12 @@ export function describeAirlinePage(open: OpenRegister, id: string): AirlinePage
   const evaluation = rating.evaluationId
     ? find(register, 'evaluations', rating.evaluationId)
     : undefined;
-  const hubs = (profile?.hubs ?? []).map(({ airportId, movements, airportShare, congestion }) => ({
+  const hubs = (profile?.hubs ?? []).map(({ airportId, movements, airportShare, airport }) => ({
     ...nameOf(register, 'airports', airportId),
     movements,
     share: airportShare,
-    congestion,
-    level: levelOf(register, congestion, results.date),
+    congestion: airport.congestion,
+    level: levelOf(register, airport, results.date),
   }));
   const points = pointsOf(register, hubs);
   const lines = routeLinesOf(register, submission);

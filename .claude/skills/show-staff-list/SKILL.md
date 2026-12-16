@@ -12,6 +12,7 @@ This procedure does not write records.
 3. Show one table in the same sequence. Its columns are the item, the cause, the start date of the cause, the last date to correct it, and the decision.
 4. If there are no items, tell the staff member. If an item is about the staff member, tell them that a different staff member must make the decision.
 5. If a decision causes one more item, write this in the table. For example, a lower tier can make the number of airlines too high. Section 7 of `.claude/skills/send-records/SKILL.md` tells how to find the effects.
-6. Write one message for each player who must do something. Section 6 of `.claude/skills/send-records/SKILL.md` gives the rules.
+6. If the cause is `airportIsFull`, get the values with `node tools/show.ts airport AIRPORT`. Tell each player the capacity and their fair share. Tell the players with an `excess` how many movements they must remove. The players can also agree on different numbers, if the total is not more than the capacity.
+7. Write one message for each player who must do something. Section 6 of `.claude/skills/send-records/SKILL.md` gives the rules.
 
-If the staff member makes a decision, use `.claude/skills/change-status/SKILL.md` or `.claude/skills/examine-tier/SKILL.md`.
+If the staff member makes a decision, use `.claude/skills/change-status/SKILL.md`, `.claude/skills/examine-tier/SKILL.md`, or `.claude/skills/examine-airline/SKILL.md`.

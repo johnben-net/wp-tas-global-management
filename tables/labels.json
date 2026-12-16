@@ -398,6 +398,36 @@
       "endDate": null
     },
     {
+      "id": "basis",
+      "label": "Capacity from",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "publishedCapacity",
+      "label": "Published data",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "runwayCapacity",
+      "label": "Runway estimate",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "averageMovements",
+      "label": "Real movements",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "fairShare",
+      "label": "Maximum for each airline",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
       "id": "capacity",
       "label": "Capacity",
       "startDate": "2026-12-16",
@@ -628,6 +658,12 @@
     {
       "id": "ratingIsNotSufficient",
       "label": "Rating not sufficient",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "airportIsFull",
+      "label": "{airport} too full",
       "startDate": "2026-12-16",
       "endDate": null
     },

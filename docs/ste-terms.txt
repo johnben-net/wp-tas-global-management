@@ -512,3 +512,34 @@ ICAO codes
 ISO code
 ISO 3166
 United Kingdom
+# Grading of airlines
+grading
+grader
+graders
+advice
+research
+quota
+fair share
+fair shares
+published capacity
+published number
+coordination data
+hour
+hours
+town
+press agency
+press agencies
+China Northern Airlines
+Fair share
+published capacities
+published data
+real movements
+plan
+plans
+summer
+winter
+equator
+meridian
+quotation mark
+quotation marks
+comma

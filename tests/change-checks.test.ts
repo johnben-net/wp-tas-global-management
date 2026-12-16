@@ -140,9 +140,9 @@ const REFUSED: readonly [name: string, after: Files, account: string, message: R
   ],
   [
     'a change to a previous evaluation',
-    edit(BEFORE, EVALUATION, (record) => (record.letterId = 'letterD')),
+    edit(BEFORE, EVALUATION, (record) => (record.areas[0].letterId = 'letterD')),
     'pat-account',
-    /letterId: You cannot change/,
+    /areas: You cannot change/,
   ],
   [
     'a change to a previous status change',
@@ -341,7 +341,7 @@ function evaluate(files: Files, airlineId: string, day: string, data: Data = {})
     `records/evaluations/${airlineId}/202612${day}t1200.json`,
     {
       ...record,
-      letterId: letter,
+      areas: record.areas.map((area) => ({ ...area, letterId: letter })),
       afterAirlineId: after,
     },
   );

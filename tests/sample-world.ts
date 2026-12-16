@@ -18,10 +18,10 @@ interface SampleForm {
   readonly fleet: Numbers;
   readonly hubs: Numbers;
   readonly routes: number;
-  /** If there is no letter, the submission has no evaluation. */
-  readonly letter?: 'A' | 'B' | 'C' | 'D';
+  /** If true, the submission has no evaluation. */
+  readonly isNew?: boolean;
   readonly after?: string;
-  /** An area that is missing has the letter A. */
+  /** An area that is missing has the letter A. The areas give the letter of the airline. */
   readonly areas?: Areas;
 }
 
@@ -96,14 +96,12 @@ const AIRLINES: Readonly<Record<string, SampleAirline>> = {
         fleet: { AT76: 16, E295: 12, A21N: 6 },
         hubs: { OSL: 108, BGO: 70, TOS: 42 },
         routes: 38,
-        letter: 'A',
       },
       {
         sentOn: '2027-03-02',
         fleet: { AT76: 16, E295: 14, A21N: 8 },
-        hubs: { OSL: 118, BGO: 74, TOS: 46 },
+        hubs: { OSL: 118, BGO: 74, TOS: 126 },
         routes: 41,
-        letter: 'A',
       },
     ],
   },
@@ -118,7 +116,6 @@ const AIRLINES: Readonly<Record<string, SampleAirline>> = {
         fleet: { A20N: 96, A21N: 44, E295: 30, A359: 34, B789: 18 },
         hubs: { FRA: 486, MUC: 352, HAM: 74 },
         routes: 168,
-        letter: 'A',
         after: 'fjordlys',
       },
     ],
@@ -134,7 +131,6 @@ const AIRLINES: Readonly<Record<string, SampleAirline>> = {
         fleet: { AT76: 6, B38M: 7, B789: 2 },
         hubs: { NBO: 58, MBA: 20 },
         routes: 19,
-        letter: 'A',
         after: 'fjordlys',
       },
     ],
@@ -151,19 +147,17 @@ const AIRLINES: Readonly<Record<string, SampleAirline>> = {
         fleet: { A20N: 30, A21N: 16, A339: 9, AT76: 8, E295: 8 },
         hubs: { LIS: 188, OPO: 64, PDL: 14 },
         routes: 41,
-        letter: 'A',
         after: 'fjordlys',
       },
       {
         sentOn: '2027-03-10',
         fleet: { A20N: 38, A21N: 24, A339: 13, AT76: 9, E295: 8 },
-        hubs: { LIS: 236, OPO: 96, PDL: 18 },
+        hubs: { LIS: 436, OPO: 96, PDL: 18 },
         routes: 56,
-        letter: 'B',
         areas: {
           growth: ['C', '21 more aircraft in 83 days', 'No cause found'],
           network: ['B', 'Low demand for 3 long routes from Porto'],
-          world: ['B', '2 airlines use Lisbon', 'Congestion of 57% at Lisbon'],
+          airports: ['A', '34 movements more than the fair share at Lisbon'],
         },
       },
     ],
@@ -179,7 +173,6 @@ const AIRLINES: Readonly<Record<string, SampleAirline>> = {
         fleet: { A20N: 27, A21N: 8, B789: 5 },
         hubs: { SCL: 132, ANF: 24 },
         routes: 29,
-        letter: 'B',
         areas: { network: ['B', 'Low demand for 2 routes from Antofagasta'] },
       },
     ],
@@ -192,13 +185,12 @@ const AIRLINES: Readonly<Record<string, SampleAirline>> = {
     forms: [
       {
         sentOn: '2027-02-03',
-        fleet: { A20N: 26, A21N: 9 },
-        hubs: { LIS: 118, FAO: 52 },
+        fleet: { A20N: 46, A21N: 16 },
+        hubs: { LIS: 318, FAO: 52 },
         routes: 44,
-        letter: 'C',
         areas: {
-          network: ['C', '9 routes from Faro operate only in the summer'],
-          world: ['B', '2 airlines use Lisbon'],
+          network: ['C', 'Low demand for 14 routes from Faro'],
+          fleet: ['C', '62 aircraft of one family, and 12 routes with low demand'],
         },
       },
     ],
@@ -214,11 +206,10 @@ const AIRLINES: Readonly<Record<string, SampleAirline>> = {
         fleet: { AT76: 14, A20N: 28, A21N: 10 },
         hubs: { EDI: 188, GLA: 82, ABZ: 34 },
         routes: 58,
-        letter: 'C',
         after: 'atlantica',
         areas: {
-          scale: ['B', '58 routes for 52 aircraft'],
-          network: ['C', 'Low demand for 12 routes from Aberdeen'],
+          scale: ['C', 'Not sufficient movements for 14 of the 52 aircraft'],
+          network: ['C', 'Low demand for 18 routes from Aberdeen'],
         },
       },
       // A new form that the staff did not examine.
@@ -227,6 +218,7 @@ const AIRLINES: Readonly<Record<string, SampleAirline>> = {
         fleet: { AT76: 14, A20N: 32, A21N: 12 },
         hubs: { EDI: 204, GLA: 82, ABZ: 34 },
         routes: 61,
+        isNew: true,
       },
     ],
   },
@@ -241,12 +233,10 @@ const AIRLINES: Readonly<Record<string, SampleAirline>> = {
         fleet: { B38M: 410, A21N: 296, E295: 180, B789: 94, B77W: 52 },
         hubs: { ATL: 1264, DFW: 1088, ORD: 842, LAX: 606, JFK: 388 },
         routes: 514,
-        letter: 'D',
         areas: {
           scale: ['D', '1,032 aircraft in the first form', 'No cause found'],
-          network: ['C', '5 hubs with almost the same routes'],
+          network: ['D', '5 hubs with almost the same routes'],
           fleet: ['B', '2 types for the same routes'],
-          world: ['C', 'Congestion of 59% at Atlanta'],
         },
       },
     ],
@@ -266,8 +256,10 @@ const AIRLINES: Readonly<Record<string, SampleAirline>> = {
         fleet: { DH8D: 18 },
         hubs: { YYC: 74 },
         routes: 22,
-        letter: 'C',
-        areas: { network: ['C', 'Low demand for 8 routes'] },
+        areas: {
+          scale: ['C', 'Not sufficient movements for 6 of the 18 aircraft'],
+          network: ['C', 'Low demand for 8 routes'],
+        },
       },
     ],
   },
@@ -287,7 +279,6 @@ const AIRLINES: Readonly<Record<string, SampleAirline>> = {
         fleet: { B38M: 300, A21N: 110 },
         hubs: { JFK: 900 },
         routes: 420,
-        letter: 'D',
         areas: {
           scale: ['D', '410 aircraft with 1 hub'],
           network: ['D', '420 routes from 1 hub'],
@@ -307,6 +298,7 @@ const AIRLINES: Readonly<Record<string, SampleAirline>> = {
         fleet: { A20N: 42, AT76: 12 },
         hubs: { DEL: 186, BOM: 92 },
         routes: 48,
+        isNew: true,
       },
     ],
   },
@@ -353,7 +345,7 @@ const rowsOn = (files: Files, path: string, date: string): Data[] =>
 export function sampleWorld(tables: Files = new Map()): Files {
   const withoutStaff = [...tables].filter(([path]) => path !== 'tables/staff.json');
   const real = [...readFiles('.')].filter(([path]) =>
-    /^world\/(airports|countries|sources)\.json$/.test(path),
+    /^world\/(airports|capacities|countries|sources)\.json$/.test(path),
   );
   let data: Files = add(new Map([...real, ...withoutStaff]), 'world/aircraft.json', {
     schemaVersion: 1,
@@ -395,13 +387,12 @@ export function sampleWorld(tables: Files = new Map()): Files {
     )
     .sort((a, b) => (a.form.sentOn < b.form.sentOn ? -1 : 1));
   for (const { id, airline, form, isFirst } of forms) {
-    const { sentOn, letter, after, areas } = form;
+    const { sentOn, isNew, after, areas } = form;
     const answers = answersOn(sentOn, answersOf(airline, form));
-    if (letter === undefined) world.submission(id, { sentOn, answers, isComplete: true });
+    if (isNew) world.submission(id, { sentOn, answers, isComplete: true });
     else
       world.rating(id, {
         sentOn,
-        letter: `letter${letter}`,
         answers,
         isComplete: true,
         areas: areasOn(sentOn, isFirst, areas),

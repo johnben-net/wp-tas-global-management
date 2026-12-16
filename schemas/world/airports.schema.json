@@ -20,12 +20,12 @@
       "minimum": -180,
       "maximum": 180
     },
-    "dailyCapacity": {
+    "dailyMovements": {
       "type": ["integer", "null"],
       "minimum": 1,
-      "description": "Movements in one day"
+      "description": "The daily average of the real movements"
     },
-    "capacityDate": {
+    "movementsDate": {
       "anyOf": [
         {
           "$ref": "/common#/$defs/date"
@@ -36,15 +36,20 @@
       ],
       "description": "The last day of the period that the source uses"
     },
+    "runways": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "The runways that can operate at the same time"
+    },
     "sourceId": {
       "type": "string",
       "refersTo": "sources",
-      "description": "The source of the name, the country, and the position"
+      "description": "The source of the name, the country, the position, and the runways"
     },
-    "capacitySourceId": {
+    "movementsSourceId": {
       "type": ["string", "null"],
       "refersTo": "sources",
-      "description": "The source of the capacity"
+      "description": "The source of the real movements"
     }
   },
   "required": [
@@ -52,10 +57,11 @@
     "latitude",
     "longitude",
     "sourceId",
-    "dailyCapacity",
-    "capacityDate",
-    "capacitySourceId"
+    "dailyMovements",
+    "movementsDate",
+    "movementsSourceId",
+    "runways"
   ],
-  "emptyTogether": ["dailyCapacity", "capacityDate", "capacitySourceId"],
+  "emptyTogether": ["dailyMovements", "movementsDate", "movementsSourceId"],
   "unevaluatedProperties": false
 }

@@ -20,5 +20,7 @@ The form gives only the aircraft types and the number of each type. It does not 
 
 - A large number of types can be realistic for a large airline. A small number of types is not always good.
 - A change from one type to a newer type can make 2 types necessary for some time.
+- The share of a problem is the share of the aircraft. If a group is too small, only the aircraft in that group count.
+- If there are too many groups, find the real airline with approximately the same fleet size and the most groups. The airline can keep that number of groups. Keep its largest groups, and count the aircraft in all the other groups.
 - Do not write which type operates a route, because the form does not give it.
 - Do not examine the range of an aircraft or the length of a runway.

@@ -116,6 +116,7 @@ test('the map settings give the number of filters and only the values on the map
     [
       ['Low', 'low', true],
       ['Moderate', 'moderate', false],
+      ['High', 'high', false],
       [null, 'notGiven', false],
     ],
   );
@@ -149,7 +150,7 @@ test('the list of airports has the correct sequence and filters', () => {
     'PDL',
   ]);
   assert.deepEqual(idsOf(list({ selected: { country: 'PT' }, text: 'faro' })), ['FAO']);
-  assert.equal(list({ removed: { congestion: ['low', 'moderate', ''] } }).length, 0);
+  assert.equal(list({ removed: { congestion: ['low', 'moderate', 'high', ''] } }).length, 0);
   assert.ok(choicesOfAirports(open, airports)[0]?.items.some(({ label }) => label === 'Portugal'));
   assert.equal(groupAirports(open, airports, {})[0]?.id, 'congestion');
   for (const { id } of [...AIRPORT_SEQUENCES, ...COUNTRY_SEQUENCES])

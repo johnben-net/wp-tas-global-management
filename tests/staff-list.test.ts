@@ -1,6 +1,7 @@
 // A person can calculate the correct dates in these tests manually.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { findConflicts } from '../src/model/airport-conflicts.ts';
 import { readRatings } from '../src/model/ratings.ts';
 import { readCorrectRegister } from '../src/model/register-checks.ts';
 import { calculate } from '../src/model/results.ts';
@@ -12,6 +13,8 @@ import { FIRST, type PlayerData, World } from './world.ts';
 type Change = [id: string, date: string];
 const ACTIVE: Change = ['active', FIRST];
 const NO_CLIPPER: Change = ['noClipper', FIRST];
+/** The usual airport is full if 2 airlines use it. */
+const AT_OTHER_AIRPORT = { hubs: [{ airportId: 'PEK', dailyMovements: 40 }] };
 
 function listOn(world: World, date: string): readonly StaffItem[] {
   const { staffList, problems } = calculate(world.all(), date);
@@ -97,7 +100,7 @@ test('2 short problems are not one long problem', () => {
     .airline('steppe', { player: 'bo' })
     .airline('gobi', { player: 'bo' })
     .rating('steppe', { sentOn: FIRST })
-    .rating('gobi', { sentOn: '2027-02-05' })
+    .rating('gobi', { sentOn: '2027-02-05', answers: AT_OTHER_AIRPORT })
     .rating('steppe', { sentOn: '2027-05-10' });
   // "steppe" was OUT OF DATE from 2027-04-11. The player corrected this before the last date, 2027-05-11.
   assert.deepEqual(linesOn(world, '2027-05-12'), [
@@ -144,7 +147,7 @@ test('a lower tier can make the number of airlines too high', () => {
     .airline('steppe', { player: 'bo' })
     .airline('gobi', { player: 'bo', statuses: [['active', '2027-01-12']] })
     .rating('steppe', { sentOn: FIRST, letter: 'letterB' })
-    .rating('gobi', { sentOn: '2027-01-12', letter: 'letterB' });
+    .rating('gobi', { sentOn: '2027-01-12', letter: 'letterB', answers: AT_OTHER_AIRPORT });
   assert.deepEqual(linesOn(world, '2027-02-02'), ['tooManyAirlines - 2027-02-01 2027-03-01 wait']);
 });
 
@@ -267,10 +270,17 @@ test('each start date agrees with the first date that a check of all the dates f
     const firstDays = new Map<string, string>();
     for (let day = 0; day <= DAYS; day += 1) {
       const date = addDays(FIRST, day);
-      const items = makeStaffList(register, ratings, date)
-        // These 2 items are not in the list when their condition starts.
-        .filter(({ cause }) => cause !== 'playerIsInactive' && cause !== 'airlineIsInactive');
-      const key = ({ cause, airlineId }: StaffItem) => `${cause} ${airlineId}`;
+      const conflicts = findConflicts(register, ratings, date);
+      const items = [
+        ...makeStaffList(register, ratings, conflicts, date).filter(
+          // These items are not always in the list when their condition starts.
+          ({ cause }) =>
+            !['playerIsInactive', 'airlineIsInactive', 'airportIsFull'].includes(cause),
+        ),
+        ...conflicts.map((conflict) => ({ ...conflict, cause: 'airportIsFull' })),
+      ];
+      const key = ({ cause, airlineId }: Pick<StaffItem, 'airlineId'> & { cause: string }) =>
+        `${cause} ${airlineId}`;
       const keys = items.map(key);
       for (const other of [...firstDays.keys()]) if (!keys.includes(other)) firstDays.delete(other);
       for (const item of items) {

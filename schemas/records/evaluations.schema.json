@@ -47,10 +47,6 @@
         "additionalProperties": false
       }
     },
-    "letterId": {
-      "type": "string",
-      "refersTo": "letters"
-    },
     "afterAirlineId": {
       "type": ["string", "null"],
       "refersTo": "airlines"
@@ -82,7 +78,6 @@
     "acceptedAt",
     "staffId",
     "areas",
-    "letterId",
     "afterAirlineId",
     "sources"
   ],

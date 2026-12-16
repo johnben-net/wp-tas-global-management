@@ -1,0 +1,490 @@
+{
+  "airlines": [
+    {
+      "id": "poland-superjet",
+      "cause": "2 of 26 aircraft are a type that an airline in the European Union cannot operate.",
+      "country": "PL",
+      "airlineType": "fsc",
+      "fleet": {
+        "A320": 14,
+        "E190": 6,
+        "DH8D": 4,
+        "SU95": 2
+      },
+      "hubs": {
+        "WAW": 90,
+        "KRK": 20
+      },
+      "totalRoutes": 40,
+      "facts": [
+        "Airlines in the European Union cannot get parts or maintenance for the Superjet 100 from the manufacturer."
+      ],
+      "areas": {
+        "fleet": "B"
+      }
+    },
+    {
+      "id": "spain-primary",
+      "cause": "A real airline has the same plan. The fact about trains is only advice.",
+      "country": "ES",
+      "airlineType": "fsc",
+      "fleet": {
+        "A319": 10,
+        "A320": 25,
+        "A20N": 25,
+        "A21N": 10,
+        "A321XLR": 4,
+        "A332": 12,
+        "A333": 8,
+        "A359": 22
+      },
+      "hubs": {
+        "MAD": 420
+      },
+      "totalRoutes": 130,
+      "facts": [
+        "Fast trains carry most of the passengers between Madrid and Barcelona."
+      ],
+      "areas": {}
+    },
+    {
+      "id": "greece-kalamata-small",
+      "cause": "The hub without sufficient demand has 16% of the movements.",
+      "country": "GR",
+      "airlineType": "lcc",
+      "fleet": {
+        "A320": 20,
+        "A20N": 10
+      },
+      "hubs": {
+        "ATH": 90,
+        "SKG": 36,
+        "KLX": 24
+      },
+      "totalRoutes": 45,
+      "areas": {
+        "network": "B"
+      }
+    },
+    {
+      "id": "romania-many-flights",
+      "cause": "9 flights for each aircraft are more than a real airline does.",
+      "country": "RO",
+      "airlineType": "lcc",
+      "fleet": {
+        "A320": 10
+      },
+      "hubs": {
+        "OTP": 60,
+        "CLJ": 30
+      },
+      "totalRoutes": 30,
+      "facts": [
+        "Real airlines with low fares and only Airbus A320 aircraft do a maximum of approximately 7 flights with each aircraft in one day."
+      ],
+      "areas": {
+        "scale": "C"
+      }
+    },
+    {
+      "id": "italy-aircraft-without-work",
+      "cause": "The lowest real number is 3.2, and the airline has 2.2. Thus, 31% of the aircraft have no work.",
+      "country": "IT",
+      "airlineType": "lcc",
+      "fleet": {
+        "A20N": 50
+      },
+      "hubs": {
+        "BGY": 110
+      },
+      "totalRoutes": 60,
+      "facts": [
+        "Real airlines with low fares and this fleet size do a minimum of approximately 3.2 flights with each aircraft in one day."
+      ],
+      "areas": {
+        "scale": "C"
+      }
+    },
+    {
+      "id": "china-fuzhou-large",
+      "cause": "More movements than the real airport, but less than its capacity.",
+      "country": "CN",
+      "airlineType": "fsc",
+      "fleet": {
+        "A20N": 60,
+        "A320": 40,
+        "B38M": 30,
+        "A333": 10,
+        "A359": 8
+      },
+      "hubs": {
+        "FOC": 560
+      },
+      "totalRoutes": 120,
+      "facts": [
+        "Fuzhou and its area have more than 8 million persons. Fuzhou Airport opened its second runway and a new terminal for many more passengers."
+      ],
+      "areas": {}
+    },
+    {
+      "id": "croatia-primary",
+      "cause": "A real airline has approximately the same plan. The facts are only advice.",
+      "country": "HR",
+      "airlineType": "fsc",
+      "fleet": {
+        "BCS3": 11,
+        "BCS1": 2,
+        "A319": 4,
+        "DH8D": 4
+      },
+      "hubs": {
+        "ZAG": 70,
+        "SPU": 18,
+        "DBV": 10
+      },
+      "totalRoutes": 38,
+      "facts": [
+        "Croatia Airlines has 21 aircraft: 2 A220-100, 11 A220-300, 4 A319, and 4 Dash 8-400.",
+        "The A220 and the A319 have approximately the same number of seats. 3 groups of pilots are necessary for 21 aircraft."
+      ],
+      "areas": {}
+    },
+    {
+      "id": "china-fuzhou-new-conflict",
+      "cause": "2 airlines together have too many movements, but the time to correct this only starts.",
+      "country": "CN",
+      "airlineType": "fsc",
+      "fleet": {
+        "A20N": 60,
+        "A320": 40,
+        "B38M": 15
+      },
+      "hubs": {
+        "FOC": 440
+      },
+      "totalRoutes": 100,
+      "others": [
+        {
+          "FOC": 440
+        }
+      ],
+      "facts": [
+        "Fuzhou and its area have more than 8 million persons. Fuzhou Airport opened its second runway and a new terminal for many more passengers."
+      ],
+      "areas": {}
+    },
+    {
+      "id": "malta-very-large",
+      "cause": "Almost no part of the airline is possible.",
+      "country": "MT",
+      "airlineType": "fsc",
+      "fleet": {
+        "A388": 40,
+        "B77W": 80,
+        "A359": 80,
+        "A21N": 100
+      },
+      "hubs": {
+        "MLA": 900
+      },
+      "totalRoutes": 320,
+      "areas": {
+        "scale": null,
+        "network": "D",
+        "fleet": "D",
+        "airports": "D"
+      }
+    },
+    {
+      "id": "hungary-usual-growth",
+      "cause": "Real airlines do this growth in the same time, and the demand is sufficient.",
+      "country": "HU",
+      "airlineType": "lcc",
+      "fleet": {
+        "A20N": 14,
+        "A21N": 12
+      },
+      "hubs": {
+        "BUD": 104
+      },
+      "totalRoutes": 44,
+      "previous": {
+        "days": 90,
+        "fleet": {
+          "A20N": 12,
+          "A21N": 8
+        },
+        "hubs": {
+          "BUD": 80
+        },
+        "totalRoutes": 35
+      },
+      "facts": [
+        "90 days on the calendar are 630 days in the game. Many real airlines with low fares added 6 aircraft in less than 2 years."
+      ],
+      "areas": {}
+    },
+    {
+      "id": "latvia-primary",
+      "cause": "A real airline has the same plan. A large share of an airport is not a problem.",
+      "country": "LV",
+      "airlineType": "hybrid",
+      "fleet": {
+        "BCS3": 38
+      },
+      "hubs": {
+        "RIX": 100,
+        "TLL": 24,
+        "VNO": 26
+      },
+      "totalRoutes": 75,
+      "facts": [
+        "airBaltic has only the A220-300, and it has bases in Riga, Tallinn, and Vilnius. It has more than half of the passengers in Riga."
+      ],
+      "areas": {}
+    },
+    {
+      "id": "turkey-more-than-capacity",
+      "cause": "One airline has more movements than the published capacity of its hub.",
+      "country": "TR",
+      "airlineType": "fsc",
+      "fleet": {
+        "A320": 60,
+        "A321": 60,
+        "A21N": 120,
+        "B738": 60,
+        "B38M": 50,
+        "A333": 40,
+        "A359": 40,
+        "B77W": 40
+      },
+      "hubs": {
+        "IST": 1960
+      },
+      "totalRoutes": 340,
+      "facts": [
+        "Turkish Airlines has more than 450 aircraft and flies to more than 340 airports."
+      ],
+      "areas": {
+        "airports": "D"
+      }
+    },
+    {
+      "id": "hungary-fast-growth",
+      "cause": "40 of the 60 aircraft are new in 45 days, and there is no cause.",
+      "country": "HU",
+      "airlineType": "lcc",
+      "fleet": {
+        "A20N": 30,
+        "A21N": 30
+      },
+      "hubs": {
+        "BUD": 240
+      },
+      "totalRoutes": 90,
+      "previous": {
+        "days": 45,
+        "fleet": {
+          "A20N": 10,
+          "A21N": 10
+        },
+        "hubs": {
+          "BUD": 80
+        },
+        "totalRoutes": 35
+      },
+      "facts": [
+        "The staff member does not know a cause in the role-play. No other airline stopped its flights in Budapest."
+      ],
+      "areas": {
+        "growth": "D"
+      }
+    },
+    {
+      "id": "kenya-hub-in-other-country",
+      "cause": "A hub in a different country without traffic rights has 20% of the movements.",
+      "country": "KE",
+      "airlineType": "fsc",
+      "fleet": {
+        "B738": 10,
+        "E190": 8,
+        "B788": 5
+      },
+      "hubs": {
+        "NBO": 64,
+        "JNB": 16
+      },
+      "totalRoutes": 35,
+      "facts": [
+        "An airline of Kenya can fly between Kenya and South Africa. It does not have the rights for flights from Johannesburg to other countries or to other airports in South Africa.",
+        "The player told the staff that the hub in Johannesburg is for flights to 6 other countries."
+      ],
+      "areas": {
+        "world": "B"
+      }
+    },
+    {
+      "id": "greece-two-large-problems",
+      "cause": "Too many flights for the aircraft, and a large hub without sufficient demand.",
+      "country": "GR",
+      "airlineType": "lcc",
+      "fleet": {
+        "A320": 8
+      },
+      "hubs": {
+        "ATH": 40,
+        "KLX": 24
+      },
+      "totalRoutes": 25,
+      "facts": [
+        "Real airlines with low fares and only Airbus A320 aircraft do a maximum of approximately 7 flights with each aircraft in one day."
+      ],
+      "areas": {
+        "scale": "C",
+        "network": "C"
+      }
+    },
+    {
+      "id": "romania-too-many-flights",
+      "cause": "15 flights for each aircraft are not possible.",
+      "country": "RO",
+      "airlineType": "lcc",
+      "fleet": {
+        "A320": 10
+      },
+      "hubs": {
+        "OTP": 90,
+        "CLJ": 60
+      },
+      "totalRoutes": 48,
+      "facts": [
+        "Real airlines with low fares and only Airbus A320 aircraft do a maximum of approximately 7 flights with each aircraft in one day."
+      ],
+      "areas": {
+        "scale": "D"
+      }
+    },
+    {
+      "id": "norway-regional",
+      "cause": "A real airline has approximately the same plan. The fact is only advice.",
+      "country": "NO",
+      "airlineType": "fsc",
+      "fleet": {
+        "DH8A": 23,
+        "DH8B": 3,
+        "DH8C": 4,
+        "DH8D": 11,
+        "E290": 3
+      },
+      "hubs": {
+        "BOO": 60,
+        "TOS": 45,
+        "BGO": 50,
+        "TRD": 30,
+        "OSL": 35
+      },
+      "totalRoutes": 100,
+      "facts": [
+        "The 3 E190-E2 are the only jets. They make one more group of pilots necessary for only 3 aircraft."
+      ],
+      "areas": {}
+    },
+    {
+      "id": "china-fuzhou-old-conflict",
+      "cause": "The time to correct the shared airport is complete, and the airline has more than its fair share.",
+      "country": "CN",
+      "airlineType": "fsc",
+      "fleet": {
+        "A20N": 60,
+        "A320": 40,
+        "B38M": 15
+      },
+      "hubs": {
+        "FOC": 440
+      },
+      "totalRoutes": 100,
+      "others": [
+        {
+          "FOC": 440
+        }
+      ],
+      "previous": {
+        "days": 45
+      },
+      "facts": [
+        "Fuzhou and its area have more than 8 million persons. Fuzhou Airport opened its second runway and a new terminal for many more passengers."
+      ],
+      "areas": {
+        "airports": "D"
+      }
+    },
+    {
+      "id": "poland-eleven-types",
+      "cause": "11 types for 26 aircraft. The airline must remove more than half of the aircraft.",
+      "country": "PL",
+      "airlineType": "fsc",
+      "fleet": {
+        "A320": 3,
+        "B738": 3,
+        "E190": 3,
+        "CRJ9": 3,
+        "DH8D": 3,
+        "AT76": 3,
+        "BCS3": 3,
+        "SU95": 2,
+        "B788": 1,
+        "A333": 1,
+        "B763": 1
+      },
+      "hubs": {
+        "WAW": 80,
+        "KRK": 20
+      },
+      "totalRoutes": 36,
+      "areas": {
+        "fleet": "D"
+      },
+      "facts": [
+        "Real airlines with approximately 26 aircraft have a maximum of 4 groups of pilots."
+      ]
+    },
+    {
+      "id": "greece-kalamata-large",
+      "cause": "The hub without sufficient demand has 38% of the movements.",
+      "country": "GR",
+      "airlineType": "lcc",
+      "fleet": {
+        "A320": 8,
+        "A20N": 5
+      },
+      "hubs": {
+        "ATH": 40,
+        "KLX": 24
+      },
+      "totalRoutes": 25,
+      "areas": {
+        "network": "C"
+      }
+    },
+    {
+      "id": "portugal-two-a380",
+      "cause": "2 of 40 aircraft are much too large for the hubs.",
+      "country": "PT",
+      "airlineType": "hybrid",
+      "fleet": {
+        "A20N": 24,
+        "A21N": 14,
+        "A388": 2
+      },
+      "hubs": {
+        "LIS": 120,
+        "OPO": 50,
+        "FAO": 30
+      },
+      "totalRoutes": 62,
+      "areas": {
+        "fleet": "B"
+      }
+    }
+  ]
+}

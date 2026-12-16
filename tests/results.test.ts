@@ -77,10 +77,21 @@ test('the profile of an airline', () => {
     airportId: 'UBN',
     movements: 20,
     isActive: true,
-    airportMovements: 60,
+    isMoreThanCapacity: false,
     airportShare: 20 / 60,
-    dailyCapacity: 60,
-    congestion: 1,
+    airport: {
+      id: 'UBN',
+      movements: 60,
+      dailyMovements: 40,
+      dailyCapacity: 60,
+      basis: 'publishedCapacity',
+      congestion: 1,
+      fairShare: null,
+      airlines: [
+        { airlineId: 'steppe', movements: 40, share: 40 / 60, excess: 0 },
+        { airlineId: 'gobi', movements: 20, share: 20 / 60, excess: 0 },
+      ],
+    },
   });
 });
 
@@ -100,21 +111,24 @@ test('an airline that is INACTIVE is not in the shares', () => {
   const { profile } = airline(result, 'old');
   assert.equal(profile?.countryShare, null);
   assert.equal(profile?.hubs[0]?.airportShare, null);
-  assert.equal(profile?.hubs[0]?.airportMovements, 60);
+  assert.equal(profile?.hubs[0]?.airport.movements, 60);
 });
 
 test('a missing value or 0 gives no result', () => {
   const world = fourAirlines();
-  const withoutCapacity = edit(world.all(), 'world/airports.json', ({ rows }) => {
+  const withoutPublished = edit(world.all(), 'world/capacities.json', (t) => (t.rows = []));
+  const withoutCapacity = edit(withoutPublished, 'world/airports.json', ({ rows }) => {
     for (const row of rows) {
-      row.dailyCapacity = null;
-      row.capacityDate = null;
-      row.capacitySourceId = null;
+      row.dailyMovements = null;
+      row.movementsDate = null;
+      row.movementsSourceId = null;
+      row.runways = null;
     }
   });
   const { profile } = airline(results(world.with(withoutCapacity)), 'altai');
   assert.equal(profile?.countryShare, null);
-  assert.equal(profile?.hubs[0]?.congestion, null);
+  assert.equal(profile?.hubs[0]?.airport.congestion, null);
+  assert.equal(profile?.hubs[0]?.isMoreThanCapacity, false);
   assert.equal(profile?.hubs[0]?.isActive, false);
   assert.equal(profile?.hubs[0]?.airportShare, 0);
 });
@@ -195,9 +209,10 @@ test('the changes from the previous submission', () => {
     countryId: 'MN',
     latitude: 1,
     longitude: 1,
-    dailyCapacity: null,
-    capacityDate: null,
-    capacitySourceId: null,
+    dailyMovements: null,
+    movementsDate: null,
+    movementsSourceId: null,
+    runways: null,
     sourceId: 'sample',
   });
   assert.deepEqual(airline(results(world.with(files)), 'gobi').profile?.changes, {
@@ -238,9 +253,19 @@ test('a submission without an evaluation gives a new profile', () => {
   assert.equal(profile?.movements, 50);
   assert.equal(newProfile?.movements, 80);
   // The new movements replace the previous 20. The 40 movements of "steppe" stay.
-  assert.equal(newProfile?.hubs[0]?.airportMovements, 120);
+  assert.equal(newProfile?.hubs[0]?.airport.movements, 120);
   assert.equal(newProfile?.hubs[0]?.airportShare, 80 / 120);
-  assert.equal(newProfile?.hubs[0]?.congestion, 2);
+  assert.equal(newProfile?.hubs[0]?.airport.congestion, 2);
+  assert.equal(newProfile?.hubs[0]?.isMoreThanCapacity, true);
+  // The capacity is 60. Thus, "steppe" also has more than its fair share of 30.
+  assert.equal(newProfile?.hubs[0]?.airport.fairShare, 30);
+  assert.deepEqual(
+    newProfile?.hubs[0]?.airport.airlines.map(({ airlineId, excess }) => [airlineId, excess]),
+    [
+      ['steppe', 10],
+      ['gobi', 50],
+    ],
+  );
   assert.equal(newProfile?.changes?.days, 40);
   assert.equal(result.airports.get('UBN')?.movements, 60);
   assert.equal(airline(result, 'steppe').newProfile, null);
@@ -400,6 +425,7 @@ test('the owner can change the mechanics with rows', () => {
     ...rows,
     sequence: 5,
     definition: 'Sample',
+    areasForAirline: 1,
     sufficientForClipper: true,
     sufficientForNewAirline: true,
     function: 'correct',

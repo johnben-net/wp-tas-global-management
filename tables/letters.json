@@ -7,7 +7,8 @@
       "startDate": "2026-12-15",
       "endDate": null,
       "sequence": 10,
-      "definition": "The airline is realistic. Its network, fleet, and growth have good causes.",
+      "definition": "The airline is realistic. The player does not have to correct it.",
+      "areasForAirline": 1,
       "sufficientForClipper": true,
       "sufficientForNewAirline": true,
       "function": "correct"
@@ -18,7 +19,8 @@
       "startDate": "2026-12-15",
       "endDate": null,
       "sequence": 20,
-      "definition": "The airline is realistic, but has some small problems.",
+      "definition": "The airline is realistic, but the player must correct a small part of it.",
+      "areasForAirline": 1,
       "sufficientForClipper": false,
       "sufficientForNewAirline": true,
       "function": "usual"
@@ -29,7 +31,8 @@
       "startDate": "2026-12-15",
       "endDate": null,
       "sequence": 30,
-      "definition": "The airline has large problems that the player must correct.",
+      "definition": "A large part of the airline is not realistic. The player must change that part.",
+      "areasForAirline": 2,
       "sufficientForClipper": false,
       "sufficientForNewAirline": true,
       "function": "caution"
@@ -40,7 +43,8 @@
       "startDate": "2026-12-15",
       "endDate": null,
       "sequence": 40,
-      "definition": "The airline is not realistic.",
+      "definition": "50% or more of the airline is not realistic, or the airline cannot operate.",
+      "areasForAirline": 2,
       "sufficientForClipper": false,
       "sufficientForNewAirline": false,
       "function": "problem"

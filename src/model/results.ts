@@ -1,4 +1,5 @@
 // All calculated values of the register. The dashboard and the tools use only these results.
+import { type AirportConflict, findConflicts } from './airport-conflicts.ts';
 import { examinePlayer, type PlayerResult } from './clipper.ts';
 import {
   type AirportResult,
@@ -45,6 +46,7 @@ export interface Results {
   readonly date: string;
   readonly airlines: ReadonlyMap<string, AirlineResult>;
   readonly airports: ReadonlyMap<string, AirportResult>;
+  readonly conflicts: readonly AirportConflict[];
   readonly countries: ReadonlyMap<string, CountryResult>;
   readonly players: ReadonlyMap<string, PlayerResult>;
   readonly letters: readonly LetterSequence[];
@@ -79,6 +81,7 @@ function calculateFrom(
 ): Results {
   const places = findPlaces(register, ratings, date);
   const airports = examineAirports(register, ratings, date);
+  const conflicts = findConflicts(register, ratings, date);
 
   const airlines = entries(register, 'airlines').map(({ value }): [string, AirlineResult] => {
     const { id, playerId } = value;
@@ -111,10 +114,11 @@ function calculateFrom(
     date,
     airlines: new Map(airlines),
     airports,
+    conflicts,
     countries: examineCountries(register, ratings, date),
     players: new Map(players),
     letters: places.letters,
-    staffList: makeStaffList(register, ratings, date),
+    staffList: makeStaffList(register, ratings, conflicts, date),
     problems: [...problems, ...places.problems],
   };
 }

@@ -1,4 +1,5 @@
 // The names that a page shows for the items of the register.
+import { divide } from './numbers.ts';
 import { find, type Register, rowsOn } from './register.ts';
 import type { CongestionName, FunctionName, Kinds, LevelRow, Row } from './types.ts';
 
@@ -31,12 +32,6 @@ export function markOf({ id, label, function: name }: Row & Mark): Mark {
   return { id, label, function: name };
 }
 
-/** The level with no maximum is the last one. */
-function inSequence(levels: readonly LevelRow[]): LevelRow[] {
-  const maximumOf = ({ maximum }: LevelRow) => maximum ?? Number.POSITIVE_INFINITY;
-  return levels.toSorted((a, b) => maximumOf(a) - maximumOf(b));
-}
-
 const levelMarkOf = ({ id, label, function: name }: LevelRow): LevelMark => ({
   id,
   label,
@@ -45,18 +40,24 @@ const levelMarkOf = ({ id, label, function: name }: LevelRow): LevelMark => ({
 
 /** The levels that apply on a date, in their sequence. */
 export function levelsOn(register: Register, date: string): LevelMark[] {
-  return inSequence(rowsOn(register, 'levels', date)).map(levelMarkOf);
+  return rowsInSequence(register, date).map(levelMarkOf);
 }
 
-/** The level of a congestion. */
-export function levelOf(
-  register: Register,
-  congestion: number | null,
-  date: string,
-): LevelMark | null {
-  if (congestion === null) return null;
-  const level = inSequence(rowsOn(register, 'levels', date)).find(
-    ({ maximum }) => maximum === null || congestion <= maximum,
-  );
-  return level ? levelMarkOf(level) : null;
+function rowsInSequence(register: Register, date: string): LevelRow[] {
+  return rowsOn(register, 'levels', date).sort((a, b) => a.sequence - b.sequence);
+}
+
+/** The values of an airport that give its level. */
+type Measures = Readonly<Record<'movements', number> & Record<LevelRow['measure'], number | null>>;
+
+/** The level of an airport. If a value is missing, the airport can only have a level without it. */
+export function levelOf(register: Register, airport: Measures, date: string): LevelMark | null {
+  let isKnown = true;
+  for (const level of rowsInSequence(register, date)) {
+    const quotient = divide(airport.movements, airport[level.measure]);
+    if (quotient === null) isKnown = false;
+    else if (level.maximum === null) return levelMarkOf(level);
+    else if (quotient <= level.maximum) return isKnown ? levelMarkOf(level) : null;
+  }
+  return null;
 }

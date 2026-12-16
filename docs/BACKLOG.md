@@ -9,10 +9,12 @@
 5. Must the subsequent airlines of a player start with an A? At this time, a B or a C is sufficient. Then, the player has the correction time to get an A, or the staff can change the tier.
 6. Is 6 months the correct value for `awayMonths`?
 7. Can the project continue without MapLibre? The map test is complete. The globe of the project showed 60 pictures in one second with 5,000 routes, on the telephone of the owner and on a computer. A map library is thus not necessary.
-8. Are the limits of the congestion levels, 50% and 100%, correct?
-9. Must the airport table also contain the city? The names of many airports are too long for a list. A city, for example "Lisbon", is short.
+8. Must the airport table also contain the city? The names of many airports are too long for a list. A city, for example "Lisbon", is short.
+9. Must the form also have a question about the flights that do not use a hub? The movements do not include these flights. Thus, the calculated number of flights for each aircraft can be too small.
 
-## 2. Test before the first record of a staff member
+## 2. Tests before the first record of a staff member
+
+**New evaluation:** China Northern Airlines has letters from the previous rules. It must get a new evaluation on or after 2026-12-17, because the area `airports` starts on that date. A different staff member must accept it, because it is an airline of the owner.
 
 **Staff access:** The Claude of one staff member sends a sample record in a pull request. The test shows if GitHub can add the record automatically, and if Claude can get data from the internet.
 

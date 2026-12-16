@@ -21,6 +21,7 @@ export type Areas = Readonly<Record<string, readonly [letter: string, ...notes: 
 export interface RatingData {
   readonly sentOn: string;
   readonly acceptedOn?: string;
+  /** The letter of all the areas, if `areas` is missing. Thus, it is also the letter of the airline. */
   readonly letter?: string;
   readonly after?: string;
   readonly answers?: Data;
@@ -100,14 +101,13 @@ export class World {
     this.submission(airlineId, data);
     return this.set(`evaluations/${airlineId}/${acceptedOn.replaceAll('-', '')}t1200`, {
       ...record,
-      ...(data.areas && {
-        areas: Object.entries(data.areas).map(([areaId, [areaLetter, ...notes]]) => ({
-          areaId,
-          letterId: `letter${areaLetter}`,
-          notes,
-        })),
-      }),
-      letterId: letter,
+      areas: data.areas
+        ? Object.entries(data.areas).map(([areaId, [areaLetter, ...notes]]) => ({
+            areaId,
+            letterId: `letter${areaLetter}`,
+            notes,
+          }))
+        : record.areas.map((area) => ({ ...area, letterId: letter })),
       afterAirlineId: after,
     });
   }

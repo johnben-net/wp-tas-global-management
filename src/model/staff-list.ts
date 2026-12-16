@@ -1,4 +1,5 @@
 // The airlines and players for which a decision can be necessary.
+import type { AirportConflict } from './airport-conflicts.ts';
 import { examineAirlines, examinePlayer, tiersOn } from './clipper.ts';
 import { conditionOn, type Ratings, ratingOn, submissionWithoutEvaluation } from './ratings.ts';
 import { entries, find, type Register } from './register.ts';
@@ -18,6 +19,7 @@ export type StaffCause =
   | 'ratingIsOutOfDate'
   | 'ratingIsNotSufficient'
   | 'tooManyAirlines'
+  | 'airportIsFull'
   | 'evaluationIsMissing'
   | 'noActiveAirline'
   | 'playerIsInactive'
@@ -29,6 +31,7 @@ export interface StaffItem {
   readonly cause: StaffCause;
   readonly playerId: string;
   readonly airlineId: string | null;
+  readonly airportId: string | null;
   readonly auditId: string | null;
   /** The tier after the decision. It is empty if the decision is not about a tier. */
   readonly tierId: string | null;
@@ -46,6 +49,7 @@ export interface StaffItem {
 interface Context {
   readonly register: Register;
   readonly ratings: Ratings;
+  readonly conflicts: readonly AirportConflict[];
   readonly date: string;
 }
 
@@ -81,7 +85,8 @@ function changeDatesOf({ register, ratings }: Context, player: Player): string[]
 
 /** The tier or the status after a decision. */
 type After = Partial<Pick<StaffItem, 'tierId' | 'statusId'>>;
-const NO_CHANGE = { tierId: null, statusId: null };
+/** Most items do not have these fields. */
+const EMPTY = { airportId: null, auditId: null, tierId: null, statusId: null };
 
 /** The airline or the player is not in use, but it is in the staff list. */
 const isStopped = (status: StatusRow) => !status.isUsedForTier && !isRemoved(status);
@@ -107,7 +112,7 @@ function findProblems(context: Context, player: Player, changeDates: readonly st
     const isWaiting =
       airlineId !== null && submissionWithoutEvaluation(ratings, airlineId, date) !== undefined;
     const canDecide = !isWaiting && isComplete(firstDate, limit.value, timeAway, date);
-    const item = { ...NO_CHANGE, ...after, cause, playerId: player.id, airlineId, auditId: null };
+    const item = { ...EMPTY, ...after, cause, playerId: player.id, airlineId };
     return [{ ...item, startDate, firstDate, lastDate, canDecide }];
   };
 
@@ -155,7 +160,7 @@ function findDecisions(context: Context, player: Player, changeDates: readonly s
     if (afterMonths === undefined || !isTrue(date)) return [];
     const startDate = startOf(changeDates, date, isTrue);
     if (!isComplete(startDate, afterMonths, timeAway, date)) return [];
-    const item = { ...NO_CHANGE, ...after, cause, playerId: player.id, airlineId, auditId: null };
+    const item = { ...EMPTY, ...after, cause, playerId: player.id, airlineId };
     return [{ ...item, startDate, firstDate: null, lastDate: null, canDecide: true }];
   };
 
@@ -203,6 +208,26 @@ function findDecisions(context: Context, player: Player, changeDates: readonly s
   ];
 }
 
+/**
+ * All airlines at the airport can correct the problem. After the last date, only an airline with more
+ * than its fair share needs a new evaluation. An evaluation after that date includes the problem.
+ */
+function findFullAirports({ register, ratings, conflicts, date }: Context): StaffItem[] {
+  return conflicts.flatMap((conflict) => {
+    const { airportId, airlineId, excess, startDate, firstDate, lastDate } = conflict;
+    const playerId = find(register, 'airlines', airlineId)?.playerId;
+    if (playerId === undefined) return [];
+    const canDecide = lastDate < date;
+    const acceptedAt = ratingOn(ratings, airlineId, date)?.evaluation.acceptedAt ?? '';
+    const isDecided = dateOf(acceptedAt) > lastDate;
+    // If the player sent a new form, the list has an item for its evaluation.
+    const isWaiting = submissionWithoutEvaluation(ratings, airlineId, date) !== undefined;
+    if (canDecide && (excess === 0 || isDecided || isWaiting)) return [];
+    const item = { ...EMPTY, cause: 'airportIsFull' as const, playerId, airlineId, airportId };
+    return [{ ...item, startDate, firstDate, lastDate, canDecide }];
+  });
+}
+
 function findAudits({ register, date }: Context): StaffItem[] {
   return entries(register, 'audits').flatMap(({ value: audit }) => {
     const airline = find(register, 'airlines', audit.airlineId);
@@ -210,7 +235,7 @@ function findAudits({ register, date }: Context): StaffItem[] {
     if (isRemoved(applicableStatus(register, airline, date))) return [];
     return [
       {
-        ...NO_CHANGE,
+        ...EMPTY,
         cause: 'auditHasNoResult',
         playerId: airline.playerId,
         airlineId: airline.id,
@@ -225,8 +250,13 @@ function findAudits({ register, date }: Context): StaffItem[] {
 }
 
 /** The items with the first last date are at the top. The items without a last date are at the end. */
-export function makeStaffList(register: Register, ratings: Ratings, date: string): StaffItem[] {
-  const context: Context = { register, ratings, date };
+export function makeStaffList(
+  register: Register,
+  ratings: Ratings,
+  conflicts: readonly AirportConflict[],
+  date: string,
+): StaffItem[] {
+  const context: Context = { register, ratings, conflicts, date };
   const items = entries(register, 'players').flatMap(({ value: player }) => {
     const changeDates = changeDatesOf(context, player);
     return [
@@ -235,5 +265,7 @@ export function makeStaffList(register: Register, ratings: Ratings, date: string
     ];
   });
   const key = ({ lastDate, startDate }: StaffItem) => `${lastDate ?? '9999'} ${startDate}`;
-  return [...items, ...findAudits(context)].sort((a, b) => (key(a) < key(b) ? -1 : 1));
+  return [...items, ...findFullAirports(context), ...findAudits(context)].sort((a, b) =>
+    key(a) < key(b) ? -1 : 1,
+  );
 }

@@ -2,20 +2,36 @@
 
 ## Values
 
-- **`flightsForEachAircraft`:** The approximate number of flights of one aircraft in one day. A flight between 2 hubs of the airline is in the movements 2 times. Thus, the correct number can be lower.
-- **`movements` and `dailyCapacity` of each hub:** Compare the movements of the airline with the real movements at the airport.
+- **`flightsForEachAircraft`:** The approximate number of flights of one aircraft in one day. A flight between 2 hubs of the airline is in the movements 2 times. Do not correct this, because the form does not give the number of these flights.
+- **`fleetSize`, `movements`, and `routes`:** The totals of the airline.
 - **`countryShare`:** The share of the airline in its country.
 - **`countryShareOfHubsInCountry`:** The same share, without the hubs in other countries.
 
 ## Questions
 
-1. Can this number of aircraft do these movements? Compare the result with real airlines that have an equivalent fleet and equivalent hubs. An aircraft on short routes does many flights in one day. An aircraft on long routes does 1 or 2.
-2. Does the airline have more aircraft than the movements make necessary? Aircraft without work are also a problem.
-3. Is the demand in the market sufficient? Look at the population, the income, the visitors, the industry, and the real movements at each hub. Use all the demand of the real world. The register does not contain the real airlines.
-4. Is the share realistic for this airline? A primary airline of a small country can have a large share. Compare it with the real airlines of the country.
+1. Can this number of aircraft do these movements? Find the real airline with an equivalent fleet that has the highest number of flights for each aircraft.
+2. Does the airline have more aircraft than the movements make necessary? Aircraft without work are also a problem. Compare with the real airline that has an equivalent fleet and the lowest number of flights.
+
+An equivalent fleet has the same airline type, approximately the same fleet size, and approximately the same share of large aircraft. If no airline agrees with all of these, the share of large aircraft is the most important. An aircraft on short routes does many flights in one day. An aircraft on long routes does 1 or 2.
+
+## Letter
+
+For question 1, use the highest number of flights of that real airline:
+
+| Flights for each aircraft | Letter |
+|---|---|
+| Not more than this number | A |
+| More than this number | C |
+| More than 1.5 times this number | D, because the aircraft cannot do these flights |
+
+If no source gives an accurate number, make an estimate and add 10% to it before you use the table.
+
+For question 2, divide the number of the airline by the lowest number of the real airline. Subtract the result from 1. This is the share of the aircraft without work. Then, use the table in `.claude/skills/examine-airline/letters.md`.
 
 ## Conditions to know
 
 - The country share compares all movements of the airline with all flights of the airlines that have their registration in the country. These numbers include flights in other countries. If the airline has hubs in other countries, use the 2 shares.
+- A large share of a country or of an airport is not a problem. The shares only help you to find an equivalent real airline.
 - The fleet can have aircraft of many dimensions. The form does not give the movements of each type. Thus, examine only the full fleet.
-- The dimensions of the airline are not a cause. A large airline in a large market can get an A. A small airline with no market can get a D.
+- The dimensions of the airline are not a cause. A large airline can get an A, and a small airline can get a D.
+- The demand at the hubs is in the area "Network".

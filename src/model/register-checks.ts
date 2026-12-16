@@ -16,6 +16,7 @@ const NECESSARY_LIMITS = [
   'removalMonths',
   'awayMonths',
   'listRows',
+  'runwayMovements',
 ];
 
 function notUnique<T>(values: readonly T[]): T[] {
@@ -23,7 +24,7 @@ function notUnique<T>(values: readonly T[]): T[] {
 }
 
 const checkSequences: Check = (register) =>
-  (['letters', 'statuses', 'tiers', 'pages'] as const).flatMap((kind) => {
+  (['letters', 'levels', 'statuses', 'tiers', 'pages'] as const).flatMap((kind) => {
     const rows = entries(register, kind);
     return notUnique(rows.map(({ value }) => value.sequence)).map((sequence) => ({
       path: rows[0]?.path ?? kind,
@@ -50,13 +51,19 @@ const checkForm: Check = (register) => {
   ].map((message) => ({ path, message }));
 };
 
-/** Each congestion must have one level. Thus, only the highest level has no maximum. */
+/** Each airport must have one level. Thus, only the last level has no maximum. */
 const checkLevels: Check = (register) => {
-  const rows = entries(register, 'levels').filter(({ value }) => value.endDate === null);
-  const maximums = rows.map(({ value }) => value.maximum);
+  const rows = entries(register, 'levels')
+    .map(({ value }) => value)
+    .filter(({ endDate }) => endDate === null)
+    .sort((a, b) => a.sequence - b.sequence);
+  const last = rows.findIndex(({ maximum }) => maximum === null);
+  const limits = rows.map(({ measure, maximum }) => `${maximum} of ${measure}`);
   return [
-    ...(maximums.includes(null) ? [] : ['One level must have no maximum.']),
-    ...notUnique(maximums).map((maximum) => `2 levels have the maximum ${maximum}.`),
+    ...(last !== -1 && last === rows.length - 1
+      ? []
+      : ['Only the last level must have no maximum.']),
+    ...notUnique(limits).map((maximum) => `2 levels have the maximum ${maximum}.`),
   ].map((message) => ({ path: 'tables/levels.json', message }));
 };
 
