@@ -15,8 +15,9 @@ export type LookUp = (kind: string, id: string, time: string | undefined) => str
 /** The fields that give the time of a record or of one change in a record. */
 export const TIME_FIELDS: readonly string[] = ['at', 'sentAt', 'acceptedAt', 'startedAt'];
 
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/;
+// The model compares dates as text. Thus, each year must have 4 numbers, also after the model adds months.
+const DATE = /^2\d{3}-\d{2}-\d{2}$/;
+const TIME = /^2\d{3}-\d{2}-\d{2}T\d{2}:\d{2}Z$/;
 
 // `Date.parse` accepts "2026-02-30". Thus, compare the result with the text.
 function isCorrectTime(text: string, shape: RegExp): boolean {

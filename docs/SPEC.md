@@ -1,6 +1,6 @@
 # Specification: staff register
 
-This document gives the contents and the operation of the register. `docs/DECISIONS.md` gives the cause of each decision. `docs/BACKLOG.md` gives the subsequent work. At this time, the register has its tables, its world data, its record formats, its checks, and its instruction files. It has no records and no dashboard.
+This document gives the contents and the operation of the register. `docs/DECISIONS.md` gives the cause of each decision. `docs/BACKLOG.md` gives the subsequent work. At this time, the register has its tables, its world data, its record formats, its checks, its instruction files, and its calculated values. It has no records and no dashboard.
 
 The owner approved this specification on December 15, 2026. The text **(proposal)** shows a first value. The staff use it, and the owner can change it after the first evaluations.
 
@@ -59,7 +59,7 @@ The name of the repository is `wp-tas-global-management`.
 | `.github/workflows/` | The procedures that GitHub does automatically | Owner |
 | `.claude/skills/` | The instruction files for the procedures in section 7 | Owner |
 | `src/` | The code, in layers | Owner |
-| `tools/` | The software that reads the files and does the checks | Owner |
+| `tools/` | The software that reads the files, does the checks, and shows the calculated values | Owner |
 | `tests/` | The tests and their sample data | Owner |
 | `docs/` | The documents | Owner |
 
@@ -67,7 +67,11 @@ All records and tables are JSON files. Each file has a version number, `schemaVe
 
 ## 4. Tables
 
-Each row in a table has an identifier, a label, a start date, and an end date. The end date is empty while the row is in use. The row does not apply on its end date. The identifier of a row contains only letters and numbers, for example `clipperSilver`. The code uses the properties of a row and does not contain its identifier. If a row has a color on the dashboard, the row gives the name of a color from section 8.1.
+Each row in a table has an identifier, a label, a start date, and an end date. The end date is empty while the row is in use. The row does not apply on its end date. The identifier of a row contains only letters and numbers, for example `clipperSilver`. The code uses the properties of a row and does not contain its identifier.
+
+Only the limits in section 4.7 are different. The code contains their identifiers, because it must know the function of each limit.
+
+If a row has a color on the dashboard, the row gives the name of a color from section 8.1.
 
 ### 4.1 Form
 
@@ -154,6 +158,9 @@ All limits are a **(proposal)**.
 | `ratingMonths` | 3 | After this time without a new submission, a rating is OUT OF DATE |
 | `correctionMonths` | 1 | The time that a player has to correct a problem |
 | `removalMonths` | 3 | The time from INACTIVE until the staff can remove an airline |
+| `awayMonths` | 6 | The maximum time in `timeAway` that does not count |
+
+If you change a limit or a tier, also write the date of the change in the `startDate` of `correctionMonths`. Then, each player gets the full correction time.
 
 ### 4.8 Staff and labels
 
@@ -181,7 +188,7 @@ Location: `records/players/<player>.json`
 | `tierChanges` | A sequence of changes: tier, time, staff member, and cause |
 | `timeAway` | Start date and end date of each time when the player told the staff before they stopped. The end date is empty until the player comes back. A staff member can add the end date, but cannot change the other data. |
 
-The last change in a sequence is the applicable one. Do not change or remove the previous changes. A new player starts with 2 changes: ACTIVE, and the tier with the sequence number 0. A new airline starts with ACTIVE.
+The last change in a sequence is the applicable one. Do not change or remove the previous changes. A new player starts with 2 changes: the first status and the first tier that apply on that date. At this time, they are ACTIVE and No Clipper status. A new airline also starts with the first status.
 
 ### 5.2 Airline
 
@@ -267,11 +274,14 @@ The owner can replace the capacity of an airport. If there is no source for a ca
 
 ## 6. Calculated values
 
-The register does not keep these values. The model calculates them from the records, the tables, and the date. The dashboard gets the date when a person opens a page. Thus, a rating can become OUT OF DATE without a change to the repository.
+The register does not keep these values. The model calculates them from the records, the tables, and the date in UTC. The dashboard gets the date when a person opens a page. Thus, a rating can become OUT OF DATE without a change to the repository.
+
+One function, `calculate` in `src/model/results.ts`, gives all the values. The dashboard and the command `node tools/show.ts` use only this function. Thus, Claude and the dashboard have the same values.
 
 | Value | Procedure |
 |---|---|
 | Applicable submission | The submission of the last evaluation |
+| New profile | The values of the last submission, if it has no evaluation. The other airlines keep their applicable submissions. |
 | Applicable status | The status of the airline or the status of the player. Use the status with the larger sequence number. |
 | Fleet size | The total of the numbers in the answer with the use "Fleet" |
 | Hub status | INACTIVE if the daily movements are 0. If not, ACTIVE. |
@@ -280,11 +290,15 @@ The register does not keep these values. The model calculates them from the reco
 | Airport share | The daily movements of the airline at the airport, divided by the airport movements |
 | Congestion | The airport movements, divided by the capacity |
 | Country share | The airline movements, divided by the daily movements of the country in the real world. To get the daily movements, multiply the departures in one year by 2 and divide by 365. Each flight has one take-off and one landing. |
-| Changes | The differences between 2 submissions, for each question |
+| Country share of the hubs in the country | The country share without the movements at hubs in other countries |
+| Flights for each aircraft | The airline movements, divided by the fleet size |
+| Flights for each route | The airline movements, divided by 2, and then divided by the number of routes. The result is the flights in each direction in one day. |
+| Changes | The differences between a submission and the previous submission of the airline, for each question. For the fleet size, the movements, and the routes, the value after the change is also divided by the value before it. |
 | Time in the role-play | The time from `startDate` |
 
 - If a necessary value is missing, or if a value is divided by 0, the dashboard shows "Not given".
 - To add months to a date, use the same day in the subsequent month. If that month does not have the day, use its last day. The time is complete at the end of that date. For example, 3 months from 2026-07-01 are complete at the end of 2026-10-01.
+- An airline that is not in market shares has no shares. Its page shows "Not given".
 - The shares and the congestion use only the hubs that the players give. The register does not calculate the movements at other airports.
 
 ### 6.1 Condition of a rating
@@ -293,14 +307,14 @@ The register does not keep these values. The model calculates them from the reco
 - **OUT OF DATE:** The time from the applicable submission is more than `ratingMonths`.
 - **CORRECT:** All other ratings.
 
-Only a CORRECT rating gets a place. When the model calculates a time in section 6, it does not include `timeAway`.
+Only a CORRECT rating gets a place. When the model calculates a time in section 6, it does not include the days in `timeAway`. The player is back on the end date. These days do not count for a maximum of `awayMonths`. After this time, all days count again. Thus, a player who does not come back cannot keep a place and a share. **(proposal)**
 
 ### 6.2 Places
 
 1. Read all evaluations in the sequence of `acceptedAt`. If the times are the same, use the identifier.
 2. For each evaluation, remove the airline from its previous position.
 3. Put the airline immediately after `afterAirlineId`, with the airlines that have the same letter. If the field is empty, put the airline first.
-4. If `afterAirlineId` is not in the sequence of that letter at that time, put the airline last and add a message to the data report.
+4. If `afterAirlineId` is not in the sequence of that letter at that time, put the airline last and add a message to the data report. A staff member cannot send a new evaluation with this problem.
 5. After the last evaluation, remove each airline that does not get a place.
 6. Put the letters in their sequence and count the airlines. The first airline gets place 1.
 
@@ -309,9 +323,12 @@ Only a CORRECT rating gets a place. When the model calculates a time in section 
 For each player, the model calculates these results:
 
 - **Sufficient ratings:** The player has a minimum of one counted airline. Each counted airline has a CORRECT rating with a letter that is sufficient for Clipper status.
-- **ACTIVE months:** The time from the last change to ACTIVE or from the last change to a lower tier. Use the last of these 2 dates.
+- **ACTIVE months:** The time from the last change to ACTIVE or from the last change to a lower tier. Use the last of these 2 dates. A player who is not ACTIVE has no ACTIVE months.
 - **Possible tier:** The highest tier with satisfactory ratings and ACTIVE months. If it is higher than the tier of the player, the staff examine the last condition in the tier table and make the decision.
-- **New airline:** The player can start a new airline if the ratings are sufficient and the number of counted airlines is less than the maximum.
+- **New airline:** The player can start a new airline if all these conditions apply:
+  - The player is ACTIVE.
+  - Each counted airline has a sufficient rating. A player without a counted airline also obeys this condition. **(proposal)**
+  - The number of counted airlines is less than the maximum.
 
 A player keeps a tier while the ratings are sufficient. The ACTIVE months apply only when a player gets a higher tier.
 
@@ -319,21 +336,30 @@ A player keeps a tier while the ratings are sufficient. The ACTIVE months apply 
 
 The staff list shows the airlines and players for which a decision can be necessary. It does not include REMOVED airlines.
 
-| Cause | First step | Decision after `correctionMonths` |
-|---|---|---|
-| The rating of an ACTIVE airline is OUT OF DATE | Tell the player | Change the airline to INACTIVE |
-| The player has Clipper status, and the ratings are not sufficient | Tell the player | Change the player to the tier immediately before |
-| The player has more counted airlines than the maximum | Tell the player | The player selects the airlines that become INACTIVE |
+The player has time to correct these problems:
 
-| Cause | Decision |
-|---|---|
-| An ACTIVE player has no ACTIVE airline | Change the player to INACTIVE |
-| The player is INACTIVE for more than `removalMonths` | Change the player to No Clipper status |
-| The airline is INACTIVE for more than `removalMonths` | Change the airline to REMOVED |
-| A player can get a higher tier | Examine the tier |
-| An audit has no result | Complete the audit |
+| Identifier | Cause | First step | Decision after `correctionMonths` |
+|---|---|---|---|
+| `ratingIsOutOfDate` | The rating of an ACTIVE airline is OUT OF DATE | Tell the player | Change the airline to INACTIVE |
+| `ratingIsNotSufficient` | The player has Clipper status, and the rating of this counted airline is not sufficient | Tell the player | Change the player to the tier immediately before |
+| `tooManyAirlines` | The player has more counted airlines than the maximum | Tell the player | The player selects the airlines that become INACTIVE |
+
+The staff can make these decisions immediately:
+
+| Identifier | Cause | Decision |
+|---|---|---|
+| `evaluationIsMissing` | An ACTIVE airline has no evaluation, or its last submission has no evaluation | Examine the airline |
+| `noActiveAirline` | An ACTIVE player has no ACTIVE airline | Change the player to INACTIVE |
+| `playerIsInactive` | A player with Clipper status is not ACTIVE for more than `removalMonths` | Change the player to No Clipper status |
+| `airlineIsInactive` | The airline is INACTIVE for more than `removalMonths` | Change the airline to REMOVED |
+| `higherTierIsPossible` | A player can get a higher tier | Examine the tier |
+| `auditHasNoResult` | An audit has no result | Complete the audit |
 
 - The correction time starts on the date when the cause started. If the tier changed after that date, the time starts again on the date of the tier change.
+- The correction time does not start before the `startDate` of `correctionMonths`.
+- A player who is INACTIVE keeps the tier until the end of `removalMonths`. **(proposal)**
+- A cause can stop and start again. Use the date of the last start. Each airline has its cause and its correction time.
+- If the last submission of the airline has no evaluation, the staff must examine it before they make a decision.
 - A submission is voluntary. But an airline without new submissions becomes OUT OF DATE, and the staff can then change it to INACTIVE.
 - A low rating is not a sufficient cause to make the only airline of a player INACTIVE.
 
@@ -485,17 +511,20 @@ These checks apply to each record:
 - A record does not use a row after the end date of the row.
 - An evaluation is not before its submission. An audit result is not before the start of the audit. An end date is not before its start date.
 - The same airport or aircraft is not in a list 2 times, because the totals must count it only 1 time.
-- No table is missing.
+- No table is missing, and no limit in section 4.7 is missing.
+- The type of each question agrees with its use.
 
 These checks also apply to a pull request of a staff member:
 
 - The GitHub account is in the staff table before the change.
+- The airline in `afterAirlineId` of a new evaluation has the same letter at that time. The new evaluation does not cause this problem in a previous evaluation.
+- A new evaluation examines the last submission of the airline.
 - The GitHub account agrees with `staffId` in each item that the pull request adds.
 - No item that the pull request adds is about the player or an airline of that staff member. This includes evaluations, status changes, tier changes, and audit results.
 - If a player gets a new counted airline, the number of counted airlines is not more than the maximum.
 - A new player has only the first status and the first tier. A new airline has only the first status.
 - The record shows which player it is about.
-- No time that the pull request adds is after the time of the check.
+- No time that the pull request adds is after the time of the check. No start date of a new record and no end date is after that date.
 - The pull request does not change or remove a submission, an evaluation, or an audit result.
 - The pull request does not change or remove a previous status change or tier change, a `startDate`, or a `playerId`.
 
@@ -511,7 +540,7 @@ Only the owner can do these tasks:
 
 The role-play started before the register. The owner adds all players and airlines in one task. The date when the player started in the role-play goes into `startDate` and the first status change.
 
-All players start without Clipper status. Claude examines all airlines. Then, the staff give each player the tier that agrees with the conditions. The correction time for too many airlines starts on the date of the first release. **(proposal)**
+All players start without Clipper status. Claude examines all airlines. Then, the staff give each player the tier that agrees with the conditions. The correction time starts on the date of the first release. Thus, the owner writes this date in the `startDate` of `correctionMonths`. **(proposal)**
 
 ## 11. Errors on the dashboard
 

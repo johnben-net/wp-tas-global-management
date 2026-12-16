@@ -1,0 +1,55 @@
+// Reads the answers of a submission with the function of each question, not with its identifier.
+import { total } from './numbers.ts';
+import { entries, type Register } from './register.ts';
+import type { Submission } from './types.ts';
+
+export interface Hub {
+  readonly airportId: string;
+  readonly dailyMovements: number;
+}
+
+/** The model can read an answer only if its question has the applicable type. */
+export const TYPES_OF_USES: Readonly<Record<string, string>> = {
+  playerName: 'text',
+  airlineName: 'text',
+  country: 'country',
+  fleet: 'aircraftList',
+  hubs: 'hubList',
+  routes: 'number',
+};
+
+/** The answer to the question with this use. A previous question and its replacement can have the same use. */
+function answerWith(register: Register, { answers }: Submission, use: string): unknown {
+  const question = entries(register, 'form')
+    .map(({ value }) => value)
+    .find(
+      (row) => row.use === use && row.type === TYPES_OF_USES[use] && Object.hasOwn(answers, row.id),
+    );
+  return question && answers[question.id];
+}
+
+export function nameIn(register: Register, submission: Submission): string | null {
+  return (answerWith(register, submission, 'airlineName') as string | undefined) ?? null;
+}
+
+export function countryIn(register: Register, submission: Submission): string | null {
+  return (answerWith(register, submission, 'country') as string | undefined) ?? null;
+}
+
+export function routesIn(register: Register, submission: Submission): number | null {
+  return (answerWith(register, submission, 'routes') as number | undefined) ?? null;
+}
+
+export function hubsIn(register: Register, submission: Submission): readonly Hub[] | null {
+  return (answerWith(register, submission, 'hubs') as Hub[] | undefined) ?? null;
+}
+
+export function fleetSizeIn(register: Register, submission: Submission): number | null {
+  const fleet = answerWith(register, submission, 'fleet') as { number: number }[] | undefined;
+  return fleet ? total(fleet.map(({ number }) => number)) : null;
+}
+
+export function movementsIn(register: Register, submission: Submission): number | null {
+  const hubs = hubsIn(register, submission);
+  return hubs && total(hubs.map(({ dailyMovements }) => dailyMovements));
+}

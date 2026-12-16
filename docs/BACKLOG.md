@@ -6,6 +6,8 @@
 2. Can all staff members add world rules, or only the owner?
 3. Which license does the repository have?
 4. Do real airlines also operate in WorldPort? At this time, Claude compares each airline with all the demand of the real world.
+5. Must the subsequent airlines of a player start with an A? At this time, a B or a C is sufficient. Then, the player has the correction time to get an A, or the staff can change the tier.
+6. Is 6 months the correct value for `awayMonths`?
 
 ## 2. Tests before the dashboard
 
@@ -16,7 +18,7 @@ Each staff member must have a GitHub account and a Claude subscription that incl
 
 ## 3. Sequence of the work
 
-Each step gives a result that the owner can examine. These parts of steps 1 to 3 are not complete:
+Each step gives a result that the owner can examine. These parts of steps 1 to 4 are not complete:
 
 - The row of each staff member in `tables/staff.json`
 - The aircraft types in `world/aircraft.json`. The owner must supply the names from the game.

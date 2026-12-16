@@ -44,6 +44,20 @@ export interface TierRow extends Row {
   readonly color: string;
 }
 
+export interface LimitRow extends Row {
+  readonly value: number;
+  readonly unit: string;
+}
+
+export interface CountryRow extends Row {
+  readonly departuresInYear: number | null;
+}
+
+export interface AirportRow extends Row {
+  readonly countryId: string;
+  readonly dailyCapacity: number | null;
+}
+
 export interface StaffRow extends Row {
   readonly discordName: string;
   readonly gitHubAccount: string;
@@ -51,7 +65,7 @@ export interface StaffRow extends Row {
   readonly isOwner: boolean;
 }
 
-interface Change {
+export interface Change {
   readonly at: string;
   readonly staffId: string;
   readonly cause: string;
@@ -129,10 +143,16 @@ export interface TableKinds {
   readonly letters: LetterRow;
   readonly statuses: StatusRow;
   readonly tiers: TierRow;
+  readonly limits: LimitRow;
   readonly staff: StaffRow;
 }
 
-export type Kinds = RecordKinds & TableKinds;
+export interface WorldKinds {
+  readonly countries: CountryRow;
+  readonly airports: AirportRow;
+}
+
+export type Kinds = RecordKinds & TableKinds & WorldKinds;
 
 /** The location of each file from the top folder, and its text. */
 export type Files = ReadonlyMap<string, string>;

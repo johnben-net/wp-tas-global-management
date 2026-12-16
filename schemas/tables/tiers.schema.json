@@ -19,7 +19,8 @@
     },
     "activeMonths": {
       "type": "integer",
-      "minimum": 0
+      "minimum": 0,
+      "maximum": 1200
     },
     "condition": {
       "type": ["string", "null"]

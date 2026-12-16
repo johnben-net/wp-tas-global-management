@@ -12,10 +12,10 @@ If the airline has a new submission, use its answers. If a staff member wants a 
 ## 1. Get the data
 
 1. Read the areas and the letters that apply on this date in `tables/areas.json` and `tables/letters.json`.
-2. Calculate the values in section 6 of the specification. Use the new answers for this airline. Use the applicable submissions for the other airlines.
+2. Get the values of the airline with section 7 of `.claude/skills/send-records/SKILL.md`. If there is a new submission, use the drafts. Its values are in `newProfile`. If not, use `profile`.
 3. Read the country and the hubs in `world/`. Then, read the rules in `world/world-rules.json` that apply on this date. `world/sources.json` gives the contents and the limits of each number.
 4. Find data about the real market on the internet. Find the demand in the country and at each hub, and the real airlines with an equivalent function.
-5. Use the data from authorities, airports, and airlines first. Keep the name and the address of each source that you use, and the date when you read it.
+5. Use the data from authorities, airports, and airlines first. Open each page and find the fact in it before you use it. The short text in a list of results is not a source. Keep the name and the address of each source that you use, and the date when you read it.
 6. Do not get data from the pages of TAS, because its conditions do not let software collect data. Do not use pages that players made as a source.
 7. If you make an estimate, write that it is an estimate and show how you calculated it.
 
@@ -50,11 +50,11 @@ Write the cause. Tell the player which item was the most important.
 
 ## 5. Find the position
 
-1. Make the sequence of the airlines with section 6.2 of the specification.
+1. Get the sequence of the airlines with `node tools/show.ts places`.
 2. Start with the first airline that has the same letter. Compare the 2 airlines. Find the airline that has better causes for its network, fleet, and growth.
 3. Continue until you find an airline that is less realistic than this airline. The airline immediately before it goes into `afterAirlineId`. If there is no airline before it with the same letter, the field is empty.
 4. Write the cause of the position. Give the difference from the airline before it and the airline after it.
-5. To find the place, count only the airlines that get a place. An airline with a rating that is OUT OF DATE does not get one.
+5. Write the evaluation as a draft. Then, use `places` with the drafts to get the place of the airline.
 
 ## 6. Show the evaluation
 

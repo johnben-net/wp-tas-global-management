@@ -1,10 +1,11 @@
 # Area: scale
 
-## Calculate
+## Values
 
-- **Flights for each aircraft:** Divide the airline movements by the fleet size. The result is the approximate number of flights of one aircraft in one day. A flight between 2 hubs of the airline is in the movements 2 times. Thus, the correct number can be lower.
-- **Part of each hub:** Divide the daily movements at the hub by its capacity.
-- **Country share:** Use section 6 of the specification.
+- **`flightsForEachAircraft`:** The approximate number of flights of one aircraft in one day. A flight between 2 hubs of the airline is in the movements 2 times. Thus, the correct number can be lower.
+- **`movements` and `dailyCapacity` of each hub:** Compare the movements of the airline with the real movements at the airport.
+- **`countryShare`:** The share of the airline in its country.
+- **`countryShareOfHubsInCountry`:** The same share, without the hubs in other countries.
 
 ## Questions
 
@@ -15,6 +16,6 @@
 
 ## Conditions to know
 
-- The country share compares all movements of the airline with all flights of the airlines that have their registration in the country. These numbers include flights in other countries. If the airline has hubs in other countries, also calculate the share without these hubs.
+- The country share compares all movements of the airline with all flights of the airlines that have their registration in the country. These numbers include flights in other countries. If the airline has hubs in other countries, use the 2 shares.
 - The fleet can have aircraft of many dimensions. Examine the large aircraft and the small aircraft as different groups if the player gave sufficient data.
 - The dimensions of the airline are not a cause. A large airline in a large market can get an A. A small airline with no market can get a D.

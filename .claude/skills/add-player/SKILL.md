@@ -18,6 +18,6 @@ These rules apply to the new player and airline records:
 
 - The identifier of the player comes from the Discord name. The identifier of the airline comes from its name. Section 5 of the specification gives the permitted letters and symbols.
 - `startDate` is the date of the decision.
-- The first status is the row with the lowest sequence number in `tables/statuses.json`. The first tier is the row with the lowest sequence number in `tables/tiers.json`.
+- The first status is the row with the lowest sequence number in `tables/statuses.json`. The first tier is the row with the lowest sequence number in `tables/tiers.json`. Use only the rows that apply on this date.
 - The time of the first changes is the same as `acceptedAt` of the evaluation.
 - `timeAway` is empty.

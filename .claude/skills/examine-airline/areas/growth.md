@@ -2,10 +2,13 @@
 
 Examine this area only if the airline has a previous submission.
 
-## Calculate
+## Values
 
-- **Time:** Count the calendar days between `sentAt` of the 2 submissions. Multiply them by 7 to get the days in the game.
-- **Changes:** For the fleet, the movements, and the routes, divide the new value by the previous value. Make a list of the new hubs and the hubs that stopped.
+All these values are in `changes`:
+
+- **`days`:** The calendar days between the 2 submissions. Multiply them by 7 to get the days in the game.
+- **`fleetSize`, `movements`, and `routes`:** The value before and after. The quotient is the new value divided by the previous value.
+- **`answers`:** Each part that changed. If `before` is empty, the part is new. If `after` is empty, the part stopped.
 
 ## Questions
 

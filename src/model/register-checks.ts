@@ -1,5 +1,6 @@
 // The checks that a schema cannot do, because they compare different items.
 import { entries, find, type Register, readRegister } from './register.ts';
+import { TYPES_OF_USES } from './submissions.ts';
 import { appliesAt, timeId } from './time.ts';
 import type { Evaluation, Files, FormRow, Item, Problem, Row, Submission } from './types.ts';
 
@@ -7,6 +8,9 @@ type Check = (register: Register) => Problem[];
 
 /** The uses that the model reads. One question must have each of these uses. */
 const USES_OF_THE_MODEL = ['playerName', 'airlineName', 'country', 'fleet', 'hubs'];
+
+/** The limits that the model reads. */
+const LIMITS_OF_THE_MODEL = ['ratingMonths', 'correctionMonths', 'removalMonths', 'awayMonths'];
 
 function notUnique<T>(values: readonly T[]): T[] {
   return [...new Set(values.filter((value, index) => values.indexOf(value) !== index))];
@@ -33,12 +37,26 @@ const checkForm: Check = (register) => {
     ...form
       .filter(({ value }) => !register.checker.has(`answer-types/${value.type}`))
       .map(({ value }) => `There is no schema for the type "${value.type}".`),
+    // A question that stops continues to be in previous submissions. Thus, examine it also.
+    ...entries(register, 'form')
+      .filter(({ value }) => (TYPES_OF_USES[value.use] ?? value.type) !== value.type)
+      .map(({ value }) => `${value.id}: The type must be "${TYPES_OF_USES[value.use]}".`),
   ].map((message) => ({ path, message }));
 };
 
+const checkLimits: Check = (register) =>
+  LIMITS_OF_THE_MODEL.filter((id) => find(register, 'limits', id)?.endDate !== null).map((id) => ({
+    path: 'tables/limits.json',
+    message: `The limit "${id}" is necessary.`,
+  }));
+
 /** The identifier and the location that a record must have. Most records use only their identifier. */
-function expectedName(register: Register, kind: string, value: Item): { id: string; name: string } {
-  const withTime = (airlineId: string | undefined, time: string) => ({
+function expectedName(
+  register: Register,
+  kind: string,
+  value: Item,
+): { id: string; name: string } | undefined {
+  const withTime = (airlineId: string, time: string) => ({
     id: `${airlineId}-${timeId(time)}`,
     name: `${airlineId}/${timeId(time)}`,
   });
@@ -48,7 +66,8 @@ function expectedName(register: Register, kind: string, value: Item): { id: stri
   }
   if (kind === 'evaluations') {
     const { submissionId, acceptedAt } = value as Evaluation;
-    return withTime(find(register, 'submissions', submissionId)?.airlineId, acceptedAt);
+    const submission = find(register, 'submissions', submissionId);
+    return submission && withTime(submission.airlineId, acceptedAt);
   }
   return { id: value.id, name: value.id };
 }
@@ -59,7 +78,10 @@ const checkLocations: Check = (register) =>
       .filter(({ path }) => path.startsWith('records/'))
       .flatMap(({ path, value }) => {
         const item = value as Item;
-        const { id, name } = expectedName(register, kind, item);
+        const expected = expectedName(register, kind, item);
+        // If its submission is defective, the name of the evaluation is not known.
+        if (expected === undefined) return [];
+        const { id, name } = expected;
         const location = `records/${kind}/${name}.json`;
         return [
           ...(item.id === id ? [] : [`The identifier must be "${id}".`]),
@@ -95,38 +117,42 @@ const checkAnswers: Check = (register) =>
   });
 
 /** The areas that an evaluation must have, and the areas that it can have. */
-function areasFor(register: Register, evaluation: Evaluation) {
-  const rows = entries(register, 'areas')
-    .map(({ value }) => value)
-    .filter((row) => appliesAt(row, evaluation.acceptedAt));
-  const submission = find(register, 'submissions', evaluation.submissionId);
-  const previous = entries(register, 'submissions')
-    .map(({ value }) => value)
-    .filter((other) => other.airlineId === submission?.airlineId)
-    .filter((other) => other.sentAt < (submission?.sentAt ?? ''))
-    .map((other) => other.id);
-  // A previous submission can come into the register after this evaluation. Then, Claude did not see it.
-  const isKnown = entries(register, 'evaluations').some(
-    ({ value }) =>
-      previous.includes(value.submissionId) && value.acceptedAt < evaluation.acceptedAt,
-  );
-  const ids = (useChanges: boolean) =>
-    rows.filter((row) => useChanges || !row.needsPreviousSubmission).map((row) => row.id);
-  return { necessary: ids(isKnown), possible: ids(previous.length > 0) };
-}
-
-const checkAreas: Check = (register) =>
-  entries(register, 'evaluations').flatMap(({ path, value }) => {
-    const { necessary, possible } = areasFor(register, value);
+const checkAreas: Check = (register) => {
+  const submissions = entries(register, 'submissions').map(({ value }) => value);
+  const ofAirlines = Map.groupBy(submissions, ({ airlineId }) => airlineId);
+  const firstTimes = new Map<string, string>();
+  for (const { value } of entries(register, 'evaluations')) {
+    const first = firstTimes.get(value.submissionId);
+    if (first === undefined || value.acceptedAt < first)
+      firstTimes.set(value.submissionId, value.acceptedAt);
+  }
+  return entries(register, 'evaluations').flatMap(({ path, value }) => {
+    const rows = entries(register, 'areas')
+      .map((entry) => entry.value)
+      .filter((row) => appliesAt(row, value.acceptedAt));
+    const submission = find(register, 'submissions', value.submissionId);
+    const previous = (ofAirlines.get(submission?.airlineId ?? '') ?? []).filter(
+      (other) => other.sentAt < (submission?.sentAt ?? ''),
+    );
+    // A previous submission can come into the register after this evaluation. Then, Claude did not see it.
+    const isKnown = previous.some(
+      ({ id }) => (firstTimes.get(id) ?? value.acceptedAt) < value.acceptedAt,
+    );
+    const ids = (useChanges: boolean) =>
+      rows.filter((row) => useChanges || !row.needsPreviousSubmission).map((row) => row.id);
     const given = value.areas.map((area) => area.areaId);
+    const possible = ids(previous.length > 0);
     return [
-      ...necessary.filter((id) => !given.includes(id)).map((id) => `The area "${id}" is missing.`),
+      ...ids(isKnown)
+        .filter((id) => !given.includes(id))
+        .map((id) => `The area "${id}" is missing.`),
       ...given
         .filter((id) => !possible.includes(id))
         .map((id) => `The area "${id}" does not apply.`),
       ...notUnique(given).map((id) => `The area "${id}" is in the evaluation 2 times.`),
     ].map((message) => ({ path, message }));
   });
+};
 
 const checkPositions: Check = (register) =>
   entries(register, 'evaluations')
@@ -186,6 +212,7 @@ const checkChangeTimes: Check = (register) => {
 const CHECKS: readonly Check[] = [
   checkSequences,
   checkForm,
+  checkLimits,
   checkLocations,
   checkAnswers,
   checkAreas,
@@ -196,8 +223,21 @@ const CHECKS: readonly Check[] = [
   checkChangeTimes,
 ];
 
+/** Gives all problems, and the register without its defective records. Thus, one record cannot stop the others. */
+export function readCorrectRegister(files: Files): { register: Register; problems: Problem[] } {
+  const { register, problems: readProblems } = readRegister(files);
+  const problems = [...readProblems, ...CHECKS.flatMap((check) => check(register))];
+  const defective = new Set(problems.map(({ path }) => path));
+  const isCorrect = ({ path }: { path: string }) =>
+    !path.startsWith('records/') || !defective.has(path);
+  const items = [...register.items].map(
+    ([kind, ofKind]) =>
+      [kind, new Map([...ofKind].filter(([, entry]) => isCorrect(entry)))] as const,
+  );
+  return { register: { ...register, items: new Map(items) }, problems };
+}
+
 /** Gives all problems in the register. An empty result tells you that all data is correct. */
 export function checkRegister(files: Files): Problem[] {
-  const { register, problems } = readRegister(files);
-  return [...problems, ...CHECKS.flatMap((check) => check(register))];
+  return readCorrectRegister(files).problems;
 }

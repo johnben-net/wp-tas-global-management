@@ -1,8 +1,8 @@
 # Area: network
 
-## Calculate
+## Values
 
-- **Flights on each route:** Divide the airline movements by 2, and then divide by the total number of routes. The result is the approximate number of flights in each direction in one day.
+- **`flightsForEachRoute`:** The approximate number of flights in each direction in one day on one route.
 
 ## Questions
 

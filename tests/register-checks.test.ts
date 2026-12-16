@@ -115,6 +115,42 @@ const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, 
       (t) => (t.rows[4].endDate = '2027-01-01'),
       /No question has the use "fleet"/,
     ],
+    [
+      'a question that the model cannot read',
+      'tables/form.json',
+      (t) => (t.rows[5].type = 'text'),
+      /hubs: The type must be "hubList"/,
+    ],
+    [
+      'a limit that is missing',
+      'tables/limits.json',
+      (t) => t.rows.pop(),
+      /limit "awayMonths" is necessary/,
+    ],
+    [
+      'a question with an end date that the model cannot read',
+      'tables/form.json',
+      (t) => Object.assign(t.rows[5], { type: 'text', endDate: '2027-06-01' }),
+      /hubs: The type must be "hubList"/,
+    ],
+    [
+      'a limit that is too large',
+      'tables/limits.json',
+      (t) => (t.rows[0].value = 99999),
+      /value: must be <= 1200/,
+    ],
+    [
+      'a year that is too large',
+      PLAYER,
+      (p) => p.timeAway.push({ startDate: '2026-12-20', endDate: '9999-12-31' }),
+      /must match format "date"/,
+    ],
+    [
+      'a limit that stopped',
+      'tables/limits.json',
+      (t) => (t.rows[0].endDate = '2027-01-01'),
+      /limit "ratingMonths" is necessary/,
+    ],
     ['no version number', 'tables/areas.json', (t) => delete t.schemaVersion, /schemaVersion/],
     [
       'a letter after its end date',
@@ -266,8 +302,13 @@ test('growth is necessary after a previous evaluation', () => {
 
 test('finds a table that is missing', () => {
   const files = new Map(sampleFiles());
-  files.delete('tables/limits.json');
+  files.delete('tables/labels.json');
   assert.deepEqual(checkRegister(files), [
-    { path: 'tables/limits.json', message: 'This file is missing.' },
+    { path: 'tables/labels.json', message: 'This file is missing.' },
   ]);
+});
+
+test('an evaluation without a correct submission gives no message about its name', () => {
+  const problems = checkRegister(edit(sampleFiles(), SUBMISSION, (record) => delete record.sentAt));
+  assert.deepEqual([...new Set(problems.map(({ path }) => path))], [SUBMISSION]);
 });

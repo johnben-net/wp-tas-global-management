@@ -5,7 +5,7 @@ description: Prepares the register, writes the accepted records, does the checks
 
 # Send records
 
-All procedures use this file. Do section 1 before the work. Do sections 2 to 5 after the staff member accepts the records. Section 6 applies to each message for a player.
+All procedures use this file. Do section 1 before the work. Do sections 2 to 5 after the staff member accepts the records. Section 6 applies to each message for a player. Section 7 gives all calculated values.
 
 ## 1. Before the work
 
@@ -36,9 +36,9 @@ Put all your questions to the staff member in one message. Continue with the par
 ## 2. Write the records
 
 1. Make a branch with `git switch --create NAME`. Use the airline or the player and the date as its name. If there is more than one task, make one branch and one pull request for each task. Start each branch from `REMOTE/main`.
-2. Write only the records that the procedure gives. Section 5 of the specification gives their locations and their fields. `schemas/records/` gives their formats.
+2. Write only the records that the procedure gives. Section 5 of the specification gives their locations and their fields. `schemas/records/` gives their formats. If you made drafts, copy them.
 3. Use the `id` of the staff member from `tables/staff.json` as `staffId`.
-4. Get the time of the decision with `date -u +%Y-%m-%dT%H:%MZ`. Do not use a time that is after it.
+4. Get the time of the decision with `date -u +%Y-%m-%dT%H:%MZ`. Do not use a time that is after it. Correct the times, the identifiers, and the file names that came from a draft.
 5. Add a new change after the last change in the list. Do not touch the previous changes.
 6. Correct the format with `npx biome check --write records`.
 
@@ -87,3 +87,28 @@ The staff member sends each message on Discord. These rules apply:
 - Be polite. Give the problem and how the player can correct it. If there is a last date, give it.
 - Do not write about other players.
 - A submission is voluntary. Tell the player the effect if they do not send one.
+
+## 7. Calculated values
+
+Section 6 of the specification gives the calculated values. Do not calculate them manually. The command `node tools/show.ts` gives them for the date on which you use it:
+
+| Parameters | Values |
+|---|---|
+| `airline AIRLINE` | The rating, the fleet size, the movements, the hubs, the shares, the congestion, and the changes |
+| `player PLAYER` | The counted airlines, the conditions of each tier, and if the player can start an airline |
+| `airport AIRPORT` | The movements, the congestion, and the share of each airline |
+| `country COUNTRY` | The airlines of the country and their shares |
+| `places` | The airlines with each letter in the sequence of their positions, and their places |
+| `staffList` | The items in section 6.4 of the specification |
+
+Use identifiers, for example `node tools/show.ts airline steppe-air`. The value `null` is "Not given". An airport or a country has values only if an airline in the shares uses it. A share of 0.25 is 25%.
+
+A draft is a record that the staff member did not accept. Do these steps to see the values with a draft:
+
+1. Make one new folder with `mktemp -d`. It is not in the repository. Thus, a draft cannot go into the register.
+2. Write the draft with its usual location in this folder, for example `FOLDER/records/airlines/steppe-air.json`. If it changes a record, copy the record first.
+3. Add `--drafts FOLDER` to the command. The command also examines the drafts. If it shows a problem in a draft, correct the draft.
+
+An airport and a country do not include a submission that has no evaluation. `newProfile` includes its effects on each hub.
+
+To see the effects of a decision, compare the values with the drafts and without them.

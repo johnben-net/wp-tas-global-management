@@ -1,9 +1,10 @@
 # Area: world
 
-## Calculate
+## Values
 
-- **Congestion:** Use section 6 of the specification for each hub. Include the new movements of this airline.
-- **Airport share:** Use section 6 of the specification for each hub.
+- **`congestion` of each hub:** The movements of all airlines in the register, divided by the capacity. `newProfile` includes the new movements of this airline.
+- **`airportShare` of each hub:** The share of this airline in these movements.
+- **The other airlines at a hub:** Use `node tools/show.ts airport AIRPORT`.
 
 ## Questions
 

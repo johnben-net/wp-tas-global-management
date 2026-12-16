@@ -24,6 +24,14 @@
       "endDate": null,
       "value": 3,
       "unit": "months"
+    },
+    {
+      "id": "awayMonths",
+      "label": "Maximum time that does not count after a player tells the staff that they will stop",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "value": 6,
+      "unit": "months"
     }
   ]
 }

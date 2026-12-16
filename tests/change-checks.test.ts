@@ -328,3 +328,92 @@ test('a staff member can complete a row of `timeAway`, but cannot change its sta
   const removed = edit(start, BO, (player) => (player.timeAway = []));
   assert.match(send(removed, 'pat-account', start).join(), /previous item/);
 });
+
+/** Adds a submission and its evaluation on the same day. */
+function evaluate(files: Files, airlineId: string, day: string, data: Data = {}): Files {
+  const { after = null, letter = 'letterA', sentOn = day, areas = [] } = data;
+  const sent = submission(airlineId, `2026-12-${sentOn}T09:00Z`);
+  const time = `2026-12-${day}T12:00Z`;
+  const all = ['scale', 'network', 'fleet', 'world', ...areas];
+  const record = evaluation(airlineId, sent.id, time, all);
+  return add(
+    add(files, `records/submissions/${airlineId}/202612${sentOn}t0900.json`, sent),
+    `records/evaluations/${airlineId}/202612${day}t1200.json`,
+    {
+      ...record,
+      letter: { ...record.letter, letterId: letter },
+      position: { ...record.position, afterAirlineId: after },
+    },
+  );
+}
+
+test('stops an evaluation with an incorrect position, but not because of a previous one', () => {
+  assert.deepEqual(send(evaluate(BEFORE, 'old-air', '20', { after: 'steppe-air' })), []);
+  // At this time, "kim-air" has no evaluation.
+  const incorrect = evaluate(BEFORE, 'old-air', '20', { after: 'kim-air' });
+  assert.match(send(incorrect).join(), /"kim-air" did not have the letter A/);
+  assert.deepEqual(
+    send(evaluate(incorrect, 'old-air', '22', { areas: ['growth'] }), 'pat-account', incorrect),
+    [],
+  );
+});
+
+test('stops a late evaluation that changes the position of a previous one', () => {
+  const before = evaluate(BEFORE, 'old-air', '22', { after: 'steppe-air' });
+  const change = { letter: 'letterB', areas: ['growth'] };
+  const late = evaluate(before, 'steppe-air', '20', change);
+  assert.match(send(late, 'pat-account', before).join(), /position of this previous evaluation/);
+  assert.deepEqual(send(evaluate(before, 'steppe-air', '23', change), 'pat-account', before), []);
+});
+
+test('stops a new evaluation of a submission that is not the last one', () => {
+  const before = evaluate(BEFORE, 'old-air', '20');
+  const old = evaluate(before, 'old-air', '22', { sentOn: '18' });
+  assert.match(send(old, 'pat-account', before).join(), /newer submission/);
+});
+
+test('stops a date that is after the date of the check', () => {
+  const away = (startDate: string, endDate: string | null) =>
+    send(edit(BEFORE, BO, (player) => player.timeAway.push({ startDate, endDate })));
+  assert.deepEqual(away('2026-12-20', '2027-01-01'), []);
+  // A player can tell the staff before they stop.
+  assert.deepEqual(away('2027-02-01', null), []);
+  assert.deepEqual(away('2026-12-20', '2072-05-01'), ['A date is after the date of the check.']);
+  const airline = { ...newAirline('new-air', 'bo'), startDate: '2072-05-01' };
+  const before = edit(BEFORE, 'records/airlines/steppe-air.json', (record) =>
+    record.statusChanges.push(newChange({ statusId: 'inactive' })),
+  );
+  assert.deepEqual(
+    send(add(before, 'records/airlines/new-air.json', airline), 'pat-account', before),
+    ['A date is after the date of the check.'],
+  );
+});
+
+test('a new player starts with the first tier that applies at that time', () => {
+  const before = edit(BEFORE, 'tables/tiers.json', ({ rows }) => {
+    rows.push({ ...rows[0], id: 'basic', sequence: 1, startDate: '2026-12-20' });
+    rows[0].endDate = '2026-12-20';
+  });
+  const player = (tierId: string) =>
+    send(
+      add(before, 'records/players/new.json', {
+        ...JSON.parse(BEFORE.get(BO) ?? ''),
+        id: 'new',
+        discordName: 'new',
+        startDate: '2026-12-20',
+        statusChanges: [newChange({ statusId: 'active' })],
+        tierChanges: [newChange({ tierId })],
+      }),
+      'pat-account',
+      before,
+    );
+  assert.deepEqual(player('basic'), []);
+  assert.match(player('clipperSilver').join(), /must have only one change, "basic"/);
+});
+
+test('stops a file that is not a record, and gives no exception', () => {
+  for (const text of ['{ "id": ', 'null', '3'])
+    assert.deepEqual(send(new Map(BEFORE).set('records/audits/bad.json', text)), [
+      'The file is not a correct record.',
+    ]);
+});

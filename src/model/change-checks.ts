@@ -1,9 +1,10 @@
 // The checks of a pull request from a staff member.
-import { countedAirlines, tierOf } from './clipper.ts';
 import { isSameValue } from './compare.ts';
-import { entries, type Register, readRegister } from './register.ts';
+import { findPlaces, readRatings } from './ratings.ts';
+import { entries, find, type Register, readRegister } from './register.ts';
 import { TIME_FIELDS } from './schema.ts';
-import { appliesAt } from './time.ts';
+import { countedAirlines, tierOf } from './status.ts';
+import { appliesAt, dateOf } from './time.ts';
 import type { Files, Problem, StaffRow } from './types.ts';
 
 export interface PullRequest {
@@ -46,10 +47,10 @@ function playerOf(register: Register, kind: string, value: Fields): string | und
 }
 
 /** Finds all values of some fields, at all levels of a value. */
-function valuesOf(names: readonly string[], value: unknown): string[] {
+function valuesOf(names: readonly string[], value: unknown): unknown[] {
   if (typeof value !== 'object' || value === null) return [];
   return Object.entries(value).flatMap(([name, part]) =>
-    names.includes(name) ? [String(part)] : valuesOf(names, part),
+    names.includes(name) ? [part] : valuesOf(names, part),
   );
 }
 
@@ -65,6 +66,15 @@ function fillsEmptyFields(before: unknown, after: unknown): boolean {
       (name) => previous[name] === null || isSameValue(previous[name], next[name]),
     )
   );
+}
+
+function readRecord(text: string): Fields | undefined {
+  try {
+    const value: unknown = JSON.parse(text);
+    return typeof value === 'object' && value !== null ? (value as Fields) : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /** Compares one field. Gives the new parts, or a message if the rule does not let the field change. */
@@ -97,7 +107,7 @@ function compareRecord(schema: Fields | undefined, before: Fields, after: Fields
 }
 
 /** A new player or airline starts with the first status, and a new player starts with the first tier. */
-function checkStart(register: Register, value: Fields): string[] {
+function checkStart(register: Register, value: Fields, now: string): string[] {
   const starts = [
     ['statusChanges', 'statusId', 'statuses'],
     ['tierChanges', 'tierId', 'tiers'],
@@ -105,8 +115,10 @@ function checkStart(register: Register, value: Fields): string[] {
   return starts.flatMap(([field, idField, kind]) => {
     const changes = value[field] as Fields[] | undefined;
     if (changes === undefined) return [];
-    const rows = entries(register, kind).map((entry) => entry.value);
-    const first = rows.sort((a, b) => a.sequence - b.sequence)[0];
+    const first = entries(register, kind)
+      .map((entry) => entry.value)
+      .filter((row) => appliesAt(row, now))
+      .sort((a, b) => a.sequence - b.sequence)[0];
     if (changes.length === 1 && changes[0]?.[idField] === first?.id) return [];
     return [`${field}: A new record must have only one change, "${first?.id}".`];
   });
@@ -127,16 +139,21 @@ function checkRecord(path: string, context: Context): Problem[] {
   const newText = request.after.get(path);
   if (newText === undefined) return [{ path, message: 'You cannot remove a record.' }];
 
-  const value = JSON.parse(newText) as Fields;
+  const value = readRecord(newText);
+  if (value === undefined) return [{ path, message: 'The file is not a correct record.' }];
   const { added, messages } =
     oldText === undefined
-      ? { added: [value], messages: checkStart(after, value) }
-      : compareRecord(after.schemas.get(`/records/${kind}`), JSON.parse(oldText) as Fields, value);
+      ? { added: [value], messages: checkStart(after, value, request.now) }
+      : compareRecord(after.schemas.get(`/records/${kind}`), readRecord(oldText) ?? {}, value);
 
   if (valuesOf(['staffId'], added).some((id) => id !== staff.id))
     messages.push('The staff member in the record does not agree with the GitHub account.');
-  if (valuesOf(TIME_FIELDS, added).some((time) => time > request.now))
+  if (valuesOf(TIME_FIELDS, added).some((time) => typeof time !== 'string' || time > request.now))
     messages.push('A time is after the time of the check.');
+  // A player can tell the staff before they stop. Thus, only the start of `timeAway` can be a later date.
+  const dates = [...valuesOf(['endDate'], added), oldText === undefined ? value.startDate : null];
+  if (dates.some((date) => typeof date === 'string' && date > dateOf(request.now)))
+    messages.push('A date is after the date of the check.');
   if (playerOf(after, kind, value) === undefined)
     messages.push('The record does not show which player it is about.');
   if (isAboutStaffMember(path, value, context))
@@ -146,16 +163,44 @@ function checkRecord(path: string, context: Context): Problem[] {
   return messages.map((message) => ({ path, message }));
 }
 
-function checkMaximum({ before, after }: Context): Problem[] {
+function checkMaximum({ before, after, request }: Context): Problem[] {
+  const date = dateOf(request.now);
   return entries(after, 'players').flatMap(({ path, value: player }) => {
-    const previous = countedAirlines(before, player.id).map((airline) => airline.id);
-    const airlines = countedAirlines(after, player.id);
-    const maximum = tierOf(after, player)?.maximumAirlines ?? 0;
+    const previous = countedAirlines(before, player.id, date).map((airline) => airline.id);
+    const airlines = countedAirlines(after, player.id, date);
+    const maximum = tierOf(after, player, date)?.maximumAirlines ?? 0;
     const hasNew = airlines.some((airline) => !previous.includes(airline.id));
     if (!hasNew || airlines.length <= maximum) return [];
     const message = `The player has ${airlines.length} airlines, and the maximum is ${maximum}.`;
     return [{ path, message }];
   });
+}
+
+/** A new evaluation must have a correct position, and must not change the position of a previous one. */
+function checkPositions({ before, after, request }: Context): Problem[] {
+  const findProblems = (register: Register) =>
+    findPlaces(register, readRatings(register), dateOf(request.now)).problems;
+  const previous = new Set(findProblems(before).map(({ path }) => path));
+  const message =
+    'A new evaluation changes the position of this previous evaluation. Use the time at this moment for the new evaluation.';
+  return findProblems(after)
+    .filter(({ path }) => !previous.has(path))
+    .map((problem) => (request.before.has(problem.path) ? { ...problem, message } : problem));
+}
+
+/** An evaluation of a previous submission must not replace the evaluation of a newer submission. */
+function checkSubmissions({ after, request }: Context): Problem[] {
+  const { submissions } = readRatings(after);
+  return entries(after, 'evaluations')
+    .filter(({ path }) => !request.before.has(path))
+    .filter(({ value: { submissionId } }) => {
+      const airlineId = find(after, 'submissions', submissionId)?.airlineId ?? '';
+      return submissions.get(airlineId)?.at(-1)?.id !== submissionId;
+    })
+    .map(({ path }) => ({
+      path,
+      message: 'The airline has a newer submission. Examine that submission.',
+    }));
 }
 
 /** The list of changed files can show a removed file and a new file as one change. Thus, also compare all the files. */
@@ -184,5 +229,10 @@ export function checkPullRequest(request: PullRequest): Problem[] {
 
   const { register: after } = readRegister(request.after);
   const context: Context = { request, before, after, staff };
-  return [...paths.flatMap((path) => checkRecord(path, context)), ...checkMaximum(context)];
+  return [
+    ...paths.flatMap((path) => checkRecord(path, context)),
+    ...checkMaximum(context),
+    ...checkPositions(context),
+    ...checkSubmissions(context),
+  ];
 }

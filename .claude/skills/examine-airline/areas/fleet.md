@@ -1,6 +1,6 @@
 # Area: fleet
 
-## Calculate
+## Find
 
 - **Number of types:** Count the aircraft types. Count the aircraft that the same pilots can operate as one group. An example is the Airbus A320 family.
 - **Aircraft in each group:** Find the groups with a very small number of aircraft.

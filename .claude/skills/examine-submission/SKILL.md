@@ -37,8 +37,8 @@ If the player wrote an alliance that is not in the register, use `.claude/skills
 
 ## Step 6: Find the changes
 
-1. Find the previous submission of the airline. It is the one with the last `sentAt`.
-2. Compare the answers to each question. For the fleet and the hubs, compare each aircraft type and each airport.
+1. Write the submission as a draft. If the player or the airline is new, also write these records as drafts. Section 7 of `.claude/skills/send-records/SKILL.md` gives the procedure.
+2. Get the values of the airline with the drafts. The values of the new submission are in `newProfile`, and its changes are in `changes`.
 3. Show the staff member each change that is large for this airline. Give the previous value, the new value, and the number of days between them.
 4. If the staff member knows a cause in the role-play, use it. If they do not know one, continue.
 
