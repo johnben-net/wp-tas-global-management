@@ -40,14 +40,14 @@ export function Rating({ page }: { readonly page: AirlinePage }) {
     {
       id: 'date',
       label: label('evaluation'),
-      type: 'rest',
+      type: 'date',
       onNarrow: 'main',
       show: ({ date }) => texts.date(date),
     },
     {
       id: 'letter',
       label: label('letter'),
-      type: 'number',
+      type: 'rest',
       onNarrow: 'end',
       show: ({ letter }) => letter && <Marked as={letter.function}>{letter.label}</Marked>,
     },

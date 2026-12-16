@@ -9,7 +9,7 @@ export interface Column<Item> {
   readonly label: string;
   /** If true, only a screen reader gets the label. */
   readonly labelIsHidden?: boolean;
-  readonly type: 'symbol' | 'code' | 'number' | 'date' | 'text' | 'name' | 'rest';
+  readonly type: 'symbol' | 'code' | 'percent' | 'number' | 'date' | 'text' | 'name' | 'rest';
   readonly show: (item: Item) => ReactNode;
   /**
    * The position when each row is some short lines. The items "start", "main", and "end" make the

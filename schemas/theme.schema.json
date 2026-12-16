@@ -112,7 +112,7 @@
           ]
         },
         "column": {
-          "required": ["symbol", "code", "number", "date", "text", "name"]
+          "required": ["symbol", "code", "percent", "number", "date", "text", "name"]
         },
         "symbol": {
           "required": [
@@ -352,6 +352,9 @@
               "$ref": "#/$defs/number"
             },
             "code": {
+              "$ref": "#/$defs/number"
+            },
+            "percent": {
               "$ref": "#/$defs/number"
             },
             "number": {

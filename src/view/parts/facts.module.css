@@ -17,5 +17,5 @@
 .fact dd {
   min-width: 0;
   text-align: end;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }

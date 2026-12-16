@@ -31,6 +31,9 @@
 .code {
   width: var(--column-code);
 }
+.percent {
+  width: var(--column-percent);
+}
 .number {
   width: var(--column-number);
 }
@@ -43,7 +46,7 @@
 .name {
   width: var(--column-name);
 }
-.table .number {
+.table :is(.percent, .number) {
   padding-inline-end: var(--space-huge);
   text-align: end;
 }

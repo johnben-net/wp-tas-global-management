@@ -29,7 +29,7 @@ export function Hubs({ page }: { readonly page: AirlinePage }) {
     {
       id: 'share',
       label: label('share'),
-      type: 'number',
+      type: 'percent',
       onNarrow: 'part',
       needsLabel: true,
       show: ({ share }) => texts.percent(share),

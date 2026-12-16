@@ -33,7 +33,7 @@ export function AirportDetails({ airport }: { readonly airport: AirportItem }) {
     {
       id: 'share',
       label: label('share'),
-      type: 'number',
+      type: 'percent',
       onNarrow: 'part',
       needsLabel: true,
       show: ({ share }) => texts.percent(share),

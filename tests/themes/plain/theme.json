@@ -109,6 +109,7 @@
     "column": {
       "symbol": 5,
       "code": 12,
+      "percent": 8,
       "number": 9,
       "date": 12,
       "text": 16,
