@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "id": "china-northern-airlines-20261216t1315",
+  "airlineId": "china-northern-airlines",
+  "sentAt": "2026-12-16T13:15Z",
+  "staffId": "7twelve",
+  "answers": {
+    "airlineName": "China Northern Airlines",
+    "iataCode": "CJ",
+    "icaoCode": "CNA",
+    "country": "CN",
+    "airlineType": "fsc",
+    "fleet": [
+      {
+        "aircraftId": "A21N",
+        "number": 217
+      },
+      {
+        "aircraftId": "A321",
+        "number": 200
+      },
+      {
+        "aircraftId": "B738",
+        "number": 62
+      },
+      {
+        "aircraftId": "B38M",
+        "number": 59
+      },
+      {
+        "aircraftId": "A339",
+        "number": 50
+      },
+      {
+        "aircraftId": "AJ27",
+        "number": 42
+      },
+      {
+        "aircraftId": "A333",
+        "number": 42
+      },
+      {
+        "aircraftId": "A20N",
+        "number": 34
+      },
+      {
+        "aircraftId": "A320",
+        "number": 23
+      },
+      {
+        "aircraftId": "A359",
+        "number": 14
+      },
+      {
+        "aircraftId": "B77W",
+        "number": 13
+      },
+      {
+        "aircraftId": "A19N",
+        "number": 12
+      },
+      {
+        "aircraftId": "A338",
+        "number": 1
+      }
+    ],
+    "hubs": [
+      {
+        "airportId": "TSN",
+        "dailyMovements": 232
+      },
+      {
+        "airportId": "PEK",
+        "dailyMovements": 726
+      },
+      {
+        "airportId": "SHE",
+        "dailyMovements": 318
+      },
+      {
+        "airportId": "HRB",
+        "dailyMovements": 344
+      },
+      {
+        "airportId": "TYN",
+        "dailyMovements": 174
+      },
+      {
+        "airportId": "HET",
+        "dailyMovements": 214
+      },
+      {
+        "airportId": "XIY",
+        "dailyMovements": 582
+      },
+      {
+        "airportId": "URC",
+        "dailyMovements": 360
+      },
+      {
+        "airportId": "KHG",
+        "dailyMovements": 130
+      }
+    ],
+    "totalRoutes": 895
+  }
+}

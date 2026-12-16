@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "china-northern-airlines",
+  "playerId": "7twelve",
+  "startDate": "2026-12-16",
+  "statusChanges": [
+    {
+      "statusId": "active",
+      "at": "2026-12-16T13:22Z",
+      "staffId": "7twelve",
+      "cause": "The owner accepted the first submission of the player. The airline has the letter B."
+    }
+  ]
+}
