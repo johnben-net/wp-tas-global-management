@@ -17,22 +17,23 @@ for (const [path, text] of files) {
   writeFileSync(join(top, path), text);
 }
 
-function linesOfForm(...parameters: string[]): readonly string[] {
-  const { status, stdout } = spawnSync('node', [resolve('tools/form.ts'), ...parameters], {
-    cwd: top,
-    encoding: 'utf8',
-  });
-  assert.equal(status, 0);
-  return stdout.trimEnd().split('\n');
-}
+const { status, stdout } = spawnSync('node', [resolve('tools/form.ts')], {
+  cwd: top,
+  encoding: 'utf8',
+});
+const [emptyForm = [], example = []] = stdout
+  .trimEnd()
+  .split('\n\n## Example\n\n')
+  .map((part) => part.split('\n'));
 
 test('the empty form has one line for each question that applies', () => {
-  const [title, , ...lines] = linesOfForm();
+  assert.equal(status, 0);
+  const [title, , ...lines] = emptyForm;
   assert.equal(title, '## Airline form');
   assert.equal(lines.length, 11);
   assert.equal(lines[0], '- **Discord name:**');
   assert.equal(lines[1], '- **Airline name:**');
-  assert.equal(lines[3], '- **Airline ICAO code:** *(3 letters)*');
+  assert.equal(lines[4], '- **Country:** *(2-letter ISO code, for example US or CA)*');
   assert.equal(lines[5], '- **Airline type:** *(ULCC, LCC, Hybrid, FSC, Luxury)*');
   assert.equal(
     lines.at(-1),
@@ -41,9 +42,8 @@ test('the empty form has one line for each question that applies', () => {
 });
 
 test('the example has an answer for each question, and a list if there are more lines', () => {
-  const lines = linesOfForm('--example');
-  assert.equal(lines[0], '## Example');
-  assert.ok(lines.includes('- **Country:** Portugal'));
-  const fleet = lines.findIndex((line) => line.startsWith('- **Aircraft'));
-  assert.deepEqual(lines.slice(fleet + 1, fleet + 3), ['  - A20N: 6', '  - AT76: 3']);
+  assert.equal(example.filter((line) => line.startsWith('- **')).length, 11);
+  assert.ok(example.includes('- **Country:** PT'));
+  const fleet = example.findIndex((line) => line.startsWith('- **Aircraft'));
+  assert.deepEqual(example.slice(fleet + 1, fleet + 3), ['  - A20N: 6', '  - AT76: 3']);
 });

@@ -53,8 +53,8 @@
       "type": "country",
       "use": "country",
       "necessary": true,
-      "help": null,
-      "example": ["Portugal"]
+      "help": "2-letter ISO code, for example US or CA",
+      "example": ["PT"]
     },
     {
       "id": "airlineType",

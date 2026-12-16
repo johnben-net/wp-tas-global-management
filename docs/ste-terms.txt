@@ -509,3 +509,6 @@ GCMap
 GCMap format
 ICAO code
 ICAO codes
+ISO code
+ISO 3166
+United Kingdom

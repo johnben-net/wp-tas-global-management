@@ -11,8 +11,8 @@ Section 7.1 of the specification gives the steps and the rules. This file tells 
 
 If the staff member wants an empty form, do these steps and then stop:
 
-1. Get the empty form with `node tools/form.ts` and the completed example with `node tools/form.ts --example`.
-2. Show the 2 texts in 2 code blocks. Thus, the staff member can copy it to Discord with its Markdown.
+1. Get the form with `node tools/form.ts`. The text contains the empty form and a completed example.
+2. Show the text in one code block. Thus, the staff member can copy it to Discord with its Markdown.
 
 Do not change the text. It comes from the form table.
 
@@ -24,7 +24,7 @@ Do section 1 of `.claude/skills/send-records/SKILL.md`.
 
 1. Get the full text of the form, and the time when the player sent it. Discord shows the local time of the staff member. If you do not know their time zone, they must give it. Change the time to UTC.
 2. Make one answer for each question in `tables/form.json` that applied at that time. `schemas/answer-types/` gives the format of each answer.
-3. Find the identifier of each country, airport, and aircraft in `world/`. `tables/airline-types.json` gives the identifier of the airline type. If the player wrote the name of an airport, find its code. If a city has more than one airport in `world/`, the staff member must tell you the correct one.
+3. Find the identifier of each country, airport, and aircraft in `world/`. `tables/airline-types.json` gives the identifier of the airline type. If the player wrote the name of an airport, find its code. If a city has more than one airport in `world/`, the staff member must tell you the correct one. If the player wrote the code `UK`, use `GB`, because `GB` is the ISO code of the United Kingdom.
 4. If an aircraft or an airport is not in `world/`, stop. Tell the staff member that only the owner can add it.
 5. If the player wrote an ICAO code that more than one aircraft type has, use the type with this code in `world/aircraft.json`. For example, `A21N` is the A321neo, and the A321LR has the code `A321LR`. Tell the staff member which type you used.
 6. Read the route list in the GCMap format. `LIS-OPO/FAO` is 2 routes from LIS. `LIS-OPO-FAO` is the route LIS-OPO and the route OPO-FAO. If the player used a different format, change it.

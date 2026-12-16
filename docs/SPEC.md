@@ -101,8 +101,9 @@ Each row is one question. The register makes the Discord form from this table. T
 - If a question that was not necessary becomes necessary, make a new row.
 - The property `help` gives a short text that the form shows after the question. It can be empty.
 - The property `example` gives the lines of the answer in the completed example. The airline in the example is not in the role-play.
+- The players speak different languages. Thus, the player gives a country with its 2-letter code from the standard ISO 3166, for example `PT`. The dashboard shows the name of the country.
 - The player gives the aircraft with their codes and the routes in the GCMap format. The dashboard shows the routes in the same format. For example, `LIS-OPO/FAO` is the 2 routes from LIS to OPO and to FAO.
-- The command `node tools/form.ts` shows the empty form as Markdown for Discord. With `--example`, it shows the completed example.
+- The command `node tools/form.ts` shows the empty form and the completed example as one Markdown text for Discord.
 - The form has no question about the alliance, the parent company, or the causes of a change.
 
 The answer to the question "Airline type" is one row of the table `tables/airline-types.json`. Claude compares an airline with real airlines of the same type. The definitions are a **(proposal)**.

@@ -1,8 +1,5 @@
-// Shows the form for the players as Markdown for Discord. Examples:
-//   node tools/form.ts
-//   node tools/form.ts --example
+// Shows the empty form and a completed example as one Markdown text for Discord.
 // All questions, labels, and example answers come from the tables.
-import { parseArgs } from 'node:util';
 import { entries, type Register, readRegister, rowsOn } from '../src/model/register.ts';
 import { appliesAt } from '../src/model/time.ts';
 import type { FormRow, TableKinds } from '../src/model/types.ts';
@@ -34,12 +31,19 @@ function exampleLine({ label, example }: FormRow): string {
   return `- **${label}:**${answer}`;
 }
 
-const { values } = parseArgs({ options: { example: { type: 'boolean', default: false } } });
 const date = new Date().toISOString().slice(0, 10);
 const { register, problems } = readRegister(readFiles('.'));
-const lines = rowsOn(register, 'form', date).map((row) =>
-  values.example ? exampleLine(row) : emptyLine(register, row, date),
-);
+const questions = rowsOn(register, 'form', date);
 
 showProblems(problems);
-console.log([values.example ? '## Example' : '## Airline form', '', ...lines].join('\n'));
+console.log(
+  [
+    '## Airline form',
+    '',
+    ...questions.map((row) => emptyLine(register, row, date)),
+    '',
+    '## Example',
+    '',
+    ...questions.map(exampleLine),
+  ].join('\n'),
+);
