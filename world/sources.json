@@ -172,13 +172,13 @@
       "shortCredit": null
     },
     {
-      "id": "maigoo",
-      "label": "Maigoo",
-      "startDate": "2026-12-16",
+      "id": "netEase",
+      "label": "NetEase",
+      "startDate": "2026-12-17",
       "endDate": null,
-      "url": "https://m.maigoo.com/citiao/137081.html",
-      "contents": "The number of stands at Tianjin Airport in 2017, from the website of the airport",
-      "credit": "Maigoo, from the website of Tianjin Airport.",
+      "url": "https://www.163.com/dy/article/JJFIESV10552C5PL.html",
+      "contents": "The number of stands at Tianjin Airport in November 2024",
+      "credit": "NetEase, an article about Tianjin Airport, 2024-12-15.",
       "shortCredit": null
     },
     {
@@ -207,8 +207,8 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "url": "https://www.openstreetmap.org/copyright",
-      "contents": "The gates of some airports on 2026-12-17. The license ODbL 1.0 also applies to the data that comes from it.",
-      "credit": "© OpenStreetMap contributors. The license ODbL 1.0 applies to these gates.",
+      "contents": "The gates of some airports and the stands on the map on 2026-12-17. The license ODbL 1.0 also applies to the data that comes from it.",
+      "credit": "© OpenStreetMap contributors. The license ODbL 1.0 applies to these gates and stands.",
       "shortCredit": "© OpenStreetMap"
     }
   ]

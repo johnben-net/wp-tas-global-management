@@ -2,7 +2,7 @@
 // `world/airports.json`. Then, use `npx biome check --write world` to give the files their usual format.
 // The files `airports.csv` and `runways.csv` come from OurAirports. Example:
 //   node tools/make-runways.ts FOLDER
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   DEGREES_IN_CIRCLE,
@@ -21,6 +21,7 @@ import {
 } from '../src/model/runways.ts';
 import type { AirportRow, RunwayRow } from '../src/model/types.ts';
 import { readFiles } from './read-files.ts';
+import { readTable, writeTable } from './world-tables.ts';
 
 type Line = Readonly<Record<string, string>>;
 
@@ -148,18 +149,6 @@ function runwayOf(line: Line): RunwayRow['runways'] {
       longitude: middle?.longitude ?? null,
     },
   ];
-}
-
-interface Table<T> {
-  readonly schemaVersion: number;
-  readonly rows: readonly T[];
-}
-const readTable = <T>(path: string): Table<T> => JSON.parse(readFileSync(path, 'utf8'));
-
-/** One line for each airport. Thus, a person can see which airports a change touches. */
-function writeTable<T>(path: string, { rows, ...other }: Table<T>): void {
-  const lines = rows.map((row) => JSON.stringify(row)).join(',\n');
-  writeFileSync(path, `${JSON.stringify(other).slice(0, -1)},"rows":[\n${lines}\n]}\n`);
 }
 
 const airportTable = readTable<AirportRow>(AIRPORTS);

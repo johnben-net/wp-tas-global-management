@@ -2,9 +2,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { describeAirport } from '../src/model/airport-details.ts';
-import { gatesOf } from '../src/model/gates.ts';
+import { countGates, gatesOf } from '../src/model/gates.ts';
+import { readCorrectRegister } from '../src/model/register-checks.ts';
 import { openRegister } from '../src/model/results.ts';
 import { drawRunways } from '../src/model/runway-drawing.ts';
+import { numberOfGatesAt } from '../src/model/terminals.ts';
 import type { Runway } from '../src/model/types.ts';
 import type { Box } from '../src/view/parts/boxes.ts';
 import { fitLines, type Line, placeNames } from '../src/view/parts/drawing/place-names.ts';
@@ -224,4 +226,31 @@ test('a name without free space has no location', () => {
     { x: 20, y: 10 },
   ];
   assert.deepEqual(placeNames([line], [NAME, NAME], { width: 30, height: 20 }), [null, null]);
+});
+
+test('two doors with the same number are one gate', () => {
+  const groups = [
+    { first: 'C48A', last: 'C48C' },
+    { first: 'C48', last: 'C50' },
+    { first: 'D48', last: 'D48' },
+  ];
+  assert.equal(countGates(groups), 4);
+});
+
+test('the number of gates at the airport contains the gates of all parts', () => {
+  const gates = (last: string) => [{ first: 'A1', last }];
+  const gatesAt = (terminals: readonly Data[], gatesOfMap: readonly Data[] = []) => {
+    const withTerminals = edit(sampleFiles(), 'world/terminals.json', (t) => (t.rows = terminals));
+    const files = edit(withTerminals, 'world/map-gates.json', (t) => (t.rows = gatesOfMap));
+    return numberOfGatesAt(readCorrectRegister(files).register, 'UBN', '2027-01-01');
+  };
+  const pier = terminal('pier', { terminalId: 'main', gates: gates('A6') });
+  assert.equal(gatesAt([]), null);
+  assert.equal(gatesAt([terminal('main')]), null);
+  assert.equal(gatesAt([terminal('main'), pier]), 6);
+  assert.equal(gatesAt([terminal('main'), pier, terminal('two', { numberOfGates: 5 })]), 11);
+  // The source gives the number for the terminal with its parts.
+  assert.equal(gatesAt([terminal('main', { numberOfGates: 9 }), pier]), 9);
+  assert.equal(gatesAt([terminal('main')], [mapGates('main', { gates: gates('A4') })]), 4);
+  assert.equal(gatesAt([terminal('other', { airportId: 'PEK', numberOfGates: 9 })]), null);
 });

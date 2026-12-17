@@ -83,6 +83,7 @@ Each mechanic of the role-play is a table, and the code reads the table. The cod
 | The number of stands of an airport          | One row in `world/stands.json`                     |
 | A terminal, a concourse, or its gates       | One row in `world/terminals.json`                  |
 | Gates from OpenStreetMap                    | One row in `world/map-gates.json`, no other source |
+| Stands from OpenStreetMap                   | `tools/make-map-stands.ts` writes them             |
 | The runways of the airports                 | `tools/make-runways.ts` writes them                |
 | The surface of a runway                     | One row in `world/surfaces.json`                   |
 | A source of the real world data             | One row in the source table, then `npm run readme` |

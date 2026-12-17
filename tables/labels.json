@@ -380,20 +380,8 @@
       "endDate": null
     },
     {
-      "id": "stands",
-      "label": "Stands",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
       "id": "runways",
       "label": "Runways",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
-      "id": "runwaysAtOneTime",
-      "label": "Runways at one time",
       "startDate": "2026-12-16",
       "endDate": null
     },
@@ -496,6 +484,18 @@
     {
       "id": "trafficCapacity",
       "label": "Estimate from the traffic",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "mapCapacity",
+      "label": "Estimate from the map",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "gateCapacity",
+      "label": "Estimate from the gates",
       "startDate": "2026-12-16",
       "endDate": null
     },

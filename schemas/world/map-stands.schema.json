@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/world/map-stands",
+  "description": "The stands of one airport on the map of OpenStreetMap. The tool `tools/make-map-stands.ts` counts them. The license ODbL 1.0 applies to this table. Thus, do not put data from a different source in it.",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "refersTo": "airports"
+    },
+    "stands": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The stands that the map shows. Some stands can be missing from the map."
+    },
+    "date": {
+      "$ref": "/common#/$defs/date",
+      "description": "The date of the source"
+    },
+    "sourceId": {
+      "type": "string",
+      "refersTo": "sources"
+    }
+  },
+  "required": ["stands", "date", "sourceId"],
+  "unevaluatedProperties": false
+}

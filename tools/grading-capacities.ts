@@ -2,6 +2,7 @@
 import {
   type CapacityBasis,
   capacityOf,
+  estimatedStandsOf,
   estimateOf,
   publishedOf,
   trafficOf,
@@ -18,6 +19,15 @@ export interface ComparedAirport {
   /** The data from which the estimate comes. */
   readonly basis: CapacityBasis;
   /** The estimate divided by the published capacity. 1 is fully correct. */
+  readonly quotient: number;
+}
+
+export interface ComparedStands {
+  readonly id: string;
+  readonly counted: number;
+  readonly estimate: number;
+  readonly basis: CapacityBasis;
+  /** The estimate divided by the counted stands */
   readonly quotient: number;
 }
 
@@ -50,6 +60,23 @@ export function compareCapacities(register: Register, date: string): ComparedAir
       const quotient = divide(estimate, published);
       if (published === null || estimate === null || quotient === null || basis === null) return [];
       return basis === 'standCapacity' ? [] : [{ id, published, estimate, basis, quotient }];
+    })
+    .sort((a, b) => bySize(a.quotient, b.quotient));
+}
+
+/**
+ * The airports with counted stands and an estimate of them, with the smallest quotient first. An
+ * estimate from the size is not a test, because it is the same for all airports of one size.
+ */
+export function compareStands(register: Register, date: string): ComparedStands[] {
+  return entries(register, 'stands')
+    .flatMap(({ value: { id } }) => {
+      const { stands: counted } = capacityOf(register, id, date);
+      const estimate = estimatedStandsOf(register, id, date);
+      const quotient = divide(estimate?.stands ?? null, counted);
+      if (counted === null || estimate === null || quotient === null) return [];
+      const { basis, stands } = estimate;
+      return basis === 'sizeCapacity' ? [] : [{ id, counted, estimate: stands, basis, quotient }];
     })
     .sort((a, b) => bySize(a.quotient, b.quotient));
 }

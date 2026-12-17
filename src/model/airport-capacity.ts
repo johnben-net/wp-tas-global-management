@@ -4,8 +4,9 @@ import { numberOfLimit } from './limits.ts';
 import { divide, multiply, total } from './numbers.ts';
 import { find, type Register } from './register.ts';
 import { countRunways } from './runways.ts';
+import { numberOfGatesAt } from './terminals.ts';
 import { appliesAt } from './time.ts';
-import type { AirportRow, CapacityRow, Kinds, Runway } from './types.ts';
+import type { CapacityRow, Kinds, Runway } from './types.ts';
 
 /** The data that gives the capacity. The identifier is also the one of its label. */
 export type CapacityBasis =
@@ -13,6 +14,8 @@ export type CapacityBasis =
   | 'runwayCapacity'
   | 'standCapacity'
   | 'trafficCapacity'
+  | 'mapCapacity'
+  | 'gateCapacity'
   | 'sizeCapacity'
   | 'averageMovements';
 
@@ -35,7 +38,7 @@ const limitFrom = (basis: CapacityBasis, movements: number | null): Limit[] =>
   movements === null ? [] : [{ basis, movements }];
 
 /** The data of one airport from a table that has one row for each airport. */
-function dataOf<K extends 'capacities' | 'stands' | 'passengers' | 'runways'>(
+function dataOf<K extends 'capacities' | 'stands' | 'map-stands' | 'passengers' | 'runways'>(
   register: Register,
   kind: K,
   airportId: string,
@@ -76,24 +79,56 @@ export function trafficOf(register: Register, airportId: string, date: string): 
   return find(register, 'airports', airportId)?.dailyMovements ?? divide(inOneYear, DAYS_IN_YEAR);
 }
 
-/** The limit of the counted stands. If nobody counted them, the traffic or the size gives an estimate. */
-function standLimitOf(
+export interface StandEstimate {
+  readonly basis: CapacityBasis;
+  readonly stands: number;
+}
+
+/**
+ * The stands of an airport without a count. The airport has a minimum of the stands that its
+ * traffic uses, the stands on the map, and the stands at its gates. Thus, the largest number applies.
+ * If all of them are missing, the size gives the number.
+ */
+export function estimatedStandsOf(
   register: Register,
-  airport: AirportRow | undefined,
-  stands: number | null,
-  traffic: number | null,
-): Limit[] {
-  const limitFor = (basis: CapacityBasis, number: number | null) =>
-    limitFrom(basis, multiply(number, numberOfLimit(register, 'standMovements')));
-  if (stands !== null) return limitFor('standCapacity', stands);
+  airportId: string,
+  date: string,
+): StandEstimate | null {
   const smallest = numberOfLimit(register, 'smallestStands');
-  const usual = divide(traffic, numberOfLimit(register, 'averageStandMovements'));
-  if (usual !== null) return limitFor('trafficCapacity', Math.max(usual, smallest ?? 0));
-  const isLarge = airport?.isLarge ?? false;
-  return limitFor(
+  const estimate = (basis: CapacityBasis, stands: number | null): StandEstimate[] =>
+    stands === null ? [] : [{ basis, stands: Math.max(stands, smallest ?? 0) }];
+  const inTraffic = divide(
+    trafficOf(register, airportId, date),
+    numberOfLimit(register, 'averageStandMovements'),
+  );
+  const [largest] = [
+    ...estimate('trafficCapacity', inTraffic),
+    ...estimate('mapCapacity', dataOf(register, 'map-stands', airportId, date)?.stands ?? null),
+    ...estimate('gateCapacity', numberOfGatesAt(register, airportId, date)),
+  ].sort((a, b) => b.stands - a.stands);
+  if (largest !== undefined) return largest;
+  const isLarge = find(register, 'airports', airportId)?.isLarge ?? false;
+  const [ofSize] = estimate(
     'sizeCapacity',
     isLarge ? numberOfLimit(register, 'largeAirportStands') : smallest,
   );
+  return ofSize ?? null;
+}
+
+/** The limit of the counted stands, or of the estimate. */
+function standLimitOf(
+  register: Register,
+  airportId: string,
+  date: string,
+  counted: number | null,
+): Limit[] {
+  const applicable: StandEstimate | null =
+    counted === null
+      ? estimatedStandsOf(register, airportId, date)
+      : { basis: 'standCapacity', stands: counted };
+  if (applicable === null) return [];
+  const { basis, stands } = applicable;
+  return limitFrom(basis, multiply(stands, numberOfLimit(register, 'standMovements')));
 }
 
 /** The smallest limit is the capacity. The table of the limits gives the values of the calculation. */
@@ -103,8 +138,7 @@ function calculate(
   date: string,
   published: number | null,
 ): Capacity {
-  const airport = find(register, 'airports', airportId);
-  const dailyMovements = airport?.dailyMovements ?? null;
+  const dailyMovements = find(register, 'airports', airportId)?.dailyMovements ?? null;
   const runways = runwaysAtOneTimeOf(register, airportId, date);
   const stands = dataOf(register, 'stands', airportId, date)?.stands ?? null;
   const traffic = trafficOf(register, airportId, date);
@@ -115,7 +149,7 @@ function calculate(
     : limitFrom('publishedCapacity', published);
   // A published number is better than an estimate of the stands, but not better than counted stands.
   const standLimit =
-    isEstimate || stands !== null ? standLimitOf(register, airport, stands, traffic) : [];
+    isEstimate || stands !== null ? standLimitOf(register, airportId, date, stands) : [];
   const [smallest] = [...runwayLimit, ...standLimit].sort((a, b) => a.movements - b.movements);
 
   // An airport has its real movements each day. Thus, its capacity is not less than these movements.

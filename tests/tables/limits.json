@@ -130,6 +130,30 @@
       "unit": "meters"
     },
     {
+      "id": "standDistance",
+      "label": "The smallest distance between 2 stands on the map",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 25,
+      "unit": "meters"
+    },
+    {
+      "id": "standNumberDistance",
+      "label": "The largest distance between the lines of one stand on the map, if they have the same number",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 100,
+      "unit": "meters"
+    },
+    {
+      "id": "standLineDistance",
+      "label": "The largest distance between 2 lines that touch on the map",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 3,
+      "unit": "meters"
+    },
+    {
       "id": "decimals",
       "label": "Decimals of a number that is not a full number",
       "startDate": "2026-12-16",

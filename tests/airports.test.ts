@@ -6,7 +6,7 @@ import { readCorrectRegister } from '../src/model/register-checks.ts';
 import { calculate } from '../src/model/results.ts';
 import { countRunways } from '../src/model/runways.ts';
 import type { Runway } from '../src/model/types.ts';
-import { edit, runway, sampleFiles } from './sample.ts';
+import { edit, runway, sampleFiles, terminal } from './sample.ts';
 import { World } from './world.ts';
 
 /** The data of UBN in the world tables. A value that is not there has no row and no source. */
@@ -17,12 +17,15 @@ interface Airport {
   readonly dailyMovements?: number;
   readonly passengers?: number;
   readonly stands?: number;
+  readonly mapStands?: number;
+  readonly gates?: number;
   readonly published?: readonly [movements: number, period: string];
   readonly endDate?: string;
 }
 
 function registerWith(airport: Airport) {
   const { runways = 0, dailyMovements = null, passengers, stands, published } = airport;
+  const { mapStands, gates } = airport;
   const isKnown = dailyMovements !== null;
   const isLarge = airport.isLarge ?? false;
   const row = {
@@ -37,6 +40,8 @@ function registerWith(airport: Airport) {
   const tables = {
     capacities: published && { ...row, movements, period },
     stands: stands && { ...row, stands },
+    'map-stands': mapStands && { ...row, stands: mapStands },
+    terminals: gates && terminal('main', { numberOfGates: gates }),
     passengers: passengers && { ...row, passengers },
     runways: runways > 0 && {
       ...row,
@@ -85,6 +90,20 @@ test('the traffic gives an estimate of a missing number of stands', () => {
   const passengers = 3_650_000;
   assert.deepEqual(capacity({ runways: 1, passengers }), [200, 'trafficCapacity']);
   assert.deepEqual(capacity({ dailyMovements: 50, passengers }), [100, 'trafficCapacity']);
+});
+
+test('the map and the gates give a minimum of the stands', () => {
+  // 100 movements need approximately 20 stands.
+  const airport: Airport = { runways: 1, dailyMovements: 100 };
+  assert.deepEqual(capacity({ ...airport, mapStands: 30 }), [300, 'mapCapacity']);
+  assert.deepEqual(capacity({ ...airport, gates: 25 }), [250, 'gateCapacity']);
+  assert.deepEqual(capacity({ ...airport, mapStands: 30, gates: 35 }), [350, 'gateCapacity']);
+  // Some stands can be missing from the map. Thus, a smaller number has no effect.
+  assert.deepEqual(capacity({ ...airport, mapStands: 8, gates: 9 }), [200, 'trafficCapacity']);
+  assert.deepEqual(capacity({ ...airport, mapStands: 30, stands: 12 }), [120, 'standCapacity']);
+  // The map is better than the size of the airport, but the smallest number of stands applies.
+  assert.deepEqual(capacity({ isLarge: true, mapStands: 6 }), [60, 'mapCapacity']);
+  assert.deepEqual(capacity({ mapStands: 2 }), [30, 'mapCapacity']);
 });
 
 test('a published capacity replaces the estimate of the runways, but not the counted stands', () => {
@@ -139,6 +158,9 @@ test('a published capacity and a number of stands apply until their end date', (
   const withStands: Airport = { dailyMovements: 100, runways: 1, stands: 12, endDate };
   assert.deepEqual(capacity(withStands, '2027-12-31'), [120, 'standCapacity']);
   assert.deepEqual(capacity(withStands, endDate), [200, 'trafficCapacity']);
+  const withMap: Airport = { dailyMovements: 100, runways: 1, mapStands: 30, endDate };
+  assert.deepEqual(capacity(withMap, '2027-12-31'), [300, 'mapCapacity']);
+  assert.deepEqual(capacity(withMap, endDate), [200, 'trafficCapacity']);
 });
 
 test('the estimate does not use the published capacity', () => {

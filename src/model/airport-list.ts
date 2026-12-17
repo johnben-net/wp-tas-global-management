@@ -24,8 +24,6 @@ export interface AirportItem extends Named {
   readonly country: Named | null;
   readonly movements: number;
   readonly dailyMovements: number | null;
-  readonly runwaysAtOneTime: number | null;
-  readonly stands: number | null;
   readonly dailyCapacity: number | null;
   readonly basis: CapacityBasis | null;
   readonly congestion: number | null;
@@ -51,15 +49,15 @@ export function listAirports(open: OpenRegister): AirportItem[] {
   const { register, results } = open;
   const airports = [...results.airports.values()].map((airport) => {
     const { id, airlines, movements, dailyMovements, dailyCapacity, basis } = airport;
-    const { congestion, fairShare, runwaysAtOneTime, stands } = airport;
+    const { congestion, fairShare } = airport;
     const row = find(register, 'airports', id);
+    // The map gives the stands only if there is no count.
+    const standTable = airport.stands === null ? 'map-stands' : 'stands';
     return {
       ...nameOf(register, 'airports', id),
       country: row ? nameOf(register, 'countries', row.countryId) : null,
       movements,
       dailyMovements,
-      runwaysAtOneTime,
-      stands,
       dailyCapacity,
       basis,
       congestion,
@@ -69,7 +67,7 @@ export function listAirports(open: OpenRegister): AirportItem[] {
       sourceIds: [
         row?.sourceId ?? null,
         row?.movementsSourceId ?? null,
-        ...(['passengers', 'stands', 'capacities', 'runways'] as const).map(
+        ...(['passengers', standTable, 'capacities', 'runways'] as const).map(
           (kind) => find(register, kind, id)?.sourceId ?? null,
         ),
         ...terminalsOf(register, id, results.date)

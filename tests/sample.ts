@@ -161,6 +161,7 @@ const DATA: Readonly<Record<string, Data>> = {
   'world/capacities.json': ['UBN', 'PEK'].map((id) =>
     row(id, { movements: 60, period: 'day', date: START, sourceId: 'sample' }),
   ),
+  'world/map-stands.json': [],
   'world/stands.json': [],
   'world/passengers.json': [],
   'world/aircraft.json': [row('B738', { service: 'passenger', sourceId: 'sample' })],

@@ -42,7 +42,7 @@ The documents, the data, the code, and the dashboard use these names.
 | Movement | One take-off or one landing |
 | Capacity | The largest number of movements that an airport can have in one day |
 | Stand | A position where an aircraft of an airline can park, at the terminal or remote from it |
-| Gate | A door of a terminal where the passengers go to their aircraft. One gate can have 2 numbers, and a remote stand has no gate. Thus, the number of gates is not the number of stands. |
+| Gate | A door of a terminal where the passengers go to their aircraft. Usually, each gate has one stand, but a remote stand has no gate. Thus, the gates give only the minimum number of stands. |
 | Fair share | The largest number of movements for each airline at an airport that is too full |
 | Audit | The record when Claude or the staff examine one questionable route |
 | World rule | A rule of a country or an airport in the role-play |
@@ -61,7 +61,7 @@ The name of the repository is `wp-tas-global-management`.
 |---|---|---|
 | `records/` | Players, airlines, submissions, evaluations, audits, and alliances | Staff members |
 | `tables/` | The mechanics: form, airline types, areas, letters, statuses, tiers, privileges, limits, levels, pages, panels, lists, facts, layers, labels, links, causes, and staff | Owner |
-| `world/` | Countries, airports, runways, surfaces, terminals, gates, published capacities, stands, passengers, aircraft types, and world rules | Owner |
+| `world/` | Countries, airports, runways, surfaces, terminals, gates, published capacities, counted stands, stands on the map, passengers, aircraft types, and world rules | Owner |
 | `maps/` | The land areas and the borders that a globe shows | Owner |
 | `schemas/` | One schema for each record type, for each table, for the themes, and for the maps | Owner |
 | `themes/` | One folder for each theme, and the file that selects one of them | Owner |
@@ -187,14 +187,17 @@ An airline that is not on all pages is on the Airlines page only if a person sel
 | `runwayMovements` | The movements that one runway can have in one day. The register uses it only if there is no published capacity. |
 | `standMovements` | The movements that one stand can have in one day |
 | `averageStandMovements` | The average movements of one stand in one day. They give an estimate of a missing number of stands. |
-| `smallestStands` | The smallest number of stands in this estimate. An airport without traffic data also gets it. |
-| `largeAirportStands` | The number of stands of a large airport without traffic data |
+| `smallestStands` | The smallest number of stands in an estimate. An airport without traffic, map data, and gates also gets it. |
+| `largeAirportStands` | The number of stands of a large airport without traffic, map data, and gates |
 | `flightPassengers` | The average passengers for each movement. They give an estimate of missing real movements. |
 | `hubRouteFlights` | The flights on a route between the hubs of an airline, divided by the flights on its average route. They give an estimate of the flights that the movements count again. |
 | `capacityHours` | The hours in one day with the published capacity of one hour |
 | `runwayLength` | A shorter runway does not increase the capacity of an airport |
 | `runwayAngle` | The largest angle between parallel runways |
 | `runwayDistance` | The smallest distance between parallel runways that can operate at the same time |
+| `standDistance` | The smallest distance between the stands on the map. Positions that are nearer are one stand. |
+| `standNumberDistance` | The largest distance between the lines of one stand on the map, if they have the same number |
+| `standLineDistance` | The largest distance between lines that touch on the map |
 | `listRows` | The number of rows that a list shows first |
 | `decimals` | The decimals of a number that is not a full number |
 | `decimalPercent` | The distance from the smallest and the largest percentage in which a percentage has decimals |
@@ -377,6 +380,7 @@ The record has the identifier, the name, the start date, and the player who star
 | Gates from a map | Terminal or part of a terminal, its gates, and the date | OpenStreetMap |
 | Capacities | Airport, the published movements, their period (one hour, one day, or one year), and the date | Authorities, coordinators, airports, and press agencies |
 | Stands | Airport, the number of counted stands, and the date | Coordinators, airports, press agencies, and Wikipedia |
+| Stands on the map | Airport, the number of stands that the map shows, and the date | OpenStreetMap |
 | Passengers | Airport, the passengers in one year, and the date. Only for an airport without real movements. | Wikipedia |
 | Aircraft types | Code, name, and passenger or cargo | The owner for the types and their names, and Wikipedia for the ICAO codes |
 | World rules | Countries, airports, text, start date, and end date | The staff |
@@ -404,12 +408,23 @@ The terminal table obeys these rules:
 
 - Each terminal and each part has an identifier that does not change. Thus, a different record can refer to it, for example a claim of an airline.
 - A part gives the identifier of its terminal. A part does not contain other parts.
-- `gates` contains groups of gates with subsequent numbers. `numberOfGates` is only for a number that the source gives. The register does not calculate it from the groups, because one gate can have 2 numbers.
+- `gates` contains groups of gates with subsequent numbers. `numberOfGates` is only for a number that the source gives. If it is missing, the model counts the gates in the groups.
+- If some gates have 2 numbers, the model counts them 2 times. Thus, `numberOfGates` is necessary for that terminal.
 - Each gate of an airport is in the 2 tables only one time.
 - If the sources do not give the gates, the terminal has no gates. If no part of a terminal has gates, the dashboard shows "Not given" only for the terminal. If some parts have gates, it shows "Not given" for each of the other parts.
 - The dashboard shows the groups. If a terminal has no groups, it shows `numberOfGates`.
 
 The table `world/map-gates.json` is only for the gates from OpenStreetMap. The license ODbL 1.0 applies to OpenStreetMap, and also to the data that comes from it. Thus, this table has the same license, and the file `world/map-gates.json.license` tells it. Data from a different source must not be in this table. If a different source gives the gates of a terminal, use that source, and keep them in the terminal table.
+
+The table `world/map-stands.json` contains the number of stands that the map of OpenStreetMap shows. It has the same license. The tool `tools/make-map-stands.ts` writes it from a file of OpenStreetMap. The tool counts the positions where an aircraft stops:
+
+- An aircraft stops at the end of a line that does not touch a different line. Thus, the tool does not count the lines that only connect a stand with a taxiway.
+- If the 2 ends of a line touch other lines, it is a stand only if it has a number.
+- If the line goes around an area, the middle of the area is the position.
+- Positions with a distance that is less than `standDistance` are one stand. If they have the same number, the limit is `standNumberDistance`, and it applies to all positions of that stand.
+- The letter after the number does not make a different stand. For example, 136L and 136R are for different aircraft on the same stand.
+
+Some stands can be missing from the map, and it can also show stands for private aircraft. Thus, the model uses this number only as a minimum, and only if there is no count of the stands.
 
 The register has the terminals of only some airports. `.claude/skills/examine-airport/SKILL.md` tells Claude how to find them.
 
@@ -431,7 +446,9 @@ The register does not keep these values. The model calculates them from the reco
 | Airport share | The daily movements of the airline at the airport, divided by the airport movements |
 | Runways at one time | The number of runways that can operate at the same time. Only runways that are not shorter than `runwayLength` count. Runways with different directions count as one runway, because the aircraft can get near each other. Parallel runways count as one runway if the distance between them is less than `runwayDistance`. An airport with only short runways has one. |
 | Runway limit | The published capacity for one day. If there is none, the runways at one time multiplied by `runwayMovements`. |
-| Stand limit | The number of stands multiplied by `standMovements`. If the stands are not counted, and there is no published capacity, the traffic gives an estimate of the stands. Divide it by `averageStandMovements`, and use a minimum of `smallestStands`. If the traffic is also missing, the size of the airport gives the number of stands. |
+| Stand limit | The number of counted stands multiplied by `standMovements`. If there is no count, and no published capacity, use the estimate of the stands. |
+| Estimate of the stands | The largest of these numbers: the traffic divided by `averageStandMovements`, the stands on the map, and the number of gates. The minimum is `smallestStands`. If all of them are missing, the size of the airport gives the number of stands. |
+| Number of gates | The total of all terminals. If `numberOfGates` is missing, count the different gates in the tables. If 2 doors have the same number, for example C48A and C48B, they are one gate. |
 | Traffic | The daily average of the real movements. If it is missing, divide the passengers in one year by `flightPassengers` and by the days in one year. |
 | Capacity | The smaller number of the runway limit and the stand limit. If the traffic is larger than the result, use the traffic. |
 | Congestion | The airport movements, divided by the capacity. Section 4.9 gives its level. |
@@ -574,7 +591,7 @@ Before the evaluation, Claude looks at the result "New airline" in section 6.3. 
 | Change the data of a player | Claude changes the Discord name or adds a row to `timeAway`. |
 | Examine a route | Claude examines one route, gives the cause, and writes the audit. |
 | Add an alliance | Claude writes the alliance. |
-| Examine an airport | Claude finds the published capacity, the stands, and the traffic of one airport. The owner adds them to `world/`. The owner also uses this procedure to make the estimates better. A tool compares each estimate with the published capacity. |
+| Examine an airport | Claude finds the published capacity, the stands, and the traffic of one airport. The owner adds them to `world/`. The owner also uses this procedure to make the estimates better. A tool compares each estimate with the published capacity and with the counted stands. |
 | Correct the grading | Only for the owner. Claude adds a test airline with the correct letters and changes the rule. Then, 3 new sessions that do not know these letters do a test. |
 | Show the staff list | Claude shows the items in section 6.4 and writes a message for each player. The staff send the messages. |
 

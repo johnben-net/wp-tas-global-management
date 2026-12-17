@@ -10,7 +10,7 @@
 6. Can the project continue without MapLibre? The map test is complete. The globe of the project showed 60 pictures in one second with 5,000 routes, on the telephone of the owner and on a computer. A map library is thus not necessary.
 7. Must the airport table also contain the city? The names of many airports are too long for a list. A city, for example "Lisbon", is short.
 8. Must the form also have a question about the flights that do not use a hub? The movements do not include these flights. Thus, the calculated number of flights for each aircraft can be too small.
-9. Are the limits of the hubs correct? `node tools/grading-airports.ts` shows the hubs with an estimate. No source gives the number of stands of `HRB`. The other hubs in this list have sufficient stands, and their limit is an estimate from the runways. For `CCS`, we found only the passengers in 2022, and no second source gives the same number. Thus, the number is not in the register.
+9. Are the limits of the hubs correct? `node tools/grading-airports.ts` shows the hubs with an estimate. No source gives the total number of stands of `HRB`, but some give 90 as the number of its new stands. The other hubs in this list have sufficient stands, and their limit is an estimate from the runways. For `CCS`, we found only the passengers in 2022, and no second source gives the same number. Thus, the number is not in the register.
 
 ## 2. Tests before the first record of a staff member
 

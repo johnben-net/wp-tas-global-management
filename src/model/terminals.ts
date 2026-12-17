@@ -1,5 +1,7 @@
 // The terminals of an airport, their parts, and their gates.
+import { countGates } from './gates.ts';
 import { nameComparison } from './names.ts';
+import { total } from './numbers.ts';
 import { entries, find, type Register } from './register.ts';
 import { appliesAt } from './time.ts';
 import type { GateGroup, GatesRow, TerminalRow } from './types.ts';
@@ -72,4 +74,21 @@ export function listTerminals(register: Register, airportId: string, date: strin
         ...parts.map((part) => itemOf(part, terminal.label, !hasGates(part) && isInParts)),
       ];
     });
+}
+
+/**
+ * The number of gates at the airport. A number from a source is better than the number of gates in the
+ * tables. The result is empty if the tables have no gates of this airport.
+ */
+export function numberOfGatesAt(
+  register: Register,
+  airportId: string,
+  date: string,
+): number | null {
+  const rows = terminalsOf(register, airportId, date);
+  const gatesIn = (row: TerminalRow): number =>
+    row.numberOfGates ??
+    countGates(gateRowsOf(register, row.id, date).flatMap(({ gates }) => gates)) +
+      total(rows.filter(({ terminalId }) => terminalId === row.id).map(gatesIn));
+  return total(rows.filter(({ terminalId }) => terminalId === null).map(gatesIn)) || null;
 }

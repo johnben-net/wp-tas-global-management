@@ -4,6 +4,9 @@ import type { GateGroup } from './types.ts';
 /** The letters before the number, the number, and the letter after it. An example is C48A. */
 const PARTS = /^([A-Z]*)([0-9]+)([A-Z]?)$/;
 
+/** Two doors with the same number, for example C48A and C48B, are one gate. */
+const LETTER = /(?<=[0-9])[A-Z]$/;
+
 /** Gives all numbers from the first one to the last one. */
 const numbersBetween = (first: number, last: number): number[] =>
   Array.from({ length: Math.max(0, last - first + 1) }, (_, index) => first + index);
@@ -26,3 +29,7 @@ export function gatesOf({ first, last }: GateGroup): string[] {
     (code) => `${area}${number}${String.fromCharCode(code)}`,
   );
 }
+
+/** The number of different gates. One gate can have more than one door. */
+export const countGates = (groups: readonly GateGroup[]): number =>
+  new Set(groups.flatMap(gatesOf).map((gate) => gate.replace(LETTER, ''))).size;

@@ -364,6 +364,7 @@ export interface WorldKinds {
   readonly terminals: TerminalRow;
   readonly 'map-gates': GatesRow;
   readonly capacities: CapacityRow;
+  readonly 'map-stands': StandRow;
   readonly stands: StandRow;
   readonly passengers: PassengerRow;
   readonly aircraft: Row;

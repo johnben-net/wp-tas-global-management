@@ -128,14 +128,6 @@
           "labelId": "basis"
         },
         {
-          "id": "stands",
-          "labelId": "stands"
-        },
-        {
-          "id": "runwaysAtOneTime",
-          "labelId": "runwaysAtOneTime"
-        },
-        {
           "id": "fairShare",
           "labelId": "fairShare"
         }

@@ -6,6 +6,7 @@ import { openRegister } from '../src/model/results.ts';
 import type { Files } from '../src/model/types.ts';
 import {
   compareCapacities,
+  compareStands,
   errorOf,
   hubsWithEstimate,
   middleOf,
@@ -50,6 +51,35 @@ test('an airport with a limit from counted stands is only in the use of the stan
     ['PEK'],
   );
   assert.deepEqual(standUses(register, DATE), [{ id: 'UBN', stands: 5, movements: 8 }]);
+});
+
+test('the estimate of the stands is compared with the counted stands', () => {
+  const withMap = edit(withStands(sampleFiles(), 'UBN', 10), 'world/map-stands.json', ({ rows }) =>
+    rows.push({
+      id: 'UBN',
+      label: 'UBN',
+      startDate: SOURCE.date,
+      endDate: null,
+      stands: 15,
+      ...SOURCE,
+    }),
+  );
+  const compare = (files: Files) => compareStands(openRegister(files, DATE).register, DATE);
+  assert.deepEqual(compare(withMap), [
+    { id: 'UBN', counted: 10, estimate: 15, basis: 'mapCapacity', quotient: 1.5 },
+  ]);
+  // An estimate from the size is not a test.
+  const withoutTraffic = edit(
+    withStands(sampleFiles(), 'UBN', 10),
+    'world/airports.json',
+    ({ rows }) =>
+      Object.assign(rows[0], {
+        dailyMovements: null,
+        movementsDate: null,
+        movementsSourceId: null,
+      }),
+  );
+  assert.deepEqual(compare(withoutTraffic), []);
 });
 
 test('the error does not change if the estimate is too large or too small', () => {

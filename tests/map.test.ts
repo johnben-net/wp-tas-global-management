@@ -270,3 +270,19 @@ test('an airport gives the sources of its runways and its terminals', () => {
   for (const id of ['wikipediaChinese', 'openStreetMap', 'xinhua'])
     assert.ok(item?.sourceIds.includes(id), id);
 });
+
+test('the map is a source of an airport only if there is no count of its stands', () => {
+  const row = { id: 'LIS', label: 'LIS', startDate: '2026-12-15', date: '2026-12-15', stands: 9 };
+  const sourcesWith = (endDate: string | null) => {
+    const counted = edit(sampleWorld(), 'world/stands.json', ({ rows }) =>
+      rows.push({ ...row, endDate, sourceId: 'acl' }),
+    );
+    const files = edit(counted, 'world/map-stands.json', ({ rows }) =>
+      rows.push({ ...row, endDate: null, sourceId: 'openStreetMap' }),
+    );
+    const item = listAirports(openRegister(files, SAMPLE_DATE)).find(({ id }) => id === 'LIS');
+    return item?.sourceIds.filter((id) => id === 'acl' || id === 'openStreetMap');
+  };
+  assert.deepEqual(sourcesWith(null), ['acl']);
+  assert.deepEqual(sourcesWith(SAMPLE_DATE), ['openStreetMap']);
+});

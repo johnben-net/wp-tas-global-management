@@ -5,6 +5,7 @@ import { openRegister } from '../src/model/results.ts';
 import { dateOf } from '../src/model/time.ts';
 import {
   compareCapacities,
+  compareStands,
   errorOf,
   hubsWithEstimate,
   middleOf,
@@ -20,16 +21,27 @@ showProblems(register.label, results.problems);
 const percent = (value: number | null) =>
   value === null ? 'not known' : `${Math.round(value * PERCENT)}%`;
 
+/** The middle of the estimates, and the middle of their errors */
+function showMiddle(quotients: readonly number[]): void {
+  console.log(
+    `The middle estimate of ${quotients.length} airports is ${percent(middleOf(quotients))}.`,
+  );
+  console.log(`The middle error is ${percent(middleOf(quotients.map(errorOf)))}.\n`);
+}
+
 const compared = compareCapacities(register, results.date);
 for (const { id, published, estimate, basis, quotient } of compared)
   console.log(
     `${id}: estimate ${estimate} (${basis}), published ${Math.round(published)}, ${percent(quotient)}`,
   );
-const quotients = compared.map(({ quotient }) => quotient);
-console.log(
-  `The middle estimate of ${compared.length} airports is ${percent(middleOf(quotients))}.`,
-);
-console.log(`The middle error is ${percent(middleOf(quotients.map(errorOf)))}.\n`);
+showMiddle(compared.map(({ quotient }) => quotient));
+
+const comparedStands = compareStands(register, results.date);
+for (const { id, counted, estimate, basis, quotient } of comparedStands)
+  console.log(
+    `${id}: estimate ${Math.round(estimate)} stands (${basis}), counted ${counted}, ${percent(quotient)}`,
+  );
+showMiddle(comparedStands.map(({ quotient }) => quotient));
 
 const stands = standUses(register, results.date);
 for (const { id, stands: number, movements } of stands)

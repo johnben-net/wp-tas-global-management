@@ -1,0 +1,590 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "ABZ",
+      "label": "ABZ",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 62,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "ADB",
+      "label": "ADB",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 53,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "AHB",
+      "label": "AHB",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 13,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "AUH",
+      "label": "AUH",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 196,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "AYT",
+      "label": "AYT",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 246,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "BFS",
+      "label": "BFS",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 24,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "BHD",
+      "label": "BHD",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 12,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "BHX",
+      "label": "BHX",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 53,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "BJV",
+      "label": "BJV",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 83,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "BRS",
+      "label": "BRS",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 35,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "DLM",
+      "label": "DLM",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 55,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "DMM",
+      "label": "DMM",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 65,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "DUB",
+      "label": "DUB",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 73,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "DWC",
+      "label": "DWC",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 115,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "DXB",
+      "label": "DXB",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 233,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "EAM",
+      "label": "EAM",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 8,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "EDI",
+      "label": "EDI",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 61,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "EMA",
+      "label": "EMA",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 63,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "ESB",
+      "label": "ESB",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 88,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "FOC",
+      "label": "FOC",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 65,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "GCM",
+      "label": "GCM",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 12,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "GLA",
+      "label": "GLA",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 46,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "HET",
+      "label": "HET",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 126,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "HRB",
+      "label": "HRB",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 84,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "IST",
+      "label": "IST",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 298,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "JED",
+      "label": "JED",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 16,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "JER",
+      "label": "JER",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 21,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "KHG",
+      "label": "KHG",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 29,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "LBA",
+      "label": "LBA",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 18,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "LCY",
+      "label": "LCY",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 19,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "LGW",
+      "label": "LGW",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 125,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "LHR",
+      "label": "LHR",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 234,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "LPL",
+      "label": "LPL",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 28,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "LTN",
+      "label": "LTN",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 49,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "LUX",
+      "label": "LUX",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 91,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "MAN",
+      "label": "MAN",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 97,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "MCT",
+      "label": "MCT",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 87,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "NCL",
+      "label": "NCL",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 36,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "NUM",
+      "label": "NUM",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 12,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "ORK",
+      "label": "ORK",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 20,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "OTP",
+      "label": "OTP",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 58,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "PEK",
+      "label": "PEK",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 356,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "RDO",
+      "label": "RDO",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 11,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "RIX",
+      "label": "RIX",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 76,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "SAW",
+      "label": "SAW",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 115,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "SHE",
+      "label": "SHE",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 87,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "SOU",
+      "label": "SOU",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 14,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "STN",
+      "label": "STN",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 72,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "TSN",
+      "label": "TSN",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 128,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "TUI",
+      "label": "TUI",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 4,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "TUU",
+      "label": "TUU",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 26,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "TYN",
+      "label": "TYN",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 57,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "URC",
+      "label": "URC",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 74,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "WAW",
+      "label": "WAW",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 111,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "XIY",
+      "label": "XIY",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 99,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "YEG",
+      "label": "YEG",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 74,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "YHZ",
+      "label": "YHZ",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 34,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "YNB",
+      "label": "YNB",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 5,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "YOW",
+      "label": "YOW",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 41,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "YTZ",
+      "label": "YTZ",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 15,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "YUL",
+      "label": "YUL",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 95,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "YVR",
+      "label": "YVR",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 108,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "YYC",
+      "label": "YYC",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 82,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "YYZ",
+      "label": "YYZ",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 153,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    },
+    {
+      "id": "ZQN",
+      "label": "ZQN",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "stands": 8,
+      "date": "2026-12-17",
+      "sourceId": "openStreetMap"
+    }
+  ]
+}

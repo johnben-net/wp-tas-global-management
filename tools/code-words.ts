@@ -12,12 +12,12 @@ export const VIEW = /^src\/view\//;
 /** Only these modules know the format of an address. */
 export const WITH_ADDRESSES = /^src\/(view\/address\.ts|main\.tsx)$/;
 
-/** The browser, Node.js, Vite, and Ajv give these names. No person can change them. */
+/** The browser, Node.js, Vite, Ajv, and OpenStreetMap give these names. No person can change them. */
 const NAMES_OF_OTHER_SOFTWARE = new Set(
   `string number object boolean function array undefined
   default ?url no-cache root UTC NFD Z percent exceptZero one short long numeric 2-digit
   h1 h2 h3 h4 h5 h6 td th row col button text checkbox application polite noreferrer off true false
-  round evenodd repeat alphabetic style 2d utf8 utf-8 inherit asset sample
+  round evenodd repeat alphabetic style 2d utf8 utf-8 inherit asset sample aerodrome parking_position
   Enter Escape Tab Home End HEAD FETCH_HEAD`.split(/\s+/),
 );
 /** The parameters of these functions are names that the browser, Node.js, Git, or Vite gives. */

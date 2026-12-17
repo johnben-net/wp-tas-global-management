@@ -12,7 +12,7 @@ These are the credits of all sources of the data about the real world. `world/so
 
 <!-- credits -->
 
-- [© OpenStreetMap contributors. The license ODbL 1.0 applies to these gates.](https://www.openstreetmap.org/copyright)
+- [© OpenStreetMap contributors. The license ODbL 1.0 applies to these gates and stands.](https://www.openstreetmap.org/copyright)
 - [Adapted from Statistics Canada, Table 23-10-0296-01, 2025. This does not constitute an endorsement by Statistics Canada of this product.](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310029601)
 - [Airport Coordination Limited, the capacity documents of the airports.](https://www.acl-uk.org/airport-info/)
 - [Bureau of Infrastructure and Transport Research Economics, Airport Traffic Data. CC BY 3.0 AU.](https://data.gov.au/data/dataset/airport-traffic-data)
@@ -26,7 +26,7 @@ These are the credits of all sources of the data about the real world. `world/so
 - [General Directorate of State Airports Authority of Türkiye, coordinated airports.](https://www.dhmi.gov.tr/Documents/TURKISH%20COORDINATED%20AIRPORTS%20CAPACITY%20PARAMETERS.pdf)
 - [Guangming Daily, 2023-07-19.](https://m.gmw.cn/2023-07/19/content_1303445758.htm)
 - [Made with Natural Earth. This data is in the public domain.](https://www.naturalearthdata.com/)
-- [Maigoo, from the website of Tianjin Airport.](https://m.maigoo.com/citiao/137081.html)
+- [NetEase, an article about Tianjin Airport, 2024-12-15.](https://www.163.com/dy/article/JJFIESV10552C5PL.html)
 - [OurAirports. This data is in the public domain.](https://ourairports.com/data/)
 - [State-owned Assets Supervision and Administration Commission of Liaoning.](https://gzw.ln.gov.cn/gzw/xxgk/sj/sqsj/0E6C9672DBD1439286EBE1E57FC7E03F/index.shtml)
 - [Wikipedia in Chinese, the pages about these airports.](https://zh.wikipedia.org/)
@@ -44,5 +44,5 @@ The license of the code, the tables in `tables/`, and the documents is [AGPL-3.0
 This license does not apply to these items:
 
 - **Data from other sources:** The conditions of each source apply to its data.
-- **Gates from OpenStreetMap:** The file `world/map-gates.json` contains data from OpenStreetMap, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Its license is the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- **Data from OpenStreetMap:** The files `world/map-gates.json` and `world/map-stands.json` contain data from OpenStreetMap, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Their license is the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 - **Answers of the players:** The records contain texts that the players wrote about their airlines.

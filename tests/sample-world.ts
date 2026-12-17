@@ -346,7 +346,7 @@ const rowsOn = (files: Files, path: string, date: string): Data[] =>
 export function sampleWorld(tables: Files = new Map()): Files {
   const withoutStaff = [...tables].filter(([path]) => path !== 'tables/staff.json');
   const real = [...readFiles('.')].filter(([path]) =>
-    /^world\/(airports|capacities|countries|passengers|runways|sources|stands|surfaces|terminals|map-gates)\.json$/.test(
+    /^world\/(airports|capacities|countries|passengers|runways|sources|stands|surfaces|terminals|map-gates|map-stands)\.json$/.test(
       path,
     ),
   );
