@@ -76,6 +76,8 @@ Each mechanic of the role-play is a table, and the code reads the table. The cod
 | ------------------------------------------- | -------------------------------------------------- |
 | A question on the submission form           | One row in the form table                          |
 | A type of airline                           | One row in the airline type table                  |
+| A size of aircraft                          | One row in its table, its types, and `scale.md`    |
+| The size of an aircraft type                | `sizeId` in `world/aircraft.json`                  |
 | An area of the evaluation                   | One row in the area table and its instruction file |
 | The letters of the rating                   | One row in the letter table                        |
 | The number of areas that give a letter      | `areasForAirline` in the letter table              |

@@ -96,7 +96,7 @@ Section 6 of the specification gives the calculated values. Do not calculate the
 
 | Parameters | Values |
 |---|---|
-| `airline AIRLINE` | The rating, the fleet size, the movements, the hubs, the shares, the congestion, and the changes |
+| `airline AIRLINE` | The rating, the fleet size, the sizes of the aircraft, the movements, the hubs, the shares, the congestion, and the changes |
 | `player PLAYER` | The counted airlines, the conditions of each tier, and if the player can start an airline |
 | `airport AIRPORT` | The movements, the capacity, the congestion, the fair share, and the share of each airline |
 | `conflicts` | The airlines at each airport that is too full, with the movements that are too many and the last date to correct them |

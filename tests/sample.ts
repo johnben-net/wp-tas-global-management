@@ -164,7 +164,9 @@ const DATA: Readonly<Record<string, Data>> = {
   'world/map-stands.json': [],
   'world/stands.json': [],
   'world/passengers.json': [],
-  'world/aircraft.json': [row('B738', { service: 'passenger', sourceId: 'sample' })],
+  'world/aircraft.json': [
+    row('B738', { service: 'passenger', sizeId: 'standard', sourceId: 'sample' }),
+  ],
   'world/world-rules.json': [],
   'tables/staff.json': [
     row('lee', {

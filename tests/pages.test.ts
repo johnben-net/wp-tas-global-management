@@ -167,6 +167,7 @@ test('the fleet shows the changes, also of a type that the airline does not have
   const world = new World();
   const files = addRow(world.all(), 'world/aircraft.json', 'A20N', {
     service: 'passenger',
+    sizeId: 'standard',
     sourceId: 'sample',
   });
   world

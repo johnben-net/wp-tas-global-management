@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "large",
+      "label": "Large",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "definition": "Sample"
+    },
+    {
+      "id": "standard",
+      "label": "Standard",
+      "startDate": "2026-12-15",
+      "endDate": null,
+      "definition": "Sample"
+    }
+  ]
+}

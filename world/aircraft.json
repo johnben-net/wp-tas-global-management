@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "rows": [
     {
       "id": "BCS1",
@@ -7,6 +7,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -15,6 +16,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -23,6 +25,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -31,6 +34,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -39,6 +43,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -47,6 +52,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -55,6 +61,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -63,6 +70,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -71,6 +79,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -79,6 +88,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -87,6 +97,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -95,6 +106,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -103,6 +115,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -111,6 +124,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -119,6 +133,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -127,6 +142,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -135,6 +151,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -143,6 +160,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -151,6 +169,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -159,6 +178,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -167,6 +187,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -175,6 +196,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -183,6 +205,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -191,6 +214,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -199,6 +223,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -207,6 +232,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -215,6 +241,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -223,6 +250,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -231,6 +259,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -239,6 +268,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -247,6 +277,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -255,6 +286,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -263,6 +295,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -271,6 +304,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -279,6 +313,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -287,6 +322,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -295,6 +331,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -303,6 +340,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -311,6 +349,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -319,6 +358,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -327,6 +367,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -335,6 +376,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -343,6 +385,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -351,6 +394,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -359,6 +403,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -367,6 +412,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -375,6 +421,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -383,6 +430,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -391,6 +439,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -399,6 +448,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -407,6 +457,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -415,6 +466,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "large",
       "sourceId": "aircraftCodes"
     },
     {
@@ -423,6 +475,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -431,6 +484,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -439,6 +493,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -447,6 +502,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -455,6 +511,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -463,6 +520,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -471,6 +529,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -479,6 +538,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -487,6 +547,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -495,6 +556,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -503,6 +565,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -511,6 +574,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -519,6 +583,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -527,6 +592,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -535,6 +601,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -543,6 +610,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -551,6 +619,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -559,6 +628,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -567,6 +637,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -575,6 +646,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -583,6 +655,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -591,6 +664,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -599,6 +673,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -607,6 +682,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "standard",
       "sourceId": "aircraftCodes"
     },
     {
@@ -615,6 +691,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     },
     {
@@ -623,6 +700,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "service": "passenger",
+      "sizeId": "regional",
       "sourceId": "aircraftCodes"
     }
   ]

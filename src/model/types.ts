@@ -247,6 +247,12 @@ export interface PassengerRow extends Row {
   readonly sourceId: string;
 }
 
+export interface AircraftRow extends Row {
+  readonly service: 'passenger' | 'cargo';
+  readonly sizeId: string;
+  readonly sourceId: string;
+}
+
 export interface SourceRow extends Row {
   readonly url: string;
   /** The text that the dashboard must show with the data. */
@@ -339,6 +345,7 @@ export interface RecordKinds {
 export interface TableKinds {
   readonly form: FormRow;
   readonly 'airline-types': Row;
+  readonly 'aircraft-sizes': Row;
   readonly areas: AreaRow;
   readonly letters: LetterRow;
   readonly statuses: StatusRow;
@@ -367,7 +374,7 @@ export interface WorldKinds {
   readonly 'map-stands': StandRow;
   readonly stands: StandRow;
   readonly passengers: PassengerRow;
-  readonly aircraft: Row;
+  readonly aircraft: AircraftRow;
   readonly sources: SourceRow;
 }
 

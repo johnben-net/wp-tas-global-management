@@ -66,6 +66,10 @@ test('the profile of an airline', () => {
   const { profile } = airline(results(fourAirlines()), 'gobi');
   assert.ok(profile);
   assert.equal(profile.fleetSize, 10);
+  assert.deepEqual(profile.aircraftSizes, [
+    { sizeId: 'large', number: 0, share: 0 },
+    { sizeId: 'standard', number: 10, share: 1 },
+  ]);
   assert.equal(profile.movements, 50);
   // 1 of the 5 routes is between 2 hubs, and it has 1.25 times the flights of an average route.
   assert.equal(profile.flights, 40);
@@ -349,6 +353,15 @@ test('a player can start an airline again after their only airline stopped', () 
   assert.equal(stopped.ratingsAreSufficient, false);
   const away = new World().player('bo', { statuses: [active, ['inactive', '2027-02-01']] });
   assert.equal(player(results(away), 'bo').canStartAirline, false);
+});
+
+test('the sizes are missing if an aircraft type is defective', () => {
+  const files = edit(fourAirlines().all(), 'world/aircraft.json', (table) => {
+    delete table.rows[0].sizeId;
+  });
+  const { profile } = airline(calculate(files, DATE), 'gobi');
+  assert.equal(profile?.fleetSize, 10);
+  assert.equal(profile?.aircraftSizes, null);
 });
 
 test('a defective record does not stop the other records', () => {

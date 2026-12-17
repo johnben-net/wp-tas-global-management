@@ -8,7 +8,7 @@ Answer the questions in the file of the area. Then, do these steps for each poss
 
 It is not a problem if one of these conditions applies:
 
-- A real airline of the same type and with approximately the same fleet size does the same.
+- A real airline of the same type and with approximately the same fleet size does the same. For the area "Scale", its file gives the conditions for this real airline.
 - The market gives a good cause.
 - It is a route, and a real airline operates it.
 - It is only a large share of an airport or a country. The real airlines are not in the role-play. Thus, an airline can be the primary airline of an airport.

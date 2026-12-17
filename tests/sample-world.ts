@@ -5,7 +5,7 @@ import { isOfPlayer } from '../src/model/submissions.ts';
 import { appliesAt } from '../src/model/time.ts';
 import type { Files } from '../src/model/types.ts';
 import { readFiles } from '../tools/read-files.ts';
-import { add, addRow, type Data } from './sample.ts';
+import { addRow, type Data, edit } from './sample.ts';
 import { type Areas, type Changes, World } from './world.ts';
 
 /** The register is on this date. All the dates in this file are before it. */
@@ -350,14 +350,19 @@ export function sampleWorld(tables: Files = new Map()): Files {
       path,
     ),
   );
-  let data: Files = add(new Map([...real, ...withoutStaff]), 'world/aircraft.json', {
-    schemaVersion: 1,
-    rows: [],
-  });
+  // Only the aircraft of this file stay in the table.
+  let data: Files = edit(
+    new Map([...new World().all(), ...real, ...withoutStaff]),
+    'world/aircraft.json',
+    (table) => {
+      table.rows = [];
+    },
+  );
   for (const [id, label] of Object.entries(AIRCRAFT))
     data = addRow(data, 'world/aircraft.json', id, {
       label,
       service: 'passenger',
+      sizeId: 'standard',
       sourceId: 'ourAirports',
     });
   const world = new World().with(data);

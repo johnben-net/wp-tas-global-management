@@ -16,6 +16,7 @@ The grading has these units. Change only the applicable one:
 | The number of areas that give a letter to the airline | `areasForAirline` in `tables/letters.json` |
 | The limit of one airport, or the estimates of these limits | `.claude/skills/examine-airport/SKILL.md` gives the procedure |
 | The flights between the hubs of an airline | `hubRouteFlights` in `tables/limits.json`. Section 6 of this file gives its data. |
+| The size of an aircraft type | `sizeId` in `world/aircraft.json`. `tables/aircraft-sizes.json` gives the definitions. |
 | A different limit | `tables/limits.json` |
 | An airline of the test | `.claude/skills/correct-grading/test-airlines.json` |
 

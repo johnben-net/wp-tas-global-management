@@ -2,18 +2,22 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "/world/aircraft",
   "description": "One aircraft type",
-  "tableVersion": 1,
+  "tableVersion": 2,
   "$ref": "/common#/$defs/row",
   "type": "object",
   "properties": {
     "service": {
       "$ref": "/common#/$defs/service"
     },
+    "sizeId": {
+      "type": "string",
+      "refersTo": "aircraft-sizes"
+    },
     "sourceId": {
       "type": "string",
       "refersTo": "sources"
     }
   },
-  "required": ["service", "sourceId"],
+  "required": ["service", "sizeId", "sourceId"],
   "unevaluatedProperties": false
 }

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "large",
+      "label": "Large",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "definition": "An aircraft with 2 aisles"
+    },
+    {
+      "id": "standard",
+      "label": "Standard",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "definition": "A jet with one aisle that is not regional"
+    },
+    {
+      "id": "regional",
+      "label": "Regional",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "definition": "A turboprop, or a jet that usually has a maximum of approximately 100 seats"
+    }
+  ]
+}

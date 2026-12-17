@@ -1,5 +1,6 @@
 // The fleet, the movements, the shares, and the congestion.
 import { DAYS_IN_YEAR, DIRECTIONS_OF_ROUTE, MOVEMENTS_IN_FLIGHT } from '../constants.ts';
+import { type SizeShare, sizesOf } from './aircraft-sizes.ts';
 import { type Capacity, capacityOf, fairShareOf } from './airport-capacity.ts';
 import { examineChanges, type SubmissionChanges } from './changes.ts';
 import { flightsOf } from './flights.ts';
@@ -8,7 +9,15 @@ import { divide, total } from './numbers.ts';
 import { type Ratings, ratingOn } from './ratings.ts';
 import { entries, find, type Register } from './register.ts';
 import { applicableStatus } from './status.ts';
-import { countryIn, fleetSizeIn, hubsIn, movementsIn, nameIn, routesIn } from './submissions.ts';
+import {
+  countryIn,
+  fleetIn,
+  fleetSizeIn,
+  hubsIn,
+  movementsIn,
+  nameIn,
+  routesIn,
+} from './submissions.ts';
 import type { Submission } from './types.ts';
 
 export interface HubResult {
@@ -28,6 +37,8 @@ export interface Profile {
   readonly name: string | null;
   readonly countryId: string | null;
   readonly fleetSize: number | null;
+  /** The number and the share of the aircraft of each size */
+  readonly aircraftSizes: readonly SizeShare[] | null;
   readonly movements: number | null;
   readonly routes: number | null;
   /** An estimate, because the form does not give the flights between 2 hubs. */
@@ -195,6 +206,7 @@ export function makeProfile(
     name: nameIn(register, submission),
     countryId,
     fleetSize,
+    aircraftSizes: sizesOf(register, fleetIn(register, submission), fleetSize),
     movements,
     routes,
     flights,

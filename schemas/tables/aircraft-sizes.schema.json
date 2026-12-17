@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/tables/aircraft-sizes",
+  "description": "One size of aircraft. The comparison with real airlines uses the share of each size.",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "definition": {
+      "$ref": "/common#/$defs/text"
+    }
+  },
+  "required": ["definition"],
+  "unevaluatedProperties": false
+}

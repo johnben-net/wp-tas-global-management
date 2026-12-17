@@ -580,3 +580,13 @@ building
 website
 English
 hyphen
+#
+# Sizes of aircraft, from the definition of an equivalent fleet (2026-12-17)
+aisle
+aisles
+turboprop
+jet
+jets
+regional
+regional aircraft
+percentage points

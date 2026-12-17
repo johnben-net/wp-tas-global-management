@@ -60,7 +60,7 @@ The name of the repository is `wp-tas-global-management`.
 | Folder | Contents | Changed by |
 |---|---|---|
 | `records/` | Players, airlines, submissions, evaluations, audits, and alliances | Staff members |
-| `tables/` | The mechanics: form, airline types, areas, letters, statuses, tiers, privileges, limits, levels, pages, panels, lists, facts, layers, labels, links, causes, and staff | Owner |
+| `tables/` | The mechanics: form, airline types, aircraft sizes, areas, letters, statuses, tiers, privileges, limits, levels, pages, panels, lists, facts, layers, labels, links, causes, and staff | Owner |
 | `world/` | Countries, airports, runways, surfaces, terminals, gates, published capacities, counted stands, stands on the map, passengers, aircraft types, and world rules | Owner |
 | `maps/` | The land areas and the borders that a globe shows | Owner |
 | `schemas/` | One schema for each record type, for each table, for the themes, and for the maps | Owner |
@@ -107,6 +107,8 @@ These rules apply:
 - The form has no question about the alliance, the parent company, or the causes of a change.
 
 The answer to the question about the airline type is one row of [`tables/airline-types.json`](../tables/airline-types.json). The property `definition` gives the services and the prices of that type. Claude compares an airline with real airlines of the same type. The definitions are a **(proposal)**.
+
+[`tables/aircraft-sizes.json`](../tables/aircraft-sizes.json) gives the sizes of aircraft with their definitions. Each aircraft type gives its size in `sizeId`. An aircraft on short routes does more flights in one day than an aircraft on long routes. Thus, the area "Scale" uses the share of each size to find equivalent real airlines.
 
 ### 4.2 Areas
 
@@ -382,7 +384,7 @@ The record has the identifier, the name, the start date, and the player who star
 | Stands | Airport, the number of counted stands, and the date | Coordinators, airports, press agencies, and Wikipedia |
 | Stands on the map | Airport, the number of stands that the map shows, and the date | OpenStreetMap |
 | Passengers | Airport, the passengers in one year, and the date. Only for an airport without real movements. | Wikipedia |
-| Aircraft types | Code, name, and passenger or cargo | The owner for the types and their names, and Wikipedia for the ICAO codes |
+| Aircraft types | Code, name, size, and passenger or cargo | The owner for the types, their names, and their sizes, and Wikipedia for the ICAO codes |
 | World rules | Countries, airports, text, start date, and end date | The staff |
 
 - The airport table has each `large_airport` from OurAirports. It also has each `medium_airport` that has airline flights with a schedule. It also has some other airports in China.
@@ -440,6 +442,7 @@ The register does not keep these values. The model calculates them from the reco
 | New profile | The values of the last submission, if it has no evaluation. The other airlines keep their applicable submissions. |
 | Applicable status | The status of the airline or the status of the player. Use the status with the larger sequence number. |
 | Fleet size | The total of the numbers in the answer with the use `fleet` |
+| Aircraft of each size | The total of the aircraft types with this size, and this total divided by the fleet size |
 | Hub status | INACTIVE if the daily movements are 0. If not, ACTIVE. |
 | Airline movements | The total of the daily movements at all hubs |
 | Airport movements | The total of the daily movements of all airlines that have a hub at the airport. The model adds the applicable submissions of these airlines. |
