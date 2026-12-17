@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "china-northern-airlines-20261217t1034",
+  "submissionId": "china-northern-airlines-20261216t1315",
+  "acceptedAt": "2026-12-17T10:34Z",
+  "staffId": "7twelve",
+  "areas": [
+    {
+      "areaId": "scale",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "network",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "fleet",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "world",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "airports",
+      "letterId": "letterA",
+      "notes": []
+    }
+  ],
+  "afterAirlineId": "canadien",
+  "sources": [
+    {
+      "name": "China Eastern, Annual Report 2019",
+      "address": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0424/2020042402328.pdf",
+      "date": "2026-12-17"
+    },
+    {
+      "name": "China Eastern, results for 2025",
+      "address": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003918.pdf",
+      "date": "2026-12-16"
+    },
+    {
+      "name": "Aviation Week, Beijing Capital Airport",
+      "address": "https://aviationweek.com/air-transport/airports-networks/international-growth-boosts-beijing-capital-airport",
+      "date": "2026-12-16"
+    },
+    {
+      "name": "Xinhua Finance, China Southern at Urumqi",
+      "address": "https://www.cnfin.com/hg-lb/detail/20251111/4333042_1.html",
+      "date": "2026-12-16"
+    },
+    {
+      "name": "NetEase, passengers at Chinese airports in 2025",
+      "address": "https://m.163.com/dy/article/KN35FBMH0553A9NS.html",
+      "date": "2026-12-16"
+    }
+  ]
+}
