@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "canadien-20261217t0001",
+  "submissionId": "canadien-20261216t2324",
+  "acceptedAt": "2026-12-17T00:01Z",
+  "staffId": "7twelve",
+  "areas": [
+    {
+      "areaId": "scale",
+      "letterId": "letterC",
+      "notes": [
+        "3.8 flights for each aircraft in one day (estimate)",
+        "Air Canada has 3.0 with almost the same fleet size"
+      ]
+    },
+    {
+      "areaId": "network",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "fleet",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "world",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "airports",
+      "letterId": "letterA",
+      "notes": []
+    }
+  ],
+  "afterAirlineId": "china-northern-airlines",
+  "sources": [
+    {
+      "name": "Air Canada, results for 2025",
+      "address": "https://www.aircanada.com/media/air-canada-reports-fourth-quarter-and-full-year-2025-financial-results/",
+      "date": "2026-12-16"
+    },
+    {
+      "name": "Air Canada, Annual Information Form for 2025",
+      "address": "https://content.presspage.com/uploads/3167/2fd08a03-6e01-4e62-ab62-9c1000e1261a/2025aif.pdf",
+      "date": "2026-12-16"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "funnydrivr",
+  "discordName": "funnydrivr",
+  "discordUserId": "460240826308755467",
+  "startDate": "2026-12-17",
+  "statusChanges": [
+    {
+      "statusId": "active",
+      "at": "2026-12-17T00:01Z",
+      "staffId": "7twelve",
+      "cause": "The owner accepted the first submission of the player. The airline has the letter B."
+    }
+  ],
+  "tierChanges": [
+    {
+      "tierId": "noClipper",
+      "at": "2026-12-17T00:01Z",
+      "staffId": "7twelve",
+      "cause": "The owner accepted the first submission of the player. The airline has the letter B."
+    }
+  ],
+  "timeAway": []
+}

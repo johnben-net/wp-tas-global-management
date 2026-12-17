@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "canadien",
+  "playerId": "funnydrivr",
+  "startDate": "2026-12-17",
+  "statusChanges": [
+    {
+      "statusId": "active",
+      "at": "2026-12-17T00:01Z",
+      "staffId": "7twelve",
+      "cause": "The owner accepted the first submission of the player. The airline has the letter B."
+    }
+  ]
+}

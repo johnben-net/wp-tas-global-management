@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "canadien-20261216t2324",
+  "airlineId": "canadien",
+  "sentAt": "2026-12-16T23:24Z",
+  "staffId": "7twelve",
+  "answers": {
+    "airlineName": "Canadien",
+    "iataCode": "CN",
+    "icaoCode": "CNA",
+    "country": "CA",
+    "airlineType": "fsc",
+    "fleet": [
+      {
+        "aircraftId": "BCS3",
+        "number": 65
+      },
+      {
+        "aircraftId": "B789",
+        "number": 43
+      },
+      {
+        "aircraftId": "A321",
+        "number": 40
+      },
+      {
+        "aircraftId": "DH8D",
+        "number": 38
+      },
+      {
+        "aircraftId": "CRJ9",
+        "number": 34
+      },
+      {
+        "aircraftId": "A20N",
+        "number": 25
+      },
+      {
+        "aircraftId": "A333",
+        "number": 25
+      },
+      {
+        "aircraftId": "A21N",
+        "number": 41
+      },
+      {
+        "aircraftId": "B77W",
+        "number": 20
+      },
+      {
+        "aircraftId": "A320",
+        "number": 18
+      },
+      {
+        "aircraftId": "B788",
+        "number": 8
+      },
+      {
+        "aircraftId": "B77L",
+        "number": 6
+      }
+    ],
+    "hubs": [
+      {
+        "airportId": "YYZ",
+        "dailyMovements": 582
+      },
+      {
+        "airportId": "YOW",
+        "dailyMovements": 94
+      },
+      {
+        "airportId": "YUL",
+        "dailyMovements": 360
+      },
+      {
+        "airportId": "YHZ",
+        "dailyMovements": 64
+      },
+      {
+        "airportId": "YEG",
+        "dailyMovements": 60
+      },
+      {
+        "airportId": "YYC",
+        "dailyMovements": 72
+      },
+      {
+        "airportId": "YVR",
+        "dailyMovements": 308
+      }
+    ],
+    "totalRoutes": 437
+  }
+}
