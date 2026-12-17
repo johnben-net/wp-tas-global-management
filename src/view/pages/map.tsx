@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { firstLayers } from '../../model/globe-data.ts';
 import { rowsInSequence } from '../../model/register.ts';
 import {
-  describeSettings,
   filterOf,
   NO_MAP_FILTER,
   nameOfMapItem,
@@ -32,7 +31,6 @@ export function Page({ title, itemId, back, thisPage }: PageProps) {
   const [filter, setFilter] = useState(() => filterOf(map, itemId, NO_MAP_FILTER));
   // The address can change while the page is open.
   useEffect(() => setFilter((previous) => filterOf(map, itemId, previous)), [map, itemId]);
-  const settings = describeSettings(open, map, filter);
   const view = showMap(map, filter, itemId, shownLayers.includes('routes'));
   const { airlines, airline, airport, country } = view;
 
@@ -48,9 +46,7 @@ export function Page({ title, itemId, back, thisPage }: PageProps) {
         onSelect={thisPage.open}
         keys={
           <Key isOpen={isOpen} onSelect={() => setOpen(!isOpen)}>
-            {settings.number === 0
-              ? label('mapSettings')
-              : label('mapSettingsWithNumber', { number: texts.number(settings.number) })}
+            {label('mapSettings')}
           </Key>
         }
         start={
@@ -66,23 +62,13 @@ export function Page({ title, itemId, back, thisPage }: PageProps) {
               addressOf={thisPage.addressOf}
               airlines={airlines}
               total={map.airlines.length}
-              text={filter.airlines.text}
-              onText={(text) => setFilter({ ...filter, airlines: { ...filter.airlines, text } })}
+              text={filter.text}
+              onText={(text) => setFilter({ ...filter, text })}
             />
           )
         }
         end={
-          isOpen && (
-            <Settings
-              settings={settings}
-              filter={filter}
-              onFilter={setFilter}
-              sharedAirlines={texts.number(map.sharedAirlines)}
-              layers={layers}
-              shownLayers={shownLayers}
-              onLayers={setShownLayers}
-            />
-          )
+          isOpen && <Settings layers={layers} shownLayers={shownLayers} onLayers={setShownLayers} />
         }
       />
     </Stack>

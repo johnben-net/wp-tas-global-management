@@ -184,14 +184,6 @@
       "endDate": null,
       "value": 5,
       "unit": "cycles"
-    },
-    {
-      "id": "sharedAirlines",
-      "label": "Smallest number of airlines at a hub that the filter of the world map shows",
-      "startDate": "2026-12-16",
-      "endDate": null,
-      "value": 2,
-      "unit": "airlines"
     }
   ]
 }

@@ -205,7 +205,6 @@ An airline that is not on all pages is on the Airlines page only if a person sel
 | `decimalPercent` | The distance from the smallest and the largest percentage in which a percentage has decimals |
 | `toolDigits` | The digits of a number that `tools/show.ts` gives |
 | `sendCycles` | The number of times that GitHub tries to add the records of one pull request |
-| `sharedAirlines` | The smallest number of airlines at a hub that the filter of the world map shows |
 
 Each limit has a unit, and the schema gives the smallest and the largest value for each unit.
 
@@ -619,7 +618,7 @@ All persons can open the dashboard. It does not contain private data. Each page 
 
 | Page | Contents |
 |---|---|
-| World map | All hubs on a globe, and the list of the airlines that have these hubs. The area of a symbol shows the movements. Its shape and its color show the congestion. A person can select an airline or an airport. The key "Map settings" opens the filters and the items that the globe shows. If an airline gave a route list, the globe shows its routes. The panel of an airport shows its traffic, its airlines, its runways with a drawing, its terminals, and its gates. |
+| World map | All hubs on a globe, and the list of the airlines that have these hubs. The area of a symbol shows the movements. Its shape and its color show the congestion. A person can select an airline or an airport. The key "Map settings" opens the list of the items that the globe can show. If an airline gave a route list, the globe shows its routes. The panel of an airport shows its traffic, its airlines, its runways with a drawing, its terminals, and its gates. |
 | Airlines | All airlines in the sequence of their places, with the letter, the country, the player, the tier, the fleet size, the hubs, and the date. A person can find airlines, and can select ACTIVE or INACTIVE. INACTIVE also shows the REMOVED airlines. |
 | Airline | The rating, the letter and the notes of each area, and all previous evaluations. The profile and its changes, the hubs, the fleet, and the other answers. A globe with the hubs and the routes. |
 | Airports | All airports with a hub, the movements, the daily average in the real world, the capacity, the congestion, and the share of each airline. |
@@ -628,7 +627,7 @@ All persons can open the dashboard. It does not contain private data. Each page 
 | Staff list | The items in section 6.4: first the decisions to make, then the problems that a player has time to correct. Each item has its cause, its dates, and the decision. A large screen also shows the days until the last date. Also the data report, which shows each problem in the data. |
 
 - The first page is the world map. **(proposal)**
-- The map settings contain filters for the country, the congestion, the rating, and the hubs with a minimum of `sharedAirlines` airlines. They can also show or remove the borders, the airport codes, and the routes.
+- The map settings can only show or remove the airport codes, the borders, and the routes. They contain no filters.
 - A person turns the globe with a finger, a mouse, or the arrow keys. A wheel makes it larger or smaller if the page is not higher than the screen.
 - The address of the map can contain an airline, an airport, or a country. Thus, the lists of airports and countries open the map at the applicable item.
 - The north is at the top of the drawing of the runways. If the source does not give the position of each runway, there is no drawing. If there is no space for the name of a runway, the drawing does not show it. The list below the drawing always shows all the runways.

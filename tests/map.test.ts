@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { describeAirlinePage } from '../src/model/airline-page.ts';
 import {
   AIRPORT_SEQUENCES,
+  type AirportFilter,
   choicesOfAirports,
   filterAirports,
   groupAirports,
@@ -16,7 +17,6 @@ import { changeGroup } from '../src/model/groups.ts';
 import { find } from '../src/model/register.ts';
 import { openRegister } from '../src/model/results.ts';
 import {
-  describeSettings,
   filterOf,
   type MapFilter,
   NO_MAP_FILTER,
@@ -52,19 +52,12 @@ test('the area of a symbol agrees with the movements, and the largest symbol has
 });
 
 test('a filter keeps an airport if one of its airlines stays', () => {
-  const onlyPortugal = { ...NO_MAP_FILTER.airlines, selected: { country: 'PT' } };
-  const portugal = show({ airlines: onlyPortugal });
+  const portugal = show({ countryId: 'PT' });
   assert.deepEqual(idsOf(portugal.airlines), ['lusovia', 'atlantica']);
   assert.deepEqual(idsOf(portugal.globe.points).sort(), ['FAO', 'LIS', 'OPO', 'PDL']);
-});
-
-test('a filter of the airports also applies to their airlines', () => {
-  const shared = show({ needsMoreAirlines: true });
-  assert.deepEqual(idsOf(shared.globe.points), ['LIS']);
-  assert.deepEqual(idsOf(shared.airlines), ['lusovia', 'atlantica']);
-  const withoutLow = show({ removed: { congestion: ['low'] } });
-  assert.ok(!idsOf(withoutLow.globe.points).includes('FRA'));
-  assert.ok(!idsOf(withoutLow.airlines).includes('amberline'));
+  const lusovia = show({ text: 'lusovia' });
+  assert.deepEqual(idsOf(lusovia.airlines), ['lusovia']);
+  assert.deepEqual(idsOf(lusovia.globe.points).sort(), ['LIS', 'OPO', 'PDL']);
 });
 
 test('a person can remove the items without a value, and put them in the list again', () => {
@@ -73,16 +66,16 @@ test('a person can remove the items without a value, and put them in the list ag
   const files = edit(sampleWorld(), 'tables/limits.json', (table) => {
     table.rows = table.rows.filter(({ id }: { id: string }) => !limits.includes(id));
   });
-  const { map: incomplete } = mapOf(files);
-  const pointsOf = (removed: MapFilter['removed']) =>
-    idsOf(showMap(incomplete, { ...NO_MAP_FILTER, removed }, '', false).globe.points);
-  const ids = incomplete.airports.filter(({ level }) => level === null).map(({ id }) => id);
-  assert.deepEqual(ids, ['ANF']);
+  const { open: incomplete } = mapOf(files);
+  const all = listAirports(incomplete);
+  const listWith = (removed: AirportFilter['removed']) =>
+    idsOf(filterAirports(incomplete, all, { text: '', selected: {}, removed, sequenceId: 'name' }));
+  assert.deepEqual(idsOf(all.filter(({ level }) => level === null)), ['ANF']);
   const removed = changeGroup({}, 'congestion', '', false);
-  assert.ok(!pointsOf(removed).includes('ANF'));
-  assert.equal(pointsOf(removed).length, incomplete.airports.length - 1);
+  assert.ok(!listWith(removed).includes('ANF'));
+  assert.equal(listWith(removed).length, all.length - 1);
   const again = changeGroup(removed, 'congestion', '', true);
-  assert.equal(pointsOf(again).length, incomplete.airports.length);
+  assert.equal(listWith(again).length, all.length);
 });
 
 test('the map shows the routes of the selected airline, or all routes', () => {
@@ -93,7 +86,7 @@ test('the map shows the routes of the selected airline, or all routes', () => {
 });
 
 test('the selected item stays on the map if the filters do not find it', () => {
-  const filter = { airlines: { ...NO_MAP_FILTER.airlines, selected: { country: 'GB' } } };
+  const filter = { countryId: 'GB' };
   const { airline, globe } = show(filter, 'lusovia');
   assert.equal(airline?.name, 'Lusovia');
   assert.deepEqual(globe.importantIds?.toSorted(), ['LIS', 'OPO', 'PDL']);
@@ -105,34 +98,18 @@ test('the selected item stays on the map if the filters do not find it', () => {
 });
 
 test('an address with a country selects the country, and a different address keeps the filter', () => {
-  const filter = { ...NO_MAP_FILTER, needsMoreAirlines: true };
-  const airlinesOf = (country: string) => ({
-    ...NO_MAP_FILTER.airlines,
-    selected: { country },
-  });
+  const filter = { ...NO_MAP_FILTER, text: 'lusovia' };
   const portugal = filterOf(map, 'PT', filter);
-  const expected = { airlines: airlinesOf('PT'), countryInAddress: 'PT' };
-  assert.deepEqual(portugal, { ...NO_MAP_FILTER, ...expected });
+  assert.deepEqual(portugal, { ...NO_MAP_FILTER, countryId: 'PT' });
   for (const id of ['', 'LIS', 'lusovia', 'no-item'])
     assert.equal(filterOf(map, id, filter), filter);
   // The address of one item keeps the country. The address of the full map shows all countries again.
   assert.equal(filterOf(map, 'LIS', portugal), portugal);
   assert.equal(filterOf(map, '', portugal), NO_MAP_FILTER);
-  // A country that the person selected stays.
-  const selected = { ...portugal, airlines: airlinesOf('GB') };
-  assert.equal(filterOf(map, '', selected), selected);
-  const manual = { ...NO_MAP_FILTER, airlines: airlinesOf('PT') };
-  assert.equal(filterOf(map, '', manual), manual);
 });
 
-test('the map settings give the number of filters and only the values on the map', () => {
-  const filter = {
-    ...filterOf(map, 'PT', NO_MAP_FILTER),
-    removed: { congestion: ['low'], rating: [] },
-  };
-  const { number, properties } = describeSettings(open, map, filter);
-  assert.equal(number, 2);
-  const [congestion, rating] = properties;
+test('the groups of the congestion show the removed levels and have all the airports', () => {
+  const [congestion] = groupAirports(open, airports, { congestion: ['low'] });
   assert.deepEqual(
     congestion?.groups.map(({ label, symbol, isRemoved }) => [label, symbol, isRemoved]),
     [
@@ -141,18 +118,9 @@ test('the map settings give the number of filters and only the values on the map
       ['High', 'high', false],
     ],
   );
-  assert.deepEqual(
-    rating?.groups.map(({ label, symbol }) => [label, symbol]),
-    [
-      ['A', null],
-      ['B', null],
-      ['C', null],
-      ['D', null],
-    ],
-  );
-  const number2 = congestion?.groups.reduce((sum, group) => sum + group.number, 0);
-  assert.equal(number2, map.airports.length);
-  for (const { id } of properties) assert.ok(find(open.register, 'labels', id), id);
+  const number = congestion?.groups.reduce((sum, group) => sum + group.number, 0);
+  assert.equal(number, airports.length);
+  assert.ok(find(open.register, 'labels', congestion?.id ?? ''));
 });
 
 test('a globe shows only the layers that the table selects on that date', () => {
@@ -235,20 +203,6 @@ test('an airport with a defective row has no symbol, and the map continues', () 
   assert.equal(lisbon?.point, null);
   assert.equal(lisbon?.airlines.length, 2);
   assert.ok(map.airports.filter(({ point }) => point === null).length === 1);
-});
-
-test('a letter that stopped continues to have its group', () => {
-  const { open, map } = mapOf(
-    edit(sampleWorld(), 'tables/letters.json', (table) => {
-      for (const letter of table.rows) letter.endDate = '2027-01-01';
-    }),
-  );
-  const ratings = describeSettings(open, map, NO_MAP_FILTER).properties[1]?.groups ?? [];
-  assert.equal(
-    ratings.reduce((sum, { number }) => sum + number, 0),
-    map.airlines.length,
-  );
-  assert.ok(ratings.every(({ label }) => label !== null));
 });
 
 test('an airport gives the sources of its runways and its terminals', () => {

@@ -1,30 +1,9 @@
-// The airlines and the airports on the world map, and the map settings.
+// The airlines and the airports on the world map.
 import { type AirlineItem, nameOfAirline, profileOf } from './airline-item.ts';
-import {
-  type AirlineFilter,
-  choicesOfAirlines,
-  filterAirlines,
-  listAirlines,
-  NO_AIRLINE_FILTER,
-} from './airline-list.ts';
-import {
-  type AirportItem,
-  groupAirports,
-  listAirports,
-  PROPERTIES_OF_AIRPORTS,
-} from './airport-list.ts';
-import type { Choice } from './choices.ts';
+import { filterAirlines, listAirlines, NO_AIRLINE_FILTER } from './airline-list.ts';
+import { type AirportItem, listAirports } from './airport-list.ts';
 import { type GlobeData, type GlobeLine, routeLinesOf, targetOf } from './globe-data.ts';
-import {
-  countryOf,
-  type GroupedProperty,
-  groupItems,
-  isRemoved,
-  type Property,
-  type Removed,
-  ratingOf,
-} from './groups.ts';
-import { limitOf } from './limits.ts';
+import { countryOf } from './groups.ts';
 import type { LevelMark, Named } from './names.ts';
 import { find } from './register.ts';
 import type { OpenRegister } from './results.ts';
@@ -44,31 +23,19 @@ export interface WorldMap {
   /** The airlines that are in the shares of an airport. */
   readonly airlines: readonly MapAirline[];
   readonly airports: readonly AirportItem[];
-  /** The smallest number of airlines at an airport if the filter `needsMoreAirlines` applies. */
-  readonly sharedAirlines: number;
 }
 
 export interface MapFilter {
-  readonly airlines: AirlineFilter;
-  readonly removed: Removed;
-  /** If true, the map shows only the airports with the number `sharedAirlines`, or more. */
-  readonly needsMoreAirlines: boolean;
-  /** The country that the address selected. Empty if a person selected the country. */
-  readonly countryInAddress: string;
+  /** The text that a person writes to find an airline. */
+  readonly text: string;
+  /** The country that the address selected. Empty for all countries. */
+  readonly countryId: string;
 }
 
-export const NO_MAP_FILTER: MapFilter = {
-  airlines: NO_AIRLINE_FILTER,
-  removed: {},
-  needsMoreAirlines: false,
-  countryInAddress: '',
-};
+export const NO_MAP_FILTER: MapFilter = { text: '', countryId: '' };
 
 /** The address of the map can select this property. */
 const COUNTRY = countryOf().id;
-
-/** To add a property to the map settings, add one item here. The page finds it. */
-const PROPERTIES_OF_AIRLINES: readonly Property<MapAirline>[] = [ratingOf()];
 
 export function readWorldMap(open: OpenRegister): WorldMap {
   const { register, results } = open;
@@ -87,7 +54,7 @@ export function readWorldMap(open: OpenRegister): WorldMap {
       );
       return { ...airline, airports: hubs, lines: routeLinesOf(register, submission) };
     });
-  return { airlines, airports, sharedAirlines: limitOf(register, 'sharedAirlines')?.value ?? 0 };
+  return { airlines, airports };
 }
 
 /** The name of an airline or a country, or the code of an airport. */
@@ -102,32 +69,22 @@ export function nameOfMapItem(open: OpenRegister, id: string): string | undefine
 
 /**
  * The address of the map can contain the identifier of a country. Then, only this filter applies. It
- * stops when the address contains no item, if the person did not select a different country.
+ * stops when the address contains no item.
  */
 export function filterOf(map: WorldMap, itemId: string, filter: MapFilter): MapFilter {
   if (map.airlines.some(({ country }) => country?.id === itemId)) {
-    const airlines = { ...NO_AIRLINE_FILTER, selected: { [COUNTRY]: itemId } };
-    return { ...NO_MAP_FILTER, airlines, countryInAddress: itemId };
+    return { ...NO_MAP_FILTER, countryId: itemId };
   }
-  const { countryInAddress, airlines } = filter;
-  const isFromAddress = countryInAddress !== '' && airlines.selected[COUNTRY] === countryInAddress;
-  return itemId === '' && isFromAddress ? NO_MAP_FILTER : filter;
+  return itemId === '' && filter.countryId !== '' ? NO_MAP_FILTER : filter;
 }
 
-/** An airport stays if one of its airlines stays. An airline stays if one of its airports stays. */
-function filterMap(map: WorldMap, { airlines, removed, needsMoreAirlines }: MapFilter): WorldMap {
-  const found = filterAirlines(map.airlines, airlines).filter(
-    (airline) => !isRemoved(PROPERTIES_OF_AIRLINES, removed, airline),
-  );
-  const ids = new Set(found.map(({ id }) => id));
-  const airports = map.airports.filter(
-    (airport) =>
-      !isRemoved(PROPERTIES_OF_AIRPORTS, removed, airport) &&
-      !(needsMoreAirlines && airport.airlines.length < map.sharedAirlines) &&
-      airport.airlines.some(({ id }) => ids.has(id)),
-  );
-  const onMap = new Set(airports.flatMap((airport) => airport.airlines.map(({ id }) => id)));
-  return { ...map, airlines: found.filter(({ id }) => onMap.has(id)), airports };
+/** An airport stays if one of its airlines stays. */
+function filterMap(map: WorldMap, { text, countryId }: MapFilter): WorldMap {
+  const selected = { [COUNTRY]: countryId };
+  const airlines = filterAirlines(map.airlines, { ...NO_AIRLINE_FILTER, text, selected });
+  const ids = new Set(airlines.map(({ id }) => id));
+  const airports = map.airports.filter((airport) => airport.airlines.some(({ id }) => ids.has(id)));
+  return { airlines, airports };
 }
 
 export interface MapView {
@@ -136,7 +93,7 @@ export interface MapView {
   /** The item in the address is an airline, an airport, or none of them. */
   readonly airline: MapAirline | undefined;
   readonly airport: AirportItem | undefined;
-  /** The country that the filter selects. */
+  /** The country that the address selected. */
   readonly country: Named | undefined;
   readonly globe: GlobeData;
 }
@@ -161,46 +118,17 @@ export function showMap(
     airlines: shown.airlines,
     airline,
     airport,
-    country: countries.find(({ id }) => id === filter.airlines.selected[COUNTRY]),
+    country: countries.find(({ id }) => id === filter.countryId),
     globe: {
       points,
       lines: airline?.lines ?? routes,
       target: targetOf(
-        [itemId, ...Object.values(filter.airlines.selected)].join(' '),
+        [itemId, filter.countryId].join(' '),
         points.filter(({ id }) => selectedIds?.includes(id) ?? true),
         airline?.lines ?? [],
       ),
       importantIds: hubIds,
       selectedId: airport?.id ?? null,
     },
-  };
-}
-
-export interface MapSettings {
-  readonly choices: readonly Choice[];
-  readonly properties: readonly GroupedProperty[];
-  /** The number of filters that apply. This does not include the text. */
-  readonly number: number;
-}
-
-/** The values that a person can select or remove. */
-export function describeSettings(
-  open: OpenRegister,
-  map: WorldMap,
-  { airlines, removed, needsMoreAirlines }: MapFilter,
-): MapSettings {
-  const isUsed = (value: { readonly length: number }) => value.length > 0;
-  return {
-    choices: choicesOfAirlines(open, map.airlines),
-    properties: [
-      ...groupAirports(open, map.airports, removed),
-      ...PROPERTIES_OF_AIRLINES.map((property) =>
-        groupItems(open, property, map.airlines, removed),
-      ),
-    ],
-    number:
-      Object.values(airlines.selected).filter(isUsed).length +
-      Object.values(removed).filter(isUsed).length +
-      Number(needsMoreAirlines),
   };
 }

@@ -111,8 +111,6 @@ Each mechanic of the role-play is a table, and the code reads the table. The cod
 | The appearance of one value on all pages    | One item in `src/view/assemblies/values.tsx`       |
 | A style that many parts use                 | One file in `src/view/styles/`                     |
 | A filter of a list                          | One item in the model module of that list          |
-| An airline property in the map settings     | One item in `src/model/world-map.ts`               |
-| An airport property in the map settings     | One item in `src/model/airport-list.ts`            |
 | A sequence of a different list              | One line in the model module of that list          |
 | The land areas of the globe                 | `maps/land.json`                                   |
 | The appearance of one part on all pages     | The part module and its style file                 |

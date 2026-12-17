@@ -332,26 +332,8 @@
       "endDate": null
     },
     {
-      "id": "mapSettingsWithNumber",
-      "label": "Map settings {number}",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
       "id": "show",
       "label": "Show",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
-      "id": "moreAirlines",
-      "label": "Hubs with {number} or more airlines",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
-      "id": "removeFilters",
-      "label": "Remove all filters",
       "startDate": "2026-12-16",
       "endDate": null
     },

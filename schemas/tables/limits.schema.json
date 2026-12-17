@@ -23,8 +23,7 @@
         "decimals",
         "digits",
         "percent",
-        "cycles",
-        "airlines"
+        "cycles"
       ]
     }
   },
@@ -246,23 +245,6 @@
         "properties": {
           "unit": {
             "const": "cycles"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "value": {
-            "minimum": 1,
-            "maximum": 20
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "unit": {
-            "const": "airlines"
           }
         }
       },

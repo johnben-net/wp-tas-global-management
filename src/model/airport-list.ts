@@ -90,15 +90,15 @@ export interface AirportFilter {
 /** To add a list from which a person can select, add one item here. The page finds it. */
 const LISTS: readonly Property<AirportItem>[] = [countryOf()];
 
-/** To add a property that a person can remove, add one item here. The pages find it. */
-export const PROPERTIES_OF_AIRPORTS: readonly Property<AirportItem>[] = [congestionOf()];
+/** To add a property that a person can remove, add one item here. The page finds it. */
+const PROPERTIES: readonly Property<AirportItem>[] = [congestionOf()];
 
 export function groupAirports(
   open: OpenRegister,
   airports: readonly AirportItem[],
   removed: Removed,
 ): GroupedProperty[] {
-  return PROPERTIES_OF_AIRPORTS.map((property) => groupItems(open, property, airports, removed));
+  return PROPERTIES.map((property) => groupItems(open, property, airports, removed));
 }
 
 export function choicesOfAirports(open: OpenRegister, airports: readonly AirportItem[]): Choice[] {
@@ -113,7 +113,7 @@ export function filterAirports(
   const found = airports.filter(
     (airport) =>
       isSelected(LISTS, selected, airport) &&
-      !isRemoved(PROPERTIES_OF_AIRPORTS, removed, airport) &&
+      !isRemoved(PROPERTIES, removed, airport) &&
       hasWords([airport.id, airport.label, ...airport.airlines.map(({ label }) => label)], text),
   );
   return putInSequence(open.register, found, AIRPORT_SEQUENCES, sequenceId);

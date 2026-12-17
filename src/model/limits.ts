@@ -27,7 +27,6 @@ export const LIMITS = [
   'decimalPercent',
   'toolDigits',
   'sendCycles',
-  'sharedAirlines',
 ] as const;
 
 export type LimitId = (typeof LIMITS)[number];
