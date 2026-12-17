@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "metro-airways",
+  "playerId": "mrtidepods-alt",
+  "startDate": "2026-12-17",
+  "statusChanges": [
+    {
+      "statusId": "active",
+      "at": "2026-12-17T10:02Z",
+      "staffId": "7twelve",
+      "cause": "The owner accepted the first submission of the player. The airline has the letter A."
+    }
+  ]
+}

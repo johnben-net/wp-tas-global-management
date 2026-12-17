@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "metro-airways-20261217t1002",
+  "submissionId": "metro-airways-20261217t0955",
+  "acceptedAt": "2026-12-17T10:02Z",
+  "staffId": "7twelve",
+  "areas": [
+    {
+      "areaId": "scale",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "network",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "fleet",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "world",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "airports",
+      "letterId": "letterA",
+      "notes": []
+    }
+  ],
+  "afterAirlineId": null,
+  "sources": [
+    {
+      "name": "Cathay Pacific, Annual Report 2018",
+      "address": "https://www.hkexnews.hk/listedco/listconews/sehk/2019/0409/ltn20190409363.pdf",
+      "date": "2026-12-17"
+    },
+    {
+      "name": "Cathay Pacific, Annual Report 2025",
+      "address": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901998.pdf",
+      "date": "2026-12-17"
+    },
+    {
+      "name": "Cathay Pacific, Interim Report 2026",
+      "address": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0821/2026082100310.pdf",
+      "date": "2026-12-17"
+    }
+  ]
+}
