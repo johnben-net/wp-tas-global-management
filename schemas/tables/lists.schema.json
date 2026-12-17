@@ -2,13 +2,17 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "/tables/lists",
   "description": "One list of the dashboard. The label tells the owner which list it is. The dashboard does not show it.",
-  "tableVersion": 1,
+  "tableVersion": 2,
   "$ref": "/common#/$defs/row",
   "type": "object",
   "properties": {
     "shortLines": {
       "description": "The largest screen that shows each item as some short lines, or \"always\" in a narrow panel",
       "enum": ["always", "tablet", "telephone"]
+    },
+    "isCompact": {
+      "description": "If true, the short lines of the items are near each other, and no line is between them. Use it only if a person cannot open the items.",
+      "type": "boolean"
     },
     "hasSteps": {
       "description": "If true, the list first shows only the number of items in the limit \"listRows\". A key adds more items.",
@@ -88,6 +92,14 @@
       }
     }
   },
-  "required": ["shortLines", "hasSteps", "function", "emptyId", "notFoundId", "columns"],
+  "required": [
+    "shortLines",
+    "isCompact",
+    "hasSteps",
+    "function",
+    "emptyId",
+    "notFoundId",
+    "columns"
+  ],
   "unevaluatedProperties": false
 }

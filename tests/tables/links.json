@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "credits",
+      "label": "Sources",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "url": "https://example.com/credits"
+    }
+  ]
+}

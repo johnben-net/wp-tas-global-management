@@ -392,6 +392,90 @@
       "endDate": null
     },
     {
+      "id": "runwaysAtOneTime",
+      "label": "Runways at one time",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "runway",
+      "label": "Runway",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "runwayName",
+      "label": "{start}/{end}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "lengthAndWidth",
+      "label": "Length and width",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "runwayDimensions",
+      "label": "{length} × {width} m",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "runwayLength",
+      "label": "{length} m",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "surface",
+      "label": "Surface",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "terminalsWithGates",
+      "label": "Terminals and gates",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "terminal",
+      "label": "Terminal",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "partOfTerminal",
+      "label": "is in {name}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "gates",
+      "label": "Gates",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "gateGroup",
+      "label": "{first}-{last}",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "oneGate",
+      "label": "{number} gate",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "numberOfGates",
+      "label": "{number} gates",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
       "id": "publishedCapacity",
       "label": "Published data",
       "startDate": "2026-12-16",
@@ -502,12 +586,6 @@
     {
       "id": "noCountries",
       "label": "No country agrees with these filters.",
-      "startDate": "2026-12-16",
-      "endDate": null
-    },
-    {
-      "id": "sources",
-      "label": "Sources",
       "startDate": "2026-12-16",
       "endDate": null
     },
@@ -728,6 +806,18 @@
       "endDate": null
     },
     {
+      "id": "betweenLinks",
+      "label": "·",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "creditLine",
+      "label": "- [{credit}]({url})",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
       "id": "dashboardStarts",
       "label": "The dashboard starts. If this text stays, open the page again.",
       "startDate": "2026-12-15",
@@ -929,6 +1019,24 @@
       "id": "positionIsNotCorrect",
       "label": "An airline cannot have a position after the same airline.",
       "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "terminalIsNotCorrect",
+      "label": "The terminal that contains \"{id}\" must be at the same airport, and it must apply on all dates of \"{id}\". It must not be a part of a different terminal.",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "gatesAreNotInSequence",
+      "label": "{id}: The gates from \"{first}\" to \"{last}\" do not have subsequent numbers.",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
+      "id": "gateIsNotUnique",
+      "label": "The gate \"{gate}\" of {id} is in the table 2 times.",
+      "startDate": "2026-12-16",
       "endDate": null
     },
     {

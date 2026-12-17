@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "rows": [
     {
       "id": "ourAirports",
@@ -8,7 +8,8 @@
       "endDate": null,
       "url": "https://ourairports.com/data/",
       "contents": "The code, the name, the country, the position, the runways, and the size of each airport on 2026-12-16",
-      "credit": "OurAirports. This data is in the public domain."
+      "credit": "OurAirports. This data is in the public domain.",
+      "shortCredit": null
     },
     {
       "id": "worldBank",
@@ -17,7 +18,8 @@
       "endDate": null,
       "url": "https://data.worldbank.org/indicator/IS.AIR.DPRT",
       "contents": "The take-offs in 2023 of all airlines that have their registration in the country. This includes take-offs in other countries.",
-      "credit": "World Bank, World Development Indicators, IS.AIR.DPRT, from the International Civil Aviation Organization. CC BY 4.0."
+      "credit": "World Bank, World Development Indicators, IS.AIR.DPRT, from the International Civil Aviation Organization. CC BY 4.0.",
+      "shortCredit": null
     },
     {
       "id": "eurostat",
@@ -26,7 +28,8 @@
       "endDate": null,
       "url": "https://ec.europa.eu/eurostat/databrowser/view/avia_tf_apal/",
       "contents": "The commercial movements in one year, divided by the number of days",
-      "credit": "Eurostat, avia_tf_apal. The register calculated the daily averages from this data. Eurostat has no responsibility for the results."
+      "credit": "Eurostat, avia_tf_apal. The register calculated the daily averages from this data. Eurostat has no responsibility for the results.",
+      "shortCredit": null
     },
     {
       "id": "dft",
@@ -35,7 +38,8 @@
       "endDate": null,
       "url": "https://www.gov.uk/government/statistical-data-sets/aviation-statistics-data-tables-avi",
       "contents": "The commercial movements in 2024 at airports in the United Kingdom, divided by the number of days. This does not include air taxis.",
-      "credit": "Department for Transport, AVI0102. This contains public sector information licensed under the Open Government Licence v3.0."
+      "credit": "Department for Transport, AVI0102. This contains public sector information licensed under the Open Government Licence v3.0.",
+      "shortCredit": null
     },
     {
       "id": "faa",
@@ -44,7 +48,8 @@
       "endDate": null,
       "url": "https://www.faa.gov/data_research/aviation/taf",
       "contents": "Movements of air carriers, air taxis, and commuter airlines in the fiscal year 2024, divided by the number of days. The values for subsequent years are forecasts. Thus, the register does not use them.",
-      "credit": "Federal Aviation Administration, 2025 Terminal Area Forecast. This data is in the public domain."
+      "credit": "Federal Aviation Administration, 2025 Terminal Area Forecast. This data is in the public domain.",
+      "shortCredit": null
     },
     {
       "id": "statcan",
@@ -53,7 +58,8 @@
       "endDate": null,
       "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310029601",
       "contents": "The itinerant movements in 2025, divided by the number of days. This includes private aircraft.",
-      "credit": "Adapted from Statistics Canada, Table 23-10-0296-01, 2025. This does not constitute an endorsement by Statistics Canada of this product."
+      "credit": "Adapted from Statistics Canada, Table 23-10-0296-01, 2025. This does not constitute an endorsement by Statistics Canada of this product.",
+      "shortCredit": null
     },
     {
       "id": "bitre",
@@ -62,7 +68,8 @@
       "endDate": null,
       "url": "https://data.gov.au/data/dataset/airport-traffic-data",
       "contents": "Movements of airlines with a schedule in 2025, divided by the number of days",
-      "credit": "Bureau of Infrastructure and Transport Research Economics, Airport Traffic Data. CC BY 3.0 AU."
+      "credit": "Bureau of Infrastructure and Transport Research Economics, Airport Traffic Data. CC BY 3.0 AU.",
+      "shortCredit": null
     },
     {
       "id": "caac",
@@ -71,7 +78,8 @@
       "endDate": null,
       "url": "https://www.caac.gov.cn/",
       "contents": "All movements in 2025, divided by the number of days. This includes training flights.",
-      "credit": "Civil Aviation Administration of China, airport data for 2025."
+      "credit": "Civil Aviation Administration of China, airport data for 2025.",
+      "shortCredit": null
     },
     {
       "id": "wikipedia",
@@ -79,8 +87,9 @@
       "startDate": "2026-12-15",
       "endDate": null,
       "url": "https://en.wikipedia.org/",
-      "contents": "The movements in one year, divided by the number of days, and the passengers in one year. Some airports have only data that is not new. At some airports, the movements include private aircraft and training flights.",
-      "credit": "Wikipedia, the pages about these airports."
+      "contents": "The movements in one year, divided by the number of days, and the passengers in one year. Some airports have only data that is not new. At some airports, the movements include private aircraft and training flights. The terminals and the gates of some airports.",
+      "credit": "Wikipedia, the pages about these airports.",
+      "shortCredit": null
     },
     {
       "id": "aircraftCodes",
@@ -89,7 +98,8 @@
       "endDate": null,
       "url": "https://en.wikipedia.org/wiki/List_of_aircraft_type_designators",
       "contents": "The ICAO codes of the aircraft types. The owner gave the names of the types that are in TAS.",
-      "credit": "Wikipedia, the list of aircraft type designators."
+      "credit": "Wikipedia, the list of aircraft type designators.",
+      "shortCredit": null
     },
     {
       "id": "xinhua",
@@ -98,7 +108,8 @@
       "endDate": null,
       "url": "https://www.news.cn/20260916/037450e2229845fa9aaddb57ce53246f/c.html",
       "contents": "The movements in one year for which Fuzhou Airport is made. The year is 2030.",
-      "credit": "Xinhua, 2026-09-16."
+      "credit": "Xinhua, 2026-09-16.",
+      "shortCredit": null
     },
     {
       "id": "dhmi",
@@ -107,7 +118,8 @@
       "endDate": null,
       "url": "https://www.dhmi.gov.tr/Documents/TURKISH%20COORDINATED%20AIRPORTS%20CAPACITY%20PARAMETERS.pdf",
       "contents": "The maximum movements in one hour in the summer of 2026",
-      "credit": "General Directorate of State Airports Authority of Türkiye, coordinated airports."
+      "credit": "General Directorate of State Airports Authority of Türkiye, coordinated airports.",
+      "shortCredit": null
     },
     {
       "id": "acl",
@@ -116,7 +128,8 @@
       "endDate": null,
       "url": "https://www.acl-uk.org/airport-info/",
       "contents": "The maximum movements and the number of stands in the capacity documents of coordinated airports. The label of each row gives the season.",
-      "credit": "Airport Coordination Limited, the capacity documents of the airports."
+      "credit": "Airport Coordination Limited, the capacity documents of the airports.",
+      "shortCredit": null
     },
     {
       "id": "caacSlots",
@@ -125,7 +138,8 @@
       "endDate": null,
       "url": "https://www.caac.gov.cn/XXGK/XXGK/ZFGW/201602/t20160224_29140.html",
       "contents": "The maximum movements in one hour at Beijing Capital Airport",
-      "credit": "Civil Aviation Administration of China."
+      "credit": "Civil Aviation Administration of China.",
+      "shortCredit": null
     },
     {
       "id": "liaoning",
@@ -134,7 +148,8 @@
       "endDate": null,
       "url": "https://gzw.ln.gov.cn/gzw/xxgk/sj/sqsj/0E6C9672DBD1439286EBE1E57FC7E03F/index.shtml",
       "contents": "The maximum movements in one hour at Shenyang Airport",
-      "credit": "State-owned Assets Supervision and Administration Commission of Liaoning."
+      "credit": "State-owned Assets Supervision and Administration Commission of Liaoning.",
+      "shortCredit": null
     },
     {
       "id": "guangming",
@@ -142,8 +157,9 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "url": "https://m.gmw.cn/2023-07/19/content_1303445758.htm",
-      "contents": "The number of stands at Kashgar Airport",
-      "credit": "Guangming Daily, 2023-07-19."
+      "contents": "The number of stands and the terminals at Kashgar Airport",
+      "credit": "Guangming Daily, 2023-07-19.",
+      "shortCredit": null
     },
     {
       "id": "chinaDaily",
@@ -152,7 +168,8 @@
       "endDate": null,
       "url": "https://cn.chinadaily.com.cn/a/202504/17/WS6800bddba310e29a7c4a9cfe.html",
       "contents": "The number of stands in the north area of Urumqi Airport",
-      "credit": "China Daily, 2025-04-17."
+      "credit": "China Daily, 2025-04-17.",
+      "shortCredit": null
     },
     {
       "id": "maigoo",
@@ -161,7 +178,8 @@
       "endDate": null,
       "url": "https://m.maigoo.com/citiao/137081.html",
       "contents": "The number of stands at Tianjin Airport in 2017, from the website of the airport",
-      "credit": "Maigoo, from the website of Tianjin Airport."
+      "credit": "Maigoo, from the website of Tianjin Airport.",
+      "shortCredit": null
     },
     {
       "id": "wikipediaChinese",
@@ -169,8 +187,29 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "url": "https://zh.wikipedia.org/",
-      "contents": "The number of stands at airports in China",
-      "credit": "Wikipedia in Chinese, the pages about these airports."
+      "contents": "The number of stands, the terminals, and the gates at airports in China",
+      "credit": "Wikipedia in Chinese, the pages about these airports.",
+      "shortCredit": null
+    },
+    {
+      "id": "edmontonAirport",
+      "label": "Edmonton International Airport",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "url": "https://flyyeg.com/services/terminal-map/",
+      "contents": "The gates on the map of the terminal from December 2025",
+      "credit": "Edmonton International Airport, the map of the terminal.",
+      "shortCredit": null
+    },
+    {
+      "id": "openStreetMap",
+      "label": "OpenStreetMap",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "url": "https://www.openstreetmap.org/copyright",
+      "contents": "The gates of some airports on 2026-12-17. The license ODbL 1.0 also applies to the data that comes from it.",
+      "credit": "© OpenStreetMap contributors. The license ODbL 1.0 applies to these gates.",
+      "shortCredit": "© OpenStreetMap"
     }
   ]
 }

@@ -1,5 +1,6 @@
 // Draws the symbols of the airports and their names. Finds the symbol at a location on the screen.
 import type { GlobePoint } from '../../../model/globe-data.ts';
+import { type Box, hasSpace, isInside } from '../boxes.ts';
 import type { Pens, Surface } from './pens.ts';
 import { projectionOf, type Vector, type View } from './sphere.ts';
 
@@ -20,28 +21,6 @@ interface PointStyle {
   readonly selectedId: string | null;
   readonly showsNames: boolean;
 }
-
-interface Box {
-  readonly left: number;
-  readonly top: number;
-  readonly right: number;
-  readonly bottom: number;
-}
-
-const isInside = (box: Box, area: Box) =>
-  box.left >= area.left &&
-  box.right <= area.right &&
-  box.top >= area.top &&
-  box.bottom <= area.bottom;
-
-const hasSpace = (box: Box, others: readonly Box[]) =>
-  others.every(
-    (other) =>
-      box.left >= other.right ||
-      box.right <= other.left ||
-      box.top >= other.bottom ||
-      box.bottom <= other.top,
-  );
 
 const boxOf = ({ x, y, radius }: VisiblePoint): Box => ({
   left: x - radius,

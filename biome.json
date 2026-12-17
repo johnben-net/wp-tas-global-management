@@ -1,7 +1,8 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "includes": ["**", "!docs", "!.claude/skills", "!package-lock.json", "!dist", "!maps"]
+    "includes": ["**", "!docs", "!.claude/skills", "!package-lock.json", "!dist", "!maps"],
+    "maxSize": 4194304
   },
   "formatter": {
     "indentStyle": "space",
@@ -20,7 +21,7 @@
   },
   "overrides": [
     {
-      "includes": ["world/airports.json", "world/countries.json"],
+      "includes": ["world/airports.json", "world/countries.json", "world/runways.json"],
       "formatter": {
         "lineWidth": 320
       }

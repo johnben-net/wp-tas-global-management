@@ -138,6 +138,9 @@
       "menu": 320,
       "side": 320,
       "map": 400,
+      "drawing": 175,
+      "drawingLine": 2,
+      "drawingName": 42,
       "largestSymbol": 32,
       "landDot": 2,
       "landSpace": 2

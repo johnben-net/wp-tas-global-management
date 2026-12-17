@@ -1,0 +1,32 @@
+/* The names are in the space around the area. */
+.frame {
+  position: relative;
+  padding: var(--space-huge) var(--size-drawing-name);
+}
+/* The drawing of only one runway can have a width or a height of 0. Then, the area must have a different shape. */
+.area {
+  max-height: var(--size-drawing);
+  aspect-ratio: max(var(--width), 1) / max(var(--height), 1);
+}
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--color-text);
+  stroke-width: var(--size-drawing-line);
+}
+.name {
+  position: absolute;
+  left: calc(var(--left) * 100%);
+  top: calc(var(--top) * 100%);
+  padding: var(--space-tiny);
+  white-space: nowrap;
+}
+/* The part must know the dimensions of each name. Thus, the name is always on the page. */
+.name[hidden] {
+  display: block;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+}

@@ -1,5 +1,9 @@
 .credits {
-  display: grid;
-  gap: var(--space-small);
+  display: flex;
+  flex-wrap: wrap;
   list-style: none;
+}
+
+.separator {
+  margin-inline: var(--space-small);
 }

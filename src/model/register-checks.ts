@@ -1,6 +1,7 @@
 // The checks that a schema cannot do, because they compare different items.
 
 import { PARTS_OF_DATE, unknownPartsIn } from './date-format.ts';
+import { gatesOf } from './gates.ts';
 import { listOf, messageFor } from './labels.ts';
 import { LIMITS, limitOf } from './limits.ts';
 import {
@@ -15,6 +16,7 @@ import {
   rowsOn,
 } from './register.ts';
 import { isOfPlayer, typeOfUse, USES } from './submissions.ts';
+import { GATE_TABLES } from './terminals.ts';
 import { timeId } from './time.ts';
 import type {
   Evaluation,
@@ -25,6 +27,7 @@ import type {
   Problem,
   Row,
   Submission,
+  TerminalRow,
 } from './types.ts';
 
 type Check = (register: Register) => Problem[];
@@ -228,6 +231,61 @@ const checkPositions: Check = (register) =>
       message: register.label('positionIsNotCorrect'),
     }));
 
+/** The map shows a part below its terminal. If the terminal does not apply, the part does not show. */
+function isPartOf(part: TerminalRow, terminal: TerminalRow): boolean {
+  const appliesLonger =
+    terminal.endDate === null || (part.endDate !== null && part.endDate <= terminal.endDate);
+  return (
+    terminal.airportId === part.airportId &&
+    terminal.terminalId === null &&
+    terminal.startDate <= part.startDate &&
+    appliesLonger
+  );
+}
+
+const checkTerminals: Check = (register) =>
+  entries(register, 'terminals')
+    .filter(({ value }) => {
+      const { terminalId } = value;
+      const terminal = terminalId === null ? undefined : find(register, 'terminals', terminalId);
+      return terminal !== undefined && !isPartOf(value, terminal);
+    })
+    .map(({ path, value }) => ({
+      path,
+      message: register.label('terminalIsNotCorrect', { id: value.id }),
+    }));
+
+const gateEntries = (register: Register) => GATE_TABLES.flatMap((kind) => entries(register, kind));
+
+const checkGateGroups: Check = (register) =>
+  gateEntries(register).flatMap(({ path, value: { id, gates } }) =>
+    gates
+      .filter((group) => gatesOf(group).length === 0)
+      .map((group) => ({
+        path,
+        message: register.label('gatesAreNotInSequence', { id, ...group }),
+      })),
+  );
+
+/** One claim of a gate must refer to only one terminal. A row that stopped can have the same gates as a new one. */
+const checkGates: Check = (register) => {
+  const open = gateEntries(register).filter(({ value }) => value.endDate === null);
+  const ofAirports = Map.groupBy(
+    open,
+    ({ value }) => find(register, 'terminals', value.id)?.airportId ?? '',
+  );
+  return [...ofAirports].flatMap(([id, rows]) => {
+    const gates = rows.flatMap(({ path, value }) =>
+      value.gates.flatMap(gatesOf).map((gate) => ({ path, gate })),
+    );
+    const copies = notUnique(gates.map(({ gate }) => gate));
+    return copies.map((gate) => ({
+      path: gates.findLast((other) => other.gate === gate)?.path ?? '',
+      message: register.label('gateIsNotUnique', { id, gate }),
+    }));
+  });
+};
+
 const checkPeriods: Check = (register) => {
   const rows = [...register.items.values()]
     .flatMap((items) => [...items.values()])
@@ -300,6 +358,9 @@ const CHECKS: readonly Check[] = [
   checkAreas,
   checkNotes,
   checkPositions,
+  checkTerminals,
+  checkGateGroups,
+  checkGates,
   checkPeriods,
   checkAcceptedTimes,
   checkAuditTimes,

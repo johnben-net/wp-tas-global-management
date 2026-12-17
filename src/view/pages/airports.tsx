@@ -80,7 +80,7 @@ export function Page({ title }: PageProps) {
           addressOf={({ id }) => addressOf('airports', id)}
         />
       </Panel>
-      <Sources items={all} />
+      <Sources />
     </Stack>
   );
 }

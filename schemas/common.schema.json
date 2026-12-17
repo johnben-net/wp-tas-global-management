@@ -81,6 +81,28 @@
         "routeList",
         "showOnly"
       ]
+    },
+    "gate": {
+      "type": "string",
+      "pattern": "^[A-Z]*[0-9]+[A-Z]?$"
+    },
+    "gates": {
+      "type": "array",
+      "description": "The groups of gates with subsequent numbers",
+      "items": {
+        "type": "object",
+        "properties": {
+          "first": {
+            "$ref": "#/$defs/gate"
+          },
+          "last": {
+            "$ref": "#/$defs/gate",
+            "description": "The same gate if the group has only one"
+          }
+        },
+        "required": ["first", "last"],
+        "additionalProperties": false
+      }
     }
   }
 }

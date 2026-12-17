@@ -18,12 +18,13 @@ import type { OpenRegister } from './results.ts';
 import { hasWords } from './search.ts';
 import { largestFirst, putInSequence, type Sequence } from './sequences.ts';
 import { describeShares, type ShareItem } from './shares.ts';
+import { gateRowsOf, terminalsOf } from './terminals.ts';
 
 export interface AirportItem extends Named {
   readonly country: Named | null;
   readonly movements: number;
   readonly dailyMovements: number | null;
-  readonly runways: number | null;
+  readonly runwaysAtOneTime: number | null;
   readonly stands: number | null;
   readonly dailyCapacity: number | null;
   readonly basis: CapacityBasis | null;
@@ -50,14 +51,14 @@ export function listAirports(open: OpenRegister): AirportItem[] {
   const { register, results } = open;
   const airports = [...results.airports.values()].map((airport) => {
     const { id, airlines, movements, dailyMovements, dailyCapacity, basis } = airport;
-    const { congestion, fairShare, runways, stands } = airport;
+    const { congestion, fairShare, runwaysAtOneTime, stands } = airport;
     const row = find(register, 'airports', id);
     return {
       ...nameOf(register, 'airports', id),
       country: row ? nameOf(register, 'countries', row.countryId) : null,
       movements,
       dailyMovements,
-      runways,
+      runwaysAtOneTime,
       stands,
       dailyCapacity,
       basis,
@@ -68,9 +69,12 @@ export function listAirports(open: OpenRegister): AirportItem[] {
       sourceIds: [
         row?.sourceId ?? null,
         row?.movementsSourceId ?? null,
-        ...(['passengers', 'stands', 'capacities'] as const).map(
+        ...(['passengers', 'stands', 'capacities', 'runways'] as const).map(
           (kind) => find(register, kind, id)?.sourceId ?? null,
         ),
+        ...terminalsOf(register, id, results.date)
+          .flatMap((terminal) => gateRowsOf(register, terminal.id, results.date))
+          .map(({ sourceId }) => sourceId),
       ],
     };
   });

@@ -93,9 +93,48 @@ export const evaluation = (
 export const SUBMISSION = 'records/submissions/steppe-air/20261216t0900.json';
 export const EVALUATION = 'records/evaluations/steppe-air/20261216t1200.json';
 
+/** One runway from the west to the east. */
+export const runway = (changes: Data): Data => ({
+  start: '09',
+  end: '27',
+  length: 3000,
+  width: 45,
+  surfaceId: 'asphalt',
+  direction: 90,
+  latitude: 45,
+  longitude: 100,
+  ...changes,
+});
+
+/** One terminal of UBN without gates. */
+export const terminal = (id: string, changes: Data = {}): Data =>
+  row(id, {
+    airportId: 'UBN',
+    terminalId: null,
+    gates: [],
+    numberOfGates: null,
+    date: START,
+    sourceId: 'sample',
+    ...changes,
+  });
+
+/** The gates A1 to A9 of one terminal, in the table of OpenStreetMap. */
+export const mapGates = (terminalId: string, changes: Data = {}): Data =>
+  row(terminalId, {
+    gates: [{ first: 'A1', last: 'A9' }],
+    date: START,
+    sourceId: 'sample',
+    ...changes,
+  });
+
 const DATA: Readonly<Record<string, Data>> = {
   'world/sources.json': [
-    row('sample', { url: 'https://example.com', contents: 'Sample', credit: 'Sample' }),
+    row('sample', {
+      url: 'https://example.com',
+      contents: 'Sample',
+      credit: 'Sample',
+      shortCredit: null,
+    }),
   ],
   'world/countries.json': [
     row('MN', { departuresInYear: 9000, year: 2025, sourceId: 'sample' }),
@@ -109,11 +148,16 @@ const DATA: Readonly<Record<string, Data>> = {
       dailyMovements: 40,
       movementsDate: START,
       movementsSourceId: 'sample',
-      runways: 1,
       isLarge: false,
       sourceId: 'sample',
     }),
   ),
+  'world/surfaces.json': [row('asphalt', { sourceNames: ['ASP'] })],
+  'world/runways.json': ['UBN', 'PEK'].map((id) =>
+    row(id, { runways: [runway({})], sourceId: 'sample' }),
+  ),
+  'world/terminals.json': [],
+  'world/map-gates.json': [],
   'world/capacities.json': ['UBN', 'PEK'].map((id) =>
     row(id, { movements: 60, period: 'day', date: START, sourceId: 'sample' }),
   ),

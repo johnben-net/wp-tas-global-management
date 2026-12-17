@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/world/terminals",
+  "description": "One terminal of an airport, or one part of a terminal, for example a concourse. Other records can refer to its identifier. The label is the name at the airport.",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "airportId": {
+      "type": "string",
+      "refersTo": "airports"
+    },
+    "terminalId": {
+      "type": ["string", "null"],
+      "refersTo": "terminals",
+      "description": "The terminal that contains this part. Empty for a terminal."
+    },
+    "gates": {
+      "$ref": "/common#/$defs/gates",
+      "description": "Empty if the source does not give them, or if each part of the terminal has its gates. The table of the gates from OpenStreetMap can also give them."
+    },
+    "numberOfGates": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "The number in the source. Do not calculate it from the groups, because one gate can have 2 numbers."
+    },
+    "date": {
+      "$ref": "/common#/$defs/date",
+      "description": "The date of the source"
+    },
+    "sourceId": {
+      "type": "string",
+      "refersTo": "sources"
+    }
+  },
+  "required": ["airportId", "terminalId", "gates", "numberOfGates", "date", "sourceId"],
+  "unevaluatedProperties": false
+}

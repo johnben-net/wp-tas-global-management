@@ -23,7 +23,7 @@ import {
   readWorldMap,
   showMap,
 } from '../src/model/world-map.ts';
-import { edit, rowIn } from './sample.ts';
+import { type Data, edit, mapGates, rowIn, terminal } from './sample.ts';
 import { SAMPLE_DATE, sampleWorld } from './sample-world.ts';
 
 const mapOf = (files: ReturnType<typeof sampleWorld>) => {
@@ -203,10 +203,18 @@ test('the list of countries adds the movements of all its airlines', () => {
   assert.deepEqual(idsOf(found), ['GB']);
 });
 
-test('each source is in the list one time', () => {
-  const [first] = airports;
-  const id = first?.sourceIds[0] ?? '';
-  assert.deepEqual(idsOf(creditsOf(open.register, [id, null, id, 'no-source'])), [id]);
+test('a source shows near its data only if it has a short credit', () => {
+  const files = edit(sampleWorld(), 'world/sources.json', (table) => {
+    for (const item of table.rows) item.shortCredit = null;
+    rowIn(table, 'xinhua').shortCredit = 'News';
+  });
+  const { register } = openRegister(files, SAMPLE_DATE);
+  const credits = creditsOf(register, ['xinhua', null, 'xinhua', 'wikipedia', 'no-source']);
+  assert.deepEqual(
+    credits.map(({ label }) => label),
+    ['Sources', 'News'],
+  );
+  assert.deepEqual(idsOf(creditsOf(register, [])), ['credits']);
 });
 
 test('the airline page gives the hubs, the routes, and all positions to the globe', () => {
@@ -241,4 +249,24 @@ test('a letter that stopped continues to have its group', () => {
     map.airlines.length,
   );
   assert.ok(ratings.every(({ label }) => label !== null));
+});
+
+test('an airport gives the sources of its runways and its terminals', () => {
+  const addTo = (
+    files: ReturnType<typeof sampleWorld>,
+    name: string,
+    task: (rows: Data[]) => void,
+  ) => edit(files, `world/${name}.json`, ({ rows }) => task(rows));
+  const withTerminal = addTo(sampleWorld(), 'terminals', (rows) =>
+    rows.push(terminal('main', { airportId: 'LIS', sourceId: 'wikipediaChinese' })),
+  );
+  const withGates = addTo(withTerminal, 'map-gates', (rows) =>
+    rows.push(mapGates('main', { sourceId: 'openStreetMap' })),
+  );
+  const files = addTo(withGates, 'runways', (rows) => {
+    for (const item of rows) item.sourceId = 'xinhua';
+  });
+  const item = listAirports(openRegister(files, SAMPLE_DATE)).find(({ id }) => id === 'LIS');
+  for (const id of ['wikipediaChinese', 'openStreetMap', 'xinhua'])
+    assert.ok(item?.sourceIds.includes(id), id);
 });

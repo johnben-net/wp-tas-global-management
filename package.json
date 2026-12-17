@@ -13,6 +13,7 @@
     "lint": "biome check .",
     "test": "node --test \"tests/*.test.ts\"",
     "data": "node tools/check.ts",
+    "readme": "node tools/make-readme.ts",
     "check": "npm run types && npm run lint && npm run test && npm run data"
   },
   "devDependencies": {

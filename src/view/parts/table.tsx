@@ -18,6 +18,7 @@ interface TableProps<Item> {
   readonly columns: readonly Column<Item>[];
   readonly items: readonly Item[];
   readonly shortLines: ListRow['shortLines'];
+  readonly isCompact: boolean;
   /** The function of all text in the table */
   readonly as: FunctionName | null;
   readonly addressOf?: ((item: Item) => string | undefined) | undefined;
@@ -28,7 +29,7 @@ interface TableProps<Item> {
 const SHORT_LINES = { always: css.always, tablet: css.fromTablet, telephone: css.fromTelephone };
 
 export function Table<Item extends { readonly id: string }>(props: TableProps<Item>) {
-  const { columns, items, shortLines, as, addressOf, steps } = props;
+  const { columns, items, shortLines, isCompact, as, addressOf, steps } = props;
   // The number of times that a person selected the key for more rows.
   const [added, setAdded] = useState(0);
   // The number of rows can have no limit. Then, all rows show at the start.
@@ -82,6 +83,7 @@ export function Table<Item extends { readonly id: string }>(props: TableProps<It
         className={join(
           css.table,
           SHORT_LINES[shortLines],
+          isCompact && css.compact,
           columns.some(({ position }) => position === 'start') && css.withStart,
         )}
       >

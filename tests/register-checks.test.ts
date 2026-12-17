@@ -7,10 +7,12 @@ import {
   type Data,
   EVALUATION,
   edit,
+  mapGates,
   rowIn,
   SUBMISSION,
   sampleFiles,
   submission,
+  terminal,
   userIdOf,
 } from './sample.ts';
 
@@ -300,6 +302,71 @@ const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, 
       /itemIsMissing id=XXX kind=airports/,
     ],
     [
+      'a part in a terminal of a different airport',
+      'world/terminals.json',
+      (t) =>
+        t.rows.push(
+          terminal('pier', { terminalId: 'main' }),
+          terminal('main', { airportId: 'PEK' }),
+        ),
+      /terminalIsNotCorrect id=pier/,
+    ],
+    [
+      'a part in a part of a terminal',
+      'world/terminals.json',
+      (t) =>
+        t.rows.push(
+          terminal('main'),
+          terminal('pier', { terminalId: 'main' }),
+          terminal('room', { terminalId: 'pier' }),
+        ),
+      /terminalIsNotCorrect id=room/,
+    ],
+    [
+      'a part that applies longer than its terminal',
+      'world/terminals.json',
+      (t) =>
+        t.rows.push(
+          terminal('main', { endDate: '2027-01-01' }),
+          terminal('pier', { terminalId: 'main' }),
+        ),
+      /terminalIsNotCorrect id=pier/,
+    ],
+    [
+      'a group of gates in the opposite sequence',
+      'world/terminals.json',
+      (t) => t.rows.push(terminal('main', { gates: [{ first: 'A10', last: 'A6' }] })),
+      /gatesAreNotInSequence first=A10 id=main last=A6/,
+    ],
+    [
+      'a group of gates with different letters',
+      'world/terminals.json',
+      (t) => t.rows.push(terminal('main', { gates: [{ first: 'A1', last: 'B9' }] })),
+      /gatesAreNotInSequence first=A1 id=main last=B9/,
+    ],
+    [
+      'one gate in 2 terminals',
+      'world/terminals.json',
+      (t) =>
+        t.rows.push(
+          terminal('main', { gates: [{ first: 'A1', last: 'A9' }] }),
+          terminal('other', { gates: [{ first: 'A9', last: 'A9' }] }),
+        ),
+      /gateIsNotUnique gate=A9 id=UBN/,
+    ],
+    [
+      'gates of a terminal that is not in the register',
+      'world/map-gates.json',
+      (t) => t.rows.push(mapGates('main')),
+      /itemIsMissing id=main kind=terminals/,
+    ],
+    [
+      'a runway 2 times',
+      'world/runways.json',
+      (t) => t.rows[0].runways.push(t.rows[0].runways[0]),
+      /runways: valueIsNotUnique value=09/,
+    ],
+    [
       'real movements without a source',
       'world/airports.json',
       (t) => (t.rows[0].movementsSourceId = null),
@@ -448,6 +515,25 @@ test('growth is necessary after a previous evaluation', () => {
   assert.deepEqual(
     checkRegister(files).map(({ message }) => message),
     ['areaIsMissing id=growth'],
+  );
+});
+
+test('the 2 tables with gates cannot have the same gate', () => {
+  const gates = [{ first: 'A9', last: 'A12' }];
+  const main = edit(sampleFiles(), 'world/terminals.json', (t) =>
+    t.rows.push(terminal('main', { gates }), terminal('other')),
+  );
+  const problemsWith = (changes: Data) =>
+    checkRegister(
+      edit(main, 'world/map-gates.json', (t) => t.rows.push(mapGates('other', changes))),
+    );
+  assert.deepEqual(problemsWith({}), [
+    { path: 'world/map-gates.json', message: 'gateIsNotUnique gate=A9 id=UBN' },
+  ]);
+  assert.deepEqual(problemsWith({ gates: [{ first: 'A1', last: 'A8' }] }), []);
+  assert.deepEqual(
+    problemsWith({ gates: [{ first: 'A8', last: 'A1' }] }).map(({ message }) => message),
+    ['gatesAreNotInSequence first=A8 id=other last=A1'],
   );
 });
 

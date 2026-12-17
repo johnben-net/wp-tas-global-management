@@ -3,8 +3,9 @@ import { DAYS_IN_YEAR } from '../constants.ts';
 import { numberOfLimit } from './limits.ts';
 import { divide, multiply, total } from './numbers.ts';
 import { find, type Register } from './register.ts';
+import { countRunways } from './runways.ts';
 import { appliesAt } from './time.ts';
-import type { AirportRow, CapacityRow, Kinds } from './types.ts';
+import type { AirportRow, CapacityRow, Kinds, Runway } from './types.ts';
 
 /** The data that gives the capacity. The identifier is also the one of its label. */
 export type CapacityBasis =
@@ -18,7 +19,7 @@ export type CapacityBasis =
 export interface Capacity {
   /** The daily average of the real movements. */
   readonly dailyMovements: number | null;
-  readonly runways: number | null;
+  readonly runwaysAtOneTime: number | null;
   /** Empty if no source gives the number of stands. */
   readonly stands: number | null;
   readonly dailyCapacity: number | null;
@@ -34,7 +35,7 @@ const limitFrom = (basis: CapacityBasis, movements: number | null): Limit[] =>
   movements === null ? [] : [{ basis, movements }];
 
 /** The data of one airport from a table that has one row for each airport. */
-function dataOf<K extends 'capacities' | 'stands' | 'passengers'>(
+function dataOf<K extends 'capacities' | 'stands' | 'passengers' | 'runways'>(
   register: Register,
   kind: K,
   airportId: string,
@@ -42,6 +43,18 @@ function dataOf<K extends 'capacities' | 'stands' | 'passengers'>(
 ): Kinds[K] | undefined {
   const row = find(register, kind, airportId);
   return row && appliesAt(row, date) ? row : undefined;
+}
+
+export const runwaysOf = (register: Register, airportId: string, date: string): readonly Runway[] =>
+  dataOf(register, 'runways', airportId, date)?.runways ?? [];
+
+/** The runways that can operate at the same time. Empty if a limit or the runways are missing. */
+function runwaysAtOneTimeOf(register: Register, airportId: string, date: string): number | null {
+  const length = numberOfLimit(register, 'runwayLength');
+  const angle = numberOfLimit(register, 'runwayAngle');
+  const distance = numberOfLimit(register, 'runwayDistance');
+  if (length === null || angle === null || distance === null) return null;
+  return countRunways(runwaysOf(register, airportId, date), { length, angle, distance });
 }
 
 /** The published movements, changed to the movements for one day. Empty if there is no published capacity. */
@@ -91,7 +104,8 @@ function calculate(
   published: number | null,
 ): Capacity {
   const airport = find(register, 'airports', airportId);
-  const { dailyMovements = null, runways = null } = airport ?? {};
+  const dailyMovements = airport?.dailyMovements ?? null;
+  const runways = runwaysAtOneTimeOf(register, airportId, date);
   const stands = dataOf(register, 'stands', airportId, date)?.stands ?? null;
   const traffic = trafficOf(register, airportId, date);
 
@@ -113,7 +127,7 @@ function calculate(
     ofTraffic && ofTraffic.movements > (smallest?.movements ?? 0) ? ofTraffic : smallest;
   return {
     dailyMovements,
-    runways,
+    runwaysAtOneTime: runways,
     stands,
     dailyCapacity: limit ? Math.round(limit.movements) : null,
     basis: limit?.basis ?? null,

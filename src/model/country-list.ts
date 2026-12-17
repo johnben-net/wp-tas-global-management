@@ -1,6 +1,5 @@
 // The countries of the airlines, with their share of the movements in the real world.
 import { type Named, nameOf } from './names.ts';
-import { find } from './register.ts';
 import type { OpenRegister } from './results.ts';
 import { hasWords } from './search.ts';
 import { largestFirst, putInSequence, type Sequence } from './sequences.ts';
@@ -12,7 +11,6 @@ export interface CountryItem extends Named {
   readonly dailyMovements: number | null;
   readonly share: number | null;
   readonly airlines: readonly ShareItem[];
-  readonly sourceIds: readonly (string | null)[];
 }
 
 /** To add a sequence, add one line here. The page finds it. */
@@ -29,7 +27,6 @@ export function listCountries(open: OpenRegister): CountryItem[] {
     dailyMovements: country.dailyMovements === null ? null : Math.round(country.dailyMovements),
     ...nameOf(register, 'countries', country.id),
     airlines: describeShares(open, country.airlines),
-    sourceIds: [find(register, 'countries', country.id)?.sourceId ?? null],
   }));
 }
 

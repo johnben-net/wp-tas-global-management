@@ -62,7 +62,7 @@ Correct the cause of a problem, not its effect.
 - **No values in the code.** The code contains no number, no text, no name of a page, and no format that a person can select. Each limit, label, and text is in a table. Each color, font, dimension, symbol, and movement of the globe is in a theme. This rule applies to the dashboard, the model, and the tools.
 - **Only facts are in `src/constants.ts`.** A fact is a value that no person can change, for example the number of degrees in a circle. Other modules can contain only the numbers 0, 1, and 2 of usual mathematics.
 - **No rows of a table in the specification.** The specification gives the function of each property and the name of its table. Thus, a change to the table does not make the specification incorrect. A test finds a row or a number that is also in the specification.
-- **No identifiers of rows in the code.** The code reads the properties of a row. Only the identifiers of limits, labels, causes, lists, facts, and layers can be in the code.
+- **No identifiers of rows in the code.** The code reads the properties of a row. Only the identifiers of limits, labels, links, causes, lists, facts, and layers can be in the code.
 - **Only one function calculates a value.** If 2 pages show the same value, they read the same result.
 - **A record refers to a different record with an identifier.** Do not copy the data of one record to a different record.
 - **Each value is in one record.** If you must change the same value in 2 records, one of them contains a copy. Remove the copy.
@@ -81,6 +81,11 @@ Each mechanic of the role-play is a table, and the code reads the table. The cod
 | The number of areas that give a letter      | `areasForAirline` in the letter table              |
 | The published capacity of an airport        | One row in `world/capacities.json`                 |
 | The number of stands of an airport          | One row in `world/stands.json`                     |
+| A terminal, a concourse, or its gates       | One row in `world/terminals.json`                  |
+| Gates from OpenStreetMap                    | One row in `world/map-gates.json`, no other source |
+| The runways of the airports                 | `tools/make-runways.ts` writes them                |
+| The surface of a runway                     | One row in `world/surfaces.json`                   |
+| A source of the real world data             | One row in the source table, then `npm run readme` |
 | The estimate of the capacity                | One row in the limit table, with its test          |
 | A tier or a privilege                       | One row in the tier table or the privilege table   |
 | A status                                    | One row in the status table                        |

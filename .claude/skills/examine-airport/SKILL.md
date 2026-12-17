@@ -1,6 +1,6 @@
 ---
 name: examine-airport
-description: Finds the published capacity, the stands, and the traffic of an airport. These give its limit. Use this if an airline has a hub without this data. Use this if an airline can get a D in the area airports. Use this also when the owner does not agree with the limit of an airport, or wants better estimates.
+description: Finds the published capacity, the stands, and the traffic of an airport, which give its limit. Finds also its terminals and its gates. Use this if an airline has a hub without this data. Use this if an airline can get a D in the area airports. Use this also when the owner does not agree with the limit of an airport, or wants better estimates.
 ---
 
 # Examine an airport
@@ -65,7 +65,20 @@ If the airport has no real movements in the register, find them for the newest f
 - If the airport opened in that year, divide its movements by the number of days from its first flight.
 - If a source gives only a part of a year, do not use it. Use the newest full year.
 
-## 5. Examine the numbers
+## 5. Terminals and gates
+
+This data has no effect on the limit. The map shows it, and a claim can refer to it. Find it only if the owner wants it for this airport.
+
+1. First, use the map or the website of the airport. Then, use Wikipedia in English and in the language of the country. Read the license of a different source before you use it.
+2. Write one row for each terminal that is open for passengers. Write one row for each concourse or pier that has a name in the source.
+3. Write the gates as groups with subsequent numbers. If the numbers of 2 gates are not subsequent, write them as 2 groups.
+4. Write `numberOfGates` only if the source gives this number for that terminal or that part. Do not add numbers together.
+5. If the source gives stands or passenger bridges, do not write them as gates.
+6. If these sources do not give the numbers of the gates, use OpenStreetMap. Its gates have the tag `aeroway=gate`, and `ref` or `name` gives the number. To get them, send the IATA code of the airport to `https://overpass-api.de/api/interpreter`.
+7. Write the gates from OpenStreetMap only in `world/map-gates.json`, because a different license applies to them. The identifier is the one of the terminal.
+8. The building around a gate, or the nearest building, gives its terminal. If the terminal is not clear, do not write the gate. If a gate has 2 numbers, for example "D51/F51", write each number at its concourse.
+
+## 6. Examine the numbers
 
 1. Open each page and find the number in it. The short text in a list of results is not a source.
 2. If 2 sources do not agree, use the newest one from the airport or from its authority.
@@ -73,7 +86,7 @@ If the airport has no real movements in the register, find them for the newest f
 4. If a published capacity is less than the real movements, it is usually not new. Look for a newer one.
 5. If you do not find a number, write "Not found". Do not make a number.
 
-## 6. Give the result
+## 7. Give the result
 
 Show the staff member a table with each number, its period, its date, its source, and the limit that the register uses at this time.
 
@@ -87,11 +100,13 @@ For the owner, add the rows:
 | Stands | `world/stands.json` |
 | Real movements | `dailyMovements`, `movementsDate`, and `movementsSourceId` in `world/airports.json`. Divide the number for one year by 365. Section 4 gives the number of days for an airport that opened in that year. |
 | Passengers, only if the real movements are missing | `world/passengers.json` |
-| A new source | `world/sources.json` |
+| Terminals and gates | `world/terminals.json`. The identifier starts with the code of the airport, for example `YVRpierA`. |
+| Gates from OpenStreetMap | `world/map-gates.json` |
+| A new source | `world/sources.json`. Then, use `npm run readme`. |
 
 The label of each row gives the number and the period in the source. Then, do `npm run check` and section 1 again.
 
-## 7. Make the estimates better
+## 8. Make the estimates better
 
 Only the owner can do this section. Each airport with a published capacity is a test of the estimates. Thus, more data makes the test better.
 

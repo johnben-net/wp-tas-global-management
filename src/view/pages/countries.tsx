@@ -55,7 +55,7 @@ export function Page({ title }: PageProps) {
           addressOf={({ id }) => addressOf('countries', id)}
         />
       </Panel>
-      <Sources items={all} />
+      <Sources />
     </Stack>
   );
 }

@@ -1,0 +1,897 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "HETterminal",
+      "label": "Terminal",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "HET",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipediaChinese"
+    },
+    {
+      "id": "HRBterminal1",
+      "label": "Terminal 1",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "HRB",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipediaChinese"
+    },
+    {
+      "id": "HRBterminal2",
+      "label": "Terminal 2",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "HRB",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipediaChinese"
+    },
+    {
+      "id": "KHGterminal1",
+      "label": "Terminal 1",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "KHG",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "guangming"
+    },
+    {
+      "id": "KHGterminal2",
+      "label": "Terminal 2",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "KHG",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "guangming"
+    },
+    {
+      "id": "PEKterminal2",
+      "label": "Terminal 2",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "PEK",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PEKwestwing",
+      "label": "Westwing Satellite Terminal",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "PEK",
+      "terminalId": "PEKterminal2",
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PEKterminal3",
+      "label": "Terminal 3",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "PEK",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PEKterminal3C",
+      "label": "Terminal 3C",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "PEK",
+      "terminalId": "PEKterminal3",
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PEKterminal3D",
+      "label": "Terminal 3D",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "PEK",
+      "terminalId": "PEKterminal3",
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "PEKterminal3E",
+      "label": "Terminal 3E",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "PEK",
+      "terminalId": "PEKterminal3",
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "SHEterminal3",
+      "label": "Terminal 3",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "SHE",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipediaChinese"
+    },
+    {
+      "id": "TSNterminal1",
+      "label": "Terminal 1",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "TSN",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipediaChinese"
+    },
+    {
+      "id": "TSNterminal2",
+      "label": "Terminal 2",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "TSN",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipediaChinese"
+    },
+    {
+      "id": "TYNterminal1",
+      "label": "Terminal 1",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "TYN",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipediaChinese"
+    },
+    {
+      "id": "TYNterminal2",
+      "label": "Terminal 2",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "TYN",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipediaChinese"
+    },
+    {
+      "id": "URCterminal4",
+      "label": "Terminal 4",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "URC",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipediaChinese"
+    },
+    {
+      "id": "URCnorthConcourse",
+      "label": "North concourse",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "URC",
+      "terminalId": "URCterminal4",
+      "gates": [
+        {
+          "first": "C261",
+          "last": "C279"
+        },
+        {
+          "first": "D264",
+          "last": "D284"
+        }
+      ],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipediaChinese"
+    },
+    {
+      "id": "URCotherConcourses",
+      "label": "South and middle concourses",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "URC",
+      "terminalId": "URCterminal4",
+      "gates": [
+        {
+          "first": "A215",
+          "last": "A240"
+        },
+        {
+          "first": "B241",
+          "last": "B260"
+        }
+      ],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipediaChinese"
+    },
+    {
+      "id": "XIYterminal1",
+      "label": "Terminal 1",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "XIY",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "XIYterminal2",
+      "label": "Terminal 2",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "XIY",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "XIYterminal3",
+      "label": "Terminal 3",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "XIY",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "XIYterminal5",
+      "label": "Terminal 5",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "XIY",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YEGterminal",
+      "label": "Terminal",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YEG",
+      "terminalId": null,
+      "gates": [
+        {
+          "first": "7",
+          "last": "7"
+        },
+        {
+          "first": "8",
+          "last": "8"
+        },
+        {
+          "first": "10",
+          "last": "10"
+        },
+        {
+          "first": "12",
+          "last": "12"
+        },
+        {
+          "first": "14",
+          "last": "14"
+        },
+        {
+          "first": "16",
+          "last": "16"
+        },
+        {
+          "first": "18",
+          "last": "18"
+        },
+        {
+          "first": "49A",
+          "last": "49J"
+        },
+        {
+          "first": "50",
+          "last": "50"
+        },
+        {
+          "first": "52",
+          "last": "52"
+        },
+        {
+          "first": "54",
+          "last": "54"
+        },
+        {
+          "first": "56",
+          "last": "56"
+        },
+        {
+          "first": "58",
+          "last": "58"
+        },
+        {
+          "first": "60",
+          "last": "60"
+        },
+        {
+          "first": "62",
+          "last": "62"
+        },
+        {
+          "first": "64",
+          "last": "64"
+        },
+        {
+          "first": "66",
+          "last": "66"
+        },
+        {
+          "first": "68",
+          "last": "68"
+        },
+        {
+          "first": "70",
+          "last": "70"
+        },
+        {
+          "first": "72",
+          "last": "72"
+        },
+        {
+          "first": "74",
+          "last": "74"
+        },
+        {
+          "first": "76",
+          "last": "76"
+        },
+        {
+          "first": "78",
+          "last": "78"
+        },
+        {
+          "first": "80",
+          "last": "80"
+        },
+        {
+          "first": "82",
+          "last": "82"
+        },
+        {
+          "first": "84",
+          "last": "84"
+        },
+        {
+          "first": "86",
+          "last": "86"
+        },
+        {
+          "first": "88",
+          "last": "88"
+        }
+      ],
+      "numberOfGates": null,
+      "date": "2025-12-01",
+      "sourceId": "edmontonAirport"
+    },
+    {
+      "id": "YHZterminal",
+      "label": "Terminal",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YHZ",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": 32,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YOWterminal",
+      "label": "Terminal",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YOW",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YULterminal",
+      "label": "Terminal",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YUL",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YULdomestic",
+      "label": "Domestic jetty",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YUL",
+      "terminalId": "YULterminal",
+      "gates": [
+        {
+          "first": "1",
+          "last": "12"
+        },
+        {
+          "first": "15",
+          "last": "15"
+        },
+        {
+          "first": "47",
+          "last": "49"
+        }
+      ],
+      "numberOfGates": 16,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YULsatellite",
+      "label": "Satellite jetty",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YUL",
+      "terminalId": "YULterminal",
+      "gates": [
+        {
+          "first": "17",
+          "last": "17"
+        },
+        {
+          "first": "19",
+          "last": "19"
+        },
+        {
+          "first": "21",
+          "last": "21"
+        },
+        {
+          "first": "23",
+          "last": "23"
+        },
+        {
+          "first": "25",
+          "last": "25"
+        },
+        {
+          "first": "27",
+          "last": "27"
+        },
+        {
+          "first": "28",
+          "last": "28"
+        },
+        {
+          "first": "30",
+          "last": "30"
+        },
+        {
+          "first": "32",
+          "last": "32"
+        },
+        {
+          "first": "34",
+          "last": "34"
+        }
+      ],
+      "numberOfGates": 10,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YULinternational",
+      "label": "International jetty",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YUL",
+      "terminalId": "YULterminal",
+      "gates": [
+        {
+          "first": "50",
+          "last": "53"
+        },
+        {
+          "first": "55",
+          "last": "68"
+        }
+      ],
+      "numberOfGates": 18,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YULtransborder",
+      "label": "Transborder jetty",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YUL",
+      "terminalId": "YULterminal",
+      "gates": [
+        {
+          "first": "72",
+          "last": "89"
+        }
+      ],
+      "numberOfGates": 18,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YVRmain",
+      "label": "Main Terminal",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YVR",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YVRpierA",
+      "label": "Pier A",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YVR",
+      "terminalId": "YVRmain",
+      "gates": [
+        {
+          "first": "A6",
+          "last": "A10"
+        },
+        {
+          "first": "A12",
+          "last": "A12"
+        }
+      ],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YVRpierB",
+      "label": "Pier B",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YVR",
+      "terminalId": "YVRmain",
+      "gates": [
+        {
+          "first": "B13",
+          "last": "B27"
+        }
+      ],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YVRpierC",
+      "label": "Pier C",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YVR",
+      "terminalId": "YVRmain",
+      "gates": [
+        {
+          "first": "C29",
+          "last": "C52"
+        }
+      ],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YVRpierD",
+      "label": "Pier D",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YVR",
+      "terminalId": "YVRmain",
+      "gates": [
+        {
+          "first": "D48",
+          "last": "D78"
+        }
+      ],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YVRpierE",
+      "label": "Pier E",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YVR",
+      "terminalId": "YVRmain",
+      "gates": [
+        {
+          "first": "E71",
+          "last": "E88"
+        },
+        {
+          "first": "E90",
+          "last": "E96"
+        }
+      ],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YVRsouth",
+      "label": "South Terminal",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YVR",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YYCdomestic",
+      "label": "Domestic Terminal",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YYC",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YYCconcourseA",
+      "label": "Concourse A",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YYC",
+      "terminalId": "YYCdomestic",
+      "gates": [
+        {
+          "first": "A1",
+          "last": "A6"
+        },
+        {
+          "first": "A11",
+          "last": "A24"
+        }
+      ],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YYCconcourseB",
+      "label": "Concourse B",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YYC",
+      "terminalId": "YYCdomestic",
+      "gates": [
+        {
+          "first": "B31",
+          "last": "B40"
+        }
+      ],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YYCconcourseC",
+      "label": "Concourse C",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YYC",
+      "terminalId": "YYCdomestic",
+      "gates": [
+        {
+          "first": "C50",
+          "last": "C65"
+        }
+      ],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YYCinternational",
+      "label": "International Terminal",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YYC",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YYCconcoursesDE",
+      "label": "Concourses D and E",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YYC",
+      "terminalId": "YYCinternational",
+      "gates": [
+        {
+          "first": "70",
+          "last": "97"
+        }
+      ],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YYZterminal1",
+      "label": "Terminal 1",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YYZ",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": 58,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YYZconcourseD",
+      "label": "Concourse D",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YYZ",
+      "terminalId": "YYZterminal1",
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YYZconcourseE",
+      "label": "Concourse E",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YYZ",
+      "terminalId": "YYZterminal1",
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YYZconcourseF",
+      "label": "Concourse F",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YYZ",
+      "terminalId": "YYZterminal1",
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YYZterminal3",
+      "label": "Terminal 3",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YYZ",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": 46,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YYZconcourseA",
+      "label": "Concourse A",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YYZ",
+      "terminalId": "YYZterminal3",
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YYZconcourseB",
+      "label": "Concourse B",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YYZ",
+      "terminalId": "YYZterminal3",
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YYZconcourseC",
+      "label": "Concourse C",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YYZ",
+      "terminalId": "YYZterminal3",
+      "gates": [],
+      "numberOfGates": null,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    },
+    {
+      "id": "YYZinfield",
+      "label": "Infield Concourse",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "airportId": "YYZ",
+      "terminalId": null,
+      "gates": [],
+      "numberOfGates": 11,
+      "date": "2026-12-16",
+      "sourceId": "wikipedia"
+    }
+  ]
+}

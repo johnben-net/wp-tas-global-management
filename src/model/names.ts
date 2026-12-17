@@ -18,9 +18,12 @@ export interface LevelMark extends Named {
   readonly function: CongestionName;
 }
 
-/** Compares 2 names in the language of the label table, not in the one of the browser. */
+/**
+ * Compares 2 names in the language of the label table, not in the one of the browser. The numbers in
+ * the names are also in sequence. For example, Terminal 2 is before Terminal 10.
+ */
 export const nameComparison = (register: Register): ((a: string, b: string) => number) =>
-  new Intl.Collator(register.label('language')).compare;
+  new Intl.Collator(register.label('language'), { numeric: true }).compare;
 
 type TableWithLabel = {
   [Kind in keyof Kinds]: Kinds[Kind] extends Row ? Kind : never;

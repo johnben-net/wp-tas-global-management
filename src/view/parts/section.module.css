@@ -1,0 +1,6 @@
+.title {
+  margin-bottom: var(--space-small);
+  padding-bottom: var(--space-tiny);
+  border-bottom: var(--size-line) var(--line-row) var(--color-line);
+  color: var(--color-title);
+}

@@ -4,7 +4,15 @@ import type { Files, Problem, Row } from '../src/model/types.ts';
 import { codeIn, matchesIn, type Node, nameOf, type Place, textOf } from './code-text.ts';
 
 /** The tables with identifiers that the code can contain, because the code must know the function of each row. */
-export const TABLES_OF_THE_CODE = ['labels', 'limits', 'causes', 'layers', 'lists', 'facts'];
+export const TABLES_OF_THE_CODE = [
+  'labels',
+  'limits',
+  'links',
+  'causes',
+  'layers',
+  'lists',
+  'facts',
+];
 
 type RowOfTable = Row & Readonly<Record<string, unknown>>;
 
@@ -28,6 +36,7 @@ const FUNCTIONS_WITH_ID = new Map([
 const TYPES_WITH_IDS = new Map([
   ['StaffCause', 'causes'],
   ['LayerId', 'layers'],
+  ['LinkId', 'links'],
   ['ListId', 'lists'],
   ['FactsId', 'facts'],
 ]);
@@ -51,7 +60,8 @@ export function checkRows(files: Files): Problem[] {
         const tableOfType =
           node.type === 'TSTypeAliasDeclaration' && TYPES_WITH_IDS.get(nameOf(node.id));
         if (tableOfType)
-          return [(node.typeAnnotation as Node).types]
+          // A type with only one identifier has no list of types.
+          return [(node.typeAnnotation as Node).types ?? node.typeAnnotation]
             .flat()
             .map(
               (type) => [tableOfType, path, textOf((type as Node).literal as Node) ?? ''] as const,

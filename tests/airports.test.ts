@@ -4,12 +4,14 @@ import { test } from 'node:test';
 import { capacityOf, estimateOf, fairShareOf } from '../src/model/airport-capacity.ts';
 import { readCorrectRegister } from '../src/model/register-checks.ts';
 import { calculate } from '../src/model/results.ts';
-import { countRunways, type Runway } from '../tools/runways.ts';
-import { edit, sampleFiles } from './sample.ts';
+import { countRunways } from '../src/model/runways.ts';
+import type { Runway } from '../src/model/types.ts';
+import { edit, runway, sampleFiles } from './sample.ts';
 import { World } from './world.ts';
 
 /** The data of UBN in the world tables. A value that is not there has no row and no source. */
 interface Airport {
+  /** Parallel runways with a sufficient distance between them */
   readonly runways?: number;
   readonly isLarge?: boolean;
   readonly dailyMovements?: number;
@@ -20,7 +22,7 @@ interface Airport {
 }
 
 function registerWith(airport: Airport) {
-  const { runways = null, dailyMovements = null, passengers, stands, published } = airport;
+  const { runways = 0, dailyMovements = null, passengers, stands, published } = airport;
   const isKnown = dailyMovements !== null;
   const isLarge = airport.isLarge ?? false;
   const row = {
@@ -36,10 +38,16 @@ function registerWith(airport: Airport) {
     capacities: published && { ...row, movements, period },
     stands: stands && { ...row, stands },
     passengers: passengers && { ...row, passengers },
+    runways: runways > 0 && {
+      ...row,
+      date: undefined,
+      runways: Array.from({ length: runways }, (_, index) =>
+        runway({ start: `09-${index}`, latitude: 45 + index / 100 }),
+      ),
+    },
   };
   let files = edit(sampleFiles(), 'world/airports.json', ({ rows }) =>
     Object.assign(rows[0], {
-      runways,
       isLarge,
       dailyMovements,
       movementsDate: isKnown ? row.date : null,
@@ -115,6 +123,12 @@ test('the capacity is empty if the limits are missing', () => {
   const { basis, dailyCapacity } = estimateOf(register, 'UBN', '2027-01-01');
   assert.deepEqual([dailyCapacity, basis], [40, 'averageMovements']);
   assert.equal(estimateOf(register, 'XXX', '2027-01-01').dailyCapacity, null);
+});
+
+test('runways count until their end date', () => {
+  const airport: Airport = { dailyMovements: 600, runways: 1, endDate: '2028-01-01' };
+  assert.deepEqual(capacity(airport, '2027-12-31'), [720, 'runwayCapacity']);
+  assert.deepEqual(capacity(airport, '2028-01-01'), [1200, 'trafficCapacity']);
 });
 
 test('a published capacity and a number of stands apply until their end date', () => {
@@ -210,22 +224,28 @@ test('an airport with only one airline is not in the list, and a new airline get
 });
 
 test('only runways that can operate at the same time count', () => {
-  const runway = (direction: number, east: number, length = 3000): Runway => ({
-    length,
-    direction,
-    middle: { east, north: 0 },
-  });
+  // Near the equator, 0.01 degrees are approximately 1,100 meters.
+  const at = (direction: number, longitude: number, length = 3000) =>
+    runway({ direction, longitude, length, latitude: 0 }) as Runway;
   const limits = { length: 1500, angle: 15, distance: 760 };
   const count = (runways: readonly Runway[]) => countRunways(runways, limits);
   assert.equal(count([]), null);
-  assert.equal(count([runway(0, 0)]), 1);
-  assert.equal(count([runway(0, 0), runway(0, 2000)]), 2);
+  assert.equal(count([at(0, 0)]), 1);
+  assert.equal(count([at(0, 0), at(0, 0.02)]), 2);
   // The directions 0 and 180 are the same runway direction.
-  assert.equal(count([runway(0, 0), runway(180, 2000)]), 2);
-  assert.equal(count([runway(0, 0), runway(0, 400)]), 1);
-  assert.equal(count([runway(0, 0), runway(90, 2000)]), 1);
-  assert.equal(count([runway(0, 0), runway(0, 2000, 900)]), 1);
-  assert.equal(count([runway(0, 0, 900)]), 1);
+  assert.equal(count([at(0, 0), at(180, 0.02)]), 2);
+  assert.equal(count([at(0, 0), at(0, 0.004)]), 1);
+  assert.equal(count([at(0, 0), at(90, 0.02)]), 1);
+  assert.equal(count([at(0, 0), at(0, 0.02, 900)]), 1);
+  assert.equal(count([at(0, 0, 900)]), 1);
+  // A distance to the north has no effect on the distance to the side, also far from the equator.
+  const far = { ...at(0, -113), latitude: 53 };
+  assert.equal(count([far, { ...far, latitude: 53.03 }]), 1);
+  assert.equal(count([far, { ...far, latitude: 53.03, longitude: -112.97 }]), 2);
+  // Runways without a position count as one more runway.
+  const withoutPosition = { ...at(0, 10), latitude: null, longitude: null };
+  assert.equal(count([at(0, 10), withoutPosition, withoutPosition]), 2);
+  assert.equal(count([at(0, 10), { ...at(0, 10.02), length: null }]), 1);
   // The limits select the runways.
-  assert.equal(countRunways([runway(0, 0), runway(0, 400)], { ...limits, distance: 300 }), 2);
+  assert.equal(countRunways([at(0, 0), at(0, 0.004)], { ...limits, distance: 300 }), 2);
 });

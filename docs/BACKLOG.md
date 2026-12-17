@@ -11,7 +11,6 @@
 7. Can the project continue without MapLibre? The map test is complete. The globe of the project showed 60 pictures in one second with 5,000 routes, on the telephone of the owner and on a computer. A map library is thus not necessary.
 8. Must the airport table also contain the city? The names of many airports are too long for a list. A city, for example "Lisbon", is short.
 9. Must the form also have a question about the flights that do not use a hub? The movements do not include these flights. Thus, the calculated number of flights for each aircraft can be too small.
-
 10. Are the limits of the hubs correct? `node tools/grading-airports.ts` shows the hubs with an estimate. No source gives the number of stands of `HRB`. The other hubs in this list have sufficient stands, and their limit is an estimate from the runways. For `CCS`, we found only the passengers in 2022, and no second source gives the same number. Thus, the number is not in the register.
 
 ## 2. Tests before the first record of a staff member
@@ -42,5 +41,5 @@ The sequence is:
 
 These functions come from the owner, on 2026-12-16. Make a design and get the approval of the owner before you write code.
 
-1. **More data about an airport:** If a person selects an airport on the map, the page shows its runways. Each runway has its name, its length, its width, and its surface. OurAirports gives this data for almost all airports. If a source gives the terminals and the gates, the page also shows them. All lengths are in meters.
-2. **Claims:** An airline can claim a terminal, a concourse, or a group of gates at an airport where claims are important. The staff change the claims in the dashboard. This is not necessary at this time, but function 1 must make it possible. Thus, each terminal and each concourse has an identifier, and a claim can refer to it.
+1. **Claims:** An airline can claim a terminal, a concourse, or a group of gates at an airport where claims are important. The staff change the claims in the dashboard. This is not necessary at this time. A claim can refer to the identifiers in `world/terminals.json`. `YYZ` and `YYC` have gates with more than one number. The dashboard has no server. Thus, the design must also tell how a claim gets into the register.
+2. **More gates:** The register has the terminals of 16 airports, and the gates of 15 of them. No source gives the gates of `SHE`. The other airports show "Not given".

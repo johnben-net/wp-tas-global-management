@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "rows": [
     {
       "id": "airlines",
@@ -7,6 +7,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "shortLines": "tablet",
+      "isCompact": false,
       "hasSteps": true,
       "function": null,
       "emptyId": "emptyRegister",
@@ -100,6 +101,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "shortLines": "tablet",
+      "isCompact": false,
       "hasSteps": true,
       "function": null,
       "emptyId": "emptyRegister",
@@ -185,6 +187,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "shortLines": "tablet",
+      "isCompact": false,
       "hasSteps": true,
       "function": null,
       "emptyId": "emptyRegister",
@@ -254,6 +257,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "shortLines": "tablet",
+      "isCompact": false,
       "hasSteps": true,
       "function": null,
       "emptyId": "emptyRegister",
@@ -307,6 +311,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "shortLines": "tablet",
+      "isCompact": false,
       "hasSteps": true,
       "function": null,
       "emptyId": "noPlayersInRegister",
@@ -376,6 +381,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "shortLines": "tablet",
+      "isCompact": false,
       "hasSteps": true,
       "function": null,
       "emptyId": "noDecisions",
@@ -429,6 +435,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "shortLines": "tablet",
+      "isCompact": false,
       "hasSteps": true,
       "function": "caution",
       "emptyId": "noCorrections",
@@ -490,6 +497,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "shortLines": "tablet",
+      "isCompact": false,
       "hasSteps": true,
       "function": "problem",
       "emptyId": "noProblems",
@@ -519,6 +527,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "shortLines": "telephone",
+      "isCompact": false,
       "hasSteps": false,
       "function": null,
       "emptyId": "unrated",
@@ -556,6 +565,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "shortLines": "telephone",
+      "isCompact": false,
       "hasSteps": false,
       "function": null,
       "emptyId": "notGiven",
@@ -601,6 +611,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "shortLines": "telephone",
+      "isCompact": false,
       "hasSteps": false,
       "function": null,
       "emptyId": "notGiven",
@@ -646,6 +657,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "shortLines": "telephone",
+      "isCompact": false,
       "hasSteps": false,
       "function": null,
       "emptyId": null,
@@ -683,6 +695,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "shortLines": "always",
+      "isCompact": false,
       "hasSteps": false,
       "function": null,
       "emptyId": "emptyRegister",
@@ -728,6 +741,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "shortLines": "always",
+      "isCompact": false,
       "hasSteps": false,
       "function": null,
       "emptyId": "notGiven",
@@ -765,6 +779,7 @@
       "startDate": "2026-12-16",
       "endDate": null,
       "shortLines": "always",
+      "isCompact": false,
       "hasSteps": false,
       "function": null,
       "emptyId": "notGiven",
@@ -800,6 +815,74 @@
           "width": "number",
           "position": "part",
           "labelOn": "all",
+          "isLessImportant": false
+        }
+      ]
+    },
+    {
+      "id": "runways",
+      "label": "The runways of the selected airport on the world map",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "always",
+      "isCompact": true,
+      "hasSteps": false,
+      "function": null,
+      "emptyId": "notGiven",
+      "notFoundId": null,
+      "columns": [
+        {
+          "id": "runway",
+          "labelId": "runway",
+          "width": "code",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "dimensions",
+          "labelId": "lengthAndWidth",
+          "width": "rest",
+          "position": "end",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "surface",
+          "labelId": "surface",
+          "width": "text",
+          "position": "end",
+          "labelOn": "wide",
+          "isLessImportant": false
+        }
+      ]
+    },
+    {
+      "id": "terminals",
+      "label": "The terminals of the selected airport on the world map",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "shortLines": "always",
+      "isCompact": true,
+      "hasSteps": false,
+      "function": null,
+      "emptyId": "notGiven",
+      "notFoundId": null,
+      "columns": [
+        {
+          "id": "terminal",
+          "labelId": "terminal",
+          "width": "rest",
+          "position": "main",
+          "labelOn": "wide",
+          "isLessImportant": false
+        },
+        {
+          "id": "gates",
+          "labelId": "gates",
+          "width": "rest",
+          "position": "end",
+          "labelOn": "wide",
           "isLessImportant": false
         }
       ]

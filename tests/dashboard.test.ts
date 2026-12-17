@@ -7,7 +7,7 @@ import { createServer } from 'vite';
 import { openRegister } from '../src/model/results.ts';
 import type { Files } from '../src/model/types.ts';
 import { readFiles } from '../tools/read-files.ts';
-import { add, addRow, type Data, edit, rowIn } from './sample.ts';
+import { add, addRow, type Data, edit, rowIn, terminal } from './sample.ts';
 import { SAMPLE_DATE, sampleWorld } from './sample-world.ts';
 
 // Node.js cannot read a view or a style. Thus, Vite changes them first.
@@ -18,6 +18,7 @@ const { makeDashboard } = await vite.ssrLoadModule('/src/view/dashboard.ts');
 const { readTrail } = await vite.ssrLoadModule('/src/view/trail.ts');
 
 const SAMPLE = sampleWorld();
+const ONE_GATE = { first: 'A12', last: 'A12' };
 const rowsOf = (files: Files, path: string): Data[] => JSON.parse(files.get(path) ?? '').rows;
 
 const START = { isSample: true, readLand: () => Promise.reject(new Error('There is no land.')) };
@@ -57,6 +58,31 @@ test('all pages open with the sample world', () => {
   const text = showAll(SAMPLE);
   const labels = ['outOfDate', 'unrated'].map((id) => labelIn(SAMPLE, id));
   for (const words of ['Lusovia', 'B4', '+30%', ...labels]) assert.ok(text.includes(words), words);
+});
+
+test('the map shows the runways, the terminals, and the gates of the selected airport', () => {
+  const terminals = [
+    { id: 'main', label: 'Main hall', numberOfGates: 12 },
+    { id: 'closed', label: 'Closed hall' },
+    { id: 'pier', label: 'Long pier', gates: [{ first: 'A6', last: 'A10' }, ONE_GATE] },
+  ];
+  const ofAirport = { airportId: 'LIS', sourceId: 'ourAirports' };
+  const files = edit(SAMPLE, 'world/terminals.json', (table) =>
+    table.rows.push(...terminals.map((row) => terminal(row.id, { ...row, ...ofAirport }))),
+  );
+  const text = textOf(htmlOf(files, '#/map/LIS')).replace(/\s+/g, ' ');
+  const words = [
+    'runwayName end=20 start=02',
+    'width=45',
+    'Asphalt terminalsWithGates',
+    'Main hall gates numberOfGates number=12',
+    'Closed hall gates notGiven',
+    'Long pier gates gateGroup first=A6 last=A10, A12',
+    'number=12 Sources World map',
+  ];
+  for (const part of words) assert.ok(text.includes(part), `${part}: ${text}`);
+  const withoutTerminals = textOf(htmlOf(SAMPLE, '#/map/LIS')).replace(/\s+/g, ' ');
+  assert.match(withoutTerminals, /terminalsWithGates notGiven/);
 });
 
 test('the links open a page for each airline', () => {

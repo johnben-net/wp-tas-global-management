@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "asphalt",
+      "label": "Asphalt",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sourceNames": [
+        "ASP",
+        "ASPH",
+        "ASPHALT",
+        "ASPHALT CONCRETE",
+        "ASPH-F",
+        "ASPH-G",
+        "ASPH 71/F/C/X/T",
+        "BIT",
+        "BITUM"
+      ]
+    },
+    {
+      "id": "concrete",
+      "label": "Concrete",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sourceNames": [
+        "CON",
+        "CONC",
+        "CONCRETE",
+        "CONC-E",
+        "CONC-F",
+        "CONC-G",
+        "CONCRETE-GROOVED",
+        "CONCRETE/GROOVED",
+        "CEM",
+        "CEMENT"
+      ]
+    },
+    {
+      "id": "composite",
+      "label": "Composite",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sourceNames": [
+        "ASP/CON",
+        "ASP/CONC",
+        "ASPH-CONC",
+        "ASPHALT/CONCRETE",
+        "CON/ASP",
+        "CONC-ASPH",
+        "CONC/ASPH",
+        "CONCRETE/ASPHALT",
+        "COM",
+        "COMPOSITE",
+        "COP",
+        "PEM"
+      ]
+    },
+    {
+      "id": "macadam",
+      "label": "Macadam",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sourceNames": ["MAC", "MACADAM"]
+    },
+    {
+      "id": "paved",
+      "label": "Paved",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sourceNames": ["HARD", "PAVED", "PER"]
+    },
+    {
+      "id": "gravel",
+      "label": "Gravel",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sourceNames": [
+        "CRUSHED ROCK",
+        "GRADED HARDCORE",
+        "GRAVEL",
+        "GRAVEL-G",
+        "GRAVEL-P",
+        "GRVL",
+        "GRVL-DIRT-F",
+        "GRVL-DIRT-G",
+        "GRVL-G",
+        "GVL",
+        "SAND/GRAVEL",
+        "TREATED GRAVEL"
+      ]
+    },
+    {
+      "id": "earth",
+      "label": "Earth",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sourceNames": ["DIRT", "GRE", "UNPAVED"]
+    },
+    {
+      "id": "clay",
+      "label": "Clay",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sourceNames": ["CLA"]
+    },
+    {
+      "id": "laterite",
+      "label": "Laterite",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sourceNames": ["LAT"]
+    },
+    {
+      "id": "sand",
+      "label": "Sand",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sourceNames": ["SAN", "SAND"]
+    },
+    {
+      "id": "grass",
+      "label": "Grass",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sourceNames": ["GRASS", "GRASSED BLACK CLAY", "GRS", "GRS EMERGENCY STRIP", "TURF", "TURF-F"]
+    },
+    {
+      "id": "water",
+      "label": "Water",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "sourceNames": ["WATER", "WATER-E"]
+    }
+  ]
+}

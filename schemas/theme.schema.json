@@ -120,6 +120,9 @@
             "menu",
             "side",
             "map",
+            "drawing",
+            "drawingLine",
+            "drawingName",
             "largestSymbol",
             "landDot",
             "landSpace"
@@ -507,6 +510,20 @@
             },
             "map": {
               "description": "The smallest height of a globe",
+              "$ref": "#/$defs/number"
+            },
+            "drawing": {
+              "description": "The largest height of a drawing, for example of the runways. It does not include the names.",
+              "$ref": "#/$defs/number",
+              "exclusiveMinimum": 0
+            },
+            "drawingLine": {
+              "description": "The width of a line in a drawing",
+              "$ref": "#/$defs/number",
+              "exclusiveMinimum": 0
+            },
+            "drawingName": {
+              "description": "The space at the left and at the right of a drawing. The names of the ends are there.",
               "$ref": "#/$defs/number"
             },
             "largestSymbol": {

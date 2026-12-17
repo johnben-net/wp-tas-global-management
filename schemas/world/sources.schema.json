@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "/world/sources",
   "description": "One source of the data about the real world",
-  "tableVersion": 1,
+  "tableVersion": 2,
   "$ref": "/common#/$defs/row",
   "type": "object",
   "properties": {
@@ -16,9 +16,20 @@
     },
     "credit": {
       "$ref": "/common#/$defs/text",
-      "description": "The text that the dashboard must show. The source gives the conditions."
+      "description": "The text that the source makes necessary. `README.md` shows it."
+    },
+    "shortCredit": {
+      "anyOf": [
+        {
+          "$ref": "/common#/$defs/text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The text that the dashboard must show near the data. Empty if the link to all credits is sufficient."
     }
   },
-  "required": ["url", "contents", "credit"],
+  "required": ["url", "contents", "credit", "shortCredit"],
   "unevaluatedProperties": false
 }

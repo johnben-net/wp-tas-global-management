@@ -42,6 +42,7 @@ The documents, the data, the code, and the dashboard use these names.
 | Movement | One take-off or one landing |
 | Capacity | The largest number of movements that an airport can have in one day |
 | Stand | A position where an aircraft of an airline can park, at the terminal or remote from it |
+| Gate | A door of a terminal where the passengers go to their aircraft. One gate can have 2 numbers, and a remote stand has no gate. Thus, the number of gates is not the number of stands. |
 | Fair share | The largest number of movements for each airline at an airport that is too full |
 | Audit | The record when Claude or the staff examine one questionable route |
 | World rule | A rule of a country or an airport in the role-play |
@@ -59,8 +60,8 @@ The name of the repository is `wp-tas-global-management`.
 | Folder | Contents | Changed by |
 |---|---|---|
 | `records/` | Players, airlines, submissions, evaluations, audits, and alliances | Staff members |
-| `tables/` | The mechanics: form, airline types, areas, letters, statuses, tiers, privileges, limits, levels, pages, panels, lists, facts, layers, labels, causes, and staff | Owner |
-| `world/` | Countries, airports, published capacities, stands, passengers, aircraft types, and world rules | Owner |
+| `tables/` | The mechanics: form, airline types, areas, letters, statuses, tiers, privileges, limits, levels, pages, panels, lists, facts, layers, labels, links, causes, and staff | Owner |
+| `world/` | Countries, airports, runways, surfaces, terminals, gates, published capacities, stands, passengers, aircraft types, and world rules | Owner |
 | `maps/` | The land areas and the borders that a globe shows | Owner |
 | `schemas/` | One schema for each record type, for each table, for the themes, and for the maps | Owner |
 | `themes/` | One folder for each theme, and the file that selects one of them | Owner |
@@ -205,11 +206,12 @@ Each limit has a unit, and the schema gives the smallest and the largest value f
 
 If you change a limit or a tier, also write the date of the change in the `startDate` of `correctionMonths`. Then, each player gets the full correction time.
 
-### 4.8 Staff, labels, and causes
+### 4.8 Staff, labels, links, and causes
 
 - **Staff:** one row for each staff member, with the GitHub account and the Discord user ID. The label is the Discord name. If a player has the same Discord user ID, the staff member is that player.
-- **Labels:** all the text of the dashboard, the data report, the form, and the tools that is not in a different table. The label `language` gives the format of numbers and the names of the months. The labels `list`, `codePair`, and `itemMessage` give the punctuation between 2 texts.
+- **Labels:** all the text of the dashboard, the data report, the form, and the tools that is not in a different table. The label `language` gives the format of numbers and the names of the months. The labels `list`, `codePair`, `itemMessage`, and `betweenLinks` give the punctuation between 2 texts.
 - **Format of a date:** the label `dateFormat` can contain `{day}`, `{dayWithZero}`, `{month}`, `{fullMonth}`, `{monthNumber}`, `{monthNumberWithZero}`, `{year}`, and `{shortYear}`. For example, `{day} {month} {year}` gives "10 Mar 2027".
+- **Links:** one row for each address that is not in the dashboard, for example the address of the credits.
 - **Causes:** one row for each cause in the staff list. The property `decisionId` selects the label of the decision. If a row gets an end date, the staff list does not show this cause after that date.
 
 ### 4.9 Levels of the congestion
@@ -259,6 +261,7 @@ Each row of `lists` has these properties:
 |---|---|
 | `columns` | The columns in their sequence. The owner can add, move, or remove a column. |
 | `shortLines` | The screens that show each item as some short lines, not as a line with columns |
+| `isCompact` | If Yes, the short lines have only a small space and no line between the items |
 | `hasSteps` | If Yes, the list first shows only the number of items in the limit `listRows` |
 | `function` | The name of a function from section 8.1 for all text in the list. It can be empty. |
 | `emptyId` | The label of the text if the list has no items |
@@ -365,9 +368,13 @@ The record has the identifier, the name, the start date, and the player who star
 
 | Table | Fields | Source |
 |---|---|---|
-| Sources | Name, address, contents, and `credit` | The owner |
+| Sources | Name, address, contents, `credit`, and `shortCredit` | The owner |
 | Countries | Code, name, departures in one year, and the year | World Bank, registered carrier departures |
-| Airports | Code, name, country, position, and size. The daily average of the movements and its date. The number of runways that can operate at the same time. | OurAirports for the position, the runways, and the size. Authorities and Wikipedia for the movements. |
+| Airports | Code, name, country, position, and size. The daily average of the movements and its date. | OurAirports for the position and the size. Authorities and Wikipedia for the movements. |
+| Runways | Airport, and each open runway with its names, length, width, surface, direction, and position | OurAirports |
+| Surfaces | Name of the surface, and the codes for it in the source | The owner |
+| Terminals | Airport, name, gates, and the date. One row for each terminal and for each part of a terminal, for example a concourse. | Wikipedia, airports, and press agencies |
+| Gates from a map | Terminal or part of a terminal, its gates, and the date | OpenStreetMap |
 | Capacities | Airport, the published movements, their period (one hour, one day, or one year), and the date | Authorities, coordinators, airports, and press agencies |
 | Stands | Airport, the number of counted stands, and the date | Coordinators, airports, press agencies, and Wikipedia |
 | Passengers | Airport, the passengers in one year, and the date. Only for an airport without real movements. | Wikipedia |
@@ -381,7 +388,7 @@ The record has the identifier, the name, the start date, and the player who star
 - Each value has the identifier of its source. A value without a source is not permitted.
 - The departures of all countries are from the same year.
 - The sources do not count the same movements. For example, some sources include private aircraft. The table of sources gives these differences.
-- The register uses only sources that let other persons show their data. The dashboard shows the text in `credit` for each source.
+- The register uses only sources that let other persons show their data. The file `README.md` shows the text in `credit` for each source, and the dashboard has a link to it. If a license makes a credit necessary near the data, `shortCredit` contains it, and the panel of each airport with this data shows it. After each change of a source, use `npm run readme`. A test compares the file with the table.
 
 The file `maps/land.json` contains the land areas and the borders of the globe. It comes from Natural Earth, which is in the public domain. It is not a table of the register, because no record uses it. To make the file again, use `tools/make-land.ts`. The file also contains its source and the numbers that select the points of each coast.
 
@@ -389,7 +396,22 @@ The text of a world rule must be clear without more data. For example, it gives 
 
 The register keeps the published movements and their period as the source gives them, and the model calculates the movements for one day. The label of each row gives the number in the source. `.claude/skills/examine-airport/SKILL.md` tells Claude how to find this data.
 
-The number of runways includes only runways that are open and not shorter than `runwayLength`. `tables/limits.json` gives the limits. Runways with different directions count as one runway, because the aircraft can get near each other. Parallel runways count as one runway if the distance between them is less than `runwayDistance`. To calculate the numbers again, use `tools/make-runways.ts`. It also writes the size of each airport.
+`tools/make-runways.ts` writes the runways and the size of each airport from the files of OurAirports. It changes the dimensions to meters. It does not use closed runways, helicopter areas, and lines with an error. The tool shows the open lines that it does not use.
+
+If the source has a new code for a surface, the tool also shows it. Then, add this code to the surface table. The tool writes all rows again. Thus, do not correct a row manually.
+
+The terminal table obeys these rules:
+
+- Each terminal and each part has an identifier that does not change. Thus, a different record can refer to it, for example a claim of an airline.
+- A part gives the identifier of its terminal. A part does not contain other parts.
+- `gates` contains groups of gates with subsequent numbers. `numberOfGates` is only for a number that the source gives. The register does not calculate it from the groups, because one gate can have 2 numbers.
+- Each gate of an airport is in the 2 tables only one time.
+- If the sources do not give the gates, the terminal has no gates. If no part of a terminal has gates, the dashboard shows "Not given" only for the terminal. If some parts have gates, it shows "Not given" for each of the other parts.
+- The dashboard shows the groups. If a terminal has no groups, it shows `numberOfGates`.
+
+The table `world/map-gates.json` is only for the gates from OpenStreetMap. The license ODbL 1.0 applies to OpenStreetMap, and also to the data that comes from it. Thus, this table has the same license, and the file `world/map-gates.json.license` tells it. Data from a different source must not be in this table. If a different source gives the gates of a terminal, use that source, and keep them in the terminal table.
+
+The register has the terminals of only some airports. `.claude/skills/examine-airport/SKILL.md` tells Claude how to find them.
 
 ## 6. Calculated values
 
@@ -407,7 +429,8 @@ The register does not keep these values. The model calculates them from the reco
 | Airline movements | The total of the daily movements at all hubs |
 | Airport movements | The total of the daily movements of all airlines that have a hub at the airport. The model adds the applicable submissions of these airlines. |
 | Airport share | The daily movements of the airline at the airport, divided by the airport movements |
-| Runway limit | The published capacity for one day. If there is none, the number of runways multiplied by `runwayMovements`. |
+| Runways at one time | The number of runways that can operate at the same time. Only runways that are not shorter than `runwayLength` count. Runways with different directions count as one runway, because the aircraft can get near each other. Parallel runways count as one runway if the distance between them is less than `runwayDistance`. An airport with only short runways has one. |
+| Runway limit | The published capacity for one day. If there is none, the runways at one time multiplied by `runwayMovements`. |
 | Stand limit | The number of stands multiplied by `standMovements`. If the stands are not counted, and there is no published capacity, the traffic gives an estimate of the stands. Divide it by `averageStandMovements`, and use a minimum of `smallestStands`. If the traffic is also missing, the size of the airport gives the number of stands. |
 | Traffic | The daily average of the real movements. If it is missing, divide the passengers in one year by `flightPassengers` and by the days in one year. |
 | Capacity | The smaller number of the runway limit and the stand limit. If the traffic is larger than the result, use the traffic. |
@@ -576,10 +599,10 @@ All persons can open the dashboard. It does not contain private data. Each page 
 
 | Page | Contents |
 |---|---|
-| World map | All hubs on a globe, and the list of the airlines that have these hubs. The area of a symbol shows the movements. Its shape and its color show the congestion. A person can select an airline or an airport. The key "Map settings" opens the filters and the items that the globe shows. If an airline gave a route list, the globe shows its routes. |
+| World map | All hubs on a globe, and the list of the airlines that have these hubs. The area of a symbol shows the movements. Its shape and its color show the congestion. A person can select an airline or an airport. The key "Map settings" opens the filters and the items that the globe shows. If an airline gave a route list, the globe shows its routes. The panel of an airport shows its traffic, its airlines, its runways with a drawing, its terminals, and its gates. |
 | Airlines | All airlines in the sequence of their places, with the letter, the country, the player, the tier, the fleet size, the hubs, and the date. A person can find airlines, and can select ACTIVE or INACTIVE. INACTIVE also shows the REMOVED airlines. |
 | Airline | The rating, the letter and the notes of each area, and all previous evaluations. The profile and its changes, the hubs, the fleet, and the other answers. A globe with the hubs and the routes. |
-| Airports | All airports with a hub, the movements, the daily average in the real world, the capacity, the congestion, and the share of each airline. Also the sources of the data. |
+| Airports | All airports with a hub, the movements, the daily average in the real world, the capacity, the congestion, and the share of each airline. |
 | Countries | The airlines of each country, their movements, and their share of the real world. Also the source of the data. |
 | Players | All players with the tier, the status and its start date, and the months in the role-play. Also their airlines, with the number and the maximum. The ACTIVE players are first, then the players with the highest tier. A person can find a player or an airline, and can select a tier or a status. |
 | Staff list | The items in section 6.4: first the decisions to make, then the problems that a player has time to correct. Each item has its cause, its dates, and the decision. A large screen also shows the days until the last date. Also the data report, which shows each problem in the data. |
@@ -588,6 +611,7 @@ All persons can open the dashboard. It does not contain private data. Each page 
 - The map settings contain filters for the country, the congestion, the rating, and the hubs with a minimum of `sharedAirlines` airlines. They can also show or remove the borders, the airport codes, and the routes.
 - A person turns the globe with a finger, a mouse, or the arrow keys. A wheel makes it larger or smaller if the page is not higher than the screen.
 - The address of the map can contain an airline, an airport, or a country. Thus, the lists of airports and countries open the map at the applicable item.
+- The north is at the top of the drawing of the runways. If the source does not give the position of each runway, there is no drawing. If there is no space for the name of a runway, the drawing does not show it. The list below the drawing always shows all the runways.
 - The address of the page "Players" can contain a player. Thus, the name of a player on the airline page and on the map opens the page "Players" with only this player.
 - The sequence of airlines does not use their dimensions. The page does not let a person put the airlines in the sequence of fleet size.
 - Each color has a label or a symbol with the same function.
@@ -611,7 +635,7 @@ A theme gives a value to each of these names:
 | Functions | Background, text, title, text that a person writes, item that a person can select, selected item, frame, line, focus, limit of a meter, correct, usual, caution, problem, and new |
 | Congestion | The color and the symbol for low, moderate, high, and not given |
 | Type | The font, the dimension, the weight, and the type of letters for the text, the labels, the titles, the values, and the rating |
-| Space and dimensions | The space between the parts, the columns of each panel width, the lines, the corners, the keys, the meters, the fields, the panels near the globe, and the columns of the tables |
+| Space and dimensions | The space between the parts, the columns of each panel width, the lines, the corners, the keys, the meters, the fields, the panels near the globe, the drawings, and the columns of the tables |
 | Lines | The type of line for a frame and for the rows of a table, and the corners of the lines on a globe |
 | Dimensions of a globe | The smallest height, the largest symbol, and the dots of the land areas |
 | Operation of a globe | The limits of its zoom, its movement, and the effect of a key or a wheel. Also the grid, the points of the coasts, and the smallest land area. |

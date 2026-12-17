@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/tables/links",
+  "description": "One address that is not in the dashboard. The label is the text of the link.",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string",
+      "pattern": "^https://"
+    }
+  },
+  "required": ["url"],
+  "unevaluatedProperties": false
+}

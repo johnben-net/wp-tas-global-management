@@ -85,7 +85,7 @@ test('the profile of an airline', () => {
       id: 'UBN',
       movements: 60,
       dailyMovements: 40,
-      runways: 1,
+      runwaysAtOneTime: 1,
       stands: null,
       dailyCapacity: 60,
       basis: 'publishedCapacity',
@@ -121,12 +121,12 @@ test('an airline that is INACTIVE is not in the shares', () => {
 test('a missing value or 0 gives no result', () => {
   const world = fourAirlines();
   const withoutPublished = edit(world.all(), 'world/capacities.json', (t) => (t.rows = []));
-  const withoutData = edit(withoutPublished, 'world/airports.json', ({ rows }) => {
+  const withoutRunways = edit(withoutPublished, 'world/runways.json', (t) => (t.rows = []));
+  const withoutData = edit(withoutRunways, 'world/airports.json', ({ rows }) => {
     for (const row of rows) {
       row.dailyMovements = null;
       row.movementsDate = null;
       row.movementsSourceId = null;
-      row.runways = null;
     }
   });
   const { profile } = airline(results(world.with(withoutData)), 'altai');
@@ -216,7 +216,6 @@ test('the changes from the previous submission', () => {
     dailyMovements: null,
     movementsDate: null,
     movementsSourceId: null,
-    runways: null,
     isLarge: false,
     sourceId: 'sample',
   });

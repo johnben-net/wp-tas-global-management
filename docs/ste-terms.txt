@@ -564,3 +564,17 @@ claim
 claims
 user ID
 Discord user ID
+gate
+door
+pier
+piers
+jetty
+helicopter
+OpenStreetMap
+ODbL
+credit
+credits
+building
+website
+English
+hyphen

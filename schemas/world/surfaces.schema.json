@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/world/surfaces",
+  "description": "One surface of a runway. The dashboard shows its label.",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "sourceNames": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[^a-z]+$"
+      },
+      "description": "The names of this surface in the source, without small letters. The tool that reads the runways uses them."
+    }
+  },
+  "required": ["sourceNames"],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "/world/map-gates",
+  "description": "The gates of one terminal, or of one part of a terminal, from OpenStreetMap. The license ODbL 1.0 applies to this table. Thus, do not put data from a different source in it.",
+  "tableVersion": 1,
+  "$ref": "/common#/$defs/row",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "refersTo": "terminals"
+    },
+    "gates": {
+      "$ref": "/common#/$defs/gates",
+      "minItems": 1
+    },
+    "date": {
+      "$ref": "/common#/$defs/date",
+      "description": "The date of the source"
+    },
+    "sourceId": {
+      "type": "string",
+      "refersTo": "sources"
+    }
+  },
+  "required": ["gates", "date", "sourceId"],
+  "unevaluatedProperties": false
+}

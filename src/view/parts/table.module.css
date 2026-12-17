@@ -123,6 +123,9 @@
     flex: 1;
     padding-inline-end: var(--space-medium);
   }
+  & .end + .end {
+    padding-inline-start: var(--space-medium);
+  }
   & .part {
     order: 1;
     padding-top: var(--space-tiny);
@@ -138,6 +141,22 @@
   }
   & .label {
     display: inline;
+  }
+  &.compact tbody tr {
+    padding-block: 0 var(--space-tiny);
+    border-bottom: 0;
+  }
+  &.compact .main {
+    flex: none;
+    max-width: 100%;
+  }
+  /* A long value stays at its side. If the space is less than this column, it starts a new line. */
+  &.compact .main + .end {
+    flex: 1 1 var(--column-date);
+    text-align: end;
+  }
+  &.compact .end + .end {
+    margin-inline-start: auto;
   }
   &.withStart tbody tr {
     padding-inline-start: var(--column-symbol);

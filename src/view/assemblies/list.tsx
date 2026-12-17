@@ -34,6 +34,7 @@ export function List<Item extends { readonly id: string }>(props: ListProps<Item
       })}
       items={items}
       shortLines={list.shortLines}
+      isCompact={list.isCompact}
       as={list.function}
       addressOf={addressOf}
       steps={

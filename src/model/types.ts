@@ -121,11 +121,14 @@ export type ListId =
   | 'evaluations'
   | 'mapAirlines'
   | 'hubsOnMap'
-  | 'airlinesAtAirport';
+  | 'airlinesAtAirport'
+  | 'runways'
+  | 'terminals';
 
 export interface ListRow extends Row {
   readonly id: ListId;
   readonly shortLines: 'always' | 'tablet' | 'telephone';
+  readonly isCompact: boolean;
   readonly hasSteps: boolean;
   readonly function: FunctionName | null;
   readonly emptyId: string | null;
@@ -164,11 +167,43 @@ export interface AirportRow extends Row {
   readonly longitude: number;
   /** The daily average of the real movements. */
   readonly dailyMovements: number | null;
-  /** The runways that can operate at the same time. */
-  readonly runways: number | null;
   readonly isLarge: boolean;
   readonly sourceId: string;
   readonly movementsSourceId: string | null;
+}
+
+/** The name of a surface, and its names in the source of the runways. */
+export interface SurfaceRow extends Row {
+  readonly sourceNames: readonly string[];
+}
+
+/** One runway. The schema gives the units. */
+export interface Runway {
+  /** The names at the 2 ends */
+  readonly start: string;
+  readonly end: string;
+  readonly length: number | null;
+  readonly width: number | null;
+  readonly surfaceId: string | null;
+  readonly direction: number;
+  /** The position of the middle of the runway */
+  readonly latitude: number | null;
+  readonly longitude: number | null;
+}
+
+/** The addresses that the code uses. The table gives them. */
+export type LinkId = 'credits';
+
+/** An address that is not in the dashboard. */
+export interface LinkRow extends Row {
+  readonly id: LinkId;
+  readonly url: string;
+}
+
+/** The open runways of one airport. The identifier is the one of the airport. */
+export interface RunwayRow extends Row {
+  readonly runways: readonly Runway[];
+  readonly sourceId: string;
 }
 
 /** The identifier is the one of the airport. Thus, an airport has only one published capacity. */
@@ -185,6 +220,27 @@ export interface StandRow extends Row {
   readonly sourceId: string;
 }
 
+/** Some gates with subsequent numbers. If there is only one gate, the 2 names are the same. */
+export interface GateGroup {
+  readonly first: string;
+  readonly last: string;
+}
+
+/** The gates of a terminal in the table of OpenStreetMap. The identifier is the one of the terminal. */
+export interface GatesRow extends Row {
+  readonly gates: readonly GateGroup[];
+  readonly sourceId: string;
+}
+
+/** A terminal of an airport, or a part of a terminal. A record can refer to its identifier. */
+export interface TerminalRow extends GatesRow {
+  readonly airportId: string;
+  /** The terminal that contains this part. Empty for a terminal. */
+  readonly terminalId: string | null;
+  /** The number in the source. One gate can have 2 numbers. Thus, the groups do not give this number. */
+  readonly numberOfGates: number | null;
+}
+
 /** The passengers of one airport in one year, if no source gives its real movements. */
 export interface PassengerRow extends Row {
   readonly passengers: number;
@@ -195,6 +251,8 @@ export interface SourceRow extends Row {
   readonly url: string;
   /** The text that the dashboard must show with the data. */
   readonly credit: string;
+  /** The credit that the dashboard must show near the data. Empty if the link to all credits is sufficient. */
+  readonly shortCredit: string | null;
 }
 
 export interface StaffRow extends Row {
@@ -290,6 +348,7 @@ export interface TableKinds {
   readonly pages: PageRow;
   readonly labels: Row;
   readonly causes: CauseRow;
+  readonly links: LinkRow;
   readonly layers: LayerRow;
   readonly panels: PanelRow;
   readonly lists: ListRow;
@@ -300,6 +359,10 @@ export interface TableKinds {
 export interface WorldKinds {
   readonly countries: CountryRow;
   readonly airports: AirportRow;
+  readonly surfaces: SurfaceRow;
+  readonly runways: RunwayRow;
+  readonly terminals: TerminalRow;
+  readonly 'map-gates': GatesRow;
   readonly capacities: CapacityRow;
   readonly stands: StandRow;
   readonly passengers: PassengerRow;

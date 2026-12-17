@@ -132,8 +132,8 @@
           "labelId": "stands"
         },
         {
-          "id": "runways",
-          "labelId": "runways"
+          "id": "runwaysAtOneTime",
+          "labelId": "runwaysAtOneTime"
         },
         {
           "id": "fairShare",
