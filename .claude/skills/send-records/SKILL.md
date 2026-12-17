@@ -66,7 +66,7 @@ All persons can read the text in the records. Use these rules for each cause and
 5. If you cannot correct a problem in the record, tell the staff member. Do not change a schema, a table, or a check.
 6. If a check shows the same problem without your records, stop. GitHub will not accept the records. Tell the staff member to speak to the owner.
 
-Continue only after the result of the last command is "0 problems".
+Continue only if the last command shows no problem. If there are no problems, it does not show a text.
 
 ## 5. Send the records
 

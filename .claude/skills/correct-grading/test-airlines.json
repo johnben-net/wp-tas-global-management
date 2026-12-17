@@ -508,6 +508,48 @@
       "areas": {
         "fleet": "letterB"
       }
+    },
+    {
+      "id": "japan-best-year",
+      "cause": "The airline has more flights than the real airline in 2025, but not more than in its best year.",
+      "country": "JP",
+      "airlineType": "fsc",
+      "fleet": {
+        "B738": 70,
+        "A21N": 40,
+        "B788": 30,
+        "B789": 20
+      },
+      "hubs": {
+        "HND": 460,
+        "CTS": 130
+      },
+      "totalRoutes": 140,
+      "facts": [
+        "The real airline with the most equivalent fleet did 3.2 flights with each aircraft in one day in 2025. In 2018, it did 3.8, and in 2021, it did 1.6."
+      ],
+      "areas": {}
+    },
+    {
+      "id": "thailand-aircraft-without-work",
+      "cause": "The lowest number in a usual year is 3.0, and the airline has 2.0. Thus, 33% of the aircraft have no work.",
+      "country": "TH",
+      "airlineType": "fsc",
+      "fleet": {
+        "A320": 20,
+        "A359": 12,
+        "B789": 8
+      },
+      "hubs": {
+        "BKK": 80
+      },
+      "totalRoutes": 38,
+      "facts": [
+        "The real airline with the most equivalent fleet did 3.0 flights with each aircraft in one day in 2019, and 3.2 in 2025. In 2021, it did 1.3."
+      ],
+      "areas": {
+        "scale": "letterC"
+      }
     }
   ]
 }

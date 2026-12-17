@@ -14,6 +14,10 @@
 
 An equivalent fleet has the same airline type, approximately the same fleet size, and approximately the same share of large aircraft. If no airline agrees with all of these, the share of large aircraft is the most important. An aircraft on short routes does many flights in one day. An aircraft on long routes does 1 or 2.
 
+Use the full years of the last 10 years, because the question is if the aircraft can do this. Do not use 2020 to 2023 for question 2, because the airlines had too many aircraft in these years.
+
+Divide the flights of one year by the average number of aircraft in that year.
+
 ## Letter
 
 For question 1, use the highest number of flights of that real airline:
