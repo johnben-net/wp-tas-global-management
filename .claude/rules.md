@@ -143,7 +143,7 @@ These rules keep the previous records correct:
 - **Missing data stays missing.** Do not write 0 or an estimate.
 - **The staff select a status.** The code does not select it. Each status has a date and the name of the staff member.
 - **The status of a player is in one location.** The register calculates its effect on the airlines of that player.
-- **Personal data:** Keep only the Discord name of a player. Do not keep the real name, other data about the person, or a private message.
+- **Personal data:** Keep only the Discord name and the Discord user ID of a player. Do not keep the real name, other data about the person, or a private message.
 - **No passwords or access keys.** All persons can read the repository and all its previous versions.
 
 ## 6. Structure of the code
@@ -249,7 +249,7 @@ Each map and each chart has a table with the same data, because a screen reader 
 - **Show the source of each item.** If you did not find a source, tell the staff member.
 - **Write only the standard record.** If a check shows an error, correct the record. Do not change the schema to agree with the record.
 - **Write only the records that the procedure gives.** Do not change code, tables, or other airlines during an evaluation.
-- **A staff member accepts the evaluation first.** Then, write it in the repository. A staff member must not accept a record about their airlines, their status, or their tier.
+- **A staff member accepts the evaluation first.** Then, write it in the repository. The owner can accept all records, also records about their airlines, their status, and their tier. A different staff member must not accept a record about their items.
 
 ## 8. Language
 

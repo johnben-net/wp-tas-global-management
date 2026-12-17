@@ -13,6 +13,17 @@
       "example": ["example_player"]
     },
     {
+      "id": "discordUserId",
+      "label": "Discord user ID",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "type": "discordUserId",
+      "use": "playerUserId",
+      "necessary": true,
+      "help": "17 to 20 digits. Set Developer Mode to ON in Discord, then select your name and Copy User ID",
+      "example": ["123456789012345678"]
+    },
+    {
       "id": "airlineName",
       "label": "Airline name",
       "startDate": "2026-12-15",

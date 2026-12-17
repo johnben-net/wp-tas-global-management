@@ -15,6 +15,7 @@ The grading has these units. Change only the applicable one:
 | The questions and the conditions of one area | Its file in `.claude/skills/examine-airline/areas/` |
 | The number of areas that give a letter to the airline | `areasForAirline` in `tables/letters.json` |
 | The limit of one airport, or the estimates of these limits | `.claude/skills/examine-airport/SKILL.md` gives the procedure |
+| The flights between the hubs of an airline | `hubRouteFlights` in `tables/limits.json`. Section 6 of this file gives its data. |
 | A different limit | `tables/limits.json` |
 | An airline of the test | `.claude/skills/correct-grading/test-airlines.json` |
 
@@ -62,3 +63,21 @@ The facts in the test airlines are only for the test. Do not use them as a sourc
 1. Write the decision of the owner in `docs/DECISIONS.md`.
 2. If the function of a letter changed, each airline gets a new evaluation from its last submission. Show the owner the list of these airlines.
 3. Do `npm run check`. Then, the owner must tell you if you can send the change.
+
+## 6. Data for `hubRouteFlights`
+
+The value is 2.25. It comes from all the flights of 7 airlines in the US in 2025-07. The airlines have the codes `AA`, `DL`, `UA`, `WN`, `AS`, `B6`, and `HA`. The source is the government table `On_Time_Marketing_Carrier_On_Time_Performance` at `https://transtats.bts.gov`.
+
+| Test | Result |
+|---|---|
+| The flights with this value, compared with the flights in the source | The average error is 4% |
+| The movements without a correction, compared with the flights in the source | The average error is 18% |
+| The value for one airline, for its 9 largest airports | Between 1.4 and 2.4. For `HA`, it is smaller, because most of its flights are between its hubs. |
+| The value for a different airline, `AC`, at 7 airports in 2025-06 | Approximately 3.3. The value does not use this airline. |
+
+To calculate the value again, do these steps:
+
+1. For each airline, count the flights between each pair of airports. The 2 directions are one route.
+2. Use the 2 largest airports of the airline as its hubs. Then, use the 3 largest airports, and continue until 10.
+3. For each of these groups, calculate the movements and the number of flights that use a hub.
+4. Find the value that gives the smallest average error between this number and the estimate.

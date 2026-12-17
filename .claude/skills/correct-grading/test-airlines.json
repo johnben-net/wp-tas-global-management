@@ -68,7 +68,7 @@
     },
     {
       "id": "romania-many-flights",
-      "cause": "9 flights for each aircraft are more than a real airline does.",
+      "cause": "8.4 flights for each aircraft are more than a real airline does.",
       "country": "RO",
       "airlineType": "lcc",
       "fleet": {
@@ -85,6 +85,29 @@
       "areas": {
         "scale": "letterC"
       }
+    },
+    {
+      "id": "brazil-flights-between-hubs",
+      "cause": "The flights between 6 hubs are in the movements 2 times. Without them, 4.1 flights for each aircraft are realistic.",
+      "country": "BR",
+      "airlineType": "fsc",
+      "fleet": {
+        "A320": 80,
+        "A20N": 64
+      },
+      "hubs": {
+        "GRU": 260,
+        "BSB": 120,
+        "GIG": 110,
+        "CNF": 110,
+        "SSA": 60,
+        "POA": 60
+      },
+      "totalRoutes": 150,
+      "facts": [
+        "Real airlines with this airline type and this fleet do a minimum of 3.6 and a maximum of 4.5 flights with each aircraft in one day."
+      ],
+      "areas": {}
     },
     {
       "id": "italy-aircraft-without-work",
@@ -332,8 +355,8 @@
         "A320": 8
       },
       "hubs": {
-        "ATH": 40,
-        "KLX": 24
+        "ATH": 44,
+        "KLX": 26
       },
       "totalRoutes": 25,
       "facts": [
@@ -346,7 +369,7 @@
     },
     {
       "id": "romania-too-many-flights",
-      "cause": "15 flights for each aircraft are not possible.",
+      "cause": "14 flights for each aircraft are not possible.",
       "country": "RO",
       "airlineType": "lcc",
       "fleet": {

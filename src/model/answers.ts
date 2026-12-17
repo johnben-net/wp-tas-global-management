@@ -9,6 +9,7 @@ type Reader = (register: Register, answer: never, textOf: NumberText) => readonl
 
 const READERS = {
   text: (_, text: string) => [text],
+  discordUserId: (_, id: string) => [id],
   number: (_, number: number, textOf) => [textOf(number)],
   iataCode: (_, code: string) => [code],
   icaoCode: (_, code: string) => [code],

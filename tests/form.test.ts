@@ -30,15 +30,16 @@ test('the empty form has one line for each question that applies', () => {
   assert.equal(status, 0);
   const [title, , ...lines] = emptyForm;
   assert.equal(title, 'formTitle');
-  assert.equal(lines.length, 11);
+  assert.equal(lines.length, 12);
   assert.equal(lines[0], 'formQuestion question=Discord name');
-  assert.equal(lines[1], 'formQuestion question=Airline name');
+  assert.match(lines[1] ?? '', /^formQuestion question=Discord user ID formNote/);
+  assert.equal(lines[2], 'formQuestion question=Airline name');
   assert.equal(
-    lines[4],
+    lines[5],
     'formQuestion question=Country formNote note=2-letter ISO code, for example US or CA',
   );
   assert.equal(
-    lines[5],
+    lines[6],
     'formQuestion question=Airline type formNote note=ULCC, LCC, Hybrid, FSC, Luxury',
   );
   assert.equal(
@@ -48,7 +49,7 @@ test('the empty form has one line for each question that applies', () => {
 });
 
 test('the example has an answer for each question, and a list if there are more lines', () => {
-  assert.equal(example.filter((line) => line.startsWith('formQuestion ')).length, 11);
+  assert.equal(example.filter((line) => line.startsWith('formQuestion ')).length, 12);
   assert.ok(example.includes('formQuestion question=Country PT'));
   const fleet = example.findIndex((line) => line.startsWith('formQuestion question=Aircraft'));
   assert.deepEqual(example.slice(fleet + 1, fleet + 3), [

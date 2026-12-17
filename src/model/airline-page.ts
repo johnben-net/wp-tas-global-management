@@ -55,6 +55,7 @@ export interface AirlinePage {
     readonly movements: TotalChange;
     readonly routes: TotalChange;
   };
+  readonly flights: number | null;
   readonly flightsForEachAircraft: number | null;
   readonly flightsForEachRoute: number | null;
   readonly countryShare: number | null;
@@ -159,6 +160,7 @@ export function describeAirlinePage(open: OpenRegister, id: string): AirlinePage
       movements: changes?.movements ?? first(profile?.movements),
       routes: changes?.routes ?? first(profile?.routes),
     },
+    flights: profile?.flights ?? null,
     flightsForEachAircraft: profile?.flightsForEachAircraft ?? null,
     flightsForEachRoute: profile?.flightsForEachRoute ?? null,
     countryShare: profile?.countryShare ?? null,

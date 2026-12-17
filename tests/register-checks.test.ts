@@ -11,6 +11,7 @@ import {
   SUBMISSION,
   sampleFiles,
   submission,
+  userIdOf,
 } from './sample.ts';
 
 const PLAYER = 'records/players/bo.json';
@@ -33,6 +34,13 @@ test('an area with the highest letter can have no notes', () => {
 const ERRORS: readonly [name: string, path: string, task: (data: Data) => void, message: RegExp][] =
   [
     ['a missing field', PLAYER, (p) => delete p.discordName, /discordName/],
+    ['a Discord user ID that is a name', PLAYER, (p) => (p.discordUserId = 'bo'), /discordUserId/],
+    [
+      '2 players with one Discord user ID',
+      PLAYER,
+      (p) => (p.discordUserId = userIdOf('kim')),
+      /playerIsNotUnique/,
+    ],
     ['an unknown field', PLAYER, (p) => (p.realName = 'X'), /fieldIsNotInSchema field=realName/],
     [
       'a date that is not on the calendar',

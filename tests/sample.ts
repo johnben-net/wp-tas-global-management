@@ -28,10 +28,17 @@ const change = (field: string, id: string, at: string, staffId = 'pat') => ({
   cause: 'Sample cause',
 });
 
+/** A different number for each identifier, in the format of Discord. */
+export const userIdOf = (id: string): string =>
+  String(
+    [...id].reduce((sum, letter) => sum * 31n + BigInt(letter.charCodeAt(0)), 0n) % 10n ** 18n,
+  ).padStart(18, '1');
+
 const player = (id: string, tiers: readonly string[]) => ({
   schemaVersion: 1,
   id,
   discordName: id,
+  discordUserId: userIdOf(id),
   startDate: START,
   statusChanges: [change('statusId', 'active', '2026-12-15T10:00Z')],
   tierChanges: tiers.map((tier, index) => change('tierId', tier, `2026-12-1${5 + index}T10:00Z`)),
@@ -116,21 +123,18 @@ const DATA: Readonly<Record<string, Data>> = {
   'world/world-rules.json': [],
   'tables/staff.json': [
     row('lee', {
-      discordName: 'lee',
+      discordUserId: userIdOf('lee'),
       gitHubAccount: 'owner-account',
-      playerId: null,
       isOwner: true,
     }),
     row('pat', {
-      discordName: 'Pat',
+      discordUserId: userIdOf('pat'),
       gitHubAccount: 'pat-account',
-      playerId: null,
       isOwner: false,
     }),
     row('kim', {
-      discordName: 'kim',
+      discordUserId: userIdOf('kim'),
       gitHubAccount: 'kim-account',
-      playerId: 'kim',
       isOwner: false,
     }),
   ],

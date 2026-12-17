@@ -16,8 +16,6 @@
 
 ## 2. Tests before the first record of a staff member
 
-**New evaluation:** China Northern Airlines has letters from the previous rules. It must get a new evaluation on or after 2026-12-17, because the area `airports` starts on that date. A different staff member must accept it, because it is an airline of the owner.
-
 **Staff access:** The Claude of one staff member sends a sample record in a pull request. The test shows if GitHub can add the record automatically, and if Claude can get data from the internet.
 
 Each staff member must have a GitHub account and a Claude subscription that includes Claude Code.
@@ -27,7 +25,7 @@ Each staff member must have a GitHub account and a Claude subscription that incl
 Each step gives a result that the owner can examine. These parts of steps 1 to 4 are not complete:
 
 - The row of each staff member in `tables/staff.json`
-- The evaluation of 3 airlines from the role-play. The 3 forms are necessary first.
+- The evaluation of 3 airlines from the role-play. 2 are complete. The form of one more airline is necessary.
 
 The sequence is:
 

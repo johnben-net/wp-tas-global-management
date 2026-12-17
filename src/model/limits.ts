@@ -14,6 +14,7 @@ export const LIMITS = [
   'smallestStands',
   'largeAirportStands',
   'flightPassengers',
+  'hubRouteFlights',
   'capacityHours',
   'runwayLength',
   'runwayAngle',

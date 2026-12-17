@@ -7,7 +7,7 @@
   "type": "object",
   "properties": {
     "value": {
-      "type": "integer"
+      "type": "number"
     },
     "unit": {
       "enum": [
@@ -17,6 +17,7 @@
         "hours",
         "stands",
         "passengers",
+        "flights",
         "meters",
         "degrees",
         "decimals",
@@ -29,6 +30,30 @@
   },
   "required": ["value", "unit"],
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "flights"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "minimum": 1,
+            "maximum": 10
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        }
+      }
+    },
     {
       "if": {
         "properties": {

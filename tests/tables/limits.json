@@ -82,6 +82,14 @@
       "unit": "passengers"
     },
     {
+      "id": "hubRouteFlights",
+      "label": "Flights on a route between 2 hubs for each flight on an average route of the airline",
+      "startDate": "2026-12-16",
+      "endDate": null,
+      "value": 1.25,
+      "unit": "flights"
+    },
+    {
       "id": "capacityHours",
       "label": "Hours in one day with the published capacity of one hour",
       "startDate": "2026-12-16",

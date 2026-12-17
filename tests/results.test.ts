@@ -67,9 +67,11 @@ test('the profile of an airline', () => {
   assert.ok(profile);
   assert.equal(profile.fleetSize, 10);
   assert.equal(profile.movements, 50);
-  assert.equal(profile.flightsForEachAircraft, 5);
-  // 50 movements are 25 flights in each direction, on 5 routes.
-  assert.equal(profile.flightsForEachRoute, 5);
+  // 1 of the 5 routes is between 2 hubs, and it has 1.25 times the flights of an average route.
+  assert.equal(profile.flights, 40);
+  assert.equal(profile.flightsForEachAircraft, 4);
+  // 40 flights are 20 flights in each direction, on 5 routes.
+  assert.equal(profile.flightsForEachRoute, 4);
   // 9,000 departures in a year are 18,000 / 365 movements in a day.
   assert.equal(profile.countryShare, 50 / (18000 / 365));
   assert.equal(profile.countryShareOfHubsInCountry, 20 / (18000 / 365));

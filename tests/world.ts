@@ -1,6 +1,6 @@
 // Makes a register for the tests of the calculated values. Each test gives only the data that it examines.
 import type { Files } from '../src/model/types.ts';
-import { type Data, edit, evaluation, sampleFiles, submission } from './sample.ts';
+import { type Data, evaluation, sampleFiles, submission, userIdOf } from './sample.ts';
 
 export type Changes = readonly (readonly [id: string, date: string])[];
 
@@ -42,11 +42,7 @@ const changes = (field: string, list: Changes) =>
 
 /** The tables, the schemas, and the sample world data, without records. */
 function emptyWorld(): Files {
-  const files = new Map([...sampleFiles()].filter(([path]) => !path.startsWith('records/')));
-  // The other records do not have the player of this staff member.
-  return edit(files, 'tables/staff.json', (staff) => {
-    for (const row of staff.rows) row.playerId = null;
-  });
+  return new Map([...sampleFiles()].filter(([path]) => !path.startsWith('records/')));
 }
 
 export class World {
@@ -63,6 +59,7 @@ export class World {
       schemaVersion: 1,
       id,
       discordName: id,
+      discordUserId: userIdOf(id),
       startDate: statuses[0]?.[1] ?? FIRST,
       statusChanges: changes('statusId', statuses),
       tierChanges: changes('tierId', tiers),

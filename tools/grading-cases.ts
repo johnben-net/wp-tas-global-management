@@ -3,10 +3,12 @@ import { readFileSync } from 'node:fs';
 import { letterOfAirline } from '../src/model/airline-letter.ts';
 import { find, isIn, type Register, readRegister, rowsOn } from '../src/model/register.ts';
 import { type OpenRegister, openRegister } from '../src/model/results.ts';
-import { isOfPlayer } from '../src/model/submissions.ts';
+import { isOfPlayer, type UseOfForm } from '../src/model/submissions.ts';
 import { addDays, dateOf, timeId } from '../src/model/time.ts';
 import type { Files, LetterRow } from '../src/model/types.ts';
 import { readFiles } from './read-files.ts';
+
+const USER_ID: UseOfForm = 'playerUserId';
 
 type Numbers = Readonly<Record<string, number>>;
 
@@ -89,12 +91,22 @@ export function openCase(item: GradingCase): OpenRegister {
   const write = (path: string, record: object) =>
     files.set(`records/${path}.json`, JSON.stringify({ schemaVersion: 1, ...record }));
 
-  const addAirline = (id: string) => {
+  // The form gives an example of the number. Thus, the format stays correct if it changes.
+  const example = rowsOn(register, 'form', date).find(({ use }) => use === USER_ID)?.example[0];
+  const addAirline = (id: string, index = 0) => {
     const statusChanges = [
       { statusId: firstOf(rowsOn(register, 'statuses', start)).id, ...change },
     ];
     const tierChanges = [{ tierId: firstOf(rowsOn(register, 'tiers', start)).id, ...change }];
-    const player = { discordName: id, startDate: start, statusChanges, tierChanges, timeAway: [] };
+    const discordUserId = String(BigInt(example ?? '') + BigInt(index));
+    const player = {
+      discordName: id,
+      discordUserId,
+      startDate: start,
+      statusChanges,
+      tierChanges,
+      timeAway: [],
+    };
     write(`players/${id}`, { id, ...player });
     write(`airlines/${id}`, { id, playerId: id, startDate: start, statusChanges });
   };
@@ -145,7 +157,7 @@ export function openCase(item: GradingCase): OpenRegister {
   if (item.previous) addRating(ID, { ...item, ...item.previous });
   addSubmission(ID, date, item);
   for (const [index, hubs] of (item.others ?? []).entries()) {
-    addAirline(`other-${index + 1}`);
+    addAirline(`other-${index + 1}`, index + 1);
     addRating(`other-${index + 1}`, { ...item, hubs });
   }
   return openRegister(files, date);

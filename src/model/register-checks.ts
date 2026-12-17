@@ -64,6 +64,15 @@ const checkForm: Check = (register) => {
   ].map((message) => ({ path: pathOf('form'), message }));
 };
 
+/** One person is one player. If not, a person could have more airlines than the maximum of their tier. */
+const checkPlayers: Check = (register) => {
+  const players = entries(register, 'players');
+  const ids = notUnique(players.map(({ value }) => value.discordUserId));
+  return players
+    .filter(({ value }) => ids.includes(value.discordUserId))
+    .map(({ path }) => ({ path, message: register.label('playerIsNotUnique') }));
+};
+
 /** All links to one item must open the same page. */
 const checkPages: Check = (register) => {
   const pages = entries(register, 'pages').filter(({ value }) => value.endDate === null);
@@ -282,6 +291,7 @@ const CHECKS: readonly Check[] = [
   checkDateFormat,
   checkSequences,
   checkForm,
+  checkPlayers,
   checkPages,
   checkLevels,
   checkLimits,

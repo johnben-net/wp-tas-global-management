@@ -146,10 +146,11 @@ function checkStart(register: Register, value: Fields, now: string): string[] {
 
 function isAboutStaffMember(path: string, value: Fields, { before, after, staff }: Context) {
   const { kind } = kindOf(path);
-  const name = kind === 'players' ? String(value.discordName).toLowerCase() : undefined;
-  if (name === staff.discordName.toLowerCase()) return true;
-  const players = [playerOf(after, kind, value), playerOf(before, kind, value)];
-  return staff.playerId !== null && players.includes(staff.playerId);
+  return [after, before].some((register) => {
+    const id = playerOf(register, kind, value);
+    const player = id === undefined ? undefined : find(register, 'players', id);
+    return player?.discordUserId === staff.discordUserId;
+  });
 }
 
 function checkRecord(path: string, context: Context): Problem[] {

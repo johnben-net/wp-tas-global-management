@@ -34,6 +34,12 @@ interface Use {
 /** All the uses that the model reads. The dashboard shows the answer to each other question as text. */
 export const USES = {
   playerName: { type: 'text', isNecessary: true, isInTitle: false, isOfPlayer: true },
+  playerUserId: {
+    type: 'discordUserId',
+    isNecessary: true,
+    isInTitle: false,
+    isOfPlayer: true,
+  },
   airlineName: { type: 'text', isNecessary: true, isInTitle: true, isOfPlayer: false },
   iataCode: { type: 'iataCode', isNecessary: false, isInTitle: true, isOfPlayer: false },
   icaoCode: { type: 'icaoCode', isNecessary: false, isInTitle: true, isOfPlayer: false },
@@ -44,6 +50,8 @@ export const USES = {
   routeList: { type: 'routeList', isNecessary: false, isInTitle: false, isOfPlayer: false },
 } as const satisfies Readonly<Record<string, Use>>;
 
+export type UseOfForm = keyof typeof USES;
+
 const useOf = (use: string) => (USES as Readonly<Record<string, Use>>)[use];
 
 export const typeOfUse = (use: string): string | undefined => useOf(use)?.type;
@@ -51,7 +59,7 @@ export const isOfPlayer = (use: string): boolean => useOf(use)?.isOfPlayer ?? fa
 export const isInTitle = (use: string): boolean => useOf(use)?.isInTitle ?? false;
 
 /** The answer to the question with this use. A previous question and its replacement can have the same use. */
-function answerWith(register: Register, { answers }: Submission, use: keyof typeof USES): unknown {
+function answerWith(register: Register, { answers }: Submission, use: UseOfForm): unknown {
   const question = entries(register, 'form')
     .map(({ value }) => value)
     .find(

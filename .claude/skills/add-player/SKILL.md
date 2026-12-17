@@ -8,7 +8,7 @@ description: Adds a new player to the register after their first submission. Use
 Section 7.2 of the specification gives the recommendations and their conditions.
 
 1. If you did not start with `.claude/skills/examine-submission/SKILL.md`, use that file. The form of the person is necessary.
-2. Make sure that the person is new. Compare their Discord name with all names in `records/players/`. A player can have a new name.
+2. Make sure that the person is new. Compare their Discord user ID with `discordUserId` in all the files in `records/players/`. A player can have a new name, but the user ID does not change.
 3. Do the evaluation of their airline. Then, give the staff member one recommendation from section 7.2.
 4. If the recommendation is "Change", write a message with the changes that are necessary. The staff member sends it. Do not write a record.
 5. If the recommendation is "Do not accept", tell the staff member the cause. Do not write a record.

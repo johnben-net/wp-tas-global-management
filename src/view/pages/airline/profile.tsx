@@ -22,6 +22,7 @@ export function Content({ page }: ContentProps) {
     'profile',
     page,
     {
+      flights: (item) => texts.number(item.flights === null ? null : Math.round(item.flights)),
       flightsForEachAircraft: (item) => texts.decimal(item.flightsForEachAircraft),
       flightsForEachRoute: (item) => texts.decimal(item.flightsForEachRoute),
       shareOfCountry: (item) => (country ? texts.percent(item.countryShare) : null),

@@ -97,7 +97,7 @@ If a row has a color on the dashboard, the row gives the name of a function from
 
 These rules apply:
 
-- The answer with the use `playerName` goes into the player record. All other answers go into the submission.
+- The answers with the uses `playerName` and `playerUserId` go into the player record. All other answers go into the submission.
 - A new question usually has the use `showOnly`. Claude and the dashboard show its answer, and no code changes.
 - If a question that was not necessary becomes necessary, make a new row.
 - The players speak different languages. Thus, the player gives a country with its 2-letter code from the standard ISO 3166, for example `PT`. The dashboard shows the name of the country.
@@ -189,6 +189,7 @@ An airline that is not on all pages is on the Airlines page only if a person sel
 | `smallestStands` | The smallest number of stands in this estimate. An airport without traffic data also gets it. |
 | `largeAirportStands` | The number of stands of a large airport without traffic data |
 | `flightPassengers` | The average passengers for each movement. They give an estimate of missing real movements. |
+| `hubRouteFlights` | The flights on a route between the hubs of an airline, divided by the flights on its average route. They give an estimate of the flights that the movements count again. |
 | `capacityHours` | The hours in one day with the published capacity of one hour |
 | `runwayLength` | A shorter runway does not increase the capacity of an airport |
 | `runwayAngle` | The largest angle between parallel runways |
@@ -206,7 +207,7 @@ If you change a limit or a tier, also write the date of the change in the `start
 
 ### 4.8 Staff, labels, and causes
 
-- **Staff:** one row for each staff member, with the GitHub account and the Discord name. If the staff member is also a player, the row has the identifier of the player.
+- **Staff:** one row for each staff member, with the GitHub account and the Discord user ID. The label is the Discord name. If a player has the same Discord user ID, the staff member is that player.
 - **Labels:** all the text of the dashboard, the data report, the form, and the tools that is not in a different table. The label `language` gives the format of numbers and the names of the months. The labels `list`, `codePair`, and `itemMessage` give the punctuation between 2 texts.
 - **Format of a date:** the label `dateFormat` can contain `{day}`, `{dayWithZero}`, `{month}`, `{fullMonth}`, `{monthNumber}`, `{monthNumberWithZero}`, `{year}`, and `{shortYear}`. For example, `{day} {month} {year}` gives "10 Mar 2027".
 - **Causes:** one row for each cause in the staff list. The property `decisionId` selects the label of the decision. If a row gets an end date, the staff list does not show this cause after that date.
@@ -293,7 +294,8 @@ Location: `records/players/<player>.json`
 | Field | Contents |
 |---|---|
 | `id` | The identifier of the player |
-| `discordName` | The Discord name |
+| `discordName` | The Discord name. It can change. |
+| `discordUserId` | The Discord user ID: a number with 17 to 20 digits. It cannot change, and only one player can have it. |
 | `startDate` | The date when the player started in the role-play |
 | `statusChanges` | A sequence of changes: status, time, staff member, and cause |
 | `tierChanges` | A sequence of changes: tier, time, staff member, and cause |
@@ -414,8 +416,9 @@ The register does not keep these values. The model calculates them from the reco
 | Letter of the airline | Section 4.3 gives the procedure |
 | Country share | The airline movements, divided by the daily movements of the country in the real world. To get the daily movements, multiply the departures in one year by 2 and divide by 365. Each flight has one take-off and one landing. |
 | Country share of the hubs in the country | The country share without the movements at hubs in other countries |
-| Flights for each aircraft | The airline movements, divided by the fleet size |
-| Flights for each route | The airline movements, divided by 2, and then divided by the number of routes. The result is the flights in each direction in one day. |
+| Flights | An estimate. The airline movements count a flight between the hubs of the airline again at its second hub. First, multiply the possible routes between the hubs by `hubRouteFlights`, and divide the result by the number of routes. This is the share that they count again. Its maximum is one. Then, add one, and divide the airline movements by the sum. |
+| Flights for each aircraft | The flights, divided by the fleet size |
+| Flights for each route | The flights, divided by 2, and then divided by the number of routes. The result is the flights in each direction in one day. |
 | Changes | The differences between a submission and the previous submission of the airline, for each question. For the fleet size, the movements, and the routes, the value after the change is also divided by the value before it. |
 | Time in the role-play | The time from `startDate` |
 
@@ -710,6 +713,7 @@ These checks apply to each record:
 - A record does not use a row after the end date of the row.
 - An evaluation is not before its submission. An audit result is not before the start of the audit. An end date is not before its start date.
 - The same airport or aircraft is not in a list 2 times, because the totals must count it only 1 time.
+- 2 players do not have the same Discord user ID.
 - No table is missing, and no limit in section 4.7 is missing.
 - The type of each question agrees with its use.
 
@@ -732,7 +736,7 @@ GitHub does the checks again if a different pull request went into the repositor
 Only the owner can do these tasks:
 
 - Correct an error in a previous record. The message of the commit gives the cause.
-- Add the first player record of a staff member, together with the row in the staff table. The check compares only the Discord names. Thus, a staff member can go around this rule with an incorrect name.
+- Add the first player record of a staff member, together with the row in the staff table. The check compares the Discord user IDs. Thus, a staff member can go around this rule with an incorrect user ID.
 - Add the initial data of the register.
 
 ### 10.1 Initial data

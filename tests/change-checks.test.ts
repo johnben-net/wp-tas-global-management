@@ -12,6 +12,7 @@ import {
   sampleFiles,
   sendFrom,
   submission,
+  userIdOf,
 } from './sample.ts';
 
 const BEFORE = sampleFiles();
@@ -43,6 +44,7 @@ test('a staff member can add the application of a new player', () => {
       ...JSON.parse(BEFORE.get(BO) ?? ''),
       id: 'new',
       discordName: 'new',
+      discordUserId: userIdOf('new'),
       startDate: '2026-12-20',
       statusChanges: [newChange({ statusId: 'active' })],
       tierChanges: [newChange({ tierId: 'noClipper' })],
@@ -226,6 +228,7 @@ const REFUSED: readonly [name: string, after: Files, account: string, message: R
       ...JSON.parse(BEFORE.get(BO) ?? ''),
       id: 'new',
       discordName: 'new',
+      discordUserId: userIdOf('new'),
       tierChanges: [newChange({ tierId: 'clipperPlatinum' })],
       statusChanges: [newChange({ statusId: 'active' })],
     }),
@@ -242,11 +245,12 @@ const REFUSED: readonly [name: string, after: Files, account: string, message: R
     /startIsNotCorrect id=active/,
   ],
   [
-    'a staff member who adds a player record with their Discord name',
+    'a staff member who adds a player record with their Discord user ID',
     add(BEFORE, 'records/players/new.json', {
       ...JSON.parse(BEFORE.get(BO) ?? ''),
       id: 'new',
-      discordName: 'PAT',
+      discordName: 'a different name',
+      discordUserId: userIdOf('pat'),
     }),
     'pat-account',
     /recordIsAboutStaffMember/,
@@ -405,6 +409,7 @@ test('a new player starts with the first tier that applies at that time', () => 
         ...JSON.parse(BEFORE.get(BO) ?? ''),
         id: 'new',
         discordName: 'new',
+        discordUserId: userIdOf('new'),
         startDate: '2026-12-20',
         statusChanges: [newChange({ statusId: 'active' })],
         tierChanges: [newChange({ tierId })],

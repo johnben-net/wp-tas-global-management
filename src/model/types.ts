@@ -198,9 +198,8 @@ export interface SourceRow extends Row {
 }
 
 export interface StaffRow extends Row {
-  readonly discordName: string;
+  readonly discordUserId: string;
   readonly gitHubAccount: string;
-  readonly playerId: string | null;
   readonly isOwner: boolean;
 }
 
@@ -224,6 +223,8 @@ export interface Item {
 
 export interface Player extends Item {
   readonly discordName: string;
+  /** The name can change, but this number does not. Thus, it identifies the person. */
+  readonly discordUserId: string;
   readonly startDate: string;
   readonly statusChanges: readonly StatusChange[];
   readonly tierChanges: readonly TierChange[];

@@ -2,7 +2,7 @@
 
 ## Values
 
-- **`flightsForEachAircraft`:** The approximate number of flights of one aircraft in one day. A flight between 2 hubs of the airline is in the movements 2 times. Do not correct this, because the form does not give the number of these flights.
+- **`flightsForEachAircraft`:** The approximate number of flights of one aircraft in one day. A flight between 2 hubs of the airline is in the movements 2 times. The register subtracts an estimate of these flights. Do not subtract them again.
 - **`fleetSize`, `movements`, and `routes`:** The totals of the airline.
 - **`countryShare`:** The share of the airline in its country.
 - **`countryShareOfHubsInCountry`:** The same share, without the hubs in other countries.

@@ -2,6 +2,8 @@
 import { DAYS_IN_YEAR, DIRECTIONS_OF_ROUTE, MOVEMENTS_IN_FLIGHT } from '../constants.ts';
 import { type Capacity, capacityOf, fairShareOf } from './airport-capacity.ts';
 import { examineChanges, type SubmissionChanges } from './changes.ts';
+import { flightsOf } from './flights.ts';
+import { numberOfLimit } from './limits.ts';
 import { divide, total } from './numbers.ts';
 import { type Ratings, ratingOn } from './ratings.ts';
 import { entries, find, type Register } from './register.ts';
@@ -28,6 +30,8 @@ export interface Profile {
   readonly fleetSize: number | null;
   readonly movements: number | null;
   readonly routes: number | null;
+  /** An estimate, because the form does not give the flights between 2 hubs. */
+  readonly flights: number | null;
   readonly flightsForEachAircraft: number | null;
   readonly flightsForEachRoute: number | null;
   readonly countryShare: number | null;
@@ -179,6 +183,8 @@ export function makeProfile(
   const routes = routesIn(register, submission);
   const fleetSize = fleetSizeIn(register, submission);
   const movements = movementsIn(register, submission);
+  const network = { movements, hubs: hubs.filter(({ isActive }) => isActive).length, routes };
+  const flights = flightsOf(network, numberOfLimit(register, 'hubRouteFlights'));
   const ofCountry = isInShares && countryId ? dailyMovementsOf(register, countryId) : null;
   const inCountry = hubs.filter(
     ({ airportId }) => find(register, 'airports', airportId)?.countryId === countryId,
@@ -191,8 +197,9 @@ export function makeProfile(
     fleetSize,
     movements,
     routes,
-    flightsForEachAircraft: divide(movements, fleetSize),
-    flightsForEachRoute: divide(movements, routes && routes * DIRECTIONS_OF_ROUTE),
+    flights,
+    flightsForEachAircraft: divide(flights, fleetSize),
+    flightsForEachRoute: divide(flights, routes && routes * DIRECTIONS_OF_ROUTE),
     countryShare: divide(movements, ofCountry),
     countryShareOfHubsInCountry: divide(
       movements && total(inCountry.map((hub) => hub.movements)),

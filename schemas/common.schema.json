@@ -61,10 +61,16 @@
       },
       "required": ["id", "label", "startDate", "endDate"]
     },
+    "discordUserId": {
+      "description": "The number that Discord gives to one account. It does not change if the name changes.",
+      "type": "string",
+      "pattern": "^[0-9]{17,20}$"
+    },
     "use": {
       "description": "The function of an answer. The model reads each use, but not \"showOnly\".",
       "enum": [
         "playerName",
+        "playerUserId",
         "airlineName",
         "iataCode",
         "icaoCode",

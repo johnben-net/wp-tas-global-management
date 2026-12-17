@@ -26,7 +26,7 @@ Do these steps each time:
 
 1. Read `.claude/rules.md` and sections 5, 6, and 7 of `docs/SPEC.md`. All these rules apply. The other instruction files do not write them again.
 2. Find the GitHub account of the staff member with `gh api user --jq .login`. Then, find the account in `tables/staff.json`. If it is not there, tell the staff member that only the owner can add it. Then, stop.
-3. If the work is about the staff member or their airlines, stop. Tell them that a different staff member must do it.
+3. If the work is about the staff member or their airlines, and they are not the owner, stop. Tell them that a different staff member must do it. `isOwner` in `tables/staff.json` gives the owner.
 4. Find the register with `git remote -v`. The name of its remote is `upstream` in a copy, and `origin` in the repository of the owner. This file uses the name `REMOTE` for it.
 5. Do `git status --short`. If there are changes, tell the staff member and stop. Do not remove the changes.
 6. Get the newest version with `git fetch REMOTE main` and `git switch --detach REMOTE/main`.

@@ -224,6 +224,12 @@
       "endDate": null
     },
     {
+      "id": "flightsEstimate",
+      "label": "Daily flights (estimate)",
+      "startDate": "2026-12-16",
+      "endDate": null
+    },
+    {
       "id": "flightsForEachAircraft",
       "label": "Daily flights for each aircraft",
       "startDate": "2026-12-15",
@@ -833,6 +839,12 @@
       "id": "typeIsNotCorrect",
       "label": "The type must be \"{type}\".",
       "startDate": "2026-12-15",
+      "endDate": null
+    },
+    {
+      "id": "playerIsNotUnique",
+      "label": "More than one player has this Discord user ID.",
+      "startDate": "2026-12-16",
       "endDate": null
     },
     {

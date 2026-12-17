@@ -1,6 +1,7 @@
 // A sample role-play world with many airlines. All the players and airlines are made for tests.
 // The command `npm run sample` shows it on the dashboard, and the tests open all pages with it.
 
+import { isOfPlayer } from '../src/model/submissions.ts';
 import { appliesAt } from '../src/model/time.ts';
 import type { Files } from '../src/model/types.ts';
 import { readFiles } from '../tools/read-files.ts';
@@ -372,7 +373,7 @@ export function sampleWorld(tables: Files = new Map()): Files {
   const answersOn = (date: string, given: Readonly<Record<string, unknown>>) =>
     Object.fromEntries(
       rowsOn(files, 'tables/form.json', date)
-        .filter(({ id, necessary, use }) => id in given || (necessary && use !== 'playerName'))
+        .filter(({ id, necessary, use }) => id in given || (necessary && !isOfPlayer(use)))
         .map(({ id, type }) => [id, given[id] ?? ANSWERS[type]]),
     );
   const areasOn = (date: string, isFirst: boolean, given: Areas = {}): Areas =>
