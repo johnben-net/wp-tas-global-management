@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "metro-airways-20261217t0955",
+  "airlineId": "metro-airways",
+  "sentAt": "2026-12-17T09:55Z",
+  "staffId": "7twelve",
+  "answers": {
+    "airlineName": "Metro Airways",
+    "iataCode": "KX",
+    "icaoCode": "MXA",
+    "country": "HK",
+    "airlineType": "fsc",
+    "fleet": [
+      {
+        "aircraftId": "B77W",
+        "number": 66
+      },
+      {
+        "aircraftId": "A333",
+        "number": 33
+      },
+      {
+        "aircraftId": "A359",
+        "number": 31
+      },
+      {
+        "aircraftId": "B773",
+        "number": 22
+      },
+      {
+        "aircraftId": "A35K",
+        "number": 21
+      },
+      {
+        "aircraftId": "A21N",
+        "number": 18
+      },
+      {
+        "aircraftId": "A320",
+        "number": 1
+      }
+    ],
+    "hubs": [
+      {
+        "airportId": "HKG",
+        "dailyMovements": 406
+      }
+    ],
+    "totalRoutes": 106
+  }
+}
