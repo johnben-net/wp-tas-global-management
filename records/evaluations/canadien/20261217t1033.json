@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "canadien-20261217t1033",
+  "submissionId": "canadien-20261216t2324",
+  "acceptedAt": "2026-12-17T10:33Z",
+  "staffId": "7twelve",
+  "areas": [
+    {
+      "areaId": "scale",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "network",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "fleet",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "world",
+      "letterId": "letterA",
+      "notes": []
+    },
+    {
+      "areaId": "airports",
+      "letterId": "letterA",
+      "notes": []
+    }
+  ],
+  "afterAirlineId": "metro-airways",
+  "sources": [
+    {
+      "name": "Air Canada, Annual Report 2018",
+      "address": "https://www.aircanada.com/content/dam/aircanada/portal/documents/PDF/en/annual-report/2018_ar.pdf",
+      "date": "2026-12-17"
+    },
+    {
+      "name": "Turkish Airlines, results for December 2018",
+      "address": "https://investor.turkishairlines.com/en/announcements/public-disclosures/10012019-public-disclosures",
+      "date": "2026-12-17"
+    },
+    {
+      "name": "Air Canada, results for 2025",
+      "address": "https://www.aircanada.com/media/air-canada-reports-fourth-quarter-and-full-year-2025-financial-results/",
+      "date": "2026-12-16"
+    },
+    {
+      "name": "Air Canada, Annual Information Form for 2025",
+      "address": "https://content.presspage.com/uploads/3167/2fd08a03-6e01-4e62-ab62-9c1000e1261a/2025aif.pdf",
+      "date": "2026-12-16"
+    }
+  ]
+}
