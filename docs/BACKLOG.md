@@ -4,14 +4,13 @@
 
 1. Are the conditions, the privileges, and the limits in the tables correct? Sections 4.3 to 4.7 of the specification give their functions. Examine them after the first evaluations.
 2. Can all staff members add world rules, or only the owner?
-3. Which license does the repository have?
-4. Do real airlines also operate in WorldPort? At this time, Claude compares each airline with all the demand of the real world.
-5. Must the subsequent airlines of a player start with an A? At this time, a B or a C is sufficient. Then, the player has the correction time to get an A, or the staff can change the tier.
-6. Is 6 months the correct value for `awayMonths`?
-7. Can the project continue without MapLibre? The map test is complete. The globe of the project showed 60 pictures in one second with 5,000 routes, on the telephone of the owner and on a computer. A map library is thus not necessary.
-8. Must the airport table also contain the city? The names of many airports are too long for a list. A city, for example "Lisbon", is short.
-9. Must the form also have a question about the flights that do not use a hub? The movements do not include these flights. Thus, the calculated number of flights for each aircraft can be too small.
-10. Are the limits of the hubs correct? `node tools/grading-airports.ts` shows the hubs with an estimate. No source gives the number of stands of `HRB`. The other hubs in this list have sufficient stands, and their limit is an estimate from the runways. For `CCS`, we found only the passengers in 2022, and no second source gives the same number. Thus, the number is not in the register.
+3. Do real airlines also operate in WorldPort? At this time, Claude compares each airline with all the demand of the real world.
+4. Must the subsequent airlines of a player start with an A? At this time, a B or a C is sufficient. Then, the player has the correction time to get an A, or the staff can change the tier.
+5. Is 6 months the correct value for `awayMonths`?
+6. Can the project continue without MapLibre? The map test is complete. The globe of the project showed 60 pictures in one second with 5,000 routes, on the telephone of the owner and on a computer. A map library is thus not necessary.
+7. Must the airport table also contain the city? The names of many airports are too long for a list. A city, for example "Lisbon", is short.
+8. Must the form also have a question about the flights that do not use a hub? The movements do not include these flights. Thus, the calculated number of flights for each aircraft can be too small.
+9. Are the limits of the hubs correct? `node tools/grading-airports.ts` shows the hubs with an estimate. No source gives the number of stands of `HRB`. The other hubs in this list have sufficient stands, and their limit is an estimate from the runways. For `CCS`, we found only the passengers in 2022, and no second source gives the same number. Thus, the number is not in the register.
 
 ## 2. Tests before the first record of a staff member
 

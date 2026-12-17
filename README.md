@@ -37,6 +37,12 @@ These are the credits of all sources of the data about the real world. `world/so
 
 <!-- end of credits -->
 
-## License of the gates from OpenStreetMap
+## License
 
-The file `world/map-gates.json` contains data from OpenStreetMap, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The license of this file is the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The license of the code, the tables in `tables/`, and the documents is [AGPL-3.0-only](LICENSE).
+
+This license does not apply to these items:
+
+- **Data from other sources:** The conditions of each source apply to its data.
+- **Gates from OpenStreetMap:** The file `world/map-gates.json` contains data from OpenStreetMap, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Its license is the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- **Answers of the players:** The records contain texts that the players wrote about their airlines.
