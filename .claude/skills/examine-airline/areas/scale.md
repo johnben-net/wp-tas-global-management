@@ -26,7 +26,7 @@ Do this section 2 times, one time for each question. The 2 questions can have di
 
 **Number of airlines:** Find a minimum of 2 of these airlines, if possible. If you find only one, it is sufficient. For question 1, use the highest number of all of them. For question 2, use the lowest number of all of them.
 
-**Regional aircraft:** These aircraft usually do more flights in one day. Thus, if all the other conditions apply, also use these real airlines:
+**Regional aircraft:** These aircraft usually do more flights in one day. Thus, if all the other conditions apply, always add these real airlines:
 
 - For question 1, the airlines with a smaller share of regional aircraft
 - For question 2, the airlines with a larger share of regional aircraft
@@ -46,6 +46,8 @@ Do not remove the conditions for the shares in steps 1 and 2. An aircraft on sho
 - Examine all the full years of the last 10 years, because the question is if the aircraft can do this. Do not use 2020 to 2023 for question 2, because the airlines had too many aircraft in these years.
 - Divide the flights of one year by the average number of aircraft in that year. The conditions also apply to the fleet of that year.
 - Count the same aircraft in the flights and in the fleet. For example, if the source gives only passenger flights, do not count the cargo aircraft.
+- If no source gives an accurate number, make an estimate. A number from a source is also an estimate if the source uses the word "approximately".
+- For question 1, add 10% to each estimate. For question 2, subtract 10% from each estimate. Do this before you select the highest or the lowest number. Do not change an accurate number.
 
 ## Letter
 
@@ -56,8 +58,6 @@ For question 1, compare the airline with the highest number:
 | Not more than this number | A |
 | More than this number | C |
 | More than 1.5 times this number | D, because the aircraft cannot do these flights |
-
-If no source gives an accurate number for question 1, make an estimate and add 10% to it before you select the highest number.
 
 For question 2, divide the number of the airline by the lowest number. Subtract the result from 1. This is the share of the aircraft without work. If it is 0 or less, there is no problem. If not, use the table in `.claude/skills/examine-airline/letters.md`.
 

@@ -111,16 +111,16 @@
     },
     {
       "id": "italy-aircraft-without-work",
-      "cause": "The lowest real number is 3.2, and the airline has 2.2. Thus, 31% of the aircraft have no work.",
+      "cause": "The lowest number of the real airlines is approximately 3.2. This is an estimate, thus the limit is 2.9. The airline has 1.9, and 34% of the aircraft have no work.",
       "country": "IT",
       "airlineType": "lcc",
       "fleet": {
         "A20N": 50
       },
       "hubs": {
-        "BGY": 110
+        "BGY": 95
       },
-      "totalRoutes": 60,
+      "totalRoutes": 52,
       "facts": [
         "Real airlines with low fares and this fleet size do a minimum of approximately 3.2 flights with each aircraft in one day."
       ],
@@ -662,6 +662,40 @@
         "Airline K: FSC, 14 aircraft, 100% large, 0% regional. 1.7 to 2.0.",
         "Airline L: Luxury, 15 aircraft, 0% large, 0% regional. 3.0 to 3.4.",
         "Airline M: Luxury, 45 aircraft, 40% large, 0% regional. 2.6 to 2.9."
+      ],
+      "areas": {}
+    },
+    {
+      "id": "austria-estimate-of-lowest-number",
+      "cause": "The lowest number of the real airlines is an estimate. Thus, the limit is 2.7 and not 3.0, and the airline has 2.8.",
+      "country": "AT",
+      "airlineType": "fsc",
+      "fleet": {
+        "A20N": 30
+      },
+      "hubs": {
+        "VIE": 84
+      },
+      "totalRoutes": 42,
+      "facts": [
+        "Real airlines with an equivalent fleet do a minimum of approximately 3.0 and a maximum of approximately 4.0 flights with each aircraft in one day."
+      ],
+      "areas": {}
+    },
+    {
+      "id": "belgium-estimate-of-highest-number",
+      "cause": "The highest number of the real airlines is an estimate. Thus, the limit is 7.7 and not 7.0, and the airline has 7.4.",
+      "country": "BE",
+      "airlineType": "lcc",
+      "fleet": {
+        "A320": 20
+      },
+      "hubs": {
+        "CRL": 148
+      },
+      "totalRoutes": 60,
+      "facts": [
+        "Real airlines with an equivalent fleet do a minimum of approximately 5.5 and a maximum of approximately 7.0 flights with each aircraft in one day."
       ],
       "areas": {}
     }
